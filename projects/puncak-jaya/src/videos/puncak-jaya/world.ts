@@ -341,9 +341,11 @@ export class World {
       if (Math.abs(x - 25) < 7 && z > -22 && z < -11) continue; // keep shot-5 sightline clear
       if (Math.abs(x + 22) < 7 && z > -26 && z < -14) continue; // keep shot-6 sightline clear
       const s = 2.6 + r() * 3.6;
+      const cy = 0.4 + r() * 1.1;
+      if (Math.abs(x + 22) < 9 && z > -27 && z < -13) continue; // widened shot-6 guard (after draws: seeded stream identical, only edge blobs drop)
       const c = new T.Mesh(new T.SphereGeometry(1, 12, 9), lam2(grassHD(), greens[i % 4], { rx: 2, ry: 2, rough: 1 }));
       c.scale.set(s, s * 0.52, s * 0.8);
-      c.position.set(x, 0.4 + r() * 1.1, z);
+      c.position.set(x, cy, z);
       c.castShadow = true; c.receiveShadow = true;
       const wrap = new T.Group(); wrap.position.copy(c.position); c.position.set(0, 0, 0); wrap.add(c);
       this.group.add(wrap); this.swayers.push(wrap);
