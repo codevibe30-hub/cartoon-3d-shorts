@@ -65,7 +65,7 @@ export const ICE_TOP = 0.06;
 // the glacier set (shot 5): ice patch centre + the block
 // that calves off mid-shot (world.ts animates it)
 export const GLACIER_C: V3 = [24.3, 0, -23.5];
-export const CALVE_POS: V3 = [25.3, 0.35, -22.6];
+export const CALVE_POS: V3 = [27.2, 0.35, -22.6];
 // the crevasse set (shot 6): slot centre, ice top y
 export const CREV_C: V3 = [-22.3, 0, -24.2];
 // the summit terrace (shot 7): snow patch centre
@@ -107,7 +107,7 @@ export const camAt = (id: number, f: number): Cam => {
     case 1: // HOOK: the snowy pyramid fills the sky,
       // snow streaming off the ridge; heroes march up
       // the jungle trail below, sweating, then point
-      return full(dolly([1.4, 5.2, 13.5], [0, 4.6, -40], Math.exp(-0.0001 * lf), { fov: 50 }));
+      return full(dolly([1.4, 4.0, 15.0], [0, 4.6, -40], Math.exp(-0.0001 * lf), { fov: 50 }));
     case 2: // THE HIGHEST IN INDONESIA: the rocky trail —
       // the pair climb, the friend plants his flag
       return full(dolly([-24.5, 3.4, 3.8], [-26.2, 2.0, -30], Math.exp(-0.0003 * lf), { fov: 48, roll: 0.006 }));

@@ -336,6 +336,10 @@ export class World {
       const z = inPanorama ? -6 - r() * 30 : 6 - r() * 44;
       if (!inPanorama && Math.abs(x) < 8 && z > -2 && z < 12) continue; // keep set A clear
       if (Math.abs(x + 24) < 7 && Math.abs(z - 15) < 7) continue; // keep set D clear
+      if (Math.abs(x + 25) < 7 && z > -8 && z < 5) continue; // keep shot-2 sightline clear
+      if (Math.abs(x - 26) < 7 && z > -5 && z < 7) continue; // keep shot-3 sightline clear
+      if (Math.abs(x - 25) < 7 && z > -22 && z < -11) continue; // keep shot-5 sightline clear
+      if (Math.abs(x + 22) < 7 && z > -26 && z < -14) continue; // keep shot-6 sightline clear
       const s = 2.6 + r() * 3.6;
       const c = new T.Mesh(new T.SphereGeometry(1, 12, 9), lam2(grassHD(), greens[i % 4], { rx: 2, ry: 2, rough: 1 }));
       c.scale.set(s, s * 0.52, s * 0.8);
