@@ -882,7 +882,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // law (the friend's default spot falls outside this
     // camera's narrow axis, so he stays out of this shot).
     noteFx(out, -0.4, 1.45, -4.7, 3.3);
-    lawFx(out, -1.2, 2.7, -8.8, 3.4);
     heroAt(out, cam, tt, 0, hx, hz, { expr: "nervous", wave: 0.2 }, 1.15);
   }
   if (shot === 4) {
