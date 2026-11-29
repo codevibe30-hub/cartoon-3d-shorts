@@ -48,7 +48,7 @@ const skyTexDay = (P: LightPreset, name: LightName) => {
       const a = new T.Color(untone(S.c[i - 1])), b = new T.Color(untone(S.c[i]));
       return `#${a.lerp(b, u).getHexString()}`;
     }
-    return untone(S.c[S.c.length - 1]);
+    return "#" + untone(S.c[S.c.length - 1]).getHexString();
   };
   for (let y = 0; y < 1024; y++) {
     const el = (y / 1023) * 95 - 8;
@@ -74,7 +74,7 @@ const skyTexDay = (P: LightPreset, name: LightName) => {
 // ---------------- local painted textures ----------------
 /** Exposed mountain rock: warm grey strata bands, cracks,
  *  speckle — layered, never a flat fill. */
-const rockTex = rep(ctex(512, 512, (g, W, H) => {
+const rockTex = rep(ctex("rock", 512, 512, (g) => { const W = 512, H = 512;
   g.fillStyle = "#8d8578"; g.fillRect(0, 0, W, H);
   const r = rng(23);
   for (let i = 0; i < 26; i++) {
@@ -89,7 +89,7 @@ const rockTex = rep(ctex(512, 512, (g, W, H) => {
 }), 3, 3);
 /** Permanent snow: warm white with blue shadow drifts and
  *  sun sparkle — layered, glossy in the light. */
-const snowTex = rep(ctex(512, 512, (g, W, H) => {
+const snowTex = rep(ctex("snow", 512, 512, (g) => { const W = 512, H = 512;
   g.fillStyle = "#f4f8ff"; g.fillRect(0, 0, W, H);
   const r = rng(31);
   for (let i = 0; i < 34; i++) {
@@ -102,7 +102,7 @@ const snowTex = rep(ctex(512, 512, (g, W, H) => {
 }), 2, 2);
 /** Glacier ice: pale cyan-white, crevasse crack lines,
  *  melt sheen streaks. */
-const iceTex = rep(ctex(512, 512, (g, W, H) => {
+const iceTex = rep(ctex("ice", 512, 512, (g) => { const W = 512, H = 512;
   g.fillStyle = "#dceef8"; g.fillRect(0, 0, W, H);
   const r = rng(53);
   for (let i = 0; i < 22; i++) {
@@ -117,7 +117,7 @@ const iceTex = rep(ctex(512, 512, (g, W, H) => {
 }), 2, 2);
 /** A jungle dirt trail: packed red-brown earth, stones,
  *  leaf flecks. */
-const dirtTex = rep(ctex(512, 512, (g, W, H) => {
+const dirtTex = rep(ctex("dirt", 512, 512, (g) => { const W = 512, H = 512;
   g.fillStyle = "#9a6b44"; g.fillRect(0, 0, W, H);
   const r = rng(67);
   for (let i = 0; i < 2400; i++) { g.fillStyle = `rgba(${90 + r() * 120 | 0},${60 + r() * 84 | 0},${34 + r() * 50 | 0},${0.08 + r() * 0.16})`; g.fillRect(r() * W, r() * H, 1 + r() * 4, 1 + r() * 3); }
@@ -127,7 +127,7 @@ const dirtTex = rep(ctex(512, 512, (g, W, H) => {
 }), 3, 3);
 /** Meltwater stream surface: bright glacial blue with
  *  white run lines — scrolled in update(). */
-const streamTex = rep(ctex(256, 256, (g, W, H) => {
+const streamTex = rep(ctex("stream", 256, 256, (g) => { const W = 256, H = 256;
   g.fillStyle = "#57b6d9"; g.fillRect(0, 0, W, H);
   const r = rng(71);
   g.strokeStyle = "rgba(255,255,255,0.55)"; g.lineWidth = 2;
@@ -136,7 +136,7 @@ const streamTex = rep(ctex(256, 256, (g, W, H) => {
   for (let i = 0; i < 200; i++) { g.fillRect(r() * W, r() * H, 1 + r() * 3, 1 + r() * 2); }
 }), 1, 3);
 /** A tiny distant bird: two ink arcs. */
-const birdTex = ctex(128, 64, (g) => {
+const birdTex = ctex("bird", 128, 64, (g) => {
   g.strokeStyle = "rgba(30,38,52,0.9)"; g.lineWidth = 7; g.lineCap = "round";
   g.beginPath(); g.arc(34, 40, 24, -2.6, -0.7); g.stroke();
   g.beginPath(); g.arc(94, 40, 24, -2.45, -0.55); g.stroke();
@@ -145,10 +145,13 @@ const birdTex = ctex(128, 64, (g) => {
 const lam2 = (
   map: T.Texture | null, color: string,
   o: { rx?: number; ry?: number; rough?: number; metal?: number; flat?: boolean; fs?: boolean } = {},
-) => twoTone(map, color, o);
+) => twoTone(new T.MeshLambertMaterial({
+  ...(map ? { map: rep(map, o.rx ?? 1, o.ry ?? 1) } : {}),
+  color,
+}));
 
 // glossy painted highlight decal: a soft white sheen card
-const sheenTex = ctex(256, 256, (g, W, H) => {
+const sheenTex = ctex("sheen", 256, 256, (g) => { const W = 256, H = 256;
   const gr = g.createRadialGradient(W * 0.5, H * 0.42, 6, W * 0.5, H * 0.5, W * 0.55);
   gr.addColorStop(0, "rgba(255,255,255,0.55)"); gr.addColorStop(1, "rgba(255,255,255,0)");
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
@@ -156,6 +159,7 @@ const sheenTex = ctex(256, 256, (g, W, H) => {
 
 export class World {
   group = new T.Group();
+  root = this.group;
   private pool = new Pool();
   private sky!: T.Mesh;
   private sun!: T.DirectionalLight;
@@ -182,7 +186,6 @@ export class World {
 
   constructor(_kit: unknown) {
     const P = LIGHTS.day;
-    this.group.add(this.pool.group);
     const r = rng(97);
 
     // sky dome (follows the camera)
@@ -311,7 +314,7 @@ export class World {
     g.add(trunk);
     const greens = ["#3f7a34", "#4c8a3c", "#5da047"];
     for (let i = 0; i < 3; i++) {
-      const c = new T.Mesh(new T.SphereGeometry((1.15 - i * 0.22) * s, 12, 9), lam2(grassHD, greens[i], { rx: 2, ry: 2, rough: 1 }));
+      const c = new T.Mesh(new T.SphereGeometry((1.15 - i * 0.22) * s, 12, 9), lam2(grassHD(), greens[i], { rx: 2, ry: 2, rough: 1 }));
       c.scale.y = 0.78;
       c.position.set((r() - 0.5) * 0.7 * s, (1.9 + i * 0.55) * s, (r() - 0.5) * 0.7 * s);
       c.castShadow = true;
@@ -321,7 +324,7 @@ export class World {
   }
   private buildJungle(r: () => number) {
     // valley floor
-    const floor = new T.Mesh(new T.CircleGeometry(170, 40), lam2(grassHD, "#69a34e", { rx: 30, ry: 30, rough: 1 }));
+    const floor = new T.Mesh(new T.CircleGeometry(170, 40), lam2(grassHD(), "#69a34e", { rx: 30, ry: 30, rough: 1 }));
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, -0.08, -25); floor.receiveShadow = true;
     this.group.add(floor);
     // the canopy sea: layered green blobs, densest in the
@@ -334,7 +337,7 @@ export class World {
       if (!inPanorama && Math.abs(x) < 8 && z > -2 && z < 12) continue; // keep set A clear
       if (Math.abs(x + 24) < 7 && Math.abs(z - 15) < 7) continue; // keep set D clear
       const s = 2.6 + r() * 3.6;
-      const c = new T.Mesh(new T.SphereGeometry(1, 12, 9), lam2(grassHD, greens[i % 4], { rx: 2, ry: 2, rough: 1 }));
+      const c = new T.Mesh(new T.SphereGeometry(1, 12, 9), lam2(grassHD(), greens[i % 4], { rx: 2, ry: 2, rough: 1 }));
       c.scale.set(s, s * 0.52, s * 0.8);
       c.position.set(x, 0.4 + r() * 1.1, z);
       c.castShadow = true; c.receiveShadow = true;
@@ -354,7 +357,7 @@ export class World {
 
   // ---------------- the seven stage sets ----------------
   private buildSets(r: () => number) {
-    const stone = lam2(stoneHD, "#a79c8c", { rx: 3, ry: 3, rough: 0.95 });
+    const stone = lam2(stoneHD(), "#a79c8c", { rx: 3, ry: 3, rough: 0.95 });
     const rock = lam2(rockTex, "#a89a86", { rx: 2, ry: 2, rough: 0.95 });
     const snow = lam2(snowTex, "#ffffff", { rx: 2, ry: 2, rough: 0.6 });
     const ice = lam2(iceTex, "#eef7ff", { rx: 2, ry: 2, rough: 0.45 });
@@ -391,13 +394,13 @@ export class World {
     const crest = new T.Mesh(new T.BoxGeometry(20, 1, 10), stone);
     crest.position.set(26.1, -0.5, -3.5); crest.receiveShadow = true;
     this.group.add(crest);
-    const crestGrass = new T.Mesh(new T.BoxGeometry(9.7, 0.07, 9.7), lam2(grassHD, "#6fae52", { rx: 4, ry: 4, rough: 1 }));
+    const crestGrass = new T.Mesh(new T.BoxGeometry(9.7, 0.07, 9.7), lam2(grassHD(), "#6fae52", { rx: 4, ry: 4, rough: 1 }));
     crestGrass.position.set(21.25, 0.03, -3.5); crestGrass.receiveShadow = true;
     this.group.add(crestGrass);
     const crestSnow = new T.Mesh(new T.BoxGeometry(9.7, 0.07, 9.7), snow);
     crestSnow.position.set(30.95, 0.03, -3.5); crestSnow.receiveShadow = true;
     this.group.add(crestSnow);
-    const slopeG = new T.Mesh(new T.BoxGeometry(16, 1.2, 12), lam2(grassHD, "#5c9a48", { rx: 5, ry: 4, rough: 1 }));
+    const slopeG = new T.Mesh(new T.BoxGeometry(16, 1.2, 12), lam2(grassHD(), "#5c9a48", { rx: 5, ry: 4, rough: 1 }));
     slopeG.position.set(15.5, -1.6, -13); slopeG.rotation.z = 0.16;
     this.group.add(slopeG);
     const slopeS = new T.Mesh(new T.BoxGeometry(16, 1.2, 12), snow);
@@ -497,9 +500,9 @@ export class World {
       fx += x / n; fz += z / n;
     }
     const n = Math.hypot(fx, fz) || 1; fx /= n; fz /= n;
-    const az = THREE.MathUtils.degToRad(Lp.az), el = THREE.MathUtils.degToRad(Lp.el);
+    const az = T.MathUtils.degToRad(Lp.az), el = T.MathUtils.degToRad(Lp.el);
     const hx = fx * Math.cos(az) - fz * Math.sin(az), hz = fz * Math.cos(az) + fx * Math.sin(az);
-    v = new THREE.Vector3(hx * Math.cos(el), Math.sin(el), hz * Math.cos(el)).normalize();
+    v = new T.Vector3(hx * Math.cos(el), Math.sin(el), hz * Math.cos(el)).normalize();
     v.y = Math.max(v.y, 0.34);
     v.normalize();
     this.sunCache.set(id, v);
