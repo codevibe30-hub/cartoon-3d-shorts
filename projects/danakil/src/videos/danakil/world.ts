@@ -340,7 +340,7 @@ export class World {
     let mrad = 9.5, my = 0;
     for (let i = 0; i < 3; i++) {
       const step = new T.Mesh(new T.CylinderGeometry(mrad * 0.86, mrad, 1.25, 20), lam2(crustTex, ["#e8c33a", "#cfe06a", "#e09543"][i], { rx: 4, ry: 1, rough: 1 }));
-      step.position.set(0, my + 0.62, -27); step.castShadow = true; step.receiveShadow = true;
+      step.position.set(-15, my + 0.62, -31); step.castShadow = true; step.receiveShadow = true;
       this.group.add(step);
       my += 1.25; mrad *= 0.78;
     }
@@ -390,7 +390,7 @@ export class World {
     const poolCols = ["#8fe63a", "#ffd23e", "#6fe07a", "#ffb03a", "#c6f04a", "#ffe066", "#7fe07a", "#f2c53a"];
     const poolSpots: [number, number, number][] = [
       [-28.6, 10.5, 2.3], [-19.6, 11.5, 1.9], [-29.2, 4.5, 2.7], [-19.2, 5.2, 2.1],
-      [-28.4, -1.5, 2.0], [-20.0, -2.2, 2.5], [-26.5, -8.5, 3.1], [-21.5, -9.5, 2.4],
+      [-28.4, -1.5, 2.0], [-20.0, -2.2, 2.5], [-32.5, -12.5, 2.6], [-21.5, -9.5, 2.4],
       [-30.5, 17.5, 1.8], [-17.8, 18.5, 1.7],
     ];
     poolSpots.forEach(([px2, pz2, pr], i) => this.makePool(px2, pz2, pr, poolCols[i % poolCols.length], r, i % 3 === 0));

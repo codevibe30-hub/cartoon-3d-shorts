@@ -47,8 +47,8 @@ export const lin = (pts: [number, number][], x: number) => {
 export const CONE_POS: V3 = [0, 0, -70];
 export const HERO_SPOT: V3 = [1.35, 0, 4.4];
 export const FRIEND_SPOT: V3 = [0.05, 0, 4.9];
-export const TRAIL_HERO: V3 = [-26.3, 0, -5.2];
-export const TRAIL_FRIEND: V3 = [-25.4, 0, -6.0];
+export const TRAIL_HERO: V3 = [-26.3, 0, -4.4];
+export const TRAIL_FRIEND: V3 = [-25.4, 0, -5.2];
 export const CAMP_HERO: V3 = [25.3, 0, -3.2];
 export const CAMP_FRIEND: V3 = [26.8, 0, -3.8];
 export const POOL_HERO: V3 = [-24.3, 0, 15.2];
@@ -60,7 +60,7 @@ export const FUM_FRIEND: V3 = [-22.0, 0, -23.6];
 export const MINE_HERO: V3 = [1.3, 0, -33.2];
 export const MINE_FRIEND: V3 = [0.0, 0, -33.8];
 export const MINER1_POS: V3 = [-2.6, 0, -35.6];
-export const MINER2_POS: V3 = [3.6, 0, -36.2];
+export const MINER2_POS: V3 = [2.8, 0, -36.4];
 // the great acid pool of shot 5 + the rusty can the
 // friend dips into it (world.ts animates the dissolve)
 export const ACID_POOL_C: V3 = [24.3, 0, -24.8];
@@ -122,11 +122,11 @@ export const camAt = (id: number, f: number): Cam => {
       return full(dolly([25.6, 3.4, -12.5], [24.0, 1.7, -32], Math.exp(-0.0003 * lf), { fov: 48, roll: 0.008 }));
     case 6: // TOXIC FUMES: the fumarole field — sulfur
       // chimneys venting; the pair cough their way past
-      return full(dolly([-20.9, 3.1, -16.0], [-22.6, 1.2, -30], Math.exp(-0.0003 * lf), { fov: 46, roll: -0.008 }));
+      return full(dolly([-19.6, 3.0, -15.5], [-23.2, 1.3, -30], Math.exp(-0.0003 * lf), { fov: 44, roll: -0.008 }));
     case 7: // TWIST + PUNCHLINE: the salt-mining flat —
       // Afar miners chop and load salt as if the heat
       // were nothing; pull wide back to the pools
-      return full(dolly([1.5, 4.2, -23.0], [0, 2.4, -44], Math.exp(-0.0001 * lf), { fov: 50 }));
+      return full(dolly([2.2, 3.4, -24.5], [-0.6, 1.8, -38], Math.exp(-0.0001 * lf), { fov: 54 }));
     default:
       return full(dolly([1.4, 5.2, 13.5], [0, 4.6, -40], 1, { fov: 50 }));
   }
