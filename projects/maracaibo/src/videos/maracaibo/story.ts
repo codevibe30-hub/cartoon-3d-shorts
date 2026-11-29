@@ -47,8 +47,8 @@ export const lin = (pts: [number, number][], x: number) => {
 // |x| <= 2.6 of the camera axis in close shots.
 export const STORM_POS: V3 = [0, 0, -46];
 export const DOCK_TOP = 1.1;
-export const HERO_SPOT: V3 = [1.3, DOCK_TOP, 4.4];
-export const FRIEND_SPOT: V3 = [-1.15, DOCK_TOP, 4.9];
+export const HERO_SPOT: V3 = [0.95, DOCK_TOP, 4.4];
+export const FRIEND_SPOT: V3 = [-0.55, DOCK_TOP, 4.9];
 export const BOAT_POS: Record<number, V3> = { 2: [-0.8, 0, -3.5], 3: [0.3, 0, 0.6] };
 export const SHIP_POS: Record<number, V3> = { 5: [0.5, 0, -2], 6: [-1.2, 0, -7] };
 export const BOAT_DECK = 0.62;
@@ -89,27 +89,27 @@ export const camAt = (id: number, f: number): Cam => {
   switch (id) {
     case 1: // HOOK: the storm tower fills the back of frame,
       // bolts already striking; heroes march onto the dock
-      return full(dolly([3.1, 5.2, 11.2], [-0.3, 1.2, -30], Math.exp(-0.00022 * lf), { fov: 50 }));
+      return full(dolly([1.4, 5.4, 13.5], [0, 1.6, -30], Math.exp(-0.00022 * lf), { fov: 50 }));
     case 2: // THE SAME SPOT: heroes in a bobbing boat by the
       // palafito village, every bolt over one point
-      return full(dolly([3.0, 2.6, 4.6], [-0.8, 1.6, -20], Math.exp(-0.0003 * lf), { fov: 46, roll: 0.006 }));
+      return full(dolly([1.7, 3.0, 7.5], [-0.7, 1.7, -24], Math.exp(-0.0003 * lf), { fov: 48, roll: 0.006 }));
     case 3: // 280 AN HOUR: barrage — heroes clamp their ears
       // in the rocking boat, spray flying
-      return full(dolly([2.8, 2.4, 6.8], [0.2, 1.8, -22], Math.exp(-0.00035 * lf), { fov: 44, roll: -0.008 }));
+      return full(dolly([1.2, 2.6, 10.5], [0.3, 1.9, -24], Math.exp(-0.00035 * lf), { fov: 46, roll: -0.008 }));
     case 4: // RE-HOOK: 1.2 MILLION + the record — a curtain
       // of simultaneous bolts behind the counting heroes
-      return full(dolly([3.3, 5.4, 11.6], [-0.3, 1.4, -30], Math.exp(-0.00025 * lf), { fov: 48 }));
+      return full(dolly([0.9, 5.6, 13.8], [0, 1.7, -30], Math.exp(-0.00025 * lf), { fov: 50 }));
     case 5: // 400 KM: an old sailing ship at sea steers by
       // the pulsing glow on the horizon
-      return full(dolly([3.2, 3.4, 5.2], [0.2, 2.2, -30], Math.exp(-0.0003 * lf), { fov: 46, roll: 0.01 }));
+      return full(dolly([1.5, 3.6, 8.5], [0.4, 2.4, -30], Math.exp(-0.0003 * lf), { fov: 46, roll: 0.01 }));
     case 6: // THE LIGHTHOUSE OF MARACAIBO: the real lighthouse
       // stands dark while the storm does its job
-      return full(dolly([3.0, 3.0, 4.4], [-0.6, 2.4, -26], Math.exp(-0.0003 * lf), { fov: 46, roll: -0.006 }));
+      return full(dolly([0.8, 3.2, 5.5], [-0.9, 2.6, -28], Math.exp(-0.0003 * lf), { fov: 46, roll: -0.006 }));
     case 7: // TWIST + PUNCHLINE: one giant bolt, a long wait
       // for thunder that never comes, then laughter
-      return full(dolly([3.2, 5.3, 11.4], [-0.3, 1.3, -30], Math.exp(-0.00022 * lf), { fov: 47 }));
+      return full(dolly([1.4, 5.4, 13.5], [0, 1.6, -30], Math.exp(-0.00022 * lf), { fov: 47 }));
     default:
-      return full(dolly([3.1, 5.2, 11.2], [-0.3, 1.2, -30], 1, { fov: 50 }));
+      return full(dolly([1.4, 5.4, 13.5], [0, 1.6, -30], 1, { fov: 50 }));
   }
 };
 

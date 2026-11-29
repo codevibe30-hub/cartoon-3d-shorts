@@ -289,8 +289,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // bob matches world.ts.)
     const bp = BOAT_POS[2];
     const bob = Math.sin(tt * 1.25) * 0.07;
-    heroAt(out, cam, tt, bp[0] - 0.45, BOAT_DECK + bob, bp[2] + 0.6, { expr: "grin", mode: "stroll", phase: tt * 1.6, wave: 0.7 + 0.2 * Math.sin(tt * 2.4) });
-    friendAt(out, cam, tt, bp[0] + 0.65, BOAT_DECK + bob, bp[2] - 0.6, { expr: "smile", mode: "stroll", phase: tt * 1.6 + 0.4, wave: 0.5, headTilt: 0.08 * Math.sin(tt * 1.3) });
+    heroAt(out, cam, tt, bp[0] - 0.2, BOAT_DECK + bob, bp[2] + 0.6, { expr: "grin", mode: "stroll", phase: tt * 1.6, wave: 0.7 + 0.2 * Math.sin(tt * 2.4) });
+    friendAt(out, cam, tt, bp[0] + 0.8, BOAT_DECK + bob, bp[2] - 0.6, { expr: "smile", mode: "stroll", phase: tt * 1.6 + 0.4, wave: 0.5, headTilt: 0.08 * Math.sin(tt * 1.3) });
     splashAt(out, tt, bp[0] - 1.15, 0.55, bp[2] + 0.4, 0.9);
     if (u > 0.45) splashAt(out, tt + 0.33, bp[0] + 1.1, 0.5, bp[2] - 0.8, 0.75);
   }
@@ -313,7 +313,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // faster and faster, runs out, despairs; the friend
     // cracks up and offers his toes.
     heroAt(out, cam, tt, hx + 0.2, hy, hz, { expr: u < 0.6 ? "grin" : "dazed", mode: "stroll", phase: tt * (1.6 + u * 1.6), wave: 0.45 + 0.4 * Math.sin(tt * (2.2 + u * 2)), headTilt: 0.07 * Math.sin(tt * 1.7) });
-    friendAt(out, cam, tt, fx2 - 0.15, fy, fz, { expr: u < 0.35 ? "smile" : "laugh", mode: u < 0.35 ? "stroll" : "march", phase: tt * (u < 0.35 ? 1.4 : 2.0) + 0.4, wave: 0.55 + 0.35 * Math.sin(tt * 3.0 + 1) });
+    friendAt(out, cam, tt, fx2 + 0.3, fy, fz, { expr: u < 0.35 ? "smile" : "laugh", mode: u < 0.35 ? "stroll" : "march", phase: tt * (u < 0.35 ? 1.4 : 2.0) + 0.4, wave: 0.55 + 0.35 * Math.sin(tt * 3.0 + 1) });
     if (u > 0.62) burst(hx + 0.4, hy + 3.6, hz - 0.5, 0.8);
   }
   if (shot === 5) {
@@ -324,7 +324,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     const sp = SHIP_POS[5];
     const bob = Math.sin(tt * 1.2) * 0.08;
     heroAt(out, cam, tt, sp[0] - 0.5, SHIP_DECK + bob, sp[2] + 0.9, { expr: "shock", mode: "stroll", phase: tt * 1.3, wave: 0.9 });
-    friendAt(out, cam, tt, sp[0] + 0.85, SHIP_DECK + bob, sp[2] - 0.9, { expr: "smile", mode: "stroll", phase: tt * 1.3 + 0.4, wave: 0.5 + 0.3 * Math.sin(tt * 2.2) });
+    friendAt(out, cam, tt, sp[0] + 0.85, SHIP_DECK + bob, sp[2] + 1.2, { expr: "smile", mode: "stroll", phase: tt * 1.3 + 0.4, wave: 0.5 + 0.3 * Math.sin(tt * 2.2) });
   }
   if (shot === 6) {
     // THE LIGHTHOUSE OF MARACAIBO: the ship closes on the
@@ -334,12 +334,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // friend laughs and keeps steering.
     const sp = SHIP_POS[6];
     const bob = Math.sin(tt * 1.05) * 0.08;
-    heroAt(out, cam, tt, sp[0] - 0.55, SHIP_DECK + bob, sp[2] + 0.9, { expr: "grin", mode: "stroll", phase: tt * 1.4, wave: 0.65 + 0.25 * Math.sin(tt * 2.6) });
-    friendAt(out, cam, tt, sp[0] + 0.85, SHIP_DECK + bob, sp[2] - 0.9, { expr: "laugh", mode: "stroll", phase: tt * 1.4 + 0.4, wave: 0.8 });
+    heroAt(out, cam, tt, sp[0] - 0.2, SHIP_DECK + bob, sp[2] + 1.0, { expr: "grin", mode: "stroll", phase: tt * 1.4, wave: 0.65 + 0.25 * Math.sin(tt * 2.6) });
+    friendAt(out, cam, tt, sp[0] + 1.2, SHIP_DECK + bob, sp[2] + 0.85, { expr: "laugh", mode: "stroll", phase: tt * 1.4 + 0.4, wave: 0.8 });
     if (u > 0.18 && u < 0.8) {
-      out.fx.push({ key: "marTorch", cw: 200, ch: 200, draw: drawTorch, x: sp[0] + 0.35, y: SHIP_DECK + bob + 1.75, z: sp[2] + 0.75, w: 0.55, h: 0.55, rot: 0.2 * Math.sin(tt * 2.6) });
+      out.fx.push({ key: "marTorch", cw: 200, ch: 200, draw: drawTorch, x: sp[0] + 0.7, y: SHIP_DECK + bob + 1.75, z: sp[2] + 0.85, w: 0.55, h: 0.55, rot: 0.2 * Math.sin(tt * 2.6) });
     }
-    if (u > 0.25 && u < 0.45) burst(4.9, 9.4, -13, 0.7);
+    if (u > 0.25 && u < 0.45) burst(4.0, 9.4, -13, 0.7);
   }
   if (shot === 7) {
     // TWIST + PUNCHLINE LOOP (lines 7+8): one GIANT bolt

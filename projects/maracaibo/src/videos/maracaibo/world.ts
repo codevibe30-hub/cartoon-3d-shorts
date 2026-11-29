@@ -13,7 +13,7 @@
 // storm's own flickering point light.
 import * as THREE from "three";
 import { Kit } from "./build";
-import { ctex, rep, rng, cloudHD, planksHD, grassHD, stoneHD, roofHD, facadeHD, waterFar } from "./paint";
+import { ctex, rep, rng, cloudHD, planksHD, grassHD, stoneHD, roofHD, facadeHD } from "./paint";
 import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, twoTone, untone } from "./shade";
 import { NOINK } from "./ink";
@@ -66,6 +66,27 @@ const glowVioletTex = () => ctex("marGlowViolet", 256, 256, (g) => {
 });
 /** one lightning bolt: a jagged main channel with branches,
  *  drawn hot-white over a violet halo — 4 seeded variants */
+/** Night lake water as a PLAIN colour map (the house
+ *  waterMarks texture is an RGB channel-encoded shader
+ *  input — never use it as a colour map): deep blue-violet
+ *  base, soft pale crest arcs, sparse glint dashes. */
+const nightWaterTex = () => ctex("marNightWater", 1024, 1024, (g, r) => {
+  const grad = g.createLinearGradient(0, 0, 0, 1024);
+  grad.addColorStop(0, "#27356b"); grad.addColorStop(0.5, "#212e5e"); grad.addColorStop(1, "#1b2650");
+  g.fillStyle = grad; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${r() > 0.5 ? "140,160,220" : "10,14,40"},${0.03 + r() * 0.04})`; g.fillRect(r() * 1024, r() * 1024, 2.4, 2.4); }
+  g.lineCap = "round";
+  for (let i = 0; i < 150; i++) {
+    const x = r() * 1024, y = r() * 1024, len = 16 + r() * 30;
+    g.strokeStyle = `rgba(168,196,238,${0.10 + r() * 0.16})`; g.lineWidth = 2.5 + r() * 2;
+    g.beginPath(); g.moveTo(x - len / 2, y); g.quadraticCurveTo(x, y - 4 - r() * 4, x + len / 2, y); g.stroke();
+  }
+  for (let i = 0; i < 42; i++) {
+    const x = r() * 1024, y = r() * 1024, len = 30 + r() * 80;
+    g.strokeStyle = `rgba(214,232,255,${0.12 + r() * 0.2})`; g.lineWidth = 1.4 + r() * 1.2;
+    g.beginPath(); g.moveTo(x - len / 2, y); g.lineTo(x + len / 2, y); g.stroke();
+  }
+});
 const boltTex = (v: number) => ctex(`marBolt${v}`, 256, 1024, (g, r) => {
   const pts: [number, number][] = []; let x = 118 + r() * 20;
   for (let y = 0; y <= 1024; y += 64) { pts.push([x, y]); x += (r() - 0.5) * 56; x = Math.max(30, Math.min(226, x)); }
@@ -149,14 +170,17 @@ const makePalafito = (wall: string, roofC: string, s: number, seed: number) => {
   const win = new THREE.Mesh(new THREE.PlaneGeometry(0.62 * s, 0.62 * s), new THREE.MeshBasicMaterial({ color: "#ffd98a" }));
   win.position.set(0.7 * s, 2.8, 1.21 * s); g.add(win);
   const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.5 }));
-  gl.position.set(0.7 * s, 2.8, 1.6 * s); gl.scale.setScalar(1.7 * s); gl.layers.set(NOINK); g.add(gl);
+  gl.position.set(0.7 * s, 2.8, 1.6 * s); gl.scale.setScalar(1.1 * s); gl.layers.set(NOINK); g.add(gl);
   return g;
 };
 const makeRidge = (s: number, col: string, seed: number) => {
   const g = new THREE.Group(); const r = rng(seed);
   for (let i = 0; i < 5; i++) {
-    const m = new THREE.Mesh(new THREE.ConeGeometry((5 + r() * 5) * s, (9 + r() * 8) * s, 6), lam2({ color: col }));
-    m.position.set((i - 2) * 6.5 * s, 3.4 * s, (r() - 0.5) * 5); m.rotation.y = r() * 2; g.add(m);
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), lam2({ color: col }));
+    const wdt = (7 + r() * 6) * s, hgt = (3.2 + r() * 2.6) * s;
+    m.scale.set(wdt, hgt, wdt * 0.45);
+    m.position.set((i - 2) * 8.5 * s, -hgt * 0.22, (r() - 0.5) * 5);
+    g.add(m);
   }
   return g;
 };
@@ -176,7 +200,7 @@ const makeBoat = () => {
   const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.3, 0.26), new THREE.MeshBasicMaterial({ color: "#ffd98a" }));
   lamp.position.set(0.7, 1.95, -1.5); g.add(lamp);
   const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.7 }));
-  gl.position.set(0.7, 1.95, -1.5); gl.scale.setScalar(2.0); gl.layers.set(NOINK); g.add(gl);
+  gl.position.set(0.7, 1.95, -1.5); gl.scale.setScalar(1.05); gl.layers.set(NOINK); g.add(gl);
   return g;
 };
 const makeShip = () => {
@@ -190,14 +214,14 @@ const makeShip = () => {
   deckM.position.y = 1.12; g.add(deckM);
   const stripe = new THREE.Mesh(new THREE.BoxGeometry(3.24, 0.2, 6.64), lam2({ color: "#c8553c" }));
   stripe.position.y = 0.92; g.add(stripe);
-  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 6.8, 8), woodDark());
-  mast.position.set(0, 4.4, -0.6); g.add(mast);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 5.6, 8), woodDark());
+  mast.position.set(0, 3.9, -0.6); g.add(mast);
   const yard = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.9, 8), woodDark());
-  yard.rotation.z = Math.PI / 2; yard.position.set(0, 6.9, -0.6); g.add(yard);
-  const sailShape = new THREE.Shape(); sailShape.moveTo(0, 0); sailShape.lineTo(0, 5.6); sailShape.lineTo(3.3, 0.5); sailShape.lineTo(0, 0);
+  yard.rotation.z = Math.PI / 2; yard.position.set(0, 5.6, -0.6); g.add(yard);
+  const sailShape = new THREE.Shape(); sailShape.moveTo(0, 0); sailShape.lineTo(0, 4.3); sailShape.lineTo(2.5, 0.4); sailShape.lineTo(0, 0);
   const sailMain = new THREE.Mesh(new THREE.ShapeGeometry(sailShape), lam2({ color: "#f2e8d5", side: THREE.DoubleSide }));
   sailMain.position.set(0.05, 1.35, -0.55); g.add(sailMain);
-  const foreShape = new THREE.Shape(); foreShape.moveTo(0, 0); foreShape.lineTo(0, 4.2); foreShape.lineTo(-2.4, 0.4); foreShape.lineTo(0, 0);
+  const foreShape = new THREE.Shape(); foreShape.moveTo(0, 0); foreShape.lineTo(0, 3.3); foreShape.lineTo(-1.9, 0.3); foreShape.lineTo(0, 0);
   const sailFore = new THREE.Mesh(new THREE.ShapeGeometry(foreShape), lam2({ color: "#e8dcc4", side: THREE.DoubleSide }));
   sailFore.position.set(-0.05, 1.35, -0.65); g.add(sailFore);
   const stern = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.9, 0.8), lam2({ color: "#6b4a2c" }));
@@ -205,7 +229,7 @@ const makeShip = () => {
   const sLamp = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.3, 0.26), new THREE.MeshBasicMaterial({ color: "#ffd98a" }));
   sLamp.position.set(0, 2.35, 3.2); g.add(sLamp);
   const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.7 }));
-  gl.position.set(0, 2.35, 3.2); gl.scale.setScalar(2.2); gl.layers.set(NOINK); g.add(gl);
+  gl.position.set(0, 2.35, 3.2); gl.scale.setScalar(1.15); gl.layers.set(NOINK); g.add(gl);
   return { g, sailMain, sailFore };
 };
 const makeLighthouse = () => {
@@ -281,7 +305,7 @@ export class World {
       this.cloudBase.push({ x: bx, y: by, z: bz, sp: 0.24 + r() * 0.3 });
     }
     // ---- the lake ----
-    this.waterTex = rep(waterFar(), 10, 10);
+    this.waterTex = rep(nightWaterTex(), 9, 9);
     this.waterTex.wrapS = THREE.RepeatWrapping; this.waterTex.wrapT = THREE.RepeatWrapping;
     const lake = new THREE.Mesh(new THREE.PlaneGeometry(240, 130), lam2({ map: this.waterTex, color: "#7d94c8" }));
     lake.rotation.x = -Math.PI / 2; lake.position.set(0, 0, -45); lake.receiveShadow = true; R.add(lake);
@@ -305,7 +329,7 @@ export class World {
       const lampBox = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.4, 0.34), new THREE.MeshBasicMaterial({ color: "#ffd98a" }));
       lampBox.position.set(lx, 3.45, -2.2); dock.add(lampBox);
       const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.75 }));
-      gl.position.set(lx, 3.45, -2.2); gl.scale.setScalar(2.6); gl.layers.set(NOINK); dock.add(gl); this.lanternGlows.push(gl);
+      gl.position.set(lx, 3.45, -2.2); gl.scale.setScalar(1.3); gl.layers.set(NOINK); dock.add(gl); this.lanternGlows.push(gl);
     }
     const crate1 = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), lam2({ map: rep(planksHD(), 1, 1), color: "#8a6a44" }));
     crate1.position.set(-2.9, 1.55, 1.9); crate1.rotation.y = 0.4; crate1.castShadow = true; dock.add(crate1);
@@ -367,7 +391,7 @@ export class World {
     const shipParts = makeShip();
     this.shipG = shipParts.g; this.sailMain = shipParts.sailMain; this.sailFore = shipParts.sailFore;
     R.add(this.shipG);
-    const lh = makeLighthouse(); lh.position.set(4.9, 0, -13); R.add(lh);
+    const lh = makeLighthouse(); lh.position.set(4.0, 0, -13); R.add(lh);
   }
 
   private shotSun(id: number, s: ShotDef, Lp: LightPreset) {
@@ -425,7 +449,7 @@ export class World {
     }
     this.waterTex.offset.set(0, (t * 0.006) % 1);
     this.tower.rotation.y = Math.sin(t * 0.11) * 0.05;
-    this.lanternGlows.forEach((gl, i) => { (gl.material as THREE.SpriteMaterial).opacity = 0.68 + Math.sin(t * 9 + i * 2.4) * 0.08; });
+    this.lanternGlows.forEach((gl, i) => { (gl.material as THREE.SpriteMaterial).opacity = 0.42 + Math.sin(t * 9 + i * 2.4) * 0.06; });
     this.glints.forEach((spr, i) => { (spr.material as THREE.SpriteMaterial).opacity = 0.1 + 0.16 * (0.5 + 0.5 * Math.sin(t * (1.3 + (i % 5) * 0.23) + i * 1.93)); });
     // boat + ship placement (positions MUST match cast.ts)
     const boatAmp = id === 3 ? 1.9 : 1;
