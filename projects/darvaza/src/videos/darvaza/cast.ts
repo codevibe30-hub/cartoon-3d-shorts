@@ -579,12 +579,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // toward it, pointing in shock. Birds scatter off a
     // shrub as they pass.
     const fl = 1 + Math.sin(tt * 10.3) * 0.1 + Math.sin(tt * 23.7) * 0.05;
-    flameFx(out, -2.6, 1.15, -19.4, 5.2 * fl, 3.3 * fl);
-    flameFx(out, 2.9, 1.05, -19.7, 4.3 * fl, 2.7 * fl);
+    flameFx(out, -2.4, 1.9, -18.9, 7.4 * fl, 4.9 * fl);
+    flameFx(out, 3.1, 1.75, -19.2, 6.0 * fl, 4.0 * fl);
     birdsFx(out, -4.6 + u * -2.4, 2.6 + u * 3.2, -13, 3.0, -0.1);
     const walk = smooth(Math.min(1, u * 1.12));
     heroAt(out, cam, tt, 1.7 - walk * 0.45, 0, -0.6 - walk * 2.8, { expr: "shock", mode: "march", phase: tt * 2.2, wave: 0.85 });
-    friendAt(out, cam, tt, -0.8 - walk * 0.45, 0, -1.2 - walk * 2.7, { expr: "shock", mode: "march", phase: tt * 2.2 + 0.5, wave: 0.6 });
+    friendAt(out, cam, tt, 0.05 - walk * 0.3, 0, -0.8 - walk * 2.3, { expr: "shock", mode: "march", phase: tt * 2.2 + 0.5, wave: 0.6 });
   }
   if (shot === 2) {
     // 1971: the rig works the desert — hero cranks at the
@@ -593,7 +593,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // puffs jump at the rig's feet, and at the end the
     // whole world starts to tilt (world sinks the rig).
     heroAt(out, cam, tt, -1.2, 0, -8.4, { expr: "stern", mode: "stroll", phase: tt * 1.8, wave: 0.7 + 0.2 * Math.sin(tt * 3.2) });
-    friendAt(out, cam, tt, -3.6, 0, -9.6, { expr: "nervous", mode: "stroll", phase: tt * 1.5 + 0.4, wave: 0.5, headTilt: 0.1 });
+    friendAt(out, cam, tt, -3.15, 0, -9.3, { expr: "nervous", mode: "stroll", phase: tt * 1.5 + 0.4, wave: 0.5, headTilt: 0.1 });
     if (u > 0.33) {
       const cw = 2.5 + smooth((u - 0.33) / 0.5) * 8;
       out.fx.push({ key: "darCracks", cw: 1024, ch: 1024, draw: drawCracks, x: -1.2, y: 0.03, z: -11.8, w: cw, h: cw, flat: true, rot: 0.4 });
@@ -612,7 +612,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // bursting around their heels.
     const run = smooth(Math.min(1, u * 1.15));
     heroAt(out, cam, tt, 1.5 + run * 0.4, 0, -7.5 + run * 4.1, { expr: "pained", mode: "march", phase: tt * 3.0, wave: 1.0, headTilt: 0.16 });
-    friendAt(out, cam, tt, -1.3 + run * 0.6, 0, -7.9 + run * 4.2, { expr: "pained", mode: "march", phase: tt * 3.0 + 0.5, wave: 1.0, headTilt: -0.14 });
+    friendAt(out, cam, tt, -0.55 + run * 0.35, 0, -7.6 + run * 4.0, { expr: "pained", mode: "march", phase: tt * 3.0 + 0.5, wave: 1.0, headTilt: -0.14 });
     puff(0.4, 0.55, -9.5, 2.0 + Math.sin(tt * 5) * 0.3);
     puff(-2.2, 0.45, -11.5, 1.5);
     if (u > 0.4) puff(1.9, 0.4, -6.4, 1.2);
@@ -624,7 +624,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // both heroes LEAP back as the heat hits them.
     const leap = smooth(clamp01((u - 0.52) / 0.18));
     heroAt(out, cam, tt, 1.5, leap * 0.28 * (1 - leap * 0.6), -5.2 + leap * 1.5, { expr: u < 0.5 ? "stern" : "shock", mode: u < 0.5 ? "stroll" : "march", phase: tt * (u < 0.5 ? 1.4 : 3.2), wave: 0.9 });
-    friendAt(out, cam, tt, -1.2, leap * 0.24 * (1 - leap * 0.6), -5.7 + leap * 1.6, { expr: u < 0.5 ? "nervous" : "shock", mode: u < 0.5 ? "stroll" : "march", phase: tt * (u < 0.5 ? 1.4 : 3.2) + 0.5, wave: 0.95 });
+    friendAt(out, cam, tt, -0.55, leap * 0.24 * (1 - leap * 0.6), -5.4 + leap * 1.5, { expr: u < 0.5 ? "nervous" : "shock", mode: u < 0.5 ? "stroll" : "march", phase: tt * (u < 0.5 ? 1.4 : 3.2) + 0.5, wave: 0.95 });
     if (u < 0.52) {
       const mu = clamp01((u - 0.1) / 0.42);
       const mx = 2.55 + (0.3 - 2.55) * mu;
@@ -634,13 +634,13 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     }
     if (u >= 0.5 && u < 0.95) {
       const bw = 4 + smooth((u - 0.5) / 0.25) * 11;
-      flameFx(out, 0, 2.4, -21.5, bw, bw * 0.62);
-      burst(0, 3.4, -21, 6.5);
+      flameFx(out, 0, 2.8, -19.8, bw, bw * 0.66);
+      burst(0, 3.6, -19.8, 6.5);
     }
     if (u >= 0.55) {
       const fl = 1 + Math.sin(tt * 11.1) * 0.1;
-      flameFx(out, -1.8, 1.2, -19.5, 6.4 * fl, 4.0 * fl);
-      flameFx(out, 2.2, 1.1, -19.8, 5.0 * fl, 3.1 * fl);
+      flameFx(out, -1.8, 1.9, -19.0, 8.2 * fl, 5.2 * fl);
+      flameFx(out, 2.2, 1.75, -19.3, 6.6 * fl, 4.2 * fl);
     }
   }
   if (shot === 5) {
@@ -658,8 +658,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     heroAt(out, cam, tt, 1.0, 0, -6.6, { expr: "grin", mode: "sit", phase: tt * 0.9, wave: 0.35 + 0.25 * Math.sin(tt * 2.6), headTilt: 0.06 * Math.sin(tt * 1.3) }, 1.45);
     friendAt(out, cam, tt, -0.6, 0, -7.2, { expr: "smile", mode: "sit", phase: tt * 0.9 + 0.4, wave: 0.55 + 0.3 * Math.sin(tt * 3.1 + 1), headTilt: -0.05 * Math.sin(tt * 1.1) }, 1.45);
     const fl = 1 + Math.sin(tt * 10.3) * 0.1;
-    flameFx(out, -2.6, 1.15, -19.4, 5.2 * fl, 3.3 * fl);
-    flameFx(out, 2.9, 1.05, -19.7, 4.3 * fl, 2.7 * fl);
+    flameFx(out, -2.4, 1.9, -18.9, 7.4 * fl, 4.9 * fl);
+    flameFx(out, 3.1, 1.75, -19.2, 6.0 * fl, 4.0 * fl);
   }
   if (shot === 6) {
     // 1,000 DEGREES: the iron bar on its rock GLOWS, then
@@ -667,31 +667,31 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // flame; both fan themselves frantically, sweat
     // flying, edging back from the rim heat.
     const glow = clamp01(0.15 + u * 0.95);
-    out.fx.push({ key: `darIron|${q(glow, 8)}`, cw: 512, ch: 384, draw: drawIronBar(glow), x: 0.9, y: 0.52, z: -6.3, w: 1.6, h: 1.2 });
-    heroAt(out, cam, tt, 1.7, 0, -3.0, { expr: "pained", mode: "stroll", phase: tt * 2.6, wave: 0.95, headTilt: 0.12 }, 1.55);
-    friendAt(out, cam, tt, -0.2, 0, -3.6, { expr: "nervous", mode: "stroll", phase: tt * 2.6 + 0.4, wave: 0.9, headTilt: -0.1 }, 1.55);
-    sweatAt(out, tt, 2.35, 3.15, -3.0);
-    sweatAt(out, tt + 0.4, 0.42, 3.1, -3.6);
-    out.fx.push({ key: `darMallow|${u < 0.45 ? 1 : 2}`, cw: 256, ch: 256, draw: drawMallow(u < 0.45 ? 1 : 2), x: 2.5, y: 1.6 + Math.sin(tt * 2.2) * 0.05, z: -3.6, w: 0.6, h: 0.6, rot: 0.15 });
-    if (u > 0.45) burst(2.5, 1.95, -3.6, 0.55);
+    out.fx.push({ key: `darIron|${q(glow, 8)}`, cw: 512, ch: 384, draw: drawIronBar(glow), x: 0.55, y: 0.52, z: -6.3, w: 1.6, h: 1.2 });
+    heroAt(out, cam, tt, 1.85, 0, -2.9, { expr: "pained", mode: "stroll", phase: tt * 2.6, wave: 0.95, headTilt: 0.12 }, 1.55);
+    friendAt(out, cam, tt, 0.0, 0, -3.4, { expr: "nervous", mode: "stroll", phase: tt * 2.6 + 0.4, wave: 0.9, headTilt: -0.1 }, 1.55);
+    sweatAt(out, tt, 2.5, 3.15, -2.9);
+    sweatAt(out, tt + 0.4, 0.6, 3.1, -3.4);
+    out.fx.push({ key: `darMallow|${u < 0.45 ? 1 : 2}`, cw: 256, ch: 256, draw: drawMallow(u < 0.45 ? 1 : 2), x: 2.2, y: 1.6 + Math.sin(tt * 2.2) * 0.05, z: -3.3, w: 0.6, h: 0.6, rot: 0.15 });
+    if (u > 0.45) burst(2.2, 1.9, -3.3, 0.55);
   }
   if (shot === 7) {
     // PUNCHLINE LOOP (golden): the silver-suited diver
     // rides the rope DOWN into the pit — and lives. The
     // heroes wave him down (and the audience in) from the
     // rim while the crater glows behind them all.
-    out.fx.push({ key: "darCrane", cw: 512, ch: 1024, draw: drawCrane, x: 2.6, y: 4.2, z: -17.4, w: 3.4, h: 6.8 });
+    out.fx.push({ key: "darCrane", cw: 512, ch: 1024, draw: drawCrane, x: 2.3, y: 4.3, z: -16.2, w: 3.4, h: 6.8 });
     const drop = smooth(clamp01((u - 0.04) / 0.55));
-    const suitY = 0.95 - drop * 0.9 + Math.sin(tt * 1.6) * 0.05;
-    const suitPlace = person(cam, SUIT, 2.6, suitY, -18.8, { expr: "grin", mode: "stand", phase: tt * 0.7, wave: 0.55, blink: lidAt(tt, 2) }, 1.15);
+    const suitY = 2.5 - drop * 2.1 + Math.sin(tt * 1.6) * 0.05;
+    const suitPlace = person(cam, SUIT, 2.3, suitY, -17.0, { expr: "grin", mode: "stand", phase: tt * 0.7, wave: 0.55, blink: lidAt(tt, 2) }, 1.3);
     suitPlace.roll = Math.sin(tt * 1.3) * 0.05;
     out.places.push(suitPlace);
     heroAt(out, cam, tt, hx, 0, hz, { expr: "laugh", mode: "stroll", phase: tt * 1.0, wave: 0.55 });
-    friendAt(out, cam, tt, fx2, 0, fz, { expr: "grin", mode: "stroll", phase: tt * 1.0 + 0.4, wave: 0.8 });
+    friendAt(out, cam, tt, -0.35, 0, -2.3, { expr: "grin", mode: "stroll", phase: tt * 1.0 + 0.4, wave: 0.8 });
     note(-1.9, 3.3, -4.2, Math.floor(tt * 2) % 3, 0.42);
     note(2.0, 3.45, -4.4, (Math.floor(tt * 2) + 1) % 3, 0.38);
     const fl = 1 + Math.sin(tt * 10.3) * 0.1;
-    flameFx(out, -2.6, 1.15, -19.4, 5.2 * fl, 3.3 * fl);
+    flameFx(out, -2.4, 1.9, -18.9, 7.4 * fl, 4.9 * fl);
   }
   return out;
 };

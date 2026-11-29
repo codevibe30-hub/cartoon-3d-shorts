@@ -83,27 +83,27 @@ export const camAt = (id: number, f: number): Cam => {
   switch (id) {
     case 1: // THE DOOR TO HELL: the burning crater fills
       // the back of frame, heroes walking the track toward it
-      return full(dolly([3.6, 2.9, 8.4], [-0.6, 3.4, -26], Math.exp(-0.00022 * lf), { fov: 50 }));
+      return full(dolly([3.3, 5.6, 10.8], [-0.5, 0.4, -26], Math.exp(-0.00022 * lf), { fov: 50 }));
     case 2: // 1971: the drilling rig on the flat desert,
       // heroes working it as the ground starts to crack
       return full(dolly([3.4, 2.5, 4.8], [-1.4, 2.0, -13], Math.exp(-0.0003 * lf), { fov: 46 }));
     case 3: // THE COLLAPSE: the fresh crater venting gas,
       // heroes scrambling back toward the camera
-      return full(dolly([3.4, 2.7, 6.8], [-0.4, 2.4, -24], Math.exp(-0.00035 * lf), { fov: 48 }));
+      return full(dolly([3.3, 5.0, 9.6], [-0.6, 0.4, -25], Math.exp(-0.00035 * lf), { fov: 48 }));
     case 4: // THE IGNITION: a thrown match, then the pit
       // ROARS alight behind the leaping heroes
-      return full(dolly([2.9, 2.3, 5.4], [0, 2.0, -18], Math.exp(-0.00035 * lf), { fov: 46 }));
+      return full(dolly([3.1, 4.6, 9.4], [-0.3, 0.5, -24], Math.exp(-0.00035 * lf), { fov: 47 }));
     case 5: // 50 YEARS ON: the camp by the rim — tent,
       // chairs, marshmallows over the eternal flame
-      return full(dolly([3.5, 2.7, 7.6], [-0.3, 2.8, -25], Math.exp(-0.00025 * lf), { fov: 48 }));
+      return full(dolly([3.4, 4.3, 10.2], [-0.6, 0.6, -25], Math.exp(-0.00025 * lf), { fov: 48 }));
     case 6: // 1,000 DEGREES: close on the rim — an iron
       // bar glowing and melting, heroes fanning themselves
       return full(dolly([2.6, 2.0, 3.8], [0.2, 1.5, -9], Math.exp(-0.0004 * lf), { fov: 44 }));
     case 7: // GOLDEN: the silver-suited descent, then the
       // wide dusk crater, still burning, heroes waving
-      return full(dolly([3.3, 2.7, 8.0], [-0.3, 3.0, -25], Math.exp(-0.00025 * lf), { fov: 48 }));
+      return full(dolly([3.9, 5.9, 12.2], [0.1, 0.0, -24], Math.exp(-0.00025 * lf), { fov: 47 }));
     default:
-      return full(dolly([3.6, 2.9, 8.4], [-0.6, 3.4, -26], 1, { fov: 50 }));
+      return full(dolly([3.3, 5.6, 10.8], [-0.5, 0.4, -26], 1, { fov: 50 }));
   }
 };
 
