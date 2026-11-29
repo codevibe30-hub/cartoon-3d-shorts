@@ -359,7 +359,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   if (id === 2) {
     // THE VALLEY TREK: the keeper leads the duo along
     // the village path toward the mummy's honai.
-    const hx = TREK_HERO[0] - 1.7 + 3.4 * u, fx2 = TREK_FRIEND[0] - 1.7 + 3.4 * u, kx = TREK_KEEPER[0] - 1.7 + 3.4 * u;
+    const hx = TREK_HERO[0] - 1.1 + 2.2 * u, fx2 = TREK_FRIEND[0] - 1.1 + 2.2 * u, kx = TREK_KEEPER[0] - 1.1 + 2.2 * u;
     out.places.push(person(cam, KEEPER, kx, stamp(tt, 3), TREK_KEEPER[2], { mode: "march", phase: (ph + 0.25) % 1, expr: "smile", blink: lidAt(tt, 87) }));
     out.places.push(person(cam, HERO, hx, stamp(tt, 1), TREK_HERO[2], { mode: "march", phase: ph, expr: "neutral", blink: lidAt(tt, 41) }));
     out.places.push(person(cam, FRIEND, fx2, stamp(tt, 2), TREK_FRIEND[2], { mode: "march", phase: (ph + 0.5) % 1, expr: "smile", blink: lidAt(tt, 63) }));
@@ -391,7 +391,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // mummy rides high; villagers bow and wave; the
     // duo bow deep in the foreground — the friend bows
     // far too long and nearly tips over.
-    const px = -57.6 + 10.4 * u;
+    const px = -56.5 + 8.0 * u;
     const bobC = Math.abs(Math.sin(tt * 3.8)) * 0.05;
     out.places.push(person(cam, KEEPER, px - 1.5, stamp(tt, 3) * 0.7, BEAR1_POS[2],
       { mode: "march", phase: (tt * 1.15) % 1, expr: "stern", blink: lidAt(tt, 87), wave: 0.92 }));
@@ -399,18 +399,18 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
       { mode: "march", phase: (tt * 1.15 + 0.5) % 1, expr: "smile", blink: lidAt(tt, 92), wave: 0.92 }));
     out.places.push(mummyPlace(cam, px, 0.98 + bobC, BEAR1_POS[2], swayOf(tt + 1), 1.0));
     out.fx.push({ key: "carryLitter", cw: 920, ch: 120, draw: drawCarry, x: px, y: 0.9 + bobC, z: BEAR1_POS[2] - 0.15, w: 4.7, h: 0.61 });
-    out.places.push(person(cam, LOCAL2, -56.2, stamp(tt, 5) * 0.4, -16.4,
+    out.places.push(person(cam, LOCAL2, -55.2, stamp(tt, 5) * 0.4, -16.0,
       { mode: "stand", expr: "smile", blink: lidAt(tt, 92) }, 1, 0.22 + 0.07 * Math.sin(tt * 1.6)));
-    out.places.push(person(cam, GRANDMA, -48.6, stamp(tt, 6) * 0.4, -16.8,
+    out.places.push(person(cam, GRANDMA, -48.2, stamp(tt, 6) * 0.4, -16.6,
       { mode: "stand", expr: "smile_closed", blink: lidAt(tt, 97), wave: q(0.4 + 0.25 * Math.sin(tt * 2.4), 30) }, 1, 0.18));
-    out.places.push(person(cam, KID1, -47.2, Math.abs(Math.sin(tt * 7)) * 0.05, -15.4,
+    out.places.push(person(cam, KID1, -46.9, Math.abs(Math.sin(tt * 7)) * 0.05, -15.2,
       { mode: "stand", expr: "grin", blink: lidAt(tt, 105), wave: q(0.6 + 0.35 * Math.sin(tt * 5), 30) }, 0.72));
-    const fPitch = u < 0.6 ? 0.3 : u < 0.8 ? 0.3 + 0.28 * smooth((u - 0.6) / 0.2) : 0.3;
+    const fPitch = u < 0.6 ? 0.42 : u < 0.8 ? 0.42 + 0.26 * smooth((u - 0.6) / 0.2) : 0.42;
     out.places.push(person(cam, HERO, BOW_HERO[0], 0, BOW_HERO[2],
-      { mode: "stand", expr: u > 0.8 ? "laugh" : "smile_closed", blink: lidAt(tt, 41) }, 1, 0.3));
+      { mode: "stand", expr: u > 0.8 ? "laugh" : "smile_closed", blink: lidAt(tt, 41) }, 1, 0.42));
     out.places.push(person(cam, FRIEND, BOW_FRIEND[0], 0, BOW_FRIEND[2],
       { mode: "stand", expr: u > 0.62 && u < 0.82 ? "dazed" : u >= 0.82 ? "laugh" : "smile_closed", blink: lidAt(tt, 63) }, 1, fPitch));
-    blob(out, px, 0, BEAR1_POS[2], 1.5); blob(out, -56.2, 0, -16.4); blob(out, -48.6, 0, -16.8); blob(out, -47.2, 0, -15.4, 0.72);
+    blob(out, px, 0, BEAR1_POS[2], 1.5); blob(out, -55.2, 0, -16.0); blob(out, -48.2, 0, -16.6); blob(out, -46.9, 0, -15.2, 0.72);
     blob(out, BOW_HERO[0], 0, BOW_HERO[2]); blob(out, BOW_FRIEND[0], 0, BOW_FRIEND[2]);
   }
 
@@ -426,7 +426,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     out.places.push(person(cam, FRIEND, ELDER_FRIEND[0], stamp(tt, 2) * 0.5, ELDER_FRIEND[2],
       { mode: "stand", expr: u < 0.15 ? "grin" : u < 0.55 ? "shock" : "smile", blink: lidAt(tt, 63) }));
     blob(out, ELDER_POS[0], 0, ELDER_POS[2]); blob(out, ELDER_HERO[0], 0, ELDER_HERO[2]); blob(out, ELDER_FRIEND[0], 0, ELDER_FRIEND[2]);
-    if (u >= 0.15) out.fx.push({ key: "handElder", cw: 420, ch: 420, draw: drawHand, x: ELDER_POS[0] + 0.55, y: 1.3 + 0.03 * Math.sin(tt * 1.8), z: ELDER_POS[2] + 0.42, w: 0.52, h: 0.52, rot: -0.1 });
+    if (u >= 0.15) out.fx.push({ key: "handElder", cw: 420, ch: 420, draw: drawHand, x: ELDER_POS[0] + 0.44, y: 1.24 + 0.03 * Math.sin(tt * 1.8), z: ELDER_POS[2] + 0.42, w: 0.56, h: 0.56, rot: -0.1 });
     if (u >= 0.55) out.fx.push({ key: "flower", cw: 300, ch: 380, draw: drawFlower, x: ELDER_FRIEND[0] - 0.48, y: 1.02, z: ELDER_FRIEND[2] + 0.36, w: 0.42, h: 0.53, rot: 0.1 });
   }
 
@@ -459,16 +459,16 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // out to the shot-1 framing — loop.
     const bow = u < 0.38;
     const back = smooth(clamp01((u - 0.38) / 0.5));
-    const hx = 1.1 + (HERO_SPOT[0] - 1.1) * back, hz = -10.8 + (HERO_SPOT[2] + 10.8) * back;
-    const fx2 = 2.3 + (FRIEND_SPOT[0] - 2.3) * back, fz = -11.4 + (FRIEND_SPOT[2] + 11.4) * back;
+    const hx = 0.7 + (HERO_SPOT[0] - 0.7) * back, hz = -10.7 + (HERO_SPOT[2] + 10.7) * back;
+    const fx2 = 1.8 + (FRIEND_SPOT[0] - 1.8) * back, fz = -11.2 + (FRIEND_SPOT[2] + 11.2) * back;
     out.places.push(mummyPlace(cam, MUMMY_POS[0], 0.55, MUMMY_POS[2], swayOf(tt), 1.06));
-    out.places.push(person(cam, KEEPER, KEEPER_POS[0], stamp(tt, 3) * 0.5, KEEPER_POS[2],
+    out.places.push(person(cam, KEEPER, -2.2, stamp(tt, 3) * 0.5, -14.2,
       { mode: "stand", expr: "smile", blink: lidAt(tt, 87), wave: q(0.45 + 0.3 * Math.sin(tt * 2.6), 30) }));
     out.places.push(person(cam, HERO, hx, bow ? 0 : stamp(tt, 1) * 0.6, hz,
-      { mode: bow ? "stand" : "march", phase: (tt * 1.2) % 1, expr: bow ? "smile_closed" : u > 0.75 ? "laugh" : "smile", blink: lidAt(tt, 41), wave: u >= 0.7 ? q(0.55 + 0.4 * Math.sin(tt * 4), 30) : undefined }, 1, bow ? 0.3 : 0));
+      { mode: bow ? "stand" : "march", phase: (tt * 1.2) % 1, expr: bow ? "smile_closed" : u > 0.75 ? "laugh" : "smile", blink: lidAt(tt, 41), wave: u >= 0.7 ? q(0.55 + 0.4 * Math.sin(tt * 4), 30) : undefined }, 1, bow ? 0.45 : 0));
     out.places.push(person(cam, FRIEND, fx2, bow ? 0 : stamp(tt, 2) * 0.6, fz,
-      { mode: bow ? "stand" : "march", phase: (tt * 1.2 + 0.5) % 1, expr: bow ? "smile_closed" : u > 0.75 ? "laugh" : "grin", blink: lidAt(tt, 63), wave: u >= 0.7 ? q(0.55 + 0.4 * Math.sin(tt * 4 + 1), 30) : undefined }, 1, bow ? 0.3 : 0));
-    blob(out, MUMMY_POS[0], 0, MUMMY_POS[2], 1.5); blob(out, KEEPER_POS[0], 0, KEEPER_POS[2]);
+      { mode: bow ? "stand" : "march", phase: (tt * 1.2 + 0.5) % 1, expr: bow ? "smile_closed" : u > 0.75 ? "laugh" : "grin", blink: lidAt(tt, 63), wave: u >= 0.7 ? q(0.55 + 0.4 * Math.sin(tt * 4 + 1), 30) : undefined }, 1, bow ? 0.45 : 0));
+    blob(out, MUMMY_POS[0], 0, MUMMY_POS[2], 1.5); blob(out, -2.2, 0, -14.2);
     blob(out, hx, 0, hz); blob(out, fx2, 0, fz);
     wisp(out, MUMMY_POS[0] - 0.4, 1.7, MUMMY_POS[2] + 0.5, tt, 6);
     wisp(out, MUMMY_POS[0] + 0.45, 1.9, MUMMY_POS[2] + 0.5, tt, 7);

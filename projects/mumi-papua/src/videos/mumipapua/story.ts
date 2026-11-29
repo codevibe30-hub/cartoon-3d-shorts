@@ -57,15 +57,15 @@ export const HERO_SPOT: V3 = [1.3, 0, 2.6];
 export const FRIEND_SPOT: V3 = [-0.9, 0, 3.1];
 export const TREK_HERO: V3 = [-26.5, 0, 2.0];
 export const TREK_FRIEND: V3 = [-25.2, 0, 2.6];
-export const TREK_KEEPER: V3 = [-27.9, 0, 3.0];
+export const TREK_KEEPER: V3 = [-27.2, 0, 3.0];
 export const SMOKE_POS: V3 = [26, 0, -13];
 export const TEND_POS: V3 = [24.1, 0, -10.2];
 export const WATCH_HERO: V3 = [25.3, 0, -6.2];
 export const WATCH_FRIEND: V3 = [27.1, 0, -6.6];
 export const BEAR1_POS: V3 = [-53.7, 0, -12.6];
 export const BEAR2_POS: V3 = [-50.8, 0, -12.6];
-export const BOW_HERO: V3 = [-52.9, 0, -8.2];
-export const BOW_FRIEND: V3 = [-51.2, 0, -8.5];
+export const BOW_HERO: V3 = [-52.2, 0, -7.6];
+export const BOW_FRIEND: V3 = [-50.4, 0, -7.9];
 export const ELDER_POS: V3 = [49.3, 0, -11.6];
 export const ELDER_HERO: V3 = [47.7, 0, -9.6];
 export const ELDER_FRIEND: V3 = [50.8, 0, -9.9];
@@ -112,12 +112,14 @@ export const camAt = (id: number, f: number): Cam => {
   switch (id) {
     case 1: // HOOK: the blackened mummy fills the
       // mid-ground on its throne, smoke curling; the
-      // duo march in below it
-      return full(dolly([1.2, 3.2, 13.5], [0, 2.6, -20], Math.exp(-0.00012 * lf), { fov: 50 }));
+      // duo march in below it — camera pushed in close
+      // (fix round 2) so the duo loom large in the
+      // foreground and the mummy reads big behind them
+      return full(dolly([0.8, 2.6, 6.0], [0, 2.2, -17], Math.exp(-0.00012 * lf), { fov: 49 }));
     case 2: // THE VALLEY TREK: green Baliem valley,
       // honai clusters, gardens, a river; the trio
       // treks the village path — dolly wide to medium
-      return full(dolly([-25.6, 3.8, 12.5], [-26, 2.0, -30], Math.exp(-0.00045 * lf), { fov: 48, roll: 0.006 }));
+      return full(dolly([-25.6, 3.8, 12.5], [-26.3, 2.0, -30], Math.exp(-0.00045 * lf), { fov: 48, roll: 0.006 }));
     case 3: // THE SMOKING: fire under the platform,
       // the seated figure veiled in rising smoke; the
       // duo watch from a respectful distance
@@ -125,7 +127,7 @@ export const camAt = (id: number, f: number): Cam => {
     case 4: // THE CEREMONY: bearers carry the throne
       // out across the ground, villagers bowing; the
       // duo bow in the foreground
-      return full(dolly([-51.9, 2.9, -1.5], [-51.9, 1.9, -26], Math.exp(-0.0003 * lf), { fov: 48 }));
+      return full(dolly([-51.6, 2.9, -0.5], [-51.6, 1.9, -26], Math.exp(-0.0003 * lf), { fov: 48 }));
     case 5: // RE-HOOK: IKIPALIN — warm close two-shot:
       // the grandmother raises her shortened finger;
       // the duo react, then offer a flower
@@ -138,9 +140,9 @@ export const camAt = (id: number, f: number): Cam => {
       // honai yard — camera pulls back out to the
       // shot-1 framing (mummy + honai) for the loop
       return full({
-        pos: mix3([0.8, 2.4, -3.5], [1.2, 3.2, 13.5], smooth(clamp01((u - 0.45) / 0.55))),
-        look: mix3([0.3, 1.6, -16], [0, 2.6, -20], smooth(clamp01((u - 0.45) / 0.55))),
-        fov: 48 + 2 * smooth(clamp01((u - 0.45) / 0.55)),
+        pos: mix3([0.8, 2.4, -3.5], [0.8, 2.6, 6.0], smooth(clamp01((u - 0.45) / 0.55))),
+        look: mix3([0.3, 1.6, -16], [0, 2.2, -17], smooth(clamp01((u - 0.45) / 0.55))),
+        fov: 48 + 1 * smooth(clamp01((u - 0.45) / 0.55)),
       });
     default:
       return full({ pos: [0, 3, 13], look: [0, 2, -20] });

@@ -197,7 +197,7 @@ export class World {
     for (let i = 0; i < 10; i++) tree(68 + r() * 30, -20 + r() * 44, 0.8 + r() * 0.9);
     tree(-8.5, -12, 1.1); tree(9, -13.5, 0.95); tree(-13, -20, 1.25); tree(14, -22, 1.15);
     tree(-31, -6, 1.0); tree(-20.5, -7.5, 1.15); tree(20.5, -9, 1.1); tree(32, -10.5, 1.0);
-    tree(-60, -14, 1.1); tree(-44, -13, 1.05); tree(43.5, -12, 1.0); tree(55.5, -12.5, 1.1); tree(49.3, -15.8, 1.35);
+    tree(-60, -14, 1.1); tree(-44, -13, 1.05); tree(43.5, -12, 1.0); tree(55.5, -12.5, 1.1); tree(52.8, -16.6, 1.12);
 
     // honai: round plank walls + tall thatch cone + door
     const honai = (x: number, z: number, ry: number, sc = 1) => {
@@ -240,7 +240,7 @@ export class World {
       g.position.set(x, 0, z); g.rotation.y = ry;
       this.group.add(g);
     };
-    fence(21.5, -17, 0, 9); fence(-33.5, -15, 0, 7); fence(-19.5, -17, 0, 7); fence(49.6, -19.5, 0, 11); fence(-52, -20, 0.4, 8);
+    fence(21.5, -17, 0, 9); fence(-33.5, -15, 0, 7); fence(-19.5, -17, 0, 7); fence(49.6, -19.5, 0, 11);
 
     // flame sprite helper (guardian fire, smoking fire)
     const addFlame = (x: number, y: number, z: number, w: number, h: number, ph: number) => {
