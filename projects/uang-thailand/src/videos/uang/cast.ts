@@ -862,7 +862,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     heroAt(out, cam, tt, 0, hx, hz, { expr: "shock", wave: 0.95 });
     friendAt(out, cam, tt, 1, fx2, fz, { expr: "shock", wave: 0.85 });
     burst(1.75, 3.1, -4.9, 1.5);
-    card(out, cam, ["PENJARA", "15 TAHUN!"], -1.55, 4.62, -6.4, 2.7 * u);
   }
   if (shot === 2) {
     // THE REASON: wide on the market corner — the note and a
@@ -875,7 +874,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     portraitFx(out, 0, 2.1, -11.5, 4.6);
     heroAt(out, cam, tt, 0, hx, hz, { expr: "nervous", wave: 0.35 });
     friendAt(out, cam, tt, 1, fx2, fz, { expr: "stern", wave: 0.55 });
-    card(out, cam, ["BERGAMBAR", "RAJA"], 0, 4.85, -7.4, 2.7 * u);
   }
   if (shot === 3) {
     // THE LAW: the Pasal 112 board looms behind the table,
@@ -886,7 +884,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     noteFx(out, -0.4, 1.45, -4.7, 3.3);
     lawFx(out, -1.2, 2.7, -8.8, 3.4);
     heroAt(out, cam, tt, 0, hx, hz, { expr: "nervous", wave: 0.2 }, 1.15);
-    card(out, cam, ["PASAL", "112"], 0.2, 2.9, -4.5, 2.2 * u);
   }
   if (shot === 4) {
     // RE-HOOK: a baht coin ROLLS in from the left straight at
@@ -899,7 +896,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     coinFx(out, cx, 0.9, -2.9, 1.45, -ru * 5.2);
     heroAt(out, cam, tt, 0, hx, hz, { expr: "shock", wave: 1.0 });
     friendAt(out, cam, tt, 1, -1.1, -3.3, { expr: "shock", wave: 0.9 });
-    card(out, cam, ["JANGAN PAKAI", "KAKI!"], 0.3, 3.35, -4.6, 2.3 * u);
   }
   if (shot === 5) {
     // THE SAVE: the giant hand comes down and stops the coin
@@ -908,7 +904,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     heroAt(out, cam, tt, 0, hx, hz, { expr: "relief", wave: 0.3 });
     friendAt(out, cam, tt, 1, 0.0, -3.2, { expr: "relief_open", wave: 0.5 });
     note(1.9, 3.3, -4.2, Math.floor(tt * 2) % 3, 0.42);
-    card(out, cam, ["PAKAI", "TANGAN"], 0.5, 3.3, -4.4, 2.2 * u);
   }
   if (shot === 6) {
     // THE CONTRAST: the hero, relieved, nearly pats his
@@ -917,7 +912,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     haloFx(out, 1.6, 2.95, -3.25, 1.15);
     heroAt(out, cam, tt, 0, hx, hz, { expr: "nervous", wave: 0.75 });
     friendAt(out, cam, tt, 1, 1.6, -3.4, { expr: "shock", wave: 0.65 });
-    card(out, cam, ["KEPALA ITU", "SUCI"], 0.6, 3.15, -4.6, 2.2 * u);
   }
   if (shot === 7) {
     // PUNCHLINE LOOP (golden): the foot is gone, the note is
@@ -929,7 +923,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     friendAt(out, cam, tt, 1, fx2, fz, { expr: "grin", wave: 0.45 });
     note(-1.9, 3.35, -4.2, Math.floor(tt * 2) % 3, 0.42);
     note(2.0, 3.5, -4.4, (Math.floor(tt * 2) + 1) % 3, 0.38);
-    card(out, cam, ["PENJARA", "15 TAHUN!"], 0, 4.62, -6.4, 2.85 * u);
   }
   void LVS;
   return out;
