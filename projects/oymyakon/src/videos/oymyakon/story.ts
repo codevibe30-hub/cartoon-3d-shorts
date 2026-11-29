@@ -62,8 +62,8 @@ export const HOUSE_POS: V3 = [-52, 0, -19];
 export const PEN_HERO: V3 = [-53.1, 0, -12.5];
 export const PEN_FRIEND: V3 = [-50.7, 0, -12.8];
 export const FIRE_POS: V3 = [0, 0, -36];
-export const DIG_POS: V3 = [-2.2, 0, -35];
-export const FAN_POS: V3 = [2.35, 0, -35.2];
+export const DIG_POS: V3 = [-3.1, 0, -34.2];
+export const FAN_POS: V3 = [3.3, 0, -34.4];
 export const FIRE_HERO: V3 = [1.7, 0, -31.4];
 export const FIRE_FRIEND: V3 = [-1.5, 0, -31.1];
 export const TABLE_POS: V3 = [-1.4, 0, -12.6];
@@ -124,7 +124,7 @@ export const camAt = (id: number, f: number): Cam => {
       return full(dolly([-51.9, 2.6, -4.0], [-51.9, 1.8, -24], Math.exp(-0.0003 * lf), { fov: 48, roll: 0.005 }));
     case 6: // GRAVES THAWED WITH FIRE: the bonfire on
       // the frozen ground, a pick bouncing off the ice
-      return full(dolly([0, 3.0, -22.0], [0, 1.8, -40], Math.exp(-0.0003 * lf), { fov: 48 }));
+      return full(dolly([0, 3.0, -19.5], [0, 1.8, -40], Math.exp(-0.0003 * lf), { fov: 48 }));
     case 7: // TWIST + PUNCHLINE: stroganina at the
       // square — camera pulls back out to the shot-1
       // framing (thermometer + village) for the loop
