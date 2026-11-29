@@ -82,7 +82,7 @@ export const camAt = (id: number, f: number): Cam => {
   switch (id) {
     case 1: // THE ERUPTION: low over the beach, the island
       // exploding centre-back, heroes sprinting in front
-      return full(dolly([3.4, 2.7, 7.6], [-0.3, 3.0, -24], Math.exp(-0.00022 * lf), { fov: 48 }));
+      return full(dolly([3.4, 2.7, 7.6], [-0.8, 3.0, -24], Math.exp(-0.00022 * lf), { fov: 48 }));
     case 2: // THE CHASE: out on the bay in the boat, rings
       // of sound racing past toward the horizon island
       return full(dolly([4.6, 3.4, 3.0], [-0.4, 1.6, -18], Math.exp(-0.0003 * lf), { fov: 46 }));

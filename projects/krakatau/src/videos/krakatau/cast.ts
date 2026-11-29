@@ -354,14 +354,16 @@ export const drawGlobe = (p: Pen) => {
   g.beginPath(); g.arc(512, 512, 486, 0, 7); g.fill();
   g.strokeStyle = "#0d3a5e"; g.lineWidth = 12;
   g.beginPath(); g.arc(512, 512, 486, 0, 7); g.stroke();
-  // continents: friendly green blobs with darker coasts
+  // continents: friendly green landmasses — a main blob
+  // plus a smaller companion blob so none reads as an egg
   const lands: [number, number, number, number][] = [
-    [330, 330, 130, 84], [430, 470, 96, 120], [640, 300, 110, 74], [730, 470, 140, 96],
-    [560, 640, 120, 80], [300, 620, 84, 60], [800, 660, 90, 62], [470, 210, 80, 52],
+    [330, 330, 96, 62], [430, 470, 70, 88], [640, 300, 82, 56], [730, 470, 102, 70],
+    [560, 640, 88, 58], [300, 620, 62, 44], [800, 660, 66, 46], [470, 210, 58, 38],
   ];
   for (const [lx, ly, lw, lh] of lands) {
     g.fillStyle = "#3f9e4d";
     g.beginPath(); g.ellipse(lx, ly, lw, lh, lx * 0.01, 0, 7); g.fill();
+    g.beginPath(); g.ellipse(lx + lw * 0.62, ly + lh * 0.34, lw * 0.52, lh * 0.5, lx * 0.01, 0, 7); g.fill();
     g.strokeStyle = "#256b32"; g.lineWidth = 6;
     g.beginPath(); g.ellipse(lx, ly, lw, lh, lx * 0.01, 0, 7); g.stroke();
     g.fillStyle = "#63bb6e";
@@ -515,7 +517,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     burst(0, 14.5, -33, 7);
     const run = smooth(Math.min(1, u * 1.15));
     heroAt(out, cam, tt, hx + 1.1 - run * 1.0, 0, hz, { expr: "shock", mode: "march", phase: tt * 2.3, wave: 0.9 });
-    friendAt(out, cam, tt, fx2 + 0.7 - run * 0.8, 0, fz, { expr: "shock", mode: "march", phase: tt * 2.3 + 0.5, wave: 0.85 });
+    friendAt(out, cam, tt, fx2 + 1.8 - run * 0.55, 0, fz, { expr: "shock", mode: "march", phase: tt * 2.3 + 0.5, wave: 0.85 });
   }
   if (shot === 2) {
     // THE CHASE: out on the bay in the fishing boat, which
@@ -542,7 +544,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     birdsFx(out, -3.4 + u * -2.2, 3.4 + u * 3.4, -17, 3.4, -0.12);
     birdsFx(out, 3.8 + u * 2.6, 3.0 + u * 4.2, -18, 2.8, 0.1);
     heroAt(out, cam, tt, 1.1, 0, -2.2, { expr: "pained", mode: "stroll", phase: tt * 1.7, wave: 1.0, headTilt: 0.18 });
-    friendAt(out, cam, tt, -1.2, 0, -2.7, { expr: "pained", mode: "stroll", phase: tt * 1.7 + 0.4, wave: 1.0, headTilt: -0.15 });
+    friendAt(out, cam, tt, -0.5, 0, -3.4, { expr: "pained", mode: "stroll", phase: tt * 1.7 + 0.4, wave: 1.0, headTilt: -0.15 });
   }
   if (shot === 4) {
     // CLOSE: 160 km is still far too close — both are bent
@@ -551,8 +553,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     const crouch = -0.05 - 0.045 * Math.abs(Math.sin(tt * 6.4));
     ringFx(out, hx, 0.16, hz, 1.2 + (tt % 0.9) * 2.6, true);
     ringFx(out, fx2, 0.16, fz, 1.2 + ((tt + 0.45) % 0.9) * 2.6, true);
-    heroAt(out, cam, tt, 0.85, crouch, -2.0, { expr: "pained", mode: "stroll", phase: tt * 1.9, wave: 1.0, tilt: 0.1, headTilt: 0.22 }, 1.85);
-    friendAt(out, cam, tt, -0.95, crouch - 0.02, -2.3, { expr: "pained", mode: "stroll", phase: tt * 1.9 + 0.4, wave: 1.0, tilt: -0.08, headTilt: -0.2 }, 1.85);
+    heroAt(out, cam, tt, 0.85, crouch, -2.0, { expr: "pained", mode: "stroll", phase: tt * 1.9, wave: 1.0, tilt: 0.1, headTilt: 0.22 }, 1.7);
+    friendAt(out, cam, tt, -0.95, crouch - 0.02, -2.3, { expr: "pained", mode: "stroll", phase: tt * 1.9 + 0.4, wave: 1.0, tilt: -0.08, headTilt: -0.2 }, 1.7);
   }
   if (shot === 5) {
     // RE-HOOK: the sea comes back as a 30-METRE WALL
@@ -560,7 +562,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // beach toward the camera at full march, arms pumping,
     // growing as they near.
     const rise = smooth(Math.min(1, u * 1.3));
-    waveFx(out, 0, 4.2 + rise * 3.4, -25, 37);
+    waveFx(out, 0, 0.5 + rise * 2.2, -25, 37);
     ringFx(out, 0, 0.18, -17.5, 16 + Math.sin(tt * 2) * 1.5, true);
     const run = smooth(Math.min(1, u * 1.1));
     const sc = 1.5 + run * 0.28;
@@ -577,7 +579,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     const oa = tt * 1.5;
     ringFx(out, Math.cos(oa) * 4.6, 3.3 + Math.sin(oa) * 1.7, -10.6, 1.5);
     heroAt(out, cam, tt, 2.3, 0, -3.2, { expr: "grin", mode: "stroll", phase: tt * 1.1, wave: 0.45 + 0.3 * Math.sin(tt * 2.0) }, 1.4);
-    friendAt(out, cam, tt, -2.3, 0, -3.6, { expr: "nervous", mode: "march", phase: tt * 0.85, wave: 0.6 }, 1.4);
+    friendAt(out, cam, tt, -0.7, 0, -3.6, { expr: "nervous", mode: "march", phase: tt * 0.85, wave: 0.6 }, 1.4);
   }
   if (shot === 7) {
     // PUNCHLINE LOOP (golden): the old mountain is gone —
@@ -585,11 +587,11 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // water, smoking gently, still growing. The heroes
     // watch it rise, delighted and a little wary.
     const grow = smooth(clamp01((u - 0.18) / 0.6));
-    const aw = 2.2 + grow * 4.4;
-    anakFx(out, 0, 0.32 + aw * 0.17, -13.5, aw);
-    ringFx(out, 0, 0.2, -13.5, aw * (0.9 + 0.25 * Math.sin(tt * 1.8)), true);
+    const aw = 2.2 + grow * 2.7;
+    anakFx(out, -3.3, 0.32 + aw * 0.17, -13.5, aw);
+    ringFx(out, -3.3, 0.2, -13.5, aw * (0.9 + 0.25 * Math.sin(tt * 1.8)), true);
     heroAt(out, cam, tt, hx, 0, hz, { expr: "laugh", mode: "stroll", phase: tt * 1.0, wave: 0.5 });
-    friendAt(out, cam, tt, fx2, 0, fz, { expr: "grin", mode: "stroll", phase: tt * 1.0 + 0.4, wave: 0.75 });
+    friendAt(out, cam, tt, -0.2, 0, fz, { expr: "grin", mode: "stroll", phase: tt * 1.0 + 0.4, wave: 0.75 });
     note(-1.9, 3.3, -4.2, Math.floor(tt * 2) % 3, 0.42);
     note(2.0, 3.45, -4.4, (Math.floor(tt * 2) + 1) % 3, 0.38);
   }

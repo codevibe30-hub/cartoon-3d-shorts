@@ -60,12 +60,37 @@ const glowTex = () => ctex("kraGlow", 256, 256, (g) => {
   gr.addColorStop(0.5, "rgba(255,205,120,0.28)"); gr.addColorStop(1, "rgba(255,205,120,0)");
   g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
 });
-/** a soft smoke puff: layered translucent blobs, no hard edge */
+/** a soft smoke puff: layered translucent blobs, no hard
+ *  edge — grey and dense enough to read as an ash column
+ *  against the bright tropical sky */
 const smokeTex = () => ctex("kraSmoke", 128, 128, (g) => {
-  for (const [x, y, rad, a] of [[64, 70, 44, 0.32], [44, 56, 30, 0.28], [86, 52, 28, 0.26], [64, 40, 24, 0.22]] as const) {
+  for (const [x, y, rad, a] of [[64, 70, 44, 0.52], [44, 56, 30, 0.46], [86, 52, 28, 0.44], [64, 40, 24, 0.38]] as const) {
     const gr = g.createRadialGradient(x, y, 2, x, y, rad);
-    gr.addColorStop(0, `rgba(238,238,242,${a})`); gr.addColorStop(1, "rgba(238,238,242,0)");
+    gr.addColorStop(0, `rgba(104,107,114,${a})`); gr.addColorStop(1, "rgba(104,107,114,0)");
     g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  }
+});
+/** volcanic rock for the island cones: wavy horizontal
+ *  strata bands in grey-browns with speckle and dark
+ *  runoff streaks — layered lava rock, NOT brickwork */
+const rockTex = () => ctex("kraRockStrata", 512, 512, (g, r) => {
+  g.fillStyle = "#8d7d68"; g.fillRect(0, 0, 512, 512);
+  const bands = ["#97836c", "#857258", "#a08b6f", "#77644e", "#8d7a5f", "#6e5c46"];
+  let y = 0, bi = 0;
+  while (y < 512) {
+    const bh = 26 + r() * 22;
+    g.fillStyle = bands[bi++ % bands.length];
+    g.beginPath(); g.moveTo(0, y);
+    for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x * 0.02 + bi * 2.1) * 3.5);
+    g.lineTo(512, y + bh); g.lineTo(0, y + bh); g.closePath(); g.fill();
+    y += bh;
+  }
+  for (let i = 0; i < 5200; i++) { g.fillStyle = `rgba(${r() > 0.5 ? "235,220,195" : "38,28,18"},${0.04 + r() * 0.07})`; g.fillRect(r() * 512, r() * 512, 2.2, 2.2); }
+  g.strokeStyle = "rgba(40,30,20,0.20)"; g.lineCap = "round";
+  for (let i = 0; i < 26; i++) {
+    const x = r() * 512, y0 = r() * 300, len = 60 + r() * 130;
+    g.lineWidth = 2.5 + r() * 4;
+    g.beginPath(); g.moveTo(x, y0); g.quadraticCurveTo(x + 6, y0 + len / 2, x - 3, y0 + len); g.stroke();
   }
 });
 /** sea surface: deep teal with lighter crest streaks and
@@ -168,7 +193,7 @@ const makeHut = (w = 2.6, h = 1.7, wall = "#c9a06a") => {
  *  a shoulder cone beside it) with a notched crater rim. */
 const makeIsland = () => {
   const g = new THREE.Group();
-  const rockM = lam2({ map: rep(stoneHD("kraRock"), 3, 2), color: "#9a8d7c" });
+  const rockM = lam2({ map: rep(rockTex(), 3, 2), color: "#a39684" });
   const darkM = lam2({ color: "#6e6154" });
   const main = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 13.5, 13, 24, 1), rockM);
   main.position.y = 6.5; main.castShadow = true; g.add(main);
@@ -235,7 +260,7 @@ export class World {
     this.island = makeIsland();
     this.island.position.set(ISLAND_POS[0], 0, ISLAND_POS[2]);
     R.add(this.island);
-    const smokeM = new THREE.SpriteMaterial({ map: smokeTex(), transparent: true, depthWrite: false, opacity: 0.5, color: "#9aa0a8" });
+    const smokeM = new THREE.SpriteMaterial({ map: smokeTex(), transparent: true, depthWrite: false, opacity: 0.5, color: "#c9ccd2" });
     for (let i = 0; i < 16; i++) {
       const sp = new THREE.Sprite(smokeM.clone());
       sp.position.set(ISLAND_POS[0], 14, ISLAND_POS[2]);
@@ -377,7 +402,7 @@ export class World {
       );
       const sc3 = (b.s0 + u * 15) * (0.4 + plumeK * 0.6);
       sp.scale.set(sc3, sc3 * 0.82, 1);
-      (sp.material as THREE.SpriteMaterial).opacity = 0.5 * plumeK * Math.sin(Math.PI * Math.min(1, u * 1.15));
+      (sp.material as THREE.SpriteMaterial).opacity = 0.8 * plumeK * Math.sin(Math.PI * Math.min(1, u * 1.15));
     }
     // crater fire breathes while the island lives
     this.craterGlows.forEach((sp, i) => {
