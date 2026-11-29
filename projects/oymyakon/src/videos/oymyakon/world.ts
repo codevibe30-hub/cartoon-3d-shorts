@@ -244,7 +244,7 @@ export class World {
       g.position.set(x, 0, z); g.rotation.y = ry;
       this.group.add(g);
     };
-    fence(-4.6, -8, 0, 5); fence(5.4, -8.5, 0.1, 5); fence(20.6, -12, 1.35, 6); fence(30.5, -13, 1.5, 5); fence(-17.5, -11, -0.3, 6);
+    fence(-4.6, -8, 0, 5); fence(5.4, -8.5, 0.1, 5); fence(20.6, -12, 1.35, 6); fence(30.5, -13, 1.5, 5); fence(-17.5, -11, -0.3, 6); fence(-57.6, -13, 1.5, 5); fence(-46.6, -12, 1.35, 6);
 
     // THE GIANT THERMOMETER — the anomaly prop (no text)
     {
@@ -298,7 +298,7 @@ export class World {
       const bodyM = lam2(null, colr, { rough: 1 });
       const body = new T.Mesh(new T.BoxGeometry(3.5, 0.72, 1.6), bodyM);
       body.position.y = 0.62; body.castShadow = true; g.add(body);
-      const cabin = new T.Mesh(new T.BoxGeometry(1.85, 0.62, 1.48), lam2(null, "#bfe0f2", { rough: 1 }));
+      const cabin = new T.Mesh(new T.BoxGeometry(1.85, 0.62, 1.48), lam2(null, "#7fa8cc", { rough: 1 }));
       cabin.position.set(-0.15, 1.26, 0); cabin.castShadow = true; g.add(cabin);
       const roofS = new T.Mesh(new T.BoxGeometry(1.95, 0.09, 1.56), snowPlain);
       roofS.position.set(-0.15, 1.61, 0); g.add(roofS);
@@ -312,7 +312,7 @@ export class World {
     };
     this.carRun = buildCar("#3f7fbf");
     this.carRun.position.set(CAR_POS[0], 0, CAR_POS[2]);
-    this.carRun.rotation.y = 0.12;
+    this.carRun.rotation.y = 0.52;
     this.group.add(this.carRun);
     this.addPuff(CAR_POS[0] - 1.95, 0.5, CAR_POS[2] - 0.3, 0.85, 1.5, "#cfd8de", 0, 0.55);
     this.addPuff(CAR_POS[0] - 1.95, 0.5, CAR_POS[2] - 0.3, 0.85, 1.5, "#cfd8de", 40, 0.55);
@@ -336,7 +336,7 @@ export class World {
       g.position.set(x, 0, z);
       this.group.add(g);
     };
-    woodPile(29.6, -3.2); woodPile(21.2, -14.5);
+    woodPile(29.6, -3.2); woodPile(-49.6, -13.5);
     {
       const g = new T.Group();
       for (const sgn of [-1, 1]) {

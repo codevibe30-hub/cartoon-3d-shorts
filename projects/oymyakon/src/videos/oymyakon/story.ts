@@ -56,19 +56,19 @@ export const FROST_HERO: V3 = [25.4, 0, 0.5];
 export const FROST_FRIEND: V3 = [27.0, 0, 1.0];
 export const CAR_POS: V3 = [-25.5, 0, -14];
 export const CAR_DEAD_POS: V3 = [-21.6, 0, -15.5];
-export const AUTO_HERO: V3 = [-26.7, 0, -9.3];
-export const AUTO_FRIEND: V3 = [-24.1, 0, -9.6];
-export const HOUSE_POS: V3 = [25, 0, -19];
-export const PEN_HERO: V3 = [23.9, 0, -12.5];
-export const PEN_FRIEND: V3 = [26.3, 0, -12.8];
+export const AUTO_HERO: V3 = [-26.7, 0, -8.5];
+export const AUTO_FRIEND: V3 = [-24.1, 0, -8.8];
+export const HOUSE_POS: V3 = [-52, 0, -19];
+export const PEN_HERO: V3 = [-53.1, 0, -12.5];
+export const PEN_FRIEND: V3 = [-50.7, 0, -12.8];
 export const FIRE_POS: V3 = [0, 0, -36];
-export const DIG_POS: V3 = [-2.9, 0, -35];
-export const FAN_POS: V3 = [3.1, 0, -35.2];
+export const DIG_POS: V3 = [-2.2, 0, -35];
+export const FAN_POS: V3 = [2.35, 0, -35.2];
 export const FIRE_HERO: V3 = [1.7, 0, -31.4];
 export const FIRE_FRIEND: V3 = [-1.5, 0, -31.1];
 export const TABLE_POS: V3 = [-1.4, 0, -12.6];
 export const EAT_HERO: V3 = [0.9, 0, -11.3];
-export const EAT_FRIEND: V3 = [2.4, 0, -11.9];
+export const EAT_FRIEND: V3 = [2.05, 0, -11.9];
 export const EAT_LOCAL: V3 = [-1.5, 0, -13.4];
 
 // ---------------- shots ----------------
@@ -121,7 +121,7 @@ export const camAt = (id: number, f: number): Cam => {
       return full(dolly([-25.4, 2.8, -1.0], [-25.4, 1.8, -26], Math.exp(-0.0003 * lf), { fov: 48 }));
     case 5: // RE-HOOK: FROZEN INK — the house yard; the
       // hero's pen dies mid-stroke, kids run inside
-      return full(dolly([25.1, 2.6, -4.0], [25.1, 1.8, -24], Math.exp(-0.0003 * lf), { fov: 48, roll: 0.005 }));
+      return full(dolly([-51.9, 2.6, -4.0], [-51.9, 1.8, -24], Math.exp(-0.0003 * lf), { fov: 48, roll: 0.005 }));
     case 6: // GRAVES THAWED WITH FIRE: the bonfire on
       // the frozen ground, a pick bouncing off the ice
       return full(dolly([0, 3.0, -22.0], [0, 1.8, -40], Math.exp(-0.0003 * lf), { fov: 48 }));

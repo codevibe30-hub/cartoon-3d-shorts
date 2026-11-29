@@ -326,7 +326,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     out.fx.push({ key: "paperBroken", cw: 300, ch: 380, draw: drawPaper(true), x: PEN_HERO[0] + 0.42 + jx, y: 1.06 + jy, z: PEN_HERO[2] + 0.34, w: 0.5, h: 0.63, rot: -0.08 });
     out.fx.push({ key: "paperOk", cw: 300, ch: 380, draw: drawPaper(false), x: PEN_FRIEND[0] - 0.42, y: 1.06, z: PEN_FRIEND[2] + 0.34, w: 0.5, h: 0.63, rot: 0.08 });
     const ku = clamp01((u - 0.08) / 0.85);
-    const k1x = 19.6 + 10.8 * ku, k2x = 18.6 + 10.8 * ku;
+    const k1x = -57.4 + 10.8 * ku, k2x = -58.4 + 10.8 * ku;
     if (ku < 1) {
       out.places.push(person(cam, KID1, k1x, Math.abs(Math.sin(tt * 9)) * 0.05, -14.2, { mode: "march", phase: (tt * 2.6) % 1, expr: "grin", blink: lidAt(tt, 105) }, 0.72));
       out.places.push(person(cam, KID2, k2x, Math.abs(Math.sin(tt * 9 + 1)) * 0.05, -15.1, { mode: "march", phase: (tt * 2.6 + 0.5) % 1, expr: "laugh", blink: lidAt(tt, 111) }, 0.72));
