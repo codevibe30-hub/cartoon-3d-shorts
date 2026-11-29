@@ -21,7 +21,10 @@ One 75-frame chunk starting at frame 0 is written 0:75, two chunks 0:150.
 NEVER write inclusive windows (0:74): every window silently loses its
 last frame. (Winton 2026-11-22: 22 chunks lost their last frame this
 way and needed 22 extra 1-frame patch runs.) Window sizes must be a
-multiple of 75; a partial tail window needs --allow-partial.
+multiple of the chunk size (75 by default; --window-size N since
+29 Nov 2026, when episodes moved to 20 parallel windows — e.g. a
+1040-frame episode renders as 20 windows of 52); a partial tail
+window needs --allow-partial.
 """
 import argparse
 import json
@@ -74,11 +77,11 @@ def sync_project(local, repo_dir, name):
 CHUNK = 75
 
 
-def validate_windows(wins, allow_partial):
+def validate_windows(wins, allow_partial, chunk=CHUNK):
     """Guard against the inclusive-window trap (see module docstring).
 
     Windows are half-open [FROM, TO). Every window size must be a
-    positive multiple of CHUNK unless --allow-partial is given (tail
+    positive multiple of `chunk` unless --allow-partial is given (tail
     window at the end of a comp). Raises SystemExit on any violation,
     before anything is synced or dispatched.
     """
@@ -88,12 +91,12 @@ def validate_windows(wins, allow_partial):
             raise SystemExit(
                 f"[window] {frm}:{to} invalid — TO must be greater than FROM "
                 f"(half-open [FROM, TO): TO is the first frame NOT rendered)")
-        if size % CHUNK != 0 and not allow_partial:
+        if size % chunk != 0 and not allow_partial:
             raise SystemExit(
                 f"[window] {frm}:{to} spans {size} frames — not a multiple of "
-                f"{CHUNK}. Windows are half-open [FROM, TO): a {CHUNK}-frame "
-                f"chunk from {frm} is written {frm}:{frm + CHUNK}, NOT "
-                f"{frm}:{frm + CHUNK - 1} (inclusive windows lose the last "
+                f"{chunk}. Windows are half-open [FROM, TO): a {chunk}-frame "
+                f"chunk from {frm} is written {frm}:{frm + chunk}, NOT "
+                f"{frm}:{frm + chunk - 1} (inclusive windows lose the last "
                 f"frame of every chunk). If this is a partial TAIL window, "
                 f"re-run with --allow-partial.")
 
@@ -105,7 +108,9 @@ def main():
     ap.add_argument("--repo-dir", default=DEFAULT_REPO_DIR, help="local checkout of the repo")
     ap.add_argument("--ref", default=None, help="optional git ref for the runner checkout")
     ap.add_argument("--allow-partial", action="store_true",
-                    help="allow window sizes that are not a multiple of 75 (partial tail window only)")
+                    help="allow window sizes that are not a multiple of the window size (partial tail window only)")
+    ap.add_argument("--window-size", type=int, default=CHUNK,
+                    help="window size in frames every window must be a multiple of (default 75; 52 for 20-window episodes since 29 Nov 2026)")
     ap.add_argument("windows", nargs="+",
                     help="frame windows FROM:TO, half-open [FROM, TO): TO = first frame NOT rendered (75-frame chunk from 0 = 0:75)")
     args = ap.parse_args()
@@ -118,7 +123,7 @@ def main():
     for arg in args.windows:
         a, b = arg.split(":")
         wins.append((int(a), int(b)))
-    validate_windows(wins, args.allow_partial)
+    validate_windows(wins, args.allow_partial, args.window_size)
 
     sync_project(local, args.repo_dir, name)
 
