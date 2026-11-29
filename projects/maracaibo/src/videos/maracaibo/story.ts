@@ -47,8 +47,8 @@ export const lin = (pts: [number, number][], x: number) => {
 // |x| <= 2.6 of the camera axis in close shots.
 export const STORM_POS: V3 = [0, 0, -46];
 export const DOCK_TOP = 1.1;
-export const HERO_SPOT: V3 = [0.95, DOCK_TOP, 4.4];
-export const FRIEND_SPOT: V3 = [-0.55, DOCK_TOP, 4.9];
+export const HERO_SPOT: V3 = [1.35, DOCK_TOP, 4.4];
+export const FRIEND_SPOT: V3 = [0.05, DOCK_TOP, 4.9];
 export const BOAT_POS: Record<number, V3> = { 2: [-0.8, 0, -3.5], 3: [0.3, 0, 0.6] };
 export const SHIP_POS: Record<number, V3> = { 5: [0.5, 0, -2], 6: [-1.2, 0, -7] };
 export const BOAT_DECK = 0.62;
@@ -89,7 +89,7 @@ export const camAt = (id: number, f: number): Cam => {
   switch (id) {
     case 1: // HOOK: the storm tower fills the back of frame,
       // bolts already striking; heroes march onto the dock
-      return full(dolly([1.4, 5.4, 13.5], [0, 1.6, -30], Math.exp(-0.00022 * lf), { fov: 50 }));
+      return full(dolly([1.4, 5.4, 13.5], [0, 1.6, -30], Math.exp(-0.0001 * lf), { fov: 50 }));
     case 2: // THE SAME SPOT: heroes in a bobbing boat by the
       // palafito village, every bolt over one point
       return full(dolly([1.7, 3.0, 7.5], [-0.7, 1.7, -24], Math.exp(-0.0003 * lf), { fov: 48, roll: 0.006 }));
@@ -107,7 +107,7 @@ export const camAt = (id: number, f: number): Cam => {
       return full(dolly([0.8, 3.2, 5.5], [-0.9, 2.6, -28], Math.exp(-0.0003 * lf), { fov: 46, roll: -0.006 }));
     case 7: // TWIST + PUNCHLINE: one giant bolt, a long wait
       // for thunder that never comes, then laughter
-      return full(dolly([1.4, 5.4, 13.5], [0, 1.6, -30], Math.exp(-0.00022 * lf), { fov: 47 }));
+      return full(dolly([1.4, 5.4, 13.5], [0, 1.6, -30], Math.exp(-0.0001 * lf), { fov: 50 }));
     default:
       return full(dolly([1.4, 5.4, 13.5], [0, 1.6, -30], 1, { fov: 50 }));
   }
