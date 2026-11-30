@@ -61,12 +61,12 @@ export const lin = (pts: [number, number][], x: number) => {
 export const GUIDE_POS: V3 = [-1.6, 0, -5.0];
 export const HERO_SPOT: V3 = [0.9, 0, -1.6];
 export const FRIEND_SPOT: V3 = [-0.5, 0, -1.3];
-export const TREK_HERO: V3 = [-26.5, 0.5, 1.8];   // boardwalk deck y=0.5, set B
-export const TREK_FRIEND: V3 = [-25.2, 0.5, 2.4];
-export const TREK_GUIDE: V3 = [-27.3, 0.5, 2.8];
+export const TREK_HERO: V3 = [-26.2, 0.5, 1.8];   // boardwalk deck y=0.5, set B
+export const TREK_FRIEND: V3 = [-24.9, 0.5, 2.4];
+export const TREK_GUIDE: V3 = [-27.0, 0.5, 2.8];
 export const WALL_POS: V3 = [26.0, 0, -9.5];       // the layered travertine wall, set C
-export const DSP_GUIDE: V3 = [24.9, 0, -5.4];
-export const DSP_HERO: V3 = [25.4, 0, -3.4];
+export const DSP_GUIDE: V3 = [24.6, 0, -4.8];
+export const DSP_HERO: V3 = [25.6, 0, -3.4];
 export const DSP_FRIEND: V3 = [27.3, 0, -3.8];
 export const WADE_GUIDE: V3 = [50.7, 0.12, -6.2];  // wading shelf y=0.12, set D
 export const WADE_HERO: V3 = [51.6, 0.12, -5.2];
@@ -75,9 +75,9 @@ export const RUIN_GUIDE: V3 = [76.7, 0, -5.6];     // Hierapolis street, set E
 export const RUIN_HERO: V3 = [77.6, 0, -3.6];
 export const RUIN_FRIEND: V3 = [79.3, 0, -3.9];
 export const POOL_Z = -13.4;                       // the Cleopatra swim lane, set F
-export const POOL_GUIDE: V3 = [104.2, 0, -7.2];
-export const POOL_HERO: V3 = [103.0, 0, -5.6];
-export const POOL_FRIEND: V3 = [105.4, 0, -5.9];
+export const POOL_GUIDE: V3 = [104.0, 0, -7.2];
+export const POOL_HERO: V3 = [103.2, 0, -5.6];
+export const POOL_FRIEND: V3 = [105.0, 0, -5.9];
 
 // ---------------- shots ----------------
 export type Light = LightName;
@@ -125,13 +125,16 @@ export const camAt = (id: number, f: number): Cam => {
       // treks the boardwalk along the terrace rim,
       // turquoise pools tiering away beside them,
       // steam rising, bathers in the far pools —
-      // dolly wide to medium
-      return full(dolly([-25.6, 3.6, 12.0], [-26.3, 1.9, -28], Math.exp(-0.00045 * lf), { fov: 48, roll: 0.006 }));
+      // dolly wide to medium, tracking the walk in x
+      // so nobody drifts out of the portrait frame
+      const c2 = dolly([-25.6, 3.6, 12.0], [-26.3, 1.9, -28], Math.exp(-0.00045 * lf), { fov: 48, roll: 0.006 });
+      c2.pos[0] += 1.6 * u; c2.look[0] += 1.6 * u;
+      return full(c2);
     case 3: // NOT SNOW — CALCIUM: a close look at
       // the layered white wall of a terrace rim,
       // spring water dripping and streaming down its
       // face; the hero reaches out and touches it
-      return full(dolly([26.2, 2.7, 2.2], [26.1, 2.3, -23], Math.exp(-0.0003 * lf), { fov: 48, roll: -0.005 }));
+      return full(dolly([26.2, 2.9, 4.6], [26.1, 2.2, -23], Math.exp(-0.0003 * lf), { fov: 48, roll: -0.005 }));
     case 4: // THE 35° POOLS: the trio wade in a
       // shallow terrace pool, ripples spreading from
       // their legs, steam curling up; white tiers
@@ -146,15 +149,15 @@ export const camAt = (id: number, f: number): Cam => {
       // glide over marble columns lying drowned on
       // the pool floor, bubbles rising; the trio at
       // the pool edge point down into the clear water
-      return full(dolly([104.2, 2.3, 3.0], [104.1, 1.0, -19], Math.exp(-0.0003 * lf), { fov: 48 }));
+      return full(dolly([104.2, 4.6, 0.5], [104.0, 0.4, -15.0], Math.exp(-0.0003 * lf), { fov: 48 }));
     case 7: // TWIST + PUNCHLINE: back at the foot of
       // the white mountain the duo splash warm water
       // on their faces, laughing — "awet muda" — as
       // the camera pulls out to the shot-1 framing
       return full({
-        pos: mix3([0.6, 2.3, -3.2], [0.6, 2.7, 5.6], smooth(clamp01((u - 0.45) / 0.55))),
-        look: mix3([0.2, 2.6, -14], [0.1, 3.4, -15], smooth(clamp01((u - 0.45) / 0.55))),
-        fov: 48 + 1 * smooth(clamp01((u - 0.45) / 0.55)),
+        pos: mix3([0.6, 2.5, 1.8], [0.6, 2.7, 5.6], smooth(clamp01((u - 0.25) / 0.65))),
+        look: mix3([0.2, 1.9, -14], [0.1, 3.4, -15], smooth(clamp01((u - 0.25) / 0.65))),
+        fov: 48 + 1 * smooth(clamp01((u - 0.25) / 0.65)),
       });
     default:
       return full({ pos: [0, 3, 13], look: [0, 2, -20] });

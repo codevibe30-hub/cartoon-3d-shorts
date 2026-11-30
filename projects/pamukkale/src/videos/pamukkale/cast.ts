@@ -304,7 +304,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // the boardwalk along the terrace rim while
     // bathers sit in the warm far pools, kicking
     // ripples; steam curls off the water behind.
-    const hx = TREK_HERO[0] - 1.1 + 2.2 * u, fx2 = TREK_FRIEND[0] - 1.1 + 2.2 * u, kx = TREK_GUIDE[0] - 1.1 + 2.2 * u;
+    const hx = TREK_HERO[0] - 0.8 + 1.6 * u, fx2 = TREK_FRIEND[0] - 0.8 + 1.6 * u, kx = TREK_GUIDE[0] - 0.8 + 1.6 * u;
     out.places.push(person(cam, TOUR1, -31.5, 0.45, -13.0, { mode: "sit", expr: "smile", blink: lidAt(tt, 111), wave: q(0.4 + 0.25 * Math.sin(tt * 2.0), 30) }, 0.85));
     out.places.push(person(cam, TOUR3, -21.0, 0.45, -13.2, { mode: "sit", expr: "grin", blink: lidAt(tt, 137) }, 0.85));
     ripple(out, -31.5, -12.9, tt, 4, 0.8, 0.58);
@@ -373,8 +373,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // edge, pointing down into the water.
     const sx1 = POOL_GUIDE[0] - 3.2 + 6.4 * u;
     const sx2 = POOL_GUIDE[0] + 3.4 - 6.0 * u;
-    out.fx.push({ key: "swimA", cw: 460, ch: 220, draw: drawSwimmer("#7a2c3a"), x: sx1, y: 0.34 + 0.03 * Math.sin(tt * 2.6), z: POOL_Z, w: 2.6, h: 1.24 });
-    out.fx.push({ key: "swimB", cw: 460, ch: 220, draw: drawSwimmer("#22222a"), x: sx2, y: 0.3 + 0.03 * Math.sin(tt * 2.2 + 1), z: POOL_Z - 1.6, w: 2.3, h: 1.1 });
+    out.fx.push({ key: "swimA", cw: 460, ch: 220, draw: drawSwimmer("#7a2c3a"), x: sx1, y: 0.34 + 0.03 * Math.sin(tt * 2.6), z: POOL_Z, w: 3.1, h: 1.48 });
+    out.fx.push({ key: "swimB", cw: 460, ch: 220, draw: drawSwimmer("#22222a"), x: sx2, y: 0.3 + 0.03 * Math.sin(tt * 2.2 + 1), z: POOL_Z - 1.6, w: 2.7, h: 1.3 });
     ripple(out, sx1 - 0.9, POOL_Z + 0.4, tt, 3, 1.0);
     ripple(out, sx1 - 1.9, POOL_Z + 0.5, tt + 0.7, 5, 0.8);
     ripple(out, sx2 + 0.9, POOL_Z - 1.2, tt + 0.3, 8, 0.9);

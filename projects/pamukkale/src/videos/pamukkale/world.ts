@@ -461,11 +461,11 @@ export class World {
     cypress(-9, -13, 1.1); cypress(11, -14, 0.95); cypress(63, -12, 1.0); cypress(93, -10, 1.05);
     const bushGeo = new T.IcosahedronGeometry(0.55, 1);
     for (let i = 0; i < 80; i++) {
-      const tx = -150 + r() * 320, tz = -2 - r() * 8;
-      if ([0, -26, 26, 52, 78, 104].some((cx) => Math.abs(tx - cx) < 5.5 && tz > -9)) continue;
+      const tx = -150 + r() * 320, tz = -13 - r() * 9;
+      if ([0, -26, 26, 52, 78, 104].some((cx) => Math.abs(tx - cx) < 9)) continue;
       const b = new T.Mesh(bushGeo, scrubM);
-      b.position.set(tx, 0.32, tz);
-      b.scale.set(1 + r(), 0.62 + r() * 0.4, 1 + r());
+      b.position.set(tx, 0.28, tz);
+      b.scale.set(0.75 + r() * 0.5, 0.5 + r() * 0.3, 0.75 + r() * 0.5);
       this.group.add(b);
     }
 
