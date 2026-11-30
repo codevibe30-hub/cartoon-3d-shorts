@@ -32,7 +32,17 @@ jobs:
             libxkbcommon0 libxi6 libxfixes3 libxrender1 libxxf86vm1 libx11-6 libxext6 > /dev/null
           if [ ! -x ~/blender-bin/blender-4.2.9-linux-x64/blender ]; then
             mkdir -p ~/blender-bin
-            curl -sL -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz
+            ok=0
+            for url in \
+              https://download.blender.org/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz \
+              https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz \
+              https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz; do
+              curl -fsSL --retry 3 -o /tmp/blender.tar.xz "$url" || continue
+              sz=$(stat -c %s /tmp/blender.tar.xz)
+              echo "downloaded $sz bytes from $url"
+              if [ "$sz" -gt 300000000 ]; then ok=1; break; fi
+            done
+            [ "$ok" = "1" ] || { echo "Blender download failed on all mirrors"; exit 1; }
             tar -xf /tmp/blender.tar.xz -C ~/blender-bin
           fi
           ~/blender-bin/blender-4.2.9-linux-x64/blender --version
