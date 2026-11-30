@@ -106,7 +106,7 @@ export class World {
     const bank = lam2(rep(bankTex(), 40, 40), "#ffffff", { rough: 1 });
     const grass = lam2(rep(grassHD(), 30, 30), "#cfe0a8", { rough: 1 });
     this.riverTex = rep(water(), 34, 7);
-    const river = lam2(this.riverTex, "#7d9b62", { rough: 1 });
+    const river = lam2(this.riverTex, "#6f9a58", { rough: 1 });
     this.riverNearTex = rep(waterNear(), 22, 2);
     const riverNear = lam2(this.riverNearTex, "#8fae72", { rough: 1 });
     const wood = lam2(planksHD(), "#a8845c", { rx: 1, ry: 1, rough: 1 });
@@ -152,10 +152,10 @@ export class World {
     grassStrip.rotation.x = -Math.PI / 2; grassStrip.position.set(8, 0.008, -6); grassStrip.receiveShadow = true;
     this.group.add(grassStrip);
     const riverM = new T.Mesh(new T.PlaneGeometry(420, 72), river);
-    riverM.rotation.x = -Math.PI / 2; riverM.position.set(8, -0.05, -49); riverM.receiveShadow = true;
+    riverM.rotation.x = -Math.PI / 2; riverM.position.set(8, 0.015, -49); riverM.receiveShadow = true;
     this.group.add(riverM);
     const riverNearM = new T.Mesh(new T.PlaneGeometry(420, 5), riverNear);
-    riverNearM.rotation.x = -Math.PI / 2; riverNearM.position.set(8, -0.02, -15.5); riverNearM.receiveShadow = true;
+    riverNearM.rotation.x = -Math.PI / 2; riverNearM.position.set(8, 0.028, -15.5); riverNearM.receiveShadow = true;
     this.group.add(riverNearM);
     // the wet mud edge where bank meets water
     const mud = new T.Mesh(new T.PlaneGeometry(420, 2.2), lam2(null, "#6d5636", { rough: 1 }));
@@ -213,8 +213,8 @@ export class World {
       // hanging lianas
       for (let i = 0; i < 3; i++) {
         const lx = (r() - 0.5) * 4 * sc;
-        const lia = new T.Mesh(new T.CylinderGeometry(0.035 * sc, 0.035 * sc, 2.2 * sc, 5), canA);
-        lia.position.set(lx, 4.6 * sc, 0.6 * sc);
+        const lia = new T.Mesh(new T.CylinderGeometry(0.035 * sc, 0.035 * sc, 1.3 * sc, 5), canA);
+        lia.position.set(lx, 5.3 * sc, -0.7 * sc);
         g.add(lia);
       }
       if (perch) { // the bekantan's branch, reaching toward +Z (camera)
@@ -234,8 +234,8 @@ export class World {
       return g;
     };
     // the stage trees (perch heights match story.ts PERCH_*)
-    mangrove(PERCH_A[0], -11.8, 1.15, { y: PERCH_A[1], len: 3.6 });
-    mangrove(PERCH_C[0], -12.6, 1.25, { y: PERCH_C[1], len: 3.2 });
+    mangrove(PERCH_A[0], -11.8, 1.15, { y: PERCH_A[1], len: 3.0 });
+    mangrove(PERCH_C[0], -12.6, 1.25, { y: PERCH_C[1], len: 2.6 });
     { // the females' lower branch on the set-C tree's neighbour
       const br = new T.Mesh(new T.CylinderGeometry(0.11, 0.15, 3.4, 7), trunkM);
       br.rotation.x = Math.PI / 2 - 0.05;
@@ -243,8 +243,8 @@ export class World {
       br.castShadow = true;
       this.group.add(br);
     }
-    mangrove(PERCH_D[0], -11.4, 1.0, { y: PERCH_D[1], len: 3.0 });
-    mangrove(PERCH_E[0], -14.6, 1.1, { y: PERCH_E[1], len: 3.4 });
+    mangrove(PERCH_D[0], -11.4, 1.0, { y: PERCH_D[1], len: 2.4 });
+    mangrove(PERCH_E[0], -14.6, 1.1, { y: PERCH_E[1], len: 2.6 });
     // set-B far-bank troop trees
     mangrove(-32.5, -15.5, 1.05, { y: 3.3, len: 3.0 });
     mangrove(-26.0, -16.5, 1.15, { y: 3.9, len: 3.0 });

@@ -341,7 +341,7 @@ export const drawBekantanDive = (cyc: number) => (p: Pen) => {
  *  a long dark low shape, ridged back, blunt snout.
  *  640x150, soft alpha — a threat, not a portrait. */
 export const drawCroc = (p: Pen) => {
-  const C = "rgba(18,38,32,0.55)";
+  const C = "rgba(18,38,32,0.68)";
   p.poly([[30, 92], [150, 66], [330, 58], [520, 66], [612, 84], [614, 100], [520, 104], [330, 108], [150, 106], [34, 104]], C, 0);
   for (let i = 0; i < 7; i++) p.poly([[170 + i * 52, 62], [186 + i * 52, 44], [202 + i * 52, 62]], C, 0);
   p.ell(566, 70, 10, 7, C, 0);
@@ -494,10 +494,10 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
       const lu = clamp01((u - 0.30) / 0.16);
       const lx = PERCH_E[0] + 1.3 * lu, ly = PERCH_E[1] + 0.85 - lu * lu * (PERCH_E[1] + 0.6);
       const cyc = q(lu, 12);
-      out.fx.push({ key: `dive|${cyc}`, cw: 560, ch: 260, draw: drawBekantanDive(0), x: lx, y: ly + 1.0, z: PERCH_E[2] - 0.6, w: 2.2, h: 1.02, rot: -0.45 * Math.sin(lu * Math.PI) });
+      out.fx.push({ key: `dive|${cyc}`, cw: 560, ch: 260, draw: drawBekantanDive(0), x: lx, y: ly + 0.55, z: PERCH_E[2] - 0.6, w: 2.2, h: 1.02, rot: -0.45 * Math.sin(lu * Math.PI) });
     } else {
       const sx = 75.6 + 6.4 * clamp01((u - 0.46) / 0.54);
-      out.fx.push({ key: "swim", cw: 460, ch: 220, draw: drawBekantanSwim, x: sx, y: 0.28 + 0.03 * Math.sin(tt * 2.6), z: SWIM_Z, w: 2.0, h: 0.96 });
+      out.fx.push({ key: "swim", cw: 460, ch: 220, draw: drawBekantanSwim, x: sx, y: 0.34 + 0.03 * Math.sin(tt * 2.6), z: SWIM_Z, w: 2.6, h: 1.24 });
       ripple(out, sx - 0.9, SWIM_Z + 0.4, tt, 3, 1.0);
       ripple(out, sx - 1.9, SWIM_Z + 0.5, tt + 0.7, 5, 0.8);
       if (u < 0.56) splash(out, 76.2, SWIM_Z + 0.7, tt, 2, 1.2);
@@ -519,8 +519,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // jetty, staring down into the green water.
     const gx = DIVE_POS[0] - 2.6 + 5.2 * u;
     const cyc = q((tt * 0.5) % 1, 16);
-    out.fx.push({ key: `dive|${cyc}`, cw: 560, ch: 260, draw: drawBekantanDive(cyc), x: gx, y: 0.42 + 0.05 * Math.sin(tt * 1.8), z: DIVE_POS[2], w: 2.6, h: 1.21, rot: 0.05 * Math.sin(tt * 1.8) });
-    out.fx.push({ key: "croc", cw: 640, ch: 150, draw: drawCroc, x: DIVE_POS[0] - 7 + 13 * u, y: 0.16, z: DIVE_POS[2] - 6.5, w: 5.6, h: 1.31, soft: true });
+    out.fx.push({ key: `dive|${cyc}`, cw: 560, ch: 260, draw: drawBekantanDive(cyc), x: gx, y: 0.5 + 0.05 * Math.sin(tt * 1.8), z: DIVE_POS[2], w: 3.2, h: 1.49, rot: 0.05 * Math.sin(tt * 1.8) });
+    out.fx.push({ key: "croc", cw: 640, ch: 150, draw: drawCroc, x: DIVE_POS[0] - 7 + 13 * u, y: 0.2, z: DIVE_POS[2] - 4.7, w: 6.8, h: 1.59, soft: true });
     ripple(out, gx - 0.6, DIVE_POS[2] + 1.2, tt, 7, 1.2);
     ripple(out, gx + 1.2, DIVE_POS[2] + 1.5, tt + 0.5, 8, 0.9);
     out.places.push(person(cam, GUIDE, DIV_GUIDE[0], DIV_GUIDE[1] + stamp(tt, 3) * 0.4, DIV_GUIDE[2],
@@ -549,13 +549,13 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     const fx2 = 1.6 + (FRIEND_END_X7 - 1.6) * back, fz = -6.9 + (FRIEND_SPOT[2] + 6.9) * back;
     bek(out, PERCH_A[0] - 0.5, PERCH_A[1], PERCH_A[2], tt, { nose: 0.3, belly: 0.95, baby: true, scale: 1.15, swayPh: 1.4, swayAmp: 0.4 });
     bek(out, PERCH_A[0] + 3.6, PERCH_A[1] + 0.5, PERCH_A[2] - 0.6, tt, { nose: 1, belly: 1.05, scale: 1.2, swayPh: 0.4 });
-    out.places.push(person(cam, GUIDE, -2.2, stamp(tt, 3) * 0.5, -3.6,
+    out.places.push(person(cam, GUIDE, -1.7, stamp(tt, 3) * 0.5, -4.8,
       { mode: "stand", expr: "smile", blink: lidAt(tt, 87), wave: q(0.45 + 0.3 * Math.sin(tt * 2.6), 30) }));
     out.places.push(person(cam, HERO, hx, stamp(tt, 1) * 0.6, hz,
       { mode: u < 0.3 ? "stand" : "march", phase: (tt * 1.2) % 1, expr: u < 0.3 ? "grin" : u > 0.7 ? "laugh" : "smile", blink: lidAt(tt, 41), wave: u >= 0.65 ? q(0.55 + 0.4 * Math.sin(tt * 4), 30) : undefined }, 1, u < 0.3 ? -0.16 : 0));
     out.places.push(person(cam, FRIEND, fx2, stamp(tt, 2) * 0.6, fz,
       { mode: u < 0.3 ? "stand" : "march", phase: (tt * 1.2 + 0.5) % 1, expr: u < 0.3 ? "grin" : u > 0.7 ? "laugh" : "smile", blink: lidAt(tt, 63), wave: u >= 0.65 ? q(0.55 + 0.4 * Math.sin(tt * 4 + 1), 30) : undefined }, 1, u < 0.3 ? -0.16 : 0));
-    blob(out, -2.2, 0, -3.6);
+    blob(out, -1.7, 0, -4.8);
     blob(out, hx, 0, hz); blob(out, fx2, 0, fz);
   }
 

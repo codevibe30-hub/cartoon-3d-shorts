@@ -56,7 +56,7 @@ export const lin = (pts: [number, number][], x: number) => {
 // The river surface runs along z <= -13 everywhere;
 // perch branches hang over the bank at z -9..-12.5.
 export const PERCH_A: V3 = [0.3, 2.0, -9.0];   // the big male's branch, set A (shots 1+7)
-export const GUIDE_POS: V3 = [-2.6, 0, -3.4];
+export const GUIDE_POS: V3 = [-1.6, 0, -5.0];
 export const HERO_SPOT: V3 = [0.9, 0, -1.6];
 export const FRIEND_SPOT: V3 = [-0.5, 0, -1.3];
 export const TREK_HERO: V3 = [-26.5, 0.5, 1.8];   // boardwalk deck y=0.5, set B
@@ -64,15 +64,15 @@ export const TREK_FRIEND: V3 = [-25.2, 0.5, 2.4];
 export const TREK_GUIDE: V3 = [-27.3, 0.5, 2.8];
 export const PERCH_C: V3 = [26.0, 3.0, -10.0];     // the displaying male, set C
 export const PERCH_C2: V3 = [28.1, 2.1, -10.6];    // two females, lower branch
-export const DSP_GUIDE: V3 = [24.0, 0, -4.6];
+export const DSP_GUIDE: V3 = [24.9, 0, -5.4];
 export const DSP_HERO: V3 = [25.4, 0, -3.4];
 export const DSP_FRIEND: V3 = [27.3, 0, -3.8];
 export const PERCH_D: V3 = [52.0, 1.5, -9.0];      // the leaf-fermenting belly, set D
-export const FED_GUIDE: V3 = [49.6, 0, -4.4];
+export const FED_GUIDE: V3 = [50.7, 0, -5.6];
 export const FED_HERO: V3 = [51.2, 0, -3.6];
 export const FED_FRIEND: V3 = [53.1, 0, -3.9];
 export const PERCH_E: V3 = [78.0, 2.6, -12.5];     // branch over the water, set E
-export const SWIM_Z = -14.6;                       // the swimmer's lane
+export const SWIM_Z = -13.6;                       // the swimmer's lane
 export const SWM_GUIDE: V3 = [78.1, 0, -7.4];
 export const SWM_HERO: V3 = [76.8, 0, -5.4];
 export const SWM_FRIEND: V3 = [79.4, 0, -5.7];
