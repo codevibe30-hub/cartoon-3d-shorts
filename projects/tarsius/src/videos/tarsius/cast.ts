@@ -249,13 +249,13 @@ export const drawTarsius = (o: { head: 0 | 1 | 2; backBody: boolean; earL: numbe
   }
   // arms raised, gripping the trunk above:
   // long thin fingers fanned, round pads at tips
-  p.line([[238, 522], [200, 306]], fur, 16);
-  p.line([[362, 522], [400, 306]], fur, 16);
+  p.line([[238, 522], [196, 432]], fur, 16);
+  p.line([[362, 522], [404, 432]], fur, 16);
   for (const sx of [-1, 1]) {
-    const hx = 300 + sx * 100, hy = 296;
+    const hx = 300 + sx * 104, hy = 424;
     for (let i = -1; i <= 1; i++) {
-      const fx = hx + i * 21, fy = hy - 34 - Math.abs(i) * -6;
-      p.line([[hx, hy], [fx, fy + 12]], fur, 7);
+      const fx = hx + i * 21, fy = hy - 30 + Math.abs(i) * 6;
+      p.line([[hx, hy], [fx, fy + 10]], fur, 7);
       p.dot(fx, fy, 10, FACE);
     }
     p.dot(hx, hy + 2, 11, FACE);
@@ -485,7 +485,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     out.places.push(tarsius(cam, TAR_A[0], TAR_A[1], TAR_A[2], tt,
       { head: 2, earL: earWig, earR: -earWig, scale: 2.0, roll: 0.055 * Math.sin(tt * 0.9) }));
     out.places.push(person(cam, GUIDE, GUIDE_POS[0], GUIDE_POS[1] + stamp(tt, 3) * 0.5, GUIDE_POS[2],
-      { mode: "stand", expr: u < 0.5 ? "stern" : "smile", blink: lidAt(tt, 87), wave: q(0.72 + 0.14 * Math.sin(tt * 2.6), 30) }));
+      { mode: "stand", expr: "smile", blink: lidAt(tt, 87), wave: q(0.72 + 0.14 * Math.sin(tt * 2.6), 30) }));
     out.places.push(person(cam, HERO, HERO_SPOT[0], stamp(tt, 1) * 0.6, HERO_SPOT[2],
       { mode: "stand", phase: ph, expr: u < 0.42 ? "nervous" : u < 0.72 ? "shock" : "grin", blink: lidAt(tt, 41), wave: u >= 0.35 ? q(0.9 + 0.07 * Math.sin(tt * 2.2), 30) : undefined }, 1, -0.08));
     out.places.push(person(cam, FRIEND, FRIEND_SPOT[0], stamp(tt, 2) * 0.6, FRIEND_SPOT[2],
@@ -503,7 +503,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     const gx = PB_GUIDE[0] + 1.0 * u, hx = PB_HERO[0] + 1.0 * u, fx2 = PB_FRIEND[0] + 1.0 * u;
     out.places.push(tarsius(cam, PB_TAR[0], PB_TAR[1], PB_TAR[2], tt,
       { head: 2, earL: earWig, earR: earWig * 0.6, scale: 0.8, roll: 0.04 * Math.sin(tt * 0.8 + 1) }));
-    out.fx.push({ key: "lantern", cw: 120, ch: 180, draw: drawLantern, x: gx + 0.52, y: 1.02 + 0.09 * Math.sin(tt * 3.8), z: PB_GUIDE[2] + 0.55, w: 0.34, h: 0.51 });
+    out.fx.push({ key: "lantern", cw: 120, ch: 180, draw: drawLantern, x: gx + 0.46, y: 1.14 + 0.09 * Math.sin(tt * 3.8), z: PB_GUIDE[2] + 0.55, w: 0.34, h: 0.51 });
     out.places.push(person(cam, GUIDE, gx, PB_GUIDE[1] + stamp(tt, 3), PB_GUIDE[2], { mode: "march", phase: (ph + 0.25) % 1, expr: "smile", blink: lidAt(tt, 87), wave: q(0.6 + 0.28 * Math.sin(tt * 2.2), 30) }));
     out.places.push(person(cam, HERO, hx, PB_HERO[1] + stamp(tt, 1), PB_HERO[2], { mode: "march", phase: ph, expr: u < 0.5 ? "neutral" : "shock", blink: lidAt(tt, 41) }));
     out.places.push(person(cam, FRIEND, fx2, PB_FRIEND[1] + stamp(tt, 2), PB_FRIEND[2], { mode: "march", phase: (ph + 0.5) % 1, expr: "smile", blink: lidAt(tt, 63), wave: q(0.5 + 0.3 * Math.sin(tt * 2.6), 30) }));
@@ -562,7 +562,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     out.fx.push({ key: `beetle|${beetlePh}`, cw: 260, ch: 200, draw: drawBeetleLeaf(beetlePh), x: BEETLE_E[0], y: BEETLE_E[1], z: BEETLE_E[2], w: 1.05, h: 0.81 });
     if (u > 0.15 && u < 0.88) {
       const ringPh = q((tt * 0.55) % 1, 20);
-      out.fx.push({ key: `rings|${ringPh}`, cw: 240, ch: 240, draw: drawRings(ringPh), x: 90.55, y: 3.15, z: -9.9, w: 1.5, h: 1.5, soft: true });
+      out.fx.push({ key: `rings|${ringPh}`, cw: 240, ch: 240, draw: drawRings(ringPh), x: 90.5, y: 3.3, z: -9.75, w: 1.5, h: 1.5, soft: true });
     }
     out.places.push(tarsius(cam, TAR_E[0], TAR_E[1], TAR_E[2], tt,
       { head: 2, earL, earR, scale: 1.6, roll: u < 0.6 ? 0.03 * Math.sin(tt * 0.7) : -0.13 }));
@@ -602,7 +602,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
         { head: 2, earL: earWig, earR: -earWig, scale: 1.35, roll: 0.04 * Math.sin(tt * 0.9) }));
     }
     out.places.push(person(cam, GUIDE, LF_GUIDE[0], stamp(tt, 3) * 0.5, LF_GUIDE[2],
-      { mode: "stand", expr: u < 0.6 ? "stern" : "grin", blink: lidAt(tt, 87), wave: q(0.86 + 0.08 * Math.sin(tt * 1.9), 30) }));
+      { mode: "stand", expr: "grin", blink: lidAt(tt, 87), wave: q(0.86 + 0.08 * Math.sin(tt * 1.9), 30) }));
     out.places.push(person(cam, HERO, LF_HERO[0], stamp(tt, 1) * 0.6, LF_HERO[2],
       { mode: "stand", expr: u < 0.3 ? "neutral" : u < 0.7 ? "shock" : "laugh", blink: lidAt(tt, 41), wave: q(0.5 + 0.3 * Math.sin(tt * 2.6), 30) }, 1, -0.06));
     out.places.push(person(cam, FRIEND, LF_FRIEND[0], stamp(tt, 2) * 0.6, LF_FRIEND[2],

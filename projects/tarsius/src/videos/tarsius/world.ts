@@ -266,10 +266,12 @@ export class World {
       b.position.set(cx + (x0 + x1) / 2, y, z);
       b.castShadow = true;
       this.group.add(b);
-      // leaf tufts along it
-      for (let i = 0; i < 3; i++) {
-        const t = new T.Mesh(new T.SphereGeometry(0.9 + r() * 0.5, 8, 6), i % 2 ? leafM : leafM2);
-        t.position.set(cx + x0 + (i + 0.5) * (len / 3), y + 0.55, z - 0.3);
+      // leaf tufts at the two ENDS only — the middle
+      // stays clear so a sitting tarsius is never
+      // swallowed by foliage
+      for (const fr of [0.08, 0.92]) {
+        const t = new T.Mesh(new T.SphereGeometry(0.6 + r() * 0.25, 8, 6), fr < 0.5 ? leafM : leafM2);
+        t.position.set(cx + x0 + fr * len, y + 0.3, z - 0.55);
         t.scale.y = 0.6;
         this.group.add(t);
       }
@@ -368,11 +370,6 @@ export class World {
     // ---------- set E: the ear hunt ----------
     makeTree(88.4, -12.6, 1.1);
     makeBranch(90, -11.0, -1.6, 3.6, 2.02, 0.2);                   // the low branch (tarsius feet at y≈2.0)
-    // the beetle's twig reaching toward the tarsius
-    const twig = new T.Mesh(new T.CylinderGeometry(0.05, 0.09, 3.4, 6), barkM);
-    twig.position.set(91.1, 1.95, -9.9);
-    twig.rotation.z = 1.15; twig.rotation.x = 0.5;
-    this.group.add(twig);
     treeRow(90, -27, 68, 112, 6.5, 1.2);
     makeTree(79.5, -13, 0.95); makeTree(101, -14, 1.0);
     makeLiana(84, 12, -16, 6); makeLiana(96.5, 12.5, -17, 7);

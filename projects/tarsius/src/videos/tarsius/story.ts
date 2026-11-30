@@ -56,9 +56,9 @@ export const lin = (pts: [number, number][], x: number) => {
 // silhouette of its set (the floating-rectangle
 // lesson): every ground card lies flat at y<=0.1
 // and every backdrop stays below the canopy line.
-export const TAR_A: V3 = [0.75, 1.55, -6.1];   // set A giant tarsius on the near trunk
+export const TAR_A: V3 = [0.75, 1.55, -5.75];   // set A giant tarsius on the near trunk
 export const TRUNK_A: V3 = [1.1, 0, -6.9];      // its trunk (world.ts builds it here)
-export const GUIDE_POS: V3 = [-1.8, 0, -3.4];
+export const GUIDE_POS: V3 = [-1.45, 0, -3.4];
 export const HERO_SPOT: V3 = [0.1, 0, -3.0];
 export const FRIEND_SPOT: V3 = [1.9, 0, -3.6];
 export const PATH_B: V3 = [-30, 0, -14];       // set B the forest path
@@ -78,7 +78,7 @@ export const TD_HERO: V3 = [60.3, 0, -3.2];
 export const TD_FRIEND: V3 = [61.4, 0, -4.0];
 export const EAR_E: V3 = [90, 0, -11];         // set E the ear hunt
 export const TAR_E: V3 = [89.6, 2.05, -10.6];
-export const BEETLE_E: V3 = [91.35, 1.85, -9.3]; // the beetle on its leaf
+export const BEETLE_E: V3 = [90.9, 2.42, -9.7]; // the beetle on its leaf
 export const EE_GUIDE: V3 = [89.0, 0, -3.8];
 export const EE_HERO: V3 = [90.2, 0, -3.3];
 export const EE_FRIEND: V3 = [91.3, 0, -4.1];
