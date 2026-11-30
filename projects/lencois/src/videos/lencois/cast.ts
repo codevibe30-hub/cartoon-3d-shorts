@@ -499,19 +499,17 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // across the hollow — the pool spreads and
     // ripples under the rain instead of soaking
     // in; the guide scoops at its edge pointing
-    // down at the water, the duo shelter under
-    // big leaves held overhead, swaying.
+    // down at the water, the duo shield their
+    // heads with raised arms, swaying.
     ripple(out, POOL_C[0], POOL_C[2], tt, 1, 1.5, 0.9);
     ripple(out, POOL_C[0] - 1.6, POOL_C[2] + 1.2, tt, 5, 1.0, 1.1);
     ripple(out, POOL_C[0] + 1.8, POOL_C[2] - 0.8, tt, 8, 1.1, 1.0);
-    out.places.push(leafPlace(cam, RC_HERO[0] + 0.12, 1.18 + stamp(tt, 1), RC_HERO[2] - 0.1, 0.07 * Math.sin(tt * 1.8)));
-    out.places.push(leafPlace(cam, RC_FRIEND[0] + 0.1, 1.18 + stamp(tt, 2), RC_FRIEND[2] - 0.1, -0.07 * Math.sin(tt * 1.8 + 1)));
     out.places.push(person(cam, GUIDE, RC_GUIDE[0], stamp(tt, 3) * 0.5, RC_GUIDE[2],
       { mode: "stand", expr: u < 0.4 ? "stern" : "smile", blink: lidAt(tt, 87), wave: q(0.86 + 0.08 * Math.sin(tt * 1.9), 30) }));
     out.places.push(person(cam, HERO, RC_HERO[0], stamp(tt, 1) * 0.5, RC_HERO[2],
-      { mode: "stand", expr: u < 0.5 ? "shock" : "grin", blink: lidAt(tt, 41), headTilt: q(0.14 * Math.sin(tt * 1.5), 30) }, 1, 0.05));
+      { mode: "stand", expr: u < 0.5 ? "shock" : "grin", blink: lidAt(tt, 41), wave: q(0.95 + 0.04 * Math.sin(tt * 2.4), 30), headTilt: q(0.14 * Math.sin(tt * 1.5), 30) }, 1, 0.05));
     out.places.push(person(cam, FRIEND, RC_FRIEND[0], stamp(tt, 2) * 0.5, RC_FRIEND[2],
-      { mode: "stand", expr: "smile", blink: lidAt(tt, 63), headTilt: q(-0.12 * Math.sin(tt * 1.6 + 1), 30) }, 1, 0.05));
+      { mode: "stand", expr: "smile", blink: lidAt(tt, 63), wave: q(0.92 + 0.05 * Math.sin(tt * 2.4 + 1), 30), headTilt: q(-0.12 * Math.sin(tt * 1.6 + 1), 30) }, 1, 0.05));
     blob(out, RC_GUIDE[0], 0, RC_GUIDE[2]); blob(out, RC_HERO[0], 0, RC_HERO[2]); blob(out, RC_FRIEND[0], 0, RC_FRIEND[2]);
   }
 
@@ -545,8 +543,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // point and burst out laughing.
     leapFx(out, cam, tt, 2.9, 0.2, LEAP_E0, LEAP_E1, 1.25, 1.15, 2);
     leapFx(out, cam, tt, 3.4, 1.8, LEAP_E2, LEAP_E3, 1.0, 0.95, 6);
-    const tx = TURTLE_E[0] - 2.3 + 4.6 * u;
-    out.places.push(turtlePlace(cam, tx, TURTLE_E[2], tt, 0.95));
+    const tx = TURTLE_E[0] - 2.4 + 4.8 * u;
+    out.places.push(turtlePlace(cam, tx, TURTLE_E[2], tt, 1.2));
     ripple(out, tx, TURTLE_E[2] + 0.4, tt, 4, 0.9, 0.6);
     sparkleWater(out, LAG_E[0] - 3, 0.09, LAG_E[2] - 1, tt, 5, 0.9);
     out.places.push(person(cam, GUIDE, EE_GUIDE[0], EE_GUIDE[1] + stamp(tt, 3) * 0.5, EE_GUIDE[2],
@@ -565,7 +563,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // and then, one last puddle glinting in the
     // corner; the trio peer down from the rim,
     // the guide whisper-pointing.
-    out.places.push(mudFishPlace(cam, tt, 1.35));
+    out.places.push(mudFishPlace(cam, tt, 1.5));
     sparkleWater(out, MUD_F[0] - 1.9, 0.07, MUD_F[2] - 2.2, tt, 3, 0.55);
     out.places.push(person(cam, GUIDE, MF_GUIDE[0], MF_GUIDE[1] + stamp(tt, 3) * 0.5, MF_GUIDE[2],
       { mode: "stand", expr: "smile", blink: lidAt(tt, 87), wave: q(0.84 + 0.08 * Math.sin(tt * 1.8), 30) }, 1, 0.1));

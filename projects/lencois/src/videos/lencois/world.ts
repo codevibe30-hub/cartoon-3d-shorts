@@ -32,11 +32,12 @@ const lam2 = (map: THREE.Texture | null, color: THREE.ColorRepresentation, o: { 
 // sky dome texture: the preset's sky colour
 // melting into its horizon (bright day blue)
 const skyTexDay = (Lp: LightPreset, key: string) => {
-  const top = untone(Lp.sky), hor = untone(Lp.hor);
+  const top = untone(Lp.sky).lerp(new THREE.Color("#1f5fc4"), 0.72), hor = untone(Lp.hor);
+  const mid = untone(Lp.sky).lerp(new THREE.Color("#5b9bd5"), 0.35);
   return ctex(`sky_${key}`, 64, 512, (g) => {
     const gr = g.createLinearGradient(0, 0, 0, 512);
     gr.addColorStop(0, `#${top.getHexString()}`);
-    gr.addColorStop(0.55, `#${hor.clone().lerp(top, 0.45).getHexString()}`);
+    gr.addColorStop(0.55, `#${mid.getHexString()}`);
     gr.addColorStop(0.78, `#${hor.getHexString()}`);
     gr.addColorStop(1, `#${hor.getHexString()}`);
     g.fillStyle = gr; g.fillRect(0, 0, 64, 512);
@@ -199,7 +200,7 @@ export class World {
     const waterT = rep(waterTex(), 2, 2);
     this.waterTex = waterT;
     const waterM = lam2(waterT, "#ffffff", { rough: 1 });
-    const deepM = lam2(null, "#14639e", { rough: 1 });
+    const deepM = lam2(null, "#1b74a8", { rough: 1 });
     const wetM = lam2(null, "#e2cd9e", { rough: 1 });
     const soakM = lam2(null, "#c9ad76", { rough: 1 });
     const crackM = lam2(rep(crackTex(), 2, 2), "#ffffff", { rough: 1 });
@@ -252,7 +253,7 @@ export class World {
     const duneRow = (cx: number, cz: number, x0: number, x1: number, step: number) => {
       for (let x = x0; x <= x1; x += step) {
         if (Math.abs(x - cx) < 6.5) continue; // keep the camera corridor open
-        makeDune(x + (r() - 0.5) * 2.4, cz + (r() - 0.5) * 3.4, 7.5 + r() * 4.5, 3.6 + r() * 2.6, 5.5 + r() * 3, r() < 0.5 ? sandDune : sandDune2);
+        makeDune(x + (r() - 0.5) * 2.4, cz + (r() - 0.5) * 3.4, 6.5 + r() * 3.2, 3.6 + r() * 2.6, 5.5 + r() * 3, r() < 0.5 ? sandDune : sandDune2);
       }
     };
     // a lagoon: wet rim + scrolling water + a
@@ -269,7 +270,7 @@ export class World {
       w.position.set(cx, 0.055, cz); w.receiveShadow = true;
       this.group.add(w);
       const deep = new T.Mesh(new T.CircleGeometry(1, 28), deepM);
-      deep.rotation.x = -Math.PI / 2; deep.scale.set(rx * 0.6, rz * 0.6, 1);
+      deep.rotation.x = -Math.PI / 2; deep.scale.set(rx * 0.52, rz * 0.52, 1);
       deep.position.set(cx + rx * 0.08, 0.07, cz - rz * 0.08);
       this.group.add(deep);
       for (let i = 0; i < 8; i++) {
@@ -333,7 +334,7 @@ export class World {
 
     // ---------- set A: the hook lagoon ----------
     makeLagoon(LAG_A[0], LAG_A[2], 6.4, 5.2);
-    duneRow(0, -27, -38, 38, 8);
+    duneRow(0, -27, -38, 38, 9.5);
     makeDune(-14, -16, 8, 3.4, 6, sandDune2); makeDune(15, -17, 9, 3.8, 6.5);
     makeDune(-18, -7, 6, 2.4, 4.5); makeDune(19, -8, 6.5, 2.6, 5);
     makePalm(-10.5, -9, 1.0); makePalm(12, -10.5, 0.9);
@@ -341,12 +342,15 @@ export class World {
     tuft(-5.4, -6.2, 1.0); tuft(6.4, -6.6, 1.1); tuft(-11.5, -2.8, 0.85); tuft(13.5, -3, 0.9);
 
     // ---------- set B: the ridge walk ----------
-    makeLagoon(LAG_B1[0], LAG_B1[2], 4.6, 3.6);
-    makeLagoon(LAG_B2[0], LAG_B2[2], 5.2, 4.0);
-    // the ridge itself: a long low dune spine the
-    // trio walks along (behind their feet, z -5.5)
-    makeDune(-30, -6.4, 13, 1.1, 2.6, sandDune2);
-    duneRow(-30, -28, -52, -8, 8);
+    makeLagoon(LAG_B1[0], LAG_B1[2], 5.4, 4.0);
+    makeLagoon(LAG_B2[0], LAG_B2[2], 6.0, 4.4);
+    // low separate mounds behind the walk line —
+    // NEVER one long spine (it read as a stage
+    // platform with a hard straight edge)
+    makeDune(-36, -7.6, 3.4, 0.5, 1.8, sandDune2);
+    makeDune(-30, -8.2, 3.8, 0.55, 2.0, sandDune2);
+    makeDune(-24, -7.6, 3.4, 0.5, 1.8, sandDune2);
+    duneRow(-30, -28, -52, -8, 9.5);
     makeDune(-41, -8, 6.5, 2.6, 5); makeDune(-19.5, -9, 7, 2.8, 5.5);
     makePalm(-39.5, -6.5, 0.95); makePalm(-21, -6, 0.85);
     shrub(-37, -4.6, 0.75); shrub(-23.5, -4.8, 0.8);
@@ -361,7 +365,7 @@ export class World {
       this.group.add(soak);
     }
     makeLagoon(POOL_C[0], POOL_C[2], 4.4, 3.3);
-    duneRow(30, -27, 8, 52, 8);
+    duneRow(30, -27, 8, 52, 9.5);
     makeDune(16.5, -15, 8, 3.2, 6); makeDune(44, -16, 8.5, 3.5, 6);
     makeDune(13.5, -7, 5.5, 2.2, 4.5); makeDune(47, -8, 6, 2.4, 4.5);
     makePalm(20.5, -9.5, 1.0); makePalm(41, -10, 0.9);
@@ -378,7 +382,7 @@ export class World {
       w3.rotation.x = -Math.PI / 2; w3.scale.set(3.2, 2.2, 1);
       w3.position.set(72, 0.05, -22); this.group.add(w3);
     }
-    duneRow(60, -28, 38, 82, 8);
+    duneRow(60, -28, 38, 82, 9.5);
     makeDune(46, -16, 8, 3.4, 6, sandDune2); makeDune(75, -17, 9, 3.6, 6.5);
     makeDune(43, -7.5, 6, 2.4, 4.5); makeDune(78, -8, 6.5, 2.5, 5);
     makePalm(50, -9.5, 1.0); makePalm(71.5, -10, 0.95);
@@ -387,7 +391,7 @@ export class World {
 
     // ---------- set E: the fish lagoon ----------
     makeLagoon(LAG_E[0], LAG_E[2], 5.8, 4.6);
-    duneRow(90, -27, 68, 112, 8);
+    duneRow(90, -27, 68, 112, 9.5);
     makeDune(76, -15, 8, 3.2, 6); makeDune(105, -16, 8.5, 3.5, 6);
     makeDune(73.5, -7.5, 5.5, 2.2, 4.5); makeDune(108, -8, 6, 2.4, 4.5);
     makePalm(80.5, -9.5, 0.95); makePalm(100.5, -10, 0.9);
@@ -420,7 +424,7 @@ export class World {
         makeDune(120.3 + Math.cos(a) * 6.6, -9.5 + Math.sin(a) * 5.0, 2.2 + r() * 1.1, 0.5 + r() * 0.35, 1.5 + r() * 0.6, sandDune2);
       }
     }
-    duneRow(120, -27, 98, 142, 8);
+    duneRow(120, -27, 98, 142, 9.5);
     makeDune(106.5, -15, 8, 3.2, 6); makeDune(135, -16, 8.5, 3.4, 6);
     makePalm(110.5, -9.5, 0.95); makePalm(131, -10, 0.9);
     shrub(112, -5.2, 0.8); shrub(129, -5.4, 0.75);
@@ -437,7 +441,7 @@ export class World {
         makeDune(STAIN_G[0] + Math.cos(a) * 7.0, STAIN_G[2] + Math.sin(a) * 4.8, 2.3 + r() * 1.2, 0.45 + r() * 0.4, 1.5 + r() * 0.7, sandDune2);
       }
     }
-    duneRow(150, -27, 128, 172, 8);
+    duneRow(150, -27, 128, 172, 9.5);
     makeDune(136, -15, 8, 3.4, 6, sandDune2); makeDune(165, -16, 9, 3.6, 6.5);
     makeDune(133, -7.5, 6, 2.4, 4.5); makeDune(168, -8, 6.5, 2.5, 5);
     makePalm(140, -9.5, 1.0); makePalm(161.5, -10, 0.9);
@@ -460,7 +464,7 @@ export class World {
     // white ibis crossing the bright sky
     const ibisMat = new T.MeshBasicMaterial({ color: "#ffffff", fog: false });
     for (let i = 0; i < 3; i++) {
-      const bm = new T.Mesh(new T.ConeGeometry(0.4, 1.1, 4), ibisMat);
+      const bm = new T.Mesh(new T.ConeGeometry(0.55, 1.5, 4), ibisMat);
       bm.scale.set(1.25, 1, 0.22); bm.rotation.x = Math.PI / 2;
       this.group.add(bm);
       this.birds.push({ s: bm, cx: -10 + (i - 1) * 26, cy: 16 + i * 1.9, cz: -42 - i * 6, r: 5 + i, ph: i * 1.7, sp: 0.55 + i * 0.13 });
@@ -472,7 +476,7 @@ export class World {
       const sp = new T.Sprite(sm);
       const sc = 46 + r() * 55;
       sp.scale.set(sc, sc * 0.42, 1);
-      sp.position.set(-190 + r() * 380, 44 + r() * 30, -120 - r() * 90);
+      sp.position.set(-190 + r() * 380, 24 + r() * 18, -70 - r() * 50);
       sp.renderOrder = -9;
       this.group.add(sp);
       this.clouds.push({ s: sp, vx: 0.4 + r() * 0.55 });
@@ -490,7 +494,7 @@ export class World {
       }
       const geo = new T.BufferGeometry();
       geo.setAttribute("position", new T.BufferAttribute(this.rainPos, 3));
-      const mat = new T.PointsMaterial({ map: moteTex(), color: 0xd8ecff, size: 0.17, transparent: true, opacity: 0.6, depthWrite: false, sizeAttenuation: true });
+      const mat = new T.PointsMaterial({ map: moteTex(), color: 0xd8ecff, size: 0.2, transparent: true, opacity: 0.75, depthWrite: false, sizeAttenuation: true });
       this.rainPts = new T.Points(geo, mat);
       this.rainPts.frustumCulled = false;
       this.group.add(this.rainPts);
@@ -520,6 +524,7 @@ export class World {
     for (let i = 0; i < 20; i++) this.actors.push(new Actor(this.group));
     for (let i = 0; i < 48; i++) this.fxs.push(new Fx(this.group));
     this.group.traverse((o) => { o.layers.enable(NOINK); });
+    for (const bd of this.birds) bd.s.layers.set(NOINK); // white birds: no ink outline (it read as dirt specks)
   }
 
   private addPuff(bx: number, by: number, bz: number, base: number, rise: number, tint: string, ph: number, speed: number) {
