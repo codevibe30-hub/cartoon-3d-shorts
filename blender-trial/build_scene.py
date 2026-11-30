@@ -29,6 +29,8 @@ scene.frame_end = 240
 scene.render.image_settings.file_format = 'PNG'
 scene.render.filepath = '/home/hatch/workspace/blender-trial/out/frames/f_'
 scene.eevee.taa_render_samples = 16
+scene.view_settings.view_transform = 'Filmic'
+scene.view_settings.look = 'Medium High Contrast'
 scene.render.film_transparent = False
 
 FPS = 30
@@ -46,17 +48,17 @@ def mat(name, color, rough=0.85, metallic=0.0):
     return m
 
 M_BLACK  = mat('outline_black', (0.02, 0.02, 0.02), 0.9)
-M_SKIN   = mat('skin',   (1.00, 0.85, 0.68), 0.7)
-M_TEAL   = mat('teal',   (0.05, 0.55, 0.60), 0.7)
-M_MUST   = mat('mustard',(0.95, 0.65, 0.08), 0.7)
+M_SKIN   = mat('skin',   (0.98, 0.74, 0.52), 0.7)
+M_TEAL   = mat('teal',   (0.00, 0.44, 0.50), 0.7)
+M_MUST   = mat('mustard',(0.92, 0.56, 0.02), 0.7)
 M_WHITE  = mat('white',  (0.97, 0.97, 0.97), 0.6)
 M_HAIR   = mat('hair',   (0.05, 0.04, 0.04), 0.85)
 M_PANTS  = mat('pants',  (0.16, 0.18, 0.28), 0.85)
 M_SHOE   = mat('shoe',   (0.25, 0.15, 0.08), 0.8)
 M_TRUNK  = mat('trunk',  (0.42, 0.28, 0.16), 0.95)
-M_LEAF1  = mat('leaf1',  (0.16, 0.55, 0.22), 0.9)
-M_LEAF2  = mat('leaf2',  (0.10, 0.42, 0.18), 0.9)
-M_LEAF3  = mat('leaf3',  (0.30, 0.65, 0.25), 0.9)
+M_LEAF1  = mat('leaf1',  (0.08, 0.45, 0.15), 0.9)
+M_LEAF2  = mat('leaf2',  (0.04, 0.34, 0.11), 0.9)
+M_LEAF3  = mat('leaf3',  (0.18, 0.55, 0.16), 0.9)
 M_WATER  = mat('water',  (0.13, 0.55, 0.80), 0.08)
 M_SAND   = mat('sand',   (0.92, 0.82, 0.58), 0.95)
 M_CLOUD  = mat('cloud',  (1.00, 1.00, 1.00), 1.0)
@@ -87,29 +89,25 @@ world = bpy.data.worlds['World']
 world.use_nodes = True
 wnt = world.node_tree
 bg = wnt.nodes['Background']
-grad = wnt.nodes.new('ShaderNodeTexGradient')
-grad.gradient_type = 'LINEAR'
 tc = wnt.nodes.new('ShaderNodeTexCoord')
-mapping = wnt.nodes.new('ShaderNodeMapping')
-mapping.inputs['Rotation'].default_value = (0, 0, math.radians(90))
+sep = wnt.nodes.new('ShaderNodeSeparateXYZ')
 ramp = wnt.nodes.new('ShaderNodeValToRGB')
-ramp.color_ramp.elements[0].position = 0.52
-ramp.color_ramp.elements[0].color = (0.75, 0.88, 1.00, 1)   # horizon
-ramp.color_ramp.elements[1].position = 0.62
-ramp.color_ramp.elements[1].color = (0.25, 0.55, 0.95, 1)   # zenith
-wnt.links.new(tc.outputs['Generated'], mapping.inputs['Vector'])
-wnt.links.new(mapping.outputs['Vector'], grad.inputs['Vector'])
-wnt.links.new(grad.outputs['Color'], ramp.inputs['Fac'])
+ramp.color_ramp.elements[0].position = 0.42
+ramp.color_ramp.elements[0].color = (0.82, 0.90, 1.00, 1)   # horizon
+ramp.color_ramp.elements[1].position = 0.58
+ramp.color_ramp.elements[1].color = (0.22, 0.52, 0.95, 1)   # zenith
+wnt.links.new(tc.outputs['Window'], sep.inputs['Vector'])
+wnt.links.new(sep.outputs['Y'], ramp.inputs['Fac'])
 wnt.links.new(ramp.outputs['Color'], bg.inputs['Color'])
-bg.inputs['Strength'].default_value = 1.0
+bg.inputs['Strength'].default_value = 0.85
 
 sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN'))
-sun.data.energy = 3.0
+sun.data.energy = 2.4
 sun.data.angle = 0.35
 sun.rotation_euler = (math.radians(52), math.radians(8), math.radians(-28))
 scene.collection.objects.link(sun)
 amb = bpy.data.objects.new('Hemi', bpy.data.lights.new('Hemi', 'SUN'))
-amb.data.energy = 0.55
+amb.data.energy = 0.35
 amb.rotation_euler = (math.radians(-40), 0, math.radians(150))
 scene.collection.objects.link(amb)
 
@@ -222,12 +220,17 @@ def build_character(name, body_mat, head_extra):
     bpy.ops.object.mode_set(mode='OBJECT')
 
     def attach(objs, bone_name):
-        bl = arm_data.bones[bone_name].matrix_local
+        # Official operator path: manual parent_bone + matrix_parent_inverse
+        # double-transforms (Blender bakes local on assignment). keep_transform
+        # preserves each part's world placement exactly.
+        arm_data.bones.active = arm_data.bones[bone_name]
         for ob in objs:
-            ob.parent = arm
-            ob.parent_type = 'BONE'
-            ob.parent_bone = bone_name
-            ob.matrix_parent_inverse = (bl.inverted() @ ob.matrix_world)
+            bpy.ops.object.select_all(action='DESELECT')
+            arm.select_set(True)
+            ob.select_set(True)
+            bpy.context.view_layer.objects.active = arm
+            bpy.ops.object.parent_set(type='BONE', keep_transform=True)
+        bpy.ops.object.select_all(action='DESELECT')
 
     # head + face (head bone)
     attach(flat_part(name + '_Head', 'sphere', (0, 0, 1.50), (0.335, DEPTH, 0.355), M_SKIN), 'head')
@@ -238,9 +241,7 @@ def build_character(name, body_mat, head_extra):
     attach([mouth], 'head')
     if head_extra == 'cap':
         cap = add_mesh('sphere', name + '_Cap', (0, 0.012, 1.615), (0.345, DEPTH + 0.012, 0.20), M_WHITE, smooth=True)
-        brim = add_mesh('cylinder', name + '_Brim', (0, -0.24, 1.575), (0.20, 0.20, 0.018), M_WHITE,
-                        rot=(math.radians(90), 0, 0), smooth=True)
-        brim.scale = (0.20, 0.018, 0.13)
+        brim = add_mesh('sphere', name + '_Brim', (0, -0.27, 1.615), (0.175, 0.10, 0.028), M_WHITE, smooth=True)
         attach([cap, brim], 'head')
     elif head_extra == 'hair':
         hair = add_mesh('sphere', name + '_Hair', (0, 0.045, 1.60), (0.35, DEPTH + 0.015, 0.235), M_HAIR, smooth=True)
@@ -313,20 +314,22 @@ def animate_char(arm, role, phase_off, x0, x1, y):
         x = x0 + (x1 - x0) * ease
         bob = (0.030 * abs(math.sin(p)) * walk_amt) + 0.006 * math.sin(2 * math.pi * t / 2.6)
         key_loc(arm, f, (x, y, bob))
-        # legs
+        # AXES (measured empirically): swing in walk plane (X-Z) = rotation Z
+        # (negative Z = forward/+X step); knee/elbow bend = rotation X
+        # (positive X = backward bend for shin, negative X = forward for forearm);
+        # rotation Y on a limb bone is a twist -- never use it for swings.
         sw = 0.55 * walk_amt
-        key_rot(arm, 'legL', f, (0, -sw * math.sin(p), 0))
-        key_rot(arm, 'legR', f, (0, -sw * math.sin(p + math.pi), 0))
-        key_rot(arm, 'shinL', f, (0, 0.85 * walk_amt * max(0.0, math.sin(p - 2.0)), 0))
-        key_rot(arm, 'shinR', f, (0, 0.85 * walk_amt * max(0.0, math.sin(p + math.pi - 2.0)), 0))
-        # arms: natural swing while walking
+        key_rot(arm, 'legL', f, (0, 0, -sw * math.sin(p)))
+        key_rot(arm, 'legR', f, (0, 0, -sw * math.sin(p + math.pi)))
+        key_rot(arm, 'shinL', f, (0.85 * walk_amt * max(0.0, math.sin(p - 2.0)), 0, 0))
+        key_rot(arm, 'shinR', f, (0.85 * walk_amt * max(0.0, math.sin(p + math.pi - 2.0)), 0, 0))
+        # arms: natural swing while walking (axis Z, opposite phase to legs)
         arm_swing = 0.42 * walk_amt
         aL = -arm_swing * math.sin(p + math.pi)
         aR = -arm_swing * math.sin(p)
         fL = -0.25 * walk_amt * (0.5 + 0.5 * math.sin(p))
         fR = -0.25 * walk_amt * (0.5 + 0.5 * math.sin(p + math.pi))
         head_rx, head_rz = 0.02 * math.sin(2 * math.pi * t / 3.1), 0.03 * math.sin(2 * math.pi * t / 4.3)
-        spine_ry = -0.07 * walk_amt
         if role == 'hero':
             point = sstep(118, 132, f) * (1 - sstep(178, 192, f))
             aL = aL * (1 - point) + (-1.52) * point           # arm L (+X side) raises to point +X
@@ -341,21 +344,21 @@ def animate_char(arm, role, phase_off, x0, x1, y):
             head_rx += 0.10 * laugh * math.sin(2 * math.pi * f / 7.0)
             head_rz += 0.06 * laugh
         idle_arm = 0.04 * math.sin(2 * math.pi * t / 2.2)
-        key_rot(arm, 'armL', f, (0, aL + idle_arm * (1 - walk_amt), 0))
-        key_rot(arm, 'armR', f, (0, aR - idle_arm * (1 - walk_amt), 0))
-        key_rot(arm, 'foreL', f, (0, fL, 0))
-        key_rot(arm, 'foreR', f, (0, fR, 0))
+        key_rot(arm, 'armL', f, (0, 0, aL + idle_arm * (1 - walk_amt)))
+        key_rot(arm, 'armR', f, (0, 0, aR - idle_arm * (1 - walk_amt)))
+        key_rot(arm, 'foreL', f, (fL, 0, 0))
+        key_rot(arm, 'foreR', f, (fR, 0, 0))
         key_rot(arm, 'head', f, (head_rx, 0, head_rz))
-        key_rot(arm, 'spine', f, (0.015 * math.sin(2 * math.pi * t / 2.6), spine_ry, 0.012 * math.sin(2 * math.pi * t / 3.7)))
-        key_rot(arm, 'hips', f, (0, 0, 0.02 * math.sin(p) * walk_amt))
+        key_rot(arm, 'spine', f, (0.015 * math.sin(2 * math.pi * t / 2.6) + 0.05 * walk_amt, 0, 0.012 * math.sin(2 * math.pi * t / 3.7)))
+        key_rot(arm, 'hips', f, (0, 0, 0.03 * math.sin(p) * walk_amt))
 
 animate_char(hero, 'hero', 0.0, -3.4, -0.55, 0.0)
 animate_char(friend, 'friend', 0.7, -4.15, -1.55, 0.55)
 
 # camera dolly push-in
-for f, loc, tloc in [(1, (-1.15, -8.8, 2.15), (-1.15, 0, 1.12)),
-                     (120, (-1.05, -7.6, 1.95), (-1.05, 0, 1.14)),
-                     (240, (-1.0, -6.6, 1.80), (-1.0, 0, 1.16))]:
+for f, loc, tloc in [(1, (-1.15, -7.4, 1.95), (-1.15, 0, 1.10)),
+                     (120, (-1.05, -6.5, 1.82), (-1.05, 0, 1.12)),
+                     (240, (-1.0, -5.6, 1.68), (-1.0, 0, 1.14))]:
     cam.location = loc
     cam.keyframe_insert('location', frame=f)
     target.location = tloc
