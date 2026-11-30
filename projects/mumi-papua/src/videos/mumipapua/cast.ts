@@ -460,7 +460,14 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     const bow = u < 0.38;
     const back = smooth(clamp01((u - 0.38) / 0.5));
     const hx = 0.7 + (HERO_SPOT[0] - 0.7) * back, hz = -10.7 + (HERO_SPOT[2] + 10.7) * back;
-    const fx2 = 1.8 + (FRIEND_SPOT[0] - 1.8) * back, fz = -11.2 + (FRIEND_SPOT[2] + 11.2) * back;
+    // FIX ronde 4: friend shot 7 berakhir di x=+0.3, BUKAN FRIEND_SPOT[0]=-0.8.
+    // Di v3, friend melintas ke kiri hingga ~17 derajat off-axis di f~1000,
+    // di luar half-FOV portrait ~14,3 derajat, jadi hilang di tengah pull-back.
+    // Dengan ujung +0,3, sudut off-axis friend maks ~9,5 derajat sepanjang
+    // pull-back (tepi kiri ~12 derajat), jadi duo utuh di f~1000. Shot 1
+    // tidak disentuh: FRIEND_SPOT global tetap -0,8.
+    const FRIEND_END_X7 = 0.3;
+    const fx2 = 1.8 + (FRIEND_END_X7 - 1.8) * back, fz = -11.2 + (FRIEND_SPOT[2] + 11.2) * back;
     out.places.push(mummyPlace(cam, MUMMY_POS[0], 0.55, MUMMY_POS[2], swayOf(tt), 1.06));
     out.places.push(person(cam, KEEPER, -2.2, stamp(tt, 3) * 0.5, -14.2,
       { mode: "stand", expr: "smile", blink: lidAt(tt, 87), wave: q(0.45 + 0.3 * Math.sin(tt * 2.6), 30) }));
