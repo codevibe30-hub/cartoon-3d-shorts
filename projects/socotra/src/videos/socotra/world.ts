@@ -106,7 +106,7 @@ export class World {
     const r = rng(4242);
     const lime = lam2(rep(limeTex(), 42, 42), "#ffffff", { rough: 1 });
     const limePlain = lam2(null, "#c9bda6", { rough: 1 });
-    const cliffM = lam2(rep(stoneHD(), 7, 7), "#b5a88f", { rough: 1 });
+    const cliffM = lam2(rep(stoneHD(), 3, 3), "#b5a88f", { rough: 1 }); // ROUND-2: repeat 7 -> 3, softer
     const wood = lam2(planksHD(), "#d3af76", { rx: 1, ry: 1, rough: 1 });
     const woodDark = lam2(planksHD(), "#7d5a38", { rx: 1, ry: 1, rough: 1 });
     const canopy = lam2(canopyTex(), "#ffffff", { rough: 1 });
@@ -141,16 +141,34 @@ export class World {
     this.bounce = new T.PointLight(0xffc98a, 0.3, 30, 1.6);
     this.group.add(this.bounce);
 
-    // ground: one huge limestone disc
-    const ground = new T.Mesh(new T.CircleGeometry(420, 48), lime);
+    // ground: one huge limestone disc — with a
+    // rectangular HOLE for the sea (x 20..180, z -20..
+    // -420 in world coords). ROUND-2 FIX: v1's solid
+    // disc hid the sea (y=-7.2) completely, so shot 6
+    // showed grey platform + walls instead of a cliff
+    // over turquoise water. ShapeGeometry UVs are raw
+    // shape coords (-420..420), so repeat 0.05 keeps
+    // the same ~20 m/tile as the old circle's rep 42.
+    const groundShape = new THREE.Shape();
+    groundShape.absarc(0, 0, 420, 0, Math.PI * 2, false);
+    const seaHole = new THREE.Path();
+    seaHole.moveTo(20, 20); seaHole.lineTo(180, 20); seaHole.lineTo(180, 420); seaHole.lineTo(20, 420); seaHole.closePath();
+    groundShape.holes.push(seaHole);
+    const ground = new T.Mesh(new T.ShapeGeometry(groundShape, 48), lam2(rep(limeTex(), 0.05, 0.05), "#ffffff", { rough: 1 }));
     ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
     this.group.add(ground);
-    // pale rock outcrops scattered over the plateau
+    // pale rock outcrops scattered over the plateau.
+    // ROUND-2 FIX: keep them OUT of the shot-1/7 camera
+    // corridor (|x| < 9, -12 < z < 8) — v1 had a boulder
+    // filling the bottom third of frame 0 and hiding
+    // the resin bowl.
     const rockGeo = new T.SphereGeometry(1, 14, 10);
     for (let i = 0; i < 90; i++) {
       const d = new T.Mesh(rockGeo, limePlain);
       const a = r() * Math.PI * 2, dist = 14 + r() * 130;
-      d.position.set(Math.cos(a) * dist, -0.12, -30 + Math.sin(a) * dist * 0.7);
+      const rx = Math.cos(a) * dist, rz = -30 + Math.sin(a) * dist * 0.7;
+      if (Math.abs(rx) < 9 && rz > -12 && rz < 8) continue;
+      d.position.set(rx, -0.12, rz);
       d.scale.set(2 + r() * 5, 0.35 + r() * 0.5, 1.6 + r() * 3.6);
       d.rotation.y = r() * 3;
       d.receiveShadow = true;
@@ -164,18 +182,22 @@ export class World {
       m.castShadow = true; m.receiveShadow = true;
       this.group.add(m);
     };
-    cliff(-95, -150, 40, 46); cliff(-40, -165, 50, 54); cliff(15, -155, 44, 48); cliff(70, -148, 36, 42); cliff(120, -160, 47, 50);
-    cliff(-130, -110, 31, 37); cliff(140, -105, 29, 33); cliff(-70, -120, 26, 29); cliff(45, -125, 24, 27);
+    cliff(-95, -215, 30, 46); cliff(-40, -230, 36, 54); cliff(15, -220, 32, 48); cliff(70, -210, 26, 42); cliff(120, -225, 34, 50);
+    cliff(-130, -175, 22, 37); cliff(140, -170, 21, 33); cliff(-70, -185, 19, 29); cliff(45, -190, 18, 27);
 
     // dragon's blood tree: thick short trunk + wide flat umbrella canopy
     const dragonTree = (x: number, z: number, sc = 1) => {
       const g = new T.Group();
       const trunk = new T.Mesh(new T.CylinderGeometry(0.32 * sc, 0.5 * sc, 3.4 * sc, 9), trunkM);
       trunk.position.y = 1.7 * sc; trunk.castShadow = true; g.add(trunk);
-      const trunk2 = new T.Mesh(new T.CylinderGeometry(0.2 * sc, 0.3 * sc, 1.6 * sc, 8), trunkDark);
-      trunk2.position.set(0.5 * sc, 3.6 * sc, 0.2 * sc); trunk2.rotation.z = -0.35; trunk2.castShadow = true; g.add(trunk2);
-      const trunk3 = new T.Mesh(new T.CylinderGeometry(0.18 * sc, 0.28 * sc, 1.5 * sc, 8), trunkDark);
-      trunk3.position.set(-0.55 * sc, 3.5 * sc, -0.15 * sc); trunk3.rotation.z = 0.4; trunk3.castShadow = true; g.add(trunk3);
+      const trunk2 = new T.Mesh(new T.CylinderGeometry(0.13 * sc, 0.2 * sc, 2.4 * sc, 8), trunkM);
+      trunk2.position.set(0.7 * sc, 3.9 * sc, 0.2 * sc); trunk2.rotation.z = -0.6; trunk2.castShadow = true; g.add(trunk2);
+      const trunk3 = new T.Mesh(new T.CylinderGeometry(0.12 * sc, 0.19 * sc, 2.2 * sc, 8), trunkM);
+      trunk3.position.set(-0.75 * sc, 3.8 * sc, -0.15 * sc); trunk3.rotation.z = 0.62; trunk3.castShadow = true; g.add(trunk3);
+      // ROUND-2: v1's branch stubs were short fat dark
+      // cylinders that read as purple rectangular blocks
+      // (chimneys) on the trunk — now slim, longer,
+      // angled, trunk-brown.
       const top = new T.Mesh(new T.SphereGeometry(2.9 * sc, 16, 12), canopy);
       top.scale.set(1, 0.42, 1); top.position.y = 4.6 * sc; top.castShadow = true; g.add(top);
       const top2 = new T.Mesh(new T.SphereGeometry(1.7 * sc, 14, 10), canopy);
@@ -196,26 +218,32 @@ export class World {
     for (let i = 0; i < 8; i++) dragonTree(68 + r() * 30, -20 + r() * 44, 0.8 + r() * 0.9);
     dragonTree(-8.5, -12, 1.1); dragonTree(9, -13.5, 0.95); dragonTree(-13, -20, 1.25); dragonTree(14, -22, 1.15);
     dragonTree(-31, -6, 1.0); dragonTree(-20.5, -7.5, 1.15); dragonTree(20.5, -9, 1.1); dragonTree(32, -10.5, 1.0);
-    dragonTree(-60, -14, 1.1); dragonTree(-44, -13, 1.05); dragonTree(43.5, -12, 1.0); dragonTree(55.5, -12.5, 1.1); dragonTree(52.8, -16.6, 1.12);
+    dragonTree(-60, -14, 1.1); dragonTree(-44, -13, 1.05); dragonTree(43.5, -12, 1.0); dragonTree(55.5, -12.5, 1.1); dragonTree(58, -18, 0.9);
 
-    // desert rose: swollen water-storing trunk + pink blooms
+    // desert rose: swollen water-storing trunk + pink blooms.
+    // ROUND-2: v1's bare 1.4 m brown sphere read as a giant
+    // egg/boulder with pink lollipops. Smaller trunk + a
+    // second upper bulb for a gnarled silhouette, bigger
+    // blooms (0.22) on more branches (6).
     const desertRose = (x: number, z: number, sc = 1) => {
       const g = new T.Group();
-      const trunk = new T.Mesh(new T.SphereGeometry(0.7 * sc, 12, 10), roseM);
-      trunk.scale.set(1, 1.25, 1); trunk.position.y = 0.8 * sc; trunk.castShadow = true; g.add(trunk);
-      for (let i = 0; i < 5; i++) {
-        const br = new T.Mesh(new T.CylinderGeometry(0.06 * sc, 0.09 * sc, 0.9 * sc, 6), trunkDark);
-        br.position.set((r() - 0.5) * 0.7 * sc, 1.7 * sc, (r() - 0.5) * 0.7 * sc);
-        br.rotation.z = (r() - 0.5) * 0.7; br.castShadow = true; g.add(br);
-        const fl = new T.Mesh(new T.SphereGeometry(0.16 * sc, 8, 6), bloomM);
-        fl.position.set(br.position.x * 1.4, 2.1 * sc, br.position.z * 1.4); g.add(fl);
+      const trunk = new T.Mesh(new T.SphereGeometry(0.55 * sc, 12, 10), roseM);
+      trunk.scale.set(1, 1.25, 1); trunk.position.y = 0.65 * sc; trunk.castShadow = true; g.add(trunk);
+      const bulb = new T.Mesh(new T.SphereGeometry(0.34 * sc, 10, 8), roseM);
+      bulb.position.set(0.18 * sc, 1.3 * sc, 0.1 * sc); bulb.castShadow = true; g.add(bulb);
+      for (let i = 0; i < 6; i++) {
+        const br = new T.Mesh(new T.CylinderGeometry(0.05 * sc, 0.08 * sc, 0.8 * sc, 6), trunkDark);
+        br.position.set((r() - 0.5) * 0.6 * sc, 1.55 * sc, (r() - 0.5) * 0.6 * sc);
+        br.rotation.z = (r() - 0.5) * 0.8; br.castShadow = true; g.add(br);
+        const fl = new T.Mesh(new T.SphereGeometry(0.22 * sc, 8, 6), bloomM);
+        fl.position.set(br.position.x * 1.5, 1.95 * sc, br.position.z * 1.5); g.add(fl);
       }
       g.position.set(x, 0, z);
       this.group.add(g);
     };
-    desertRose(1.8, -13.2, 1.0); desertRose(-3.4, -18.5, 0.85);
-    desertRose(-48.2, -12.6, 1.1); desertRose(-55.5, -14.5, 0.95); desertRose(-50.2, -16.8, 1.0);
-    desertRose(-46.0, -9.5, 0.8); desertRose(24.5, -16.5, 0.9); desertRose(28.5, -9.8, 0.85);
+    desertRose(4.5, -18, 1.0); desertRose(-5.5, -19, 0.85);
+    desertRose(-47, -14.5, 0.85); desertRose(-55.5, -14.5, 0.95); desertRose(-50.2, -16.8, 1.0);
+    desertRose(-46.0, -9.5, 0.8); desertRose(24.5, -16.5, 0.9); desertRose(31, -11, 0.85);
     desertRose(46.0, -14.0, 0.9); desertRose(53.5, -16.0, 1.0);
 
     // cucumber tree (tall, swollen stem) in the alien garden — set D
@@ -252,8 +280,11 @@ export class World {
     house(19.5, -22, 0.2, 0.95); house(33, -24, -0.3, 0.9);
     // SET D backdrop
     house(-58, -25, 0.25, 1.05); house(-46, -26.5, -0.2, 0.95);
-    // SET E backdrop
-    house(52.5, -21, -0.15, 1.05); house(44.5, -22.5, 0.3, 0.9);
+    // SET E backdrop — ROUND-2: the old pair sat at
+    // z=-21/-22.5, INSIDE the sea hole (x 20..180,
+    // z<-20) — they would float over open water. Now
+    // flanking the cliff top on solid ground.
+    house(30, -17.5, -0.15, 1.05); house(68, -16.5, 0.3, 0.9);
 
     // ================= SET A: the giant tree's yard =================
     {
@@ -266,15 +297,23 @@ export class World {
         const st = new T.Mesh(new T.CylinderGeometry(0.42, 0.46, 0.05, 10), stone);
         st.position.set(-0.8 + (i % 2) * 1.4, 0.025, -9.5 + i * 2.1); st.receiveShadow = true; g.add(st);
       }
-      // the red wound on the giant trunk: a glossy red scar patch
-      const wound = new T.Mesh(new T.BoxGeometry(0.5, 1.1, 0.12), lam2(null, "#a31212", { rough: 1 }));
-      wound.position.set(TREE_POS[0] - 0.4, 2.4, TREE_POS[2] + 1.15); g.add(wound);
-      const wound2 = new T.Mesh(new T.BoxGeometry(0.3, 0.7, 0.12), lam2(null, "#c81e1e", { rough: 1 }));
-      wound2.position.set(TREE_POS[0] + 0.45, 2.1, TREE_POS[2] + 1.1); g.add(wound2);
+      // the red wound on the giant trunk: a glossy red
+      // scar patch + streaks. ROUND-2: v1 used Lambert
+      // boxes that the toon shade turned into flat
+      // magenta rectangles (read as a door). Now
+      // MeshBasicMaterial — unlit vivid red from every
+      // angle — as a flattened sphere hugging the trunk
+      // face (front at z=-14.95) + a bright core.
+      const woundMat = new T.MeshBasicMaterial({ color: "#c81e1e" });
+      const woundCore = new T.MeshBasicMaterial({ color: "#e03838" });
+      const wound = new T.Mesh(new T.SphereGeometry(0.5, 14, 10), woundMat);
+      wound.scale.set(1, 1.35, 0.32); wound.position.set(TREE_POS[0] - 0.35, 2.4, TREE_POS[2] + 1.12); g.add(wound);
+      const wound2 = new T.Mesh(new T.SphereGeometry(0.3, 12, 8), woundCore);
+      wound2.scale.set(1, 1.3, 0.32); wound2.position.set(TREE_POS[0] + 0.3, 2.05, TREE_POS[2] + 1.12); g.add(wound2);
       // red resin streaks running down the trunk base
       for (const dx of [-0.4, 0.1, 0.5]) {
-        const streak = new T.Mesh(new T.BoxGeometry(0.09, 1.6, 0.06), lam2(null, "#8f0f0f", { rough: 1 }));
-        streak.position.set(TREE_POS[0] + dx, 1.1, TREE_POS[2] + 1.18); g.add(streak);
+        const streak = new T.Mesh(new T.BoxGeometry(0.12, 1.6, 0.06), woundMat);
+        streak.position.set(TREE_POS[0] + dx, 1.1, TREE_POS[2] + 1.12); g.add(streak);
       }
       this.group.add(g);
     }
@@ -298,12 +337,14 @@ export class World {
       const g = new T.Group();
       const yard = new T.Mesh(new T.CircleGeometry(6.0, 22), stone);
       yard.rotation.x = -Math.PI / 2; yard.position.set(SAP_POS[0], 0.011, SAP_POS[2] + 2); yard.receiveShadow = true; g.add(yard);
-      // the fresh cut on this trunk + red streaks
-      const wound = new T.Mesh(new T.BoxGeometry(0.45, 1.0, 0.12), lam2(null, "#a31212", { rough: 1 }));
-      wound.position.set(SAP_POS[0] - 0.4, 2.3, SAP_POS[2] + 0.85); g.add(wound);
+      // the fresh cut on this trunk + red streaks —
+      // same unlit-red treatment as set A (ROUND-2).
+      const woundMatC = new T.MeshBasicMaterial({ color: "#c81e1e" });
+      const woundC = new T.Mesh(new T.SphereGeometry(0.42, 14, 10), woundMatC);
+      woundC.scale.set(1, 1.35, 0.32); woundC.position.set(SAP_POS[0] - 0.35, 2.3, SAP_POS[2] + 0.82); g.add(woundC);
       for (const dx of [-0.4, 0.15]) {
-        const streak = new T.Mesh(new T.BoxGeometry(0.09, 1.4, 0.06), lam2(null, "#8f0f0f", { rough: 1 }));
-        streak.position.set(SAP_POS[0] + dx, 1.0, SAP_POS[2] + 0.88); g.add(streak);
+        const streak = new T.Mesh(new T.BoxGeometry(0.12, 1.4, 0.06), woundMatC);
+        streak.position.set(SAP_POS[0] + dx, 1.0, SAP_POS[2] + 0.82); g.add(streak);
       }
       // flat rock work-table with resin jars (small red pots)
       const table = new T.Mesh(new T.BoxGeometry(2.2, 0.5, 1.2), stone);

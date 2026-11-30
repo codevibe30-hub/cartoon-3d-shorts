@@ -282,9 +282,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
       { mode: moving ? "march" : "stand", phase: (ph + 0.5) % 1, expr: u < 0.45 ? "nervous" : u < 0.68 ? "shock" : "grin", blink: lidAt(tt, 63) }));
     blob(out, GUIDE_POS[0], 0, GUIDE_POS[2]);
     blob(out, HERO_SPOT[0], 0, hz); blob(out, FRIEND_SPOT[0], 0, fz);
-    drip(out, TREE_POS[0] - 0.5, 2.6, TREE_POS[2] + 0.6, tt, 1);
-    drip(out, TREE_POS[0] + 0.35, 2.2, TREE_POS[2] + 0.6, tt, 2);
-    drip(out, TREE_POS[0] + 0.9, 2.9, TREE_POS[2] + 0.6, tt, 3, 0.8);
+    // ROUND-2: v1's drips sat at z=TREE_POS+0.6, INSIDE
+    // the trunk (front face at -14.95) — invisible. Now
+    // 0.25 m in front of the face, bigger, higher.
+    drip(out, TREE_POS[0] - 0.5, 2.9, TREE_POS[2] + 1.25, tt, 1, 1.5);
+    drip(out, TREE_POS[0] + 0.35, 2.6, TREE_POS[2] + 1.25, tt, 2, 1.5);
+    drip(out, TREE_POS[0] + 0.9, 3.1, TREE_POS[2] + 1.25, tt, 3, 1.2);
     out.fx.push({ key: "bowl", cw: 420, ch: 300, draw: drawBowl, x: 0.9, y: 0.28, z: -14.0, w: 0.85, h: 0.61 });
   }
 
@@ -313,9 +316,11 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
       { mode: "stand", expr: !flowing ? "nervous" : u > 0.8 ? "laugh" : "shock", blink: lidAt(tt, 63), wave: u > 0.55 ? q(0.5 + 0.2 * Math.sin(tt * 2.6), 30) : undefined }));
     blob(out, SAP_GUIDE[0], 0, SAP_GUIDE[2]); blob(out, WATCH_HERO[0], 0, WATCH_HERO[2]); blob(out, WATCH_FRIEND[0], 0, WATCH_FRIEND[2]);
     if (flowing) {
-      drip(out, SAP_POS[0] - 0.5, 2.4, SAP_POS[2] + 0.7, tt, 3);
-      drip(out, SAP_POS[0] + 0.3, 2.0, SAP_POS[2] + 0.7, tt, 4);
-      drip(out, SAP_POS[0] + 0.8, 2.7, SAP_POS[2] + 0.7, tt, 5, 0.85);
+      // ROUND-2: drips in front of the trunk face
+      // (SAP front at -12.25), bigger than v1.
+      drip(out, SAP_POS[0] - 0.5, 2.6, SAP_POS[2] + 1.0, tt, 3, 1.4);
+      drip(out, SAP_POS[0] + 0.3, 2.2, SAP_POS[2] + 1.0, tt, 4, 1.4);
+      drip(out, SAP_POS[0] + 0.8, 2.9, SAP_POS[2] + 1.0, tt, 5, 1.15);
     }
     out.fx.push({ key: "bowl", cw: 420, ch: 300, draw: drawBowl, x: SAP_POS[0] + 0.7, y: 0.28, z: SAP_POS[2] + 1.4, w: 0.85, h: 0.61 });
   }
@@ -386,8 +391,9 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
       { mode: bow ? "stand" : "march", phase: (tt * 1.2 + 0.5) % 1, expr: bow ? "smile_closed" : u > 0.75 ? "laugh" : "grin", blink: lidAt(tt, 63), wave: u >= 0.7 ? q(0.55 + 0.4 * Math.sin(tt * 4 + 1), 30) : undefined }, 1, bow ? 0.45 : 0));
     blob(out, -2.2, 0, -14.2);
     blob(out, hx, 0, hz); blob(out, fx2, 0, fz);
-    drip(out, TREE_POS[0] - 0.5, 2.6, TREE_POS[2] + 0.6, tt, 6);
-    drip(out, TREE_POS[0] + 0.45, 2.2, TREE_POS[2] + 0.6, tt, 7);
+    // ROUND-2: drips in front of the trunk face, as shot 1.
+    drip(out, TREE_POS[0] - 0.5, 2.9, TREE_POS[2] + 1.25, tt, 6, 1.5);
+    drip(out, TREE_POS[0] + 0.45, 2.6, TREE_POS[2] + 1.25, tt, 7, 1.5);
   }
 
   return out;

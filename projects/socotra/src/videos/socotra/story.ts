@@ -51,12 +51,18 @@ export const lin = (pts: [number, number][], x: number) => {
 // group. Portrait half-FOV is only ~13-16 deg, so the
 // heroes stay within |x| <= 2.6 of each shot camera's
 // axis. Shot 1 + 7 share the giant tree (loop bookend).
+// ROUND-2 FIX (30 Nov): HERO_SPOT/FRIEND_SPOT pulled
+// 1 m back and toward the camera axis — v1 had the
+// friend half out of frame from f~55 (shot 1 march
+// end: friend at x=-0.8, z=-0.1 sat ~12.7 deg off-axis,
+// body to ~17.7 deg vs portrait half-FOV ~14.3 deg).
+// New spots: friend ~8.1 deg off-axis, body to ~12.4.
 // Geometry mirrors the proven Mumi Papua layout (rounds
 // 3-4 fixed the duo spots there) — only the skin is new.
 export const TREE_POS: V3 = [0, 0, -16];
 export const GUIDE_POS: V3 = [-2.7, 0, -14.4];
-export const HERO_SPOT: V3 = [1.2, 0, -0.5];
-export const FRIEND_SPOT: V3 = [-0.8, 0, -0.1];
+export const HERO_SPOT: V3 = [0.9, 0, -1.6];
+export const FRIEND_SPOT: V3 = [-0.5, 0, -1.3];
 export const TREK_HERO: V3 = [-26.5, 0, 2.0];
 export const TREK_FRIEND: V3 = [-25.2, 0, 2.6];
 export const TREK_GUIDE: V3 = [-27.2, 0, 3.0];
@@ -67,7 +73,7 @@ export const WATCH_FRIEND: V3 = [27.1, 0, -6.6];
 export const GARDEN_GUIDE: V3 = [-53.7, 0, -12.6];
 export const GARDEN_HERO: V3 = [-52.2, 0, -7.6];
 export const GARDEN_FRIEND: V3 = [-50.4, 0, -7.9];
-export const ROSE_POS: V3 = [-48.2, 0, -12.6];
+export const ROSE_POS: V3 = [-47, 0, -14.5];
 export const CLIFF_GUIDE: V3 = [49.3, 0, -11.6];
 export const CLIFF_HERO: V3 = [47.7, 0, -9.6];
 export const CLIFF_FRIEND: V3 = [50.8, 0, -9.9];
