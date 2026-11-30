@@ -53,8 +53,8 @@ export const lin = (pts: [number, number][], x: number) => {
 // Shot 1 + 7 share the honai yard (loop bookend).
 export const MUMMY_POS: V3 = [0, 0, -16];
 export const KEEPER_POS: V3 = [-2.7, 0, -14.4];
-export const HERO_SPOT: V3 = [1.3, 0, 2.6];
-export const FRIEND_SPOT: V3 = [-0.9, 0, 3.1];
+export const HERO_SPOT: V3 = [1.2, 0, -0.5];
+export const FRIEND_SPOT: V3 = [-0.8, 0, -0.1];
 export const TREK_HERO: V3 = [-26.5, 0, 2.0];
 export const TREK_FRIEND: V3 = [-25.2, 0, 2.6];
 export const TREK_KEEPER: V3 = [-27.2, 0, 3.0];
