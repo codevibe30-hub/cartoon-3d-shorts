@@ -60,24 +60,24 @@ export const lin = (pts: [number, number][], x: number) => {
 // the roped hero of shot 3 stays whole (head to
 // boots) inside the frame cone for the full descent.
 export const HOLE_A: V3 = [0, 0, -16];      // set A sinkhole centre (rim y=0, floor y=-22)
-export const GUIDE_POS: V3 = [-1.9, 0, -4.4];
-export const HERO_SPOT: V3 = [1.1, 0, -4.1];
-export const FRIEND_SPOT: V3 = [-0.4, 0, -3.8];
+export const GUIDE_POS: V3 = [-1.05, 0, -2.6];
+export const HERO_SPOT: V3 = [1.1, 0, -2.3];
+export const FRIEND_SPOT: V3 = [-0.4, 0, -2.8];
 export const HOLE_B: V3 = [-30, 0, -18];    // set B wide doline
-export const TREK_GUIDE: V3 = [-31.8, 0, 0.8];
-export const TREK_HERO: V3 = [-30.6, 0, 0.2];
-export const TREK_FRIEND: V3 = [-29.2, 0, 0.6];
+export const TREK_GUIDE: V3 = [-31.8, 0, -4.6];
+export const TREK_HERO: V3 = [-30.6, 0, -4.2];
+export const TREK_FRIEND: V3 = [-29.2, 0, -4.9];
 export const HOLE_C: V3 = [30, 0, -15];     // set C the rig
-export const RIG_ANCHOR: V3 = [30.5, 0, -5.4]; // A-frame top over the edge
-export const RIG_GUIDE: V3 = [28.5, 0, -3.3];
-export const RIG_FRIEND: V3 = [32.3, 0, -3.5];
-export const WINCH_POS: V3 = [26.2, 0, -3.4];
+export const RIG_ANCHOR: V3 = [31.7, 0, -5.4]; // A-frame top over the edge
+export const RIG_GUIDE: V3 = [28.9, 0, -2.6];
+export const RIG_FRIEND: V3 = [27.9, 0, -3.1];
+export const WINCH_POS: V3 = [30.3, 0, -1.2];
 export const FLR_GUIDE: V3 = [58.5, 0, -4.6];   // set D floor forest
 export const FLR_HERO: V3 = [61.0, 0, -3.4];
 export const FLR_FRIEND: V3 = [59.6, 0, -3.0];
-export const UP_GUIDE: V3 = [88.5, 0, -3.2];    // set E look-up
-export const UP_HERO: V3 = [90.9, 0, -2.6];
-export const UP_FRIEND: V3 = [89.6, 0, -2.2];
+export const UP_GUIDE: V3 = [88.6, 0, -5.8];    // set E look-up
+export const UP_HERO: V3 = [90.9, 0, -5.5];
+export const UP_FRIEND: V3 = [89.7, 0, -5.0];
 export const BEAM_POS: V3 = [120, 0, -13];      // set F the beam pool
 export const BM_GUIDE: V3 = [117.8, 0, -5.0];
 export const BM_HERO: V3 = [120.9, 0, -4.2];
@@ -124,7 +124,7 @@ export const camAt = (id: number, f: number): Cam => {
       // glowing forest floor 22 units below, dust
       // dancing in it; the trio stand small at the
       // near rim pointing down; slow push-in
-      return full(dolly([0.4, 2.7, 6.8], [0, -2.2, -16], Math.exp(-0.00012 * lf), { fov: 49 }));
+      return full(dolly([0.4, 7.0, 4.5], [0, -8, -16], Math.exp(-0.00012 * lf), { fov: 49 }));
     case 2: // THE DOLINE: a wide establishing of
       // the whole collapsed hole in the green karst
       // hills — the trio treks the rim path toward
@@ -136,9 +136,9 @@ export const camAt = (id: number, f: number): Cam => {
       // black shaft, swaying gently as he sinks;
       // the camera tilts down with him a touch
       return full({
-        pos: mix3([30.2, 1.9, 4.6], [30.2, 1.2, 4.6], smooth(clamp01((u - 0.15) / 0.7))),
-        look: mix3([30.3, -0.8, -8], [30.4, -3.4, -8], smooth(clamp01((u - 0.15) / 0.7))),
-        fov: 47,
+        pos: mix3([30.2, -6.5, -13.5], [30.2, -7.5, -13.0], smooth(clamp01((u - 0.15) / 0.7))),
+        look: mix3([31.7, -1.5, -5.4], [31.7, -2.6, -5.4], smooth(clamp01((u - 0.15) / 0.7))),
+        fov: 50,
       });
     case 4: // THE ANCIENT FOREST: down on the cave
       // floor — giant ferns, mossy purba trees, drips
@@ -149,7 +149,7 @@ export const camAt = (id: number, f: number): Cam => {
       // floor straight up the shaft — the round sky
       // opening far above brightens as the sun
       // slides over it; the trio crane their necks
-      return full(dolly([90.2, 1.15, 3.6], [90, 10.5, -13], Math.exp(-0.0002 * lf), { fov: 50 }));
+      return full(dolly([90.2, 0.8, 6.5], [90, 6.0, -13], Math.exp(-0.0002 * lf), { fov: 50 }));
     case 6: // CAHAYA SURGA: the beam CRASHES down —
       // a brilliant column of light striking the
       // forest floor, dust motes swirling inside it;

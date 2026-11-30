@@ -244,7 +244,7 @@ export const drawDrips = (cyc: number) => (p: Pen) => {
     const x = 22 + (i * 29) % 84;
     const y = 8 + u * 210;
     const a = (0.75 * (u < 0.85 ? 1 : (1 - u) / 0.15)).toFixed(3);
-    p.line([[x, y - 16], [x, y]], `rgba(214,238,250,${a})`, 3.5);
+    p.line([[x, y - 16], [x, y]], `rgba(214,238,250,${a})`, 3.5, false);
     p.ell(x, y + 5, 4.5, 6.5, `rgba(226,244,252,${a})`, 0);
   }
 };
@@ -256,8 +256,8 @@ export const drawSparkle = (ph: number) => (p: Pen) => {
     const tw = 0.5 + 0.5 * Math.sin(ph * Math.PI * 2 + i * 1.7);
     const a = (0.25 + 0.65 * tw).toFixed(3), r = 2 + tw * 3.4;
     p.ell(x, y, r, r, `rgba(255,246,205,${a})`, 0);
-    p.line([[x - r * 2.1, y], [x + r * 2.1, y]], `rgba(255,246,205,${(Number(a) * 0.6).toFixed(3)})`, 1.6);
-    p.line([[x, y - r * 2.1], [x, y + r * 2.1]], `rgba(255,246,205,${(Number(a) * 0.6).toFixed(3)})`, 1.6);
+    p.line([[x - r * 2.1, y], [x + r * 2.1, y]], `rgba(255,246,205,${(Number(a) * 0.6).toFixed(3)})`, 1.6, false);
+    p.line([[x, y - r * 2.1], [x, y + r * 2.1]], `rgba(255,246,205,${(Number(a) * 0.6).toFixed(3)})`, 1.6, false);
   }
 };
 /** Expanding rings where the drips land; cyc 0..1.
@@ -301,9 +301,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // rim, stop, and point down into the light; the
     // guide explains; two visitors stroll the FAR
     // rim across the hole.
-    const arr = smooth(clamp01(u / 0.42));
-    const hz = -8.2 + (HERO_SPOT[2] + 8.2) * arr, fz = -8.8 + (FRIEND_SPOT[2] + 8.8) * arr;
-    const moving = u < 0.42;
+    const hz = HERO_SPOT[2], fz = FRIEND_SPOT[2];
+    const moving = false;
     out.places.push(person(cam, TOUR1, -8.6 + 2.4 * u, 0, -27.6, { mode: "stroll", phase: ph, expr: "smile", blink: lidAt(tt, 137) }, 0.85));
     out.places.push(person(cam, TOUR3, 9.2 - 2.2 * u, 0, -27.9, { mode: "stroll", phase: (ph + 0.5) % 1, expr: "neutral", blink: lidAt(tt, 121) }, 0.85));
     blob(out, -8.6 + 2.4 * u, 0, -27.6, 0.85); blob(out, 9.2 - 2.2 * u, 0, -27.9, 0.85);
@@ -338,12 +337,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // gently as he sinks past the rock wall.
     const sink = smooth(clamp01((u - 0.08) / 0.8));
     const hy = -0.5 - 4.4 * sink;
-    const hx = 30.5 + Math.sin(tt * 0.9) * 0.13 * (0.3 + sink);
+    const hx = 31.7 + Math.sin(tt * 0.9) * 0.13 * (0.3 + sink);
     out.places.push(person(cam, CREW1, WINCH_POS[0] - 0.75, stamp(tt, 4) * 0.5, WINCH_POS[2] + 0.35,
       { mode: "stand", expr: "stern", blink: lidAt(tt, 95), wave: q(0.5 + 0.42 * Math.sin(tt * 5.2), 30) }));
-    out.places.push(person(cam, CREW2, WINCH_POS[0] + 0.8, stamp(tt, 5) * 0.5, WINCH_POS[2] - 0.3,
+    out.places.push(person(cam, CREW2, WINCH_POS[0] + 1.9, stamp(tt, 5) * 0.5, WINCH_POS[2] + 0.9,
       { mode: "stand", expr: "stern", blink: lidAt(tt, 149), wave: q(0.5 + 0.42 * Math.sin(tt * 5.2 + Math.PI), 30) }));
-    blob(out, WINCH_POS[0] - 0.75, 0, WINCH_POS[2] + 0.35); blob(out, WINCH_POS[0] + 0.8, 0, WINCH_POS[2] - 0.3);
+    blob(out, WINCH_POS[0] - 0.75, 0, WINCH_POS[2] + 0.35); blob(out, WINCH_POS[0] + 1.9, 0, WINCH_POS[2] + 0.9);
     out.places.push(person(cam, GUIDE, RIG_GUIDE[0], stamp(tt, 3) * 0.5, RIG_GUIDE[2],
       { mode: "stand", expr: "stern", blink: lidAt(tt, 87), wave: q(0.66 + 0.12 * Math.sin(tt * 1.8), 30) }, 1, 0.2));
     out.places.push(person(cam, FRIEND, RIG_FRIEND[0], stamp(tt, 2) * 0.5, RIG_FRIEND[2],

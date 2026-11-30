@@ -77,6 +77,24 @@ const floorTex = () => ctex("cavefloorHD", 512, 512, (g, r) => {
     g.fillRect(r() * 512, r() * 512, 2.5, 2);
   }
 });
+// irregular cave cliff: mottled blotches + streaks,
+// NO ashlar courses (the stoneHD blocks read as a
+// brick wall on the big shaft cylinders)
+const cliffTex = (key: string, base: string, cols: string[]) => ctex(key, 512, 512, (g, r) => {
+  g.fillStyle = base; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 90; i++) {
+    g.fillStyle = cols[(r() * cols.length) | 0];
+    g.beginPath(); g.ellipse(r() * 512, r() * 512, 20 + r() * 90, 14 + r() * 60, r() * 3, 0, 7); g.fill();
+  }
+  for (let i = 0; i < 26; i++) { // vertical rain streaks
+    g.fillStyle = `rgba(40,32,22,${0.05 + r() * 0.1})`;
+    g.fillRect(r() * 512, r() * 300, 3 + r() * 9, 90 + r() * 220);
+  }
+  for (let i = 0; i < 420; i++) {
+    g.fillStyle = r() < 0.6 ? `rgba(30,24,16,${0.12 + r() * 0.25})` : `rgba(235,226,205,${0.1 + r() * 0.22})`;
+    g.fillRect(r() * 512, r() * 512, 2.5, 2.5);
+  }
+});
 const puffTex = () => ctex("puffSoft", 256, 256, (g) => {
   const gr = g.createRadialGradient(128, 128, 8, 128, 128, 124);
   gr.addColorStop(0, "rgba(255,255,255,0.85)"); gr.addColorStop(0.55, "rgba(255,255,255,0.38)"); gr.addColorStop(1, "rgba(255,255,255,0)");
@@ -137,6 +155,8 @@ export class World {
     const cfloor = lam2(rep(floorTex(), 10, 10), "#ffffff", { rough: 1 });
     const rockM = lam2(rep(stoneHD("rockHD", ["#8a7f6e", "#7c7263", "#988b78", "#6e6355"]), 3, 2), "#cfc4b2", { rough: 1 });
     const rockDark = lam2(rep(stoneHD("rockDark", ["#5d564c", "#514a41", "#6a6257", "#463f37"]), 3, 2), "#b8b0a2", { rough: 1 });
+    const cliffM = lam2(rep(cliffTex("cliffA", "#7d6c52", ["#8a7a5f", "#6e5d45", "#98876a", "#5f5040"]), 3, 2), "#d8cbb6", { rough: 1 });
+    const cliffDarkM = lam2(rep(cliffTex("cliffB", "#55483a", ["#5f5344", "#4a3f31", "#6e6151", "#3f3429"]), 3, 2), "#c2b6a4", { rough: 1 });
     const trunkM = lam2(null, "#5a4230", { rough: 1 });
     const trunk2M = lam2(null, "#6d5138", { rough: 1 });
     const leafM = lam2(null, "#3e7d32", { rough: 1 });
@@ -171,7 +191,17 @@ export class World {
     // surface ground: one huge karst disc; the
     // shafts are cut visually by their dark wall
     // cylinders + floor discs laid over it
-    const ground = new T.Mesh(new T.CircleGeometry(430, 48), grass);
+    // the disc MUST have real holes cut for the three
+    // sinkholes — a solid disc caps the shafts and
+    // hides everything below y=0 (round-1 defect)
+    const gShape = new T.Shape(); gShape.absarc(0, 0, 430, 0, Math.PI * 2, false);
+    for (const [hx, hz, hr] of [[0, -16, 13], [-30, -18, 13.5], [30, -15, 12.5]] as const) {
+      const hole = new T.Path(); hole.absarc(hx, -hz, hr, 0, Math.PI * 2, true); gShape.holes.push(hole);
+    }
+    const gGeo = new T.ShapeGeometry(gShape, 40);
+    { const uv = gGeo.attributes.uv as T.BufferAttribute;
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) + 430) / 860, (uv.getY(i) + 430) / 860); }
+    const ground = new T.Mesh(gGeo, grass);
     ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
     this.group.add(ground);
 
@@ -190,15 +220,15 @@ export class World {
     const sinkhole = (cx: number, cz: number, rad: number, beamStore: T.Material[] | null, floorForest: boolean) => {
       // rim apron: a grass ring sloping gently down
       // toward the edge (a cone frustum, open)
-      const apron = new T.Mesh(new T.CylinderGeometry(rad + 0.4, rad + 7, 2.6, 36, 1, true), grass);
-      apron.position.set(cx, 1.28, cz);
+      const apron = new T.Mesh(new T.CylinderGeometry(rad + 2.5, rad - 0.5, 2.2, 36, 1, true), grass);
+      apron.position.set(cx, -1.1, cz);
       apron.material.side = T.DoubleSide;
       this.group.add(apron);
       // jagged rim rocks around the lip
       for (let i = 0; i < 9; i++) {
         const a = (i / 9) * Math.PI * 2 + cx;
         const rk = new T.Mesh(new T.DodecahedronGeometry(0.5 + (i % 3) * 0.22, 0), i % 2 ? rockM : rockDark);
-        rk.position.set(cx + Math.cos(a) * (rad + 0.7), 0.25, cz + Math.sin(a) * (rad + 0.7));
+        rk.position.set(cx + Math.cos(a) * (rad + 3.4), 0.25, cz + Math.sin(a) * (rad + 3.4));
         rk.rotation.set(i * 1.3, i * 2.1, i * 0.7);
         rk.castShadow = true;
         // keep the near-centre of the lip clear of
@@ -208,18 +238,18 @@ export class World {
       }
       // the shaft wall: layered rock, darker with
       // depth (vertex-ish trick: two stacked bands)
-      const wallMatT = (rockM as T.MeshLambertMaterial).clone(); wallMatT.side = T.BackSide;
+      const wallMatT = (cliffM as T.MeshLambertMaterial).clone(); wallMatT.side = T.BackSide;
       const wallTop = new T.Mesh(new T.CylinderGeometry(rad, rad * 0.94, 8, 36, 1, true), wallMatT);
       wallTop.position.set(cx, -4, cz);
       this.group.add(wallTop);
-      const wallMatB = (rockDark as T.MeshLambertMaterial).clone(); wallMatB.side = T.BackSide;
+      const wallMatB = (cliffDarkM as T.MeshLambertMaterial).clone(); wallMatB.side = T.BackSide;
       const wallBot = new T.Mesh(new T.CylinderGeometry(rad * 0.94, rad * 0.88, 14.5, 36, 1, true), wallMatB);
       wallBot.position.set(cx, -15.2, cz);
       this.group.add(wallBot);
       // ledges jutting from the wall
       for (let i = 0; i < 7; i++) {
-        const a = i * 2.4 + cx * 0.7;
-        const led = new T.Mesh(new T.DodecahedronGeometry(0.9 + (i % 3) * 0.35, 0), i % 2 ? rockM : rockDark);
+        const a = i * 2.4 + cx * 0.7 + 0.9;
+        const led = new T.Mesh(new T.DodecahedronGeometry(0.9 + (i % 3) * 0.35, 0), cliffDarkM);
         led.position.set(cx + Math.cos(a) * (rad - 0.8), -5 - i * 2.3, cz + Math.sin(a) * (rad - 0.8));
         led.scale.y = 0.55;
         this.group.add(led);
@@ -280,11 +310,11 @@ export class World {
       const fl = new T.Mesh(new T.CircleGeometry(rad, 36), cfloor);
       fl.rotation.x = -Math.PI / 2; fl.position.set(cx, 0, cz); fl.receiveShadow = true;
       this.group.add(fl);
-      const wallMatD = (rockDark as T.MeshLambertMaterial).clone(); wallMatD.side = T.BackSide;
+      const wallMatD = (cliffDarkM as T.MeshLambertMaterial).clone(); wallMatD.side = T.BackSide;
       const wall = new T.Mesh(new T.CylinderGeometry(rad, rad * 1.04, 30, 36, 1, true), wallMatD);
       wall.position.set(cx, 13, cz);
       this.group.add(wall);
-      const wallMatU = (rockM as T.MeshLambertMaterial).clone(); wallMatU.side = T.BackSide;
+      const wallMatU = (cliffM as T.MeshLambertMaterial).clone(); wallMatU.side = T.BackSide;
       const wallUp = new T.Mesh(new T.CylinderGeometry(rad * 0.8, rad, 8, 36, 1, true), wallMatU);
       wallUp.position.set(cx, 30, cz);
       this.group.add(wallUp);
@@ -333,7 +363,7 @@ export class World {
       }
       for (let i = 0; i < 5; i++) {
         const a = i * 2.5 + cx * 0.9;
-        const b = new T.Mesh(new T.DodecahedronGeometry(0.8 + (i % 2) * 0.45, 0), i % 2 ? rockM : rockDark);
+        const b = new T.Mesh(new T.DodecahedronGeometry(0.8 + (i % 2) * 0.45, 0), i % 2 ? cliffM : cliffDarkM);
         b.position.set(cx + Math.cos(a) * 11, 0.4, cz + Math.sin(a) * 11 - 3);
         b.scale.y = 0.7;
         b.castShadow = true;
@@ -382,35 +412,35 @@ export class World {
     {
       const drum = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 1.5, 12), woodM);
       drum.rotation.z = Math.PI / 2;
-      drum.position.set(26.2, 0.85, -3.4);
+      drum.position.set(30.3, 0.85, -1.2);
       drum.castShadow = true;
       this.group.add(drum);
       for (const dx of [-0.85, 0.85]) {
         const post = new T.Mesh(new T.BoxGeometry(0.18, 1.1, 0.18), woodM);
-        post.position.set(26.2 + dx, 0.55, -3.4);
+        post.position.set(30.3 + dx, 0.55, -1.2);
         post.castShadow = true;
         this.group.add(post);
         const crank = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.7, 6), rockDark);
         crank.rotation.x = Math.PI / 2;
-        crank.position.set(26.2 + dx, 0.85, -2.95);
+        crank.position.set(30.3 + dx, 0.85, -0.75);
         this.group.add(crank);
       }
       // rope wound on the drum
       const coil = new T.Mesh(new T.TorusGeometry(0.44, 0.09, 8, 20), lam2(null, "#c8b088", { rough: 1 }));
       coil.rotation.y = Math.PI / 2;
-      coil.position.set(26.2, 0.85, -3.4);
+      coil.position.set(30.3, 0.85, -1.2);
       this.group.add(coil);
       // the A-frame over the edge: two legs + top bar
       for (const sgn of [-1, 1]) {
         const leg = new T.Mesh(new T.CylinderGeometry(0.09, 0.11, 3.4, 8), woodM);
-        leg.position.set(30.5 + sgn * 0.85, 1.45, -5.0);
+        leg.position.set(31.7 + sgn * 0.85, 1.45, -5.0);
         leg.rotation.z = sgn * 0.42;
         leg.castShadow = true;
         this.group.add(leg);
       }
       const bar = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 2.1, 8), woodM);
       bar.rotation.z = Math.PI / 2;
-      bar.position.set(30.5, 2.95, -5.0);
+      bar.position.set(31.7, 2.95, -5.0);
       this.group.add(bar);
       // THE ROPE: from the drum up to the frame top,
       // then straight down the shaft to the floor
@@ -423,8 +453,8 @@ export class World {
         m.lookAt(b); m.rotateX(Math.PI / 2);
         this.group.add(m);
       };
-      seg(26.2, 1.25, -3.4, 30.5, 2.95, -5.0);
-      seg(30.5, 2.95, -5.0, 30.5, -21.5, -5.6);
+      seg(30.3, 1.25, -1.2, 31.7, 2.95, -5.0);
+      seg(31.7, 2.95, -5.0, 31.7, -21.5, -5.6);
     }
 
     // ---------- surface dressing: karst trees + scrub ----------
