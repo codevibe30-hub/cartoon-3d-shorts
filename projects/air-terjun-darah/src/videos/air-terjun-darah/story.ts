@@ -126,7 +126,7 @@ export const camAt = (id: number, f: number): Cam => {
       // far ahead with its red streak; the trio
       // treks through blowing snow toward it;
       // gentle dolly-in
-      return full(dolly([-29.2, 4.4, 15], [-30, 1.2, -18], Math.exp(-0.0003 * lf), { fov: 50, roll: 0.005 }));
+      return full(dolly([-29.2, 3.4, 14], [-30, 0.9, -18], Math.exp(-0.0003 * lf), { fov: 50, roll: 0.005 }));
     case 3: // THE TRAPPED LAKE: inside the blue
       // ice cave under the glacier — the dark red
       // brine lake sealed away, icicles hanging;
@@ -143,7 +143,7 @@ export const camAt = (id: number, f: number): Cam => {
       // closer over the lake — thousands of glowing
       // microbe motes swirl alive in the dark red
       // water; the trio crane over the shore
-      return full(dolly([60.2, 1.8, 2.4], [60, 0.9, -12], Math.exp(-0.00025 * lf), { fov: 50 }));
+      return full(dolly([59.9, 1.9, 4.6], [60, 0.9, -12], Math.exp(-0.00025 * lf), { fov: 50 }));
     case 6: // THE RUST: on the white snowfield by
       // the crack — the researcher pours the sample
       // onto pure white snow and a RED stain blooms

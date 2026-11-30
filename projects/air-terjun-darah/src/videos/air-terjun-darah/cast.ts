@@ -341,9 +341,9 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // the mid-ground.
     sparkleWarm(out, 0, 1.4, -12.0, tt, 2, 1.25);
     sparkleWarm(out, 2.0, 0.7, -11.2, tt + 0.5, 6, 0.8);
-    out.places.push(penguin(cam, -7.6 + 3.0 * u, 0, -6.6, tt, 3));
-    out.places.push(penguin(cam, 7.0 - 2.6 * u, 0, -7.0, tt, 8));
-    blob(out, -7.6 + 3.0 * u, 0, -6.6, 0.62); blob(out, 7.0 - 2.6 * u, 0, -7.0, 0.62);
+    out.places.push(penguin(cam, -4.6 + 1.8 * u, 0, -10.5, tt, 3));
+    out.places.push(penguin(cam, 4.8 - 1.6 * u, 0, -11.0, tt, 8));
+    blob(out, -4.6 + 1.8 * u, 0, -10.5, 0.62); blob(out, 4.8 - 1.6 * u, 0, -11.0, 0.62);
     out.places.push(person(cam, GUIDE, GUIDE_POS[0], GUIDE_POS[1] + stamp(tt, 3) * 0.5, GUIDE_POS[2],
       { mode: "stand", expr: u < 0.5 ? "stern" : "smile", blink: lidAt(tt, 87), wave: q(0.72 + 0.14 * Math.sin(tt * 2.6), 30) }));
     out.places.push(person(cam, HERO, HERO_SPOT[0], stamp(tt, 1) * 0.6, HERO_SPOT[2],
@@ -361,9 +361,9 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // pointing, the duo hurry after through the
     // blowing snow; two penguins watch them pass.
     const gx = TREK_GUIDE[0] + 1.3 * u, hx = TREK_HERO[0] + 1.3 * u, fx2 = TREK_FRIEND[0] + 1.3 * u;
-    out.places.push(penguin(cam, -24.6, 0, -7.6, tt, 5));
-    out.places.push(penguin(cam, -23.4, 0, -8.4, tt, 9, 0.55));
-    blob(out, -24.6, 0, -7.6, 0.62); blob(out, -23.4, 0, -8.4, 0.55);
+    out.places.push(penguin(cam, -25.2, 0, -6.4, tt, 5, 0.7));
+    out.places.push(penguin(cam, -23.9, 0, -7.2, tt, 9, 0.62));
+    blob(out, -25.2, 0, -6.4, 0.7); blob(out, -23.9, 0, -7.2, 0.62);
     out.places.push(person(cam, GUIDE, gx, TREK_GUIDE[1] + stamp(tt, 3), TREK_GUIDE[2], { mode: "march", phase: (ph + 0.25) % 1, expr: "smile", blink: lidAt(tt, 87), wave: q(0.6 + 0.28 * Math.sin(tt * 2.2), 30) }));
     out.places.push(person(cam, HERO, hx, TREK_HERO[1] + stamp(tt, 1), TREK_HERO[2], { mode: "march", phase: ph, expr: u < 0.5 ? "neutral" : "shock", blink: lidAt(tt, 41) }));
     out.places.push(person(cam, FRIEND, fx2, TREK_FRIEND[1] + stamp(tt, 2), TREK_FRIEND[2], { mode: "march", phase: (ph + 0.5) % 1, expr: "smile", blink: lidAt(tt, 63), wave: q(0.5 + 0.3 * Math.sin(tt * 2.6), 30) }));
@@ -377,8 +377,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // researcher points across the ancient water;
     // faint glows drift in it (the microbes, seen
     // close in shot 5).
-    sparkle(out, 60, 1.0, -13.5, tt, 2, 1.1);
-    sparkle(out, 57.8, 0.6, -12.2, tt + 0.5, 6, 0.7);
+    sparkle(out, 60, 1.0, -10.8, tt, 2, 1.1);
+    sparkle(out, 58.2, 0.6, -9.6, tt + 0.5, 6, 0.7);
     out.places.push(person(cam, GUIDE, LK_GUIDE[0], stamp(tt, 3) * 0.5, LK_GUIDE[2],
       { mode: "stand", expr: "smile", blink: lidAt(tt, 87), wave: q(0.62 + 0.28 * Math.sin(tt * 2.0), 30) }));
     out.places.push(person(cam, HERO, LK_HERO[0], stamp(tt, 1) * 0.5, LK_HERO[2],
@@ -411,9 +411,9 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // in the dark red water all around the shore;
     // the trio crane in, pointing at the living
     // sparkles.
-    sparkle(out, 60, 1.2, -12.6, tt, 4, 1.35);
-    sparkle(out, 58.4, 0.7, -11.2, tt + 0.4, 7, 0.85);
-    sparkle(out, 61.8, 0.9, -13.8, tt + 0.7, 9, 0.9);
+    sparkle(out, 60, 1.2, -10.4, tt, 4, 1.35);
+    sparkle(out, 58.6, 0.7, -9.2, tt + 0.4, 7, 0.85);
+    sparkle(out, 61.8, 0.9, -11.4, tt + 0.7, 9, 0.9);
     out.places.push(person(cam, GUIDE, LK_GUIDE[0], stamp(tt, 3) * 0.5, LK_GUIDE[2],
       { mode: "stand", expr: "smile", blink: lidAt(tt, 87), wave: q(0.7 + 0.2 * Math.sin(tt * 2.0), 30) }, 1, 0.1));
     out.places.push(person(cam, HERO, LK_HERO[0], stamp(tt, 1) * 0.5, LK_HERO[2],
@@ -432,7 +432,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     const back = smooth(clamp01((u - 0.28) / 0.3));
     const hx = RS_HERO[0] + 0.5 * back, fx2 = RS_FRIEND[0] + 0.35 * back;
     if (u >= 0.16 && u <= 0.8) {
-      out.fx.push({ key: "pour", cw: 200, ch: 300, draw: drawPour, x: RS_GUIDE[0] + 0.95, y: 0.95, z: RS_GUIDE[2] - 1.1, w: 0.85, h: 1.28 });
+      out.fx.push({ key: "pour", cw: 200, ch: 300, draw: drawPour, x: RS_GUIDE[0] + 0.62, y: 1.0, z: RS_GUIDE[2] - 0.7, w: 0.85, h: 1.28 });
     } else {
       out.fx.push({ key: "jar", cw: 160, ch: 220, draw: drawJar, x: RS_GUIDE[0] + 0.6, y: 0.55 + 0.08 * Math.sin(tt * 2.4), z: RS_GUIDE[2] + 0.6, w: 0.42, h: 0.58 });
     }
@@ -452,8 +452,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // cascade, a penguin crosses the snow; the
     // camera pulls back — loop to shot 1.
     sparkleWarm(out, 0, 1.3, -12.0, tt, 5, 1.1);
-    out.places.push(penguin(cam, -8.5 + 15 * u, 0, -7.6, tt, 4));
-    blob(out, -8.5 + 15 * u, 0, -7.6, 0.62);
+    out.places.push(penguin(cam, -6.5 + 11 * u, 0, -7.6, tt, 4));
+    blob(out, -6.5 + 11 * u, 0, -7.6, 0.62);
     out.fx.push({ key: "tripod", cw: 220, ch: 260, draw: drawTripod, x: PHOTO_POS[0] - 0.45, y: 0.02, z: PHOTO_POS[2] + 0.85, w: 0.95, h: 1.12 });
     out.places.push(person(cam, PHOTO, PHOTO_POS[0], stamp(tt, 6) * 0.4, PHOTO_POS[2],
       { mode: "stand", expr: "grin", blink: lidAt(tt, 111), wave: q(0.3 + 0.1 * Math.sin(tt * 1.8), 30) }, 0.98, 0.1));

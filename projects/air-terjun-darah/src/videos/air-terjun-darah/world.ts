@@ -103,6 +103,24 @@ const fallsTex = () => ctex("fallsHD", 256, 512, (g, r) => {
     g.fillRect(r() * 256, r() * 512, 2, 3);
   }
 });
+// cave ice: SMALL low-contrast blotches — the
+// big iceTex ellipses read as stacked plates on
+// the cave ring wall
+const caveTex = () => ctex("caveHD", 512, 512, (g, r) => {
+  g.fillStyle = "#5f83a8"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 150; i++) {
+    g.fillStyle = ["#587aa0", "#678cb2", "#54749c", "#6e92b6"][(r() * 4) | 0];
+    g.beginPath(); g.ellipse(r() * 512, r() * 512, 8 + r() * 30, 6 + r() * 20, r() * 3, 0, 7); g.fill();
+  }
+  for (let i = 0; i < 30; i++) { // vertical drip streaks
+    g.fillStyle = `rgba(210,230,248,${0.05 + r() * 0.1})`;
+    g.fillRect(r() * 512, r() * 260, 2 + r() * 5, 110 + r() * 240);
+  }
+  for (let i = 0; i < 500; i++) {
+    g.fillStyle = r() < 0.6 ? `rgba(230,242,252,${0.1 + r() * 0.22})` : `rgba(30,52,78,${0.1 + r() * 0.2})`;
+    g.fillRect(r() * 512, r() * 512, 2.5, 2.5);
+  }
+});
 // radial red fan: the stained pool / rust bloom
 const fanTex = () => ctex("fanHD", 256, 256, (g, r) => {
   const gr = g.createRadialGradient(128, 128, 8, 128, 128, 126);
@@ -172,7 +190,7 @@ export class World {
     const snowCave = lam2(rep(snowTex(), 10, 10), "#b9d2ea", { rough: 1 });
     const iceM = lam2(rep(iceTex("iceA", "#dcebf6", ["#cfe2f2", "#e8f3fb", "#bcd6ee", "#d5e7f5"]), 2, 2), "#ffffff", { rough: 1 });
     const iceM2 = lam2(rep(iceTex("iceB", "#cfe0f0", ["#bfd4ea", "#dcebf7", "#aecbe8", "#cbdef0"]), 2, 2), "#f2f7fc", { rough: 1 });
-    const iceDarkM = lam2(rep(iceTex("iceCave", "#5f83a8", ["#52779e", "#6d90b4", "#48688e", "#7c9cbd"]), 3, 2), "#cfe0f2", { rough: 1 });
+    const iceDarkM = lam2(rep(caveTex(), 3, 2), "#cfe0f2", { rough: 1 });
     const rockM = lam2(rep(stoneHD("rockBlue", ["#8a97a5", "#7c8a99", "#99a5b2", "#6e7d8c"]), 3, 2), "#cfd8e0", { rough: 1 });
     const icePaleM = lam2(null, "#d9ecfa", { rough: 1 });
     const iceClearM = lam2(null, "#a9cdec", { rough: 1 });
@@ -242,16 +260,16 @@ export class World {
         this.group.add(ic);
       }
       if (fallsK <= 0) return;
-      const crackY = h * 0.74, fallsH = h * 0.72, fallsW = 3.9 * fallsK;
+      const crackY = h * 0.74, fallsH = h * 0.78, fallsW = 3.9 * fallsK;
       // THE CRACK: a dark recess the water bursts from
-      const crack = new T.Mesh(new T.BoxGeometry(fallsW * 0.92, 1.7, 0.8), darkM);
-      crack.position.set(cx, crackY + 0.5, cz + 0.1);
+      const crack = new T.Mesh(new T.BoxGeometry(fallsW * 0.7, 1.7, 0.8), darkM);
+      crack.position.set(cx, crackY + 0.5, cz - 0.1);
       this.group.add(crack);
-      // icicle teeth around the crack mouth
-      for (let i = 0; i < 5; i++) {
-        const ic = new T.Mesh(new T.ConeGeometry(0.13, 0.8 + (i % 3) * 0.3, 6), icePaleM);
+      // icicle teeth flanking the crack mouth
+      for (const sgn of [-1, 1]) {
+        const ic = new T.Mesh(new T.ConeGeometry(0.15, 1.0, 6), icePaleM);
         ic.rotation.x = Math.PI;
-        ic.position.set(cx - fallsW / 2 + 0.4 + i * (fallsW - 0.8) / 4, crackY + 1.15, cz + 0.35);
+        ic.position.set(cx + sgn * (fallsW / 2 + 0.55), crackY + 0.7, cz + 0.3);
         this.group.add(ic);
       }
       // THE FALLS: two nested scrolling sheets
@@ -260,7 +278,7 @@ export class World {
         m.repeat.set(1, repY); m.needsUpdate = true;
         const mat = new T.MeshBasicMaterial({ map: m, transparent: true, opacity: op, depthWrite: false, side: T.DoubleSide, fog: false });
         const sheet = new T.Mesh(new T.PlaneGeometry(wd, fallsH, 1, 1), mat);
-        sheet.position.set(cx, crackY - fallsH / 2 + 0.6, z);
+        sheet.position.set(cx, crackY - fallsH / 2 + 0.25, z);
         sheet.rotation.x = 0.05;
         this.group.add(sheet);
         this.fallsMaps.push({ map: m, spd });
@@ -271,15 +289,15 @@ export class World {
       const poolMat = new T.MeshBasicMaterial({ map: fan, transparent: true, opacity: 0.95, depthWrite: false, fog: false });
       const poolM = new T.Mesh(new T.CircleGeometry(4.6 * fallsK + 1.2, 26), poolMat);
       poolM.rotation.x = -Math.PI / 2;
-      poolM.scale.set(1.25, 0.62, 1);
-      poolM.position.set(cx, 0.04, cz + 4.6);
+      poolM.scale.set(1.3, 0.85, 1);
+      poolM.position.set(cx, 0.04, cz + 2.6);
       this.group.add(poolM);
       this.poolMats.push(poolMat);
       const coreMat = new T.MeshBasicMaterial({ map: fan, transparent: true, opacity: 0.9, depthWrite: false, fog: false });
       const core = new T.Mesh(new T.CircleGeometry(1.9 * fallsK + 0.5, 20), coreMat);
       core.rotation.x = -Math.PI / 2;
       core.scale.set(1.2, 0.7, 1);
-      core.position.set(cx, 0.06, cz + 3.4);
+      core.position.set(cx, 0.06, cz + 2.1);
       this.group.add(core);
       this.poolMats.push(coreMat);
       // red-stained streaks frozen on the face
@@ -300,18 +318,18 @@ export class World {
     {
       // the glacier tongue far ahead: a huge
       // sloping ice wedge with a thin red streak
-      const tongue = new T.Mesh(new T.BoxGeometry(38, 11, 12), iceM2);
-      tongue.position.set(-30, 4.2, -36);
+      const tongue = new T.Mesh(new T.BoxGeometry(38, 8.5, 12), iceM2);
+      tongue.position.set(-30, 3.1, -36);
       tongue.rotation.x = 0.16;
       tongue.castShadow = true;
       this.group.add(tongue);
       const sm = fallsBase.clone(); sm.needsUpdate = true;
-      const streak = new T.Mesh(new T.PlaneGeometry(1.7, 7.5),
+      const streak = new T.Mesh(new T.PlaneGeometry(2.8, 8.5),
         new T.MeshBasicMaterial({ map: sm, transparent: true, opacity: 0.85, depthWrite: false, fog: false }));
-      streak.position.set(-30, 5.4, -29.8);
+      streak.position.set(-30, 4.6, -29.8);
       streak.rotation.x = 0.16;
       this.group.add(streak);
-      const streakPool = new T.Mesh(new T.CircleGeometry(2.6, 18),
+      const streakPool = new T.Mesh(new T.CircleGeometry(3.4, 18),
         new T.MeshBasicMaterial({ map: fanTex(), transparent: true, opacity: 0.8, depthWrite: false, fog: false }));
       streakPool.rotation.x = -Math.PI / 2;
       streakPool.scale.set(1.3, 0.6, 1);
@@ -327,7 +345,7 @@ export class World {
         tip.position.set(x, 10.6 * s, z);
         this.group.add(tip);
       };
-      mtn(-58, -42, 1.2, iceM2); mtn(-4, -46, 1.45, iceM); mtn(-84, -30, 0.9, iceM2); mtn(22, -44, 1.1, iceM);
+      mtn(-58, -38, 1.35, iceM2); mtn(-4, -41, 1.6, iceM); mtn(-84, -28, 0.9, iceM2); mtn(22, -40, 1.1, iceM);
       // the expedition tent, off the trek path
       const tent = new T.Mesh(new T.ConeGeometry(1.9, 1.7, 4), tentM);
       tent.position.set(-38.5, 0.85, -10);
@@ -368,17 +386,17 @@ export class World {
       }
       // THE TRAPPED LAKE: a dark red brine pool
       const lakeMat = new T.MeshBasicMaterial({ map: fanTex(), transparent: true, opacity: 0.97, depthWrite: false, fog: false });
-      const lake = new T.Mesh(new T.CircleGeometry(8.6, 30), lakeMat);
+      const lake = new T.Mesh(new T.CircleGeometry(9.2, 30), lakeMat);
       lake.rotation.x = -Math.PI / 2;
-      lake.scale.set(1.15, 0.72, 1);
-      lake.position.set(cx, 0.05, cz - 2);
+      lake.scale.set(1.15, 0.8, 1);
+      lake.position.set(cx, 0.05, cz + 3.0);
       this.group.add(lake);
       this.poolMats.push(lakeMat);
       // broken shore ice around the pool
       for (let i = 0; i < 8; i++) {
         const a = i * 2.2 + 0.6;
         const b = new T.Mesh(new T.DodecahedronGeometry(0.55 + (i % 3) * 0.25, 0), i % 2 ? icePaleM : iceClearM);
-        b.position.set(cx + Math.cos(a) * 9.3, 0.25, cz - 2 + Math.sin(a) * 6.4);
+        b.position.set(cx + Math.cos(a) * 9.9, 0.25, cz + 3.0 + Math.sin(a) * 6.9);
         b.scale.y = 0.55;
         b.castShadow = true;
         this.group.add(b);
@@ -398,7 +416,7 @@ export class World {
       geo.setAttribute("position", new T.BufferAttribute(pos, 3));
       const mat = new T.PointsMaterial({ color: 0xc4ff9e, size: 0.17, transparent: true, opacity: 0.85, depthWrite: false, sizeAttenuation: true });
       this.microbes = new T.Points(geo, mat);
-      this.microbes.position.set(cx, 0, cz - 2);
+      this.microbes.position.set(cx, 0, cz + 3.0);
       this.microbes.frustumCulled = false;
       this.group.add(this.microbes);
     }
@@ -419,7 +437,7 @@ export class World {
       this.stain = new T.Mesh(new T.CircleGeometry(1, 22), stainMat);
       this.stain.rotation.x = -Math.PI / 2;
       this.stain.scale.set(0.001, 0.001, 0.001);
-      this.stain.position.set(MOUND_POS[0], 0.05, MOUND_POS[2] + 2.6);
+      this.stain.position.set(MOUND_POS[0], 0.05, MOUND_POS[2] + 3.6);
       this.group.add(this.stain);
       // a sample crate + spare jars by the mound
       const crate = new T.Mesh(new T.BoxGeometry(1.1, 0.7, 0.8), lam2(null, "#7a5c38", { rough: 1 }));
