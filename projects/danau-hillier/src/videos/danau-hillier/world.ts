@@ -365,14 +365,14 @@ export class World {
       new T.MeshBasicMaterial({ map: poolM, transparent: true, opacity: 0.95, depthWrite: false, fog: false }));
     pool.rotation.x = -Math.PI / 2;
     pool.scale.set(1.15, 0.78, 1);
-    pool.position.set(MICRO_D[0], 0.06, MICRO_D[2]);
+    pool.position.set(MICRO_D[0], 0.06, MICRO_D[2] - 1.5);
     this.group.add(pool);
     this.waterMaps.push({ map: poolM, sx: 0.014, sy: 0.006 });
     // broken shore shells + pebbles around the pool
     for (let i = 0; i < 8; i++) {
       const a = i * 2.2 + 0.6;
       const b = new T.Mesh(new T.DodecahedronGeometry(0.4 + (i % 3) * 0.18, 0), saltFlatM);
-      b.position.set(MICRO_D[0] + Math.cos(a) * 9.4, 0.18, MICRO_D[2] + Math.sin(a) * 6.6);
+      b.position.set(MICRO_D[0] + Math.cos(a) * 9.4, 0.18, MICRO_D[2] - 1.5 + Math.sin(a) * 6.6);
       b.scale.y = 0.5;
       b.castShadow = true;
       this.group.add(b);
@@ -391,9 +391,9 @@ export class World {
       }
       const geo = new T.BufferGeometry();
       geo.setAttribute("position", new T.BufferAttribute(pos, 3));
-      const mat = new T.PointsMaterial({ color: 0xffa25e, size: 0.17, transparent: true, opacity: 0.85, depthWrite: false, sizeAttenuation: true });
+      const mat = new T.PointsMaterial({ map: moteTex(), color: 0xffa25e, size: 0.17, transparent: true, opacity: 0.85, depthWrite: false, sizeAttenuation: true });
       this.microbes = new T.Points(geo, mat);
-      this.microbes.position.set(MICRO_D[0], 0, MICRO_D[2]);
+      this.microbes.position.set(MICRO_D[0], 0, MICRO_D[2] - 1.5);
       this.microbes.frustumCulled = false;
       this.group.add(this.microbes);
     }

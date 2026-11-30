@@ -155,7 +155,7 @@ export const camAt = (id: number, f: number): Cam => {
       // shallows, closer and lower — the friend
       // splashes pink water, the hero dips a foot
       // in and bursts out laughing: it is safe
-      return full(dolly([0.3, 2.3, 5.2], [0, 1.0, -4], Math.exp(-0.0003 * lf), { fov: 49 }));
+      return full(dolly([-0.2, 2.3, 5.2], [-0.5, 1.0, -4], Math.exp(-0.0003 * lf), { fov: 49 }));
     case 7: // PUNCHLINE + LOOP: the full lake
       // wide again — the photographer fires away,
       // the duo laugh and wave out, a kangaroo

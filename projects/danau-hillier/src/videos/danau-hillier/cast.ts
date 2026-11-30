@@ -418,7 +418,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // pink; the hero leans right in; the friend
     // hovers, amazed.
     sparklePink(out, 30, 0.9, -11.6, tt, 3, 0.8);
-    out.fx.push({ key: "jarpink", cw: 160, ch: 220, draw: drawJarPink, x: BT_GUIDE[0] - 0.55, y: 0.55 + 0.1 * Math.sin(tt * 3.0), z: BT_GUIDE[2] + 0.7, w: 0.42, h: 0.58 });
+    out.fx.push({ key: "jarpink", cw: 160, ch: 220, draw: drawJarPink, x: BT_GUIDE[0] + 0.48, y: 1.5 + 0.07 * Math.sin(tt * 3.0), z: BT_GUIDE[2] + 0.7, w: 0.5, h: 0.68 });
     out.places.push(person(cam, GUIDE, BT_GUIDE[0], stamp(tt, 3) * 0.5, BT_GUIDE[2],
       { mode: "stand", expr: u < 0.4 ? "stern" : "smile", blink: lidAt(tt, 87), wave: q(0.38 + 0.16 * Math.sin(tt * 3.0), 30) }));
     out.places.push(person(cam, HERO, BT_HERO[0], stamp(tt, 1) * 0.5, BT_HERO[2],
@@ -434,10 +434,10 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // all around the shore; the trio crane in,
     // pointing at the living sparkles; the friend
     // holds up a carrot: same pigment family!
-    sparkleGold(out, 60, 1.2, -9.6, tt, 4, 1.35);
-    sparkleGold(out, 58.4, 0.7, -8.6, tt + 0.4, 7, 0.85);
-    sparkleGold(out, 61.9, 0.9, -10.6, tt + 0.7, 9, 0.9);
-    out.fx.push({ key: "carrot", cw: 120, ch: 220, draw: drawCarrot, x: MB_FRIEND[0] - 0.58, y: 0.52 + 0.07 * Math.sin(tt * 2.6), z: MB_FRIEND[2] + 0.6, w: 0.3, h: 0.55 });
+    sparkleGold(out, 60, 1.2, -11.4, tt, 4, 1.35);
+    sparkleGold(out, 58.4, 0.7, -10.4, tt + 0.4, 7, 0.85);
+    sparkleGold(out, 61.9, 0.9, -12.4, tt + 0.7, 9, 0.9);
+    out.fx.push({ key: "carrot", cw: 120, ch: 220, draw: drawCarrot, x: MB_FRIEND[0] + 0.45, y: 1.48 + 0.06 * Math.sin(tt * 2.6), z: MB_FRIEND[2] + 0.6, w: 0.32, h: 0.6 });
     out.places.push(person(cam, GUIDE, MB_GUIDE[0], stamp(tt, 3) * 0.5, MB_GUIDE[2],
       { mode: "stand", expr: "smile", blink: lidAt(tt, 87), wave: q(0.7 + 0.2 * Math.sin(tt * 2.0), 30) }, 1, 0.1));
     out.places.push(person(cam, HERO, MB_HERO[0], stamp(tt, 1) * 0.5, MB_HERO[2],
@@ -453,7 +453,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // behind, the pink lake lies utterly empty —
     // no fish, no boats; the duo reel, then grin.
     sparklePink(out, 90, 0.5, -8.2, tt, 3, 0.7);
-    out.fx.push({ key: "salt", cw: 200, ch: 200, draw: drawSalt, x: SL_GUIDE[0] + 0.62, y: 1.02 + 0.06 * Math.sin(tt * 2.2), z: SL_GUIDE[2] + 0.55, w: 0.58, h: 0.58 });
+    out.fx.push({ key: "salt", cw: 200, ch: 200, draw: drawSalt, x: SL_GUIDE[0] + 0.42, y: 1.6 + 0.05 * Math.sin(tt * 2.2), z: SL_GUIDE[2] + 0.55, w: 0.52, h: 0.52 });
     out.places.push(person(cam, GUIDE, SL_GUIDE[0], stamp(tt, 3) * 0.5, SL_GUIDE[2],
       { mode: "stand", expr: u < 0.4 ? "stern" : "smile", blink: lidAt(tt, 87), wave: q(0.86 + 0.08 * Math.sin(tt * 1.9), 30) }));
     out.places.push(person(cam, HERO, SL_HERO[0], stamp(tt, 1) * 0.5, SL_HERO[2],
