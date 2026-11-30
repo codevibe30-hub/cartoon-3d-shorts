@@ -353,9 +353,11 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     const arr = smooth(clamp01(u / 0.45));
     const hz = -5.2 + (HERO_SPOT[2] + 5.2) * arr, fz = -5.8 + (FRIEND_SPOT[2] + 5.8) * arr;
     const moving = u < 0.45;
-    // the frog's fright: two hops away from the water
+    // the frog's fright: two hops away from the
+    // water, on the RIGHT bank — clear of the guide
+    // (on the left the guide's body hides it whole)
     const hop1 = clamp01(u / 0.16), hop2 = clamp01((u - 0.4) / 0.16);
-    const fx1 = -2.3 - 1.0 * hop1 - 0.7 * hop2, fz1 = -8.7 + 1.6 * hop1 + 0.9 * hop2;
+    const fx1 = 3.4 + 0.9 * hop1 + 0.6 * hop2, fz1 = -8.6 + 1.6 * hop1 + 0.7 * hop2;
     const fy1 = Math.sin(hop1 * Math.PI) * 0.5 * (hop1 < 1 ? 1 : 0) + Math.sin(hop2 * Math.PI) * 0.45 * (hop2 > 0 && hop2 < 1 ? 1 : 0);
     out.fx.push({ key: "frog", cw: 300, ch: 220, draw: drawFrog, x: fx1, y: 0.32 + fy1, z: fz1, w: 0.95, h: 0.7, pitch: fy1 > 0.02 ? -0.3 : 0 } as FxPlace);
     blob(out, fx1, 0, fz1, 0.45);
@@ -398,7 +400,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // the friend steps BACK, the guide shakes his
     // head — do not touch.
     const hop = clamp01((u - 0.12) / 0.2);
-    const fx1 = 23.9 - 0.8 * hop, fz1 = -8.9 + 1.1 * hop, fy1 = Math.sin(hop * Math.PI) * 0.45 * (hop > 0 && hop < 1 ? 1 : 0);
+    const fx1 = 24.9 - 0.7 * hop, fz1 = -8.9 + 1.0 * hop, fy1 = Math.sin(hop * Math.PI) * 0.45 * (hop > 0 && hop < 1 ? 1 : 0);
     out.fx.push({ key: "frog", cw: 300, ch: 220, draw: drawFrog, x: fx1, y: 0.3 + fy1, z: fz1, w: 0.9, h: 0.66, pitch: fy1 > 0.02 ? -0.3 : 0 } as FxPlace);
     blob(out, fx1, 0, fz1, 0.42);
     const flap = q((tt * 9) % 1, 8);
@@ -462,8 +464,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // the bank in respect; the trio watch, hushed.
     const pcyc = (tt * 0.22) % 1;
     out.fx.push({ key: `petals|${q(pcyc, 18)}`, cw: 240, ch: 240, draw: drawPetals(q(pcyc, 18)), x: ELDER_POS[0] + 0.4, y: 1.15, z: ELDER_POS[2] + 1.2, w: 1.5, h: 1.5, soft: true });
-    out.fx.push({ key: "probe", cw: 60, ch: 260, draw: drawProbe, x: RUZO_POS[0] - 0.55, y: 0.72, z: RUZO_POS[2] - 1.1, w: 0.16, h: 2.1, rot: 0.5 });
-    ripple(out, RUZO_POS[0] - 0.75, -8.7, tt, 4, 0.85);
+    out.fx.push({ key: "probe", cw: 60, ch: 260, draw: drawProbe, x: RUZO_POS[0] - 0.3, y: 0.6, z: RUZO_POS[2] - 1.4, w: 0.16, h: 2.3, rot: 0.8 });
+    ripple(out, RUZO_POS[0] - 0.5, -8.7, tt, 4, 0.85);
     out.places.push(person(cam, ELDER, ELDER_POS[0], stamp(tt, 5) * 0.4, ELDER_POS[2],
       { mode: "stand", expr: "smile_closed", blink: lidAt(tt, 149), wave: q(0.32 + 0.14 * Math.sin(tt * 1.6), 30) }, 0.95, 0.12));
     blob(out, ELDER_POS[0], 0, ELDER_POS[2], 0.95);
@@ -493,8 +495,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // max off-axis is ~9.5 deg, so the duo stay whole
     const FRIEND_END_X7 = 0.3;
     const fx2 = 1.5 + (FRIEND_END_X7 - 1.5) * back, fz = -6.9 + (FRIEND_SPOT[2] + 6.9) * back;
-    out.fx.push({ key: "egg", cw: 200, ch: 160, draw: drawEgg, x: -1.3, y: 0.17, z: -6.0, w: 0.55, h: 0.44 });
-    if (u > 0.04 && u < 0.75) splash(out, -1.3, 0.52, -5.9, tt, 3, 0.4);
+    out.fx.push({ key: "egg", cw: 200, ch: 160, draw: drawEgg, x: 0.2, y: 0.17, z: -7.4, w: 0.55, h: 0.44 });
+    if (u > 0.04 && u < 0.75) splash(out, 0.2, 0.52, -7.3, tt, 3, 0.4);
     out.places.push(person(cam, TOUR1, -8.5 + 1.8 * u, 0, -18.6, { mode: "stroll", phase: ph, expr: "smile", blink: lidAt(tt, 111) }, 0.9));
     blob(out, -8.5 + 1.8 * u, 0, -18.6, 0.9);
     out.places.push(person(cam, GUIDE, -1.7, stamp(tt, 3) * 0.5, -4.8,

@@ -67,9 +67,9 @@ export const lin = (pts: [number, number][], x: number) => {
 export const GUIDE_POS: V3 = [-1.6, 0, -5.0];
 export const HERO_SPOT: V3 = [0.9, 0, -1.6];
 export const FRIEND_SPOT: V3 = [-0.5, 0, -1.3];
-export const TREK_GUIDE: V3 = [-27.0, 0, 2.6];   // the bank path, set B
-export const TREK_HERO: V3 = [-26.0, 0, 1.6];
-export const TREK_FRIEND: V3 = [-24.7, 0, 2.2];
+export const TREK_GUIDE: V3 = [-26.3, 0, 2.6];   // the bank path, set B
+export const TREK_HERO: V3 = [-25.4, 0, 1.6];
+export const TREK_FRIEND: V3 = [-24.2, 0, 2.2];
 export const DSP_GUIDE: V3 = [24.4, 0, -4.6];    // the bubbling reach, set C
 export const DSP_HERO: V3 = [25.5, 0, -3.2];
 export const DSP_FRIEND: V3 = [27.2, 0, -3.6];
@@ -82,8 +82,8 @@ export const VENT_HERO: V3 = [77.6, 0, -3.5];
 export const VENT_FRIEND: V3 = [79.3, 0, -3.8];
 export const LAB_GUIDE: V3 = [101.8, 0, -5.0];   // Ruzo's measuring spot, set F
 export const LAB_HERO: V3 = [103.0, 0, -4.2];
-export const LAB_FRIEND: V3 = [104.6, 0, -4.5];
-export const RUZO_POS: V3 = [105.4, 0, -5.6];
+export const LAB_FRIEND: V3 = [105.3, 0, -4.5];
+export const RUZO_POS: V3 = [104.3, 0, -5.6];
 export const ELDER_POS: V3 = [103.4, 0, -18.6];  // the far bank, set F
 
 // ---------------- shots ----------------

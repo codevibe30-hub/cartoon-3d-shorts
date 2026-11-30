@@ -198,13 +198,13 @@ export class World {
     // update), pale bubble patches where the boil
     // is hardest, sand banks near and far ----
     for (const cx of SETS) {
-      const bedM = new T.Mesh(new T.PlaneGeometry(38, 7.6), bed);
+      const bedM = new T.Mesh(new T.PlaneGeometry(38, 9.6), bed);
       bedM.rotation.x = -Math.PI / 2; bedM.position.set(cx, -0.06, -13.2);
       this.group.add(bedM);
       const wt = rep(water(), 16, 3);
       wt.wrapS = wt.wrapT = T.RepeatWrapping;
       this.poolTexs.push(wt);
-      const wsurf = new T.Mesh(new T.PlaneGeometry(38, 7.2),
+      const wsurf = new T.Mesh(new T.PlaneGeometry(38, 9.0),
         twoTone(new T.MeshLambertMaterial({ map: wt, color: "#37b3c9", transparent: true, opacity: 0.82 })));
       wsurf.rotation.x = -Math.PI / 2; wsurf.position.set(cx, 0.02, -13.2); wsurf.receiveShadow = true;
       this.group.add(wsurf);
@@ -213,18 +213,18 @@ export class World {
         const bt = rep(water(), 3, 3);
         bt.wrapS = bt.wrapT = T.RepeatWrapping;
         this.poolTexs.push(bt);
-        const bp = new T.Mesh(new T.CircleGeometry(0.9 + (i % 3) * 0.35, 14),
-          twoTone(new T.MeshLambertMaterial({ map: bt, color: "#cfeef2", transparent: true, opacity: 0.75 })));
+        const bp = new T.Mesh(new T.CircleGeometry(1.1 + (i % 3) * 0.4, 14),
+          twoTone(new T.MeshLambertMaterial({ map: bt, color: "#cfeef2", transparent: true, opacity: 0.8 })));
         bp.rotation.x = -Math.PI / 2;
-        bp.position.set(cx - 7.5 + i * 4.6 + (i % 2) * 1.2, 0.045, -11.6 - (i % 3) * 1.1);
+        bp.position.set(cx - 7.5 + i * 4.6 + (i % 2) * 1.2, 0.045, -11.2 - (i % 3) * 1.3);
         this.group.add(bp);
       }
       // near + far sand banks
-      const nb = new T.Mesh(new T.PlaneGeometry(38, 3.4), sand);
-      nb.rotation.x = -Math.PI / 2; nb.position.set(cx, 0.012, -8.0); nb.receiveShadow = true;
+      const nb = new T.Mesh(new T.PlaneGeometry(38, 3.1), sand);
+      nb.rotation.x = -Math.PI / 2; nb.position.set(cx, 0.012, -7.15); nb.receiveShadow = true;
       this.group.add(nb);
-      const fb = new T.Mesh(new T.PlaneGeometry(38, 3.6), sand);
-      fb.rotation.x = -Math.PI / 2; fb.position.set(cx, 0.012, -18.4); fb.receiveShadow = true;
+      const fb = new T.Mesh(new T.PlaneGeometry(38, 3.4), sand);
+      fb.rotation.x = -Math.PI / 2; fb.position.set(cx, 0.012, -19.3); fb.receiveShadow = true;
       this.group.add(fb);
       // bank rocks poking at the waterline
       for (let i = 0; i < 5; i++) {
@@ -241,14 +241,14 @@ export class World {
     // cooks — sand rim + pale hot water ----
     {
       const rimD = new T.Mesh(new T.CircleGeometry(1.0, 18), sand);
-      rimD.rotation.x = -Math.PI / 2; rimD.position.set(-1.3, 0.014, -6.0); rimD.receiveShadow = true;
+      rimD.rotation.x = -Math.PI / 2; rimD.position.set(0.2, 0.014, -7.4); rimD.receiveShadow = true;
       this.group.add(rimD);
       const pt = rep(water(), 2, 2);
       pt.wrapS = pt.wrapT = T.RepeatWrapping;
       this.poolTexs.push(pt);
       const pw = new T.Mesh(new T.CircleGeometry(0.82, 18),
         twoTone(new T.MeshLambertMaterial({ map: pt, color: "#a8d8ce", transparent: true, opacity: 0.85 })));
-      pw.rotation.x = -Math.PI / 2; pw.position.set(-1.3, 0.03, -6.0);
+      pw.rotation.x = -Math.PI / 2; pw.position.set(0.2, 0.03, -7.4);
       this.group.add(pw);
     }
 
@@ -256,18 +256,23 @@ export class World {
     // rocks in the bank at the waterline, a crack
     // jetting spring water down into the river ----
     {
-      const cliff: [number, number, number, number, number][] = [
-        // dx, dy, dz, w, h
-        [-1.7, 0.55, 0, 1.9, 1.1], [0.1, 0.7, 0, 2.2, 1.4], [1.8, 0.5, 0, 1.7, 1.0],
-        [-0.9, 1.55, -0.2, 1.7, 0.95], [0.9, 1.7, -0.2, 1.8, 1.0], [0, 2.5, -0.3, 2.0, 0.8],
+      // irregular boulders, NOT boxes — box geometry
+      // + the ashlar stone texture read as a brick
+      // wall in round 1; chunky dodecahedra read as
+      // cracked river rock
+      const cliff: [number, number, number, number][] = [
+        // dx, dy, dz, radius
+        [-1.6, 0.55, 0, 1.15], [0.2, 0.8, 0, 1.35], [1.8, 0.5, 0, 1.05],
+        [-0.8, 1.65, -0.2, 1.0], [0.9, 1.8, -0.2, 1.05], [0, 2.55, -0.3, 0.9],
       ];
-      for (const [dx, dy, dz, w, h] of cliff) {
-        const m = new T.Mesh(new T.BoxGeometry(w, h, 1.5), rockDark);
+      cliff.forEach(([dx, dy, dz, rr], ci) => {
+        const m = new T.Mesh(new T.DodecahedronGeometry(rr, 0), rockDark);
         m.position.set(VENT_POS[0] + dx, dy, VENT_POS[2] + dz);
-        m.rotation.y = dx * 0.14;
+        m.rotation.set(ci * 1.1, ci * 2.3, ci * 0.6);
+        m.scale.y = 0.82;
         m.castShadow = true; m.receiveShadow = true;
         this.group.add(m);
-      }
+      });
       // the jet: a bright sheet pouring from the
       // crack into the river (flows in update)
       const st = streamTex();
@@ -319,10 +324,31 @@ export class World {
     };
     for (let i = 0; i < 16; i++) {
       const tx = -52 + i * 13.5 + (r() - 0.5) * 5;
-      tree(tx, -24.5 - r() * 4, 0.95 + r() * 0.5, (r() - 0.5) * 0.05);
+      tree(tx, -26 - r() * 3, 1.3 + r() * 0.5, (r() - 0.5) * 0.05);
     }
-    for (const cx of SETS) { // framing giants at the set edges
-      tree(cx - 11.5, -7.5, 1.05, 0.04); tree(cx + 12, -8.5, 0.9, -0.05);
+    // THE JUNGLE WALL: a continuous mass of canopy
+    // crowns closing the horizon behind the far
+    // bank — round 1's sparse lone trunks left a
+    // flat empty plain to a white horizon; this
+    // overlapping double row reads as unbroken
+    // rainforest from every set
+    {
+      const wallMats = [leafDark, leafM, leaf2M];
+      for (let x = -74; x < 190; x += 6.8) {
+        const c = new T.Mesh(new T.IcosahedronGeometry(4.6 + r() * 2.2, 1), wallMats[(x * 7) % 3 === 0 ? 0 : (x * 7) % 3 === 1 ? 1 : 2]);
+        c.position.set(x + (r() - 0.5) * 2, 4.6 + r() * 1.8, -30 - r() * 2);
+        c.scale.y = 0.78;
+        this.group.add(c);
+      }
+      for (let x = -70; x < 190; x += 8.5) {
+        const c = new T.Mesh(new T.IcosahedronGeometry(5.5 + r() * 2.6, 1), wallMats[(x * 3) % 3 === 0 ? 2 : (x * 3) % 3 === 1 ? 0 : 1]);
+        c.position.set(x + 3 + (r() - 0.5) * 2, 5.6 + r() * 2.2, -37 - r() * 3);
+        c.scale.y = 0.8;
+        this.group.add(c);
+      }
+    }
+    for (const cx of SETS) { // framing giants at the set edges, kept back
+      tree(cx - 12, -11, 0.85, 0.04); tree(cx + 12.5, -11.5, 0.8, -0.05);
       tree(cx - 13, 3.5, 0.8, 0.06); tree(cx + 13.5, 4.5, 0.85, -0.04);
     }
     // a fallen log on the far bank (set B) and a
@@ -333,13 +359,6 @@ export class World {
       log.position.set(-27, 0.36, -19.2); log.castShadow = true;
       this.group.add(log);
       tree(61.5, -19.5, 0.8, 0.16);
-    }
-    // overhead canopy crowns at the hero bend —
-    // dappled jungle ceiling, kept high and wide
-    for (const [ox, oz, rr] of [[-9, -8, 3.6], [10, -10, 3.2], [3, -16, 3.9], [-6, -15, 2.8]] as [number, number, number][]) {
-      const c = new T.Mesh(new T.IcosahedronGeometry(rr, 1), leafDark);
-      c.position.set(ox, 11.5, oz); c.scale.y = 0.6; c.castShadow = true;
-      this.group.add(c);
     }
     // ferns + bushes along the near bank (kept
     // clear of the actor spots and corridors)
@@ -366,12 +385,14 @@ export class World {
     // since frame 0 (bigger + denser than a normal
     // hot pool: this river BOILS)
     for (const cx of SETS) {
-      this.addPuff(cx - 3, 1.3, -13.5, 6.8, 3.4, "#ffffff", 11 + cx, 0.045);
-      this.addPuff(cx + 4.2, 1.1, -12.4, 5.2, 2.8, "#ffffff", 47 + cx, 0.055);
-      this.addPuff(cx + 0.5, 1.5, -14.6, 5.8, 3.0, "#ffffff", 83 + cx, 0.04);
+      this.addPuff(cx - 3, 1.3, -13.5, 8.2, 3.6, "#ffffff", 11 + cx, 0.045);
+      this.addPuff(cx + 4.2, 1.1, -12.4, 6.4, 3.0, "#ffffff", 47 + cx, 0.055);
+      this.addPuff(cx + 0.5, 1.5, -14.6, 7.2, 3.2, "#ffffff", 83 + cx, 0.04);
+      this.addPuff(cx - 1.5, 0.8, -15.2, 5.6, 2.2, "#ffffff", 31 + cx, 0.05);
     }
+    this.addPuff(0, 1.7, -15.8, 10.0, 4.4, "#ffffff", 7, 0.038);
     this.addPuff(VENT_POS[0], 0.9, VENT_POS[2] + 1.4, 3.6, 2.0, "#ffffff", 29, 0.06);
-    this.addPuff(-1.3, 0.35, -6.0, 1.5, 0.9, "#ffffff", 61, 0.07);
+    this.addPuff(0.2, 0.35, -7.4, 1.5, 0.9, "#ffffff", 61, 0.07);
 
     // birds bursting over the river valley
     const birdMat = new T.MeshBasicMaterial({ color: "#33402e", fog: false });
@@ -483,10 +504,10 @@ export class World {
     }
     for (const pf of this.puffs) {
       const cyc = (tt * pf.speed + pf.ph * 0.013) % 1;
-      pf.s.position.set(pf.bx + Math.sin(tt * 0.7 + pf.ph) * 0.22 * cyc + cyc * 1.1, pf.by + cyc * pf.rise, pf.bz + cyc * 0.4);
+      pf.s.position.set(pf.bx + Math.sin(tt * 0.7 + pf.ph) * 0.22 * cyc + cyc * 0.7, pf.by + cyc * pf.rise, pf.bz + cyc * 0.4);
       const grow = pf.base * (0.35 + cyc * 1.15);
       pf.s.scale.set(grow, grow * 0.82, 1);
-      (pf.s.material as T.SpriteMaterial).opacity = 0.38 * Math.sin(Math.PI * Math.min(1, cyc * 1.15));
+      (pf.s.material as T.SpriteMaterial).opacity = 0.5 * Math.sin(Math.PI * Math.min(1, cyc * 1.15));
     }
     for (const bd of this.birds) {
       const a = tt * bd.sp + bd.ph;
