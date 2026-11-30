@@ -1,0 +1,56 @@
+name: blender-trial
+
+on:
+  workflow_dispatch:
+    inputs:
+      from_frame:
+        description: 'First frame (inclusive)'
+        required: true
+        type: string
+      to_frame:
+        description: 'Last frame (inclusive)'
+        required: true
+        type: string
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Blender 4.2.9
+        uses: actions/cache@v4
+        with:
+          path: ~/blender-bin
+          key: blender-4.2.9-linux-x64
+
+      - name: Install Blender + Mesa EGL (software GL for headless Eevee)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 \
+            libxkbcommon0 libxi6 libxfixes3 libxrender1 libxxf86vm1 libx11-6 libxext6 > /dev/null
+          if [ ! -x ~/blender-bin/blender-4.2.9-linux-x64/blender ]; then
+            mkdir -p ~/blender-bin
+            curl -sL -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz
+            tar -xf /tmp/blender.tar.xz -C ~/blender-bin
+          fi
+          ~/blender-bin/blender-4.2.9-linux-x64/blender --version
+
+      - name: Render frame range (Eevee, TAA 8 for trial speed)
+        env:
+          EGL_PLATFORM: surfaceless
+        run: |
+          mkdir -p blender-trial/out
+          ~/blender-bin/blender-4.2.9-linux-x64/blender -b blender-trial/sample.blend \
+            --python-expr "import bpy; bpy.context.scene.eevee.taa_render_samples = 8" \
+            -o "$GITHUB_WORKSPACE/blender-trial/out/f_" \
+            -s ${{ inputs.from_frame }} -e ${{ inputs.to_frame }} -a
+          ls -la blender-trial/out/
+
+      - name: Upload frames artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-f${{ inputs.from_frame }}-${{ inputs.to_frame }}
+          path: blender-trial/out/*.png
+          if-no-files-found: error
