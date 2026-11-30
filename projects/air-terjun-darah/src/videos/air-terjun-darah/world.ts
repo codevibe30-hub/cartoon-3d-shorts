@@ -324,9 +324,9 @@ export class World {
       tongue.castShadow = true;
       this.group.add(tongue);
       const sm = fallsBase.clone(); sm.needsUpdate = true;
-      const streak = new T.Mesh(new T.PlaneGeometry(2.8, 8.5),
+      const streak = new T.Mesh(new T.PlaneGeometry(2.8, 5.5),
         new T.MeshBasicMaterial({ map: sm, transparent: true, opacity: 0.85, depthWrite: false, fog: false }));
-      streak.position.set(-30, 4.6, -29.8);
+      streak.position.set(-30, 3.2, -29.8);
       streak.rotation.x = 0.16;
       this.group.add(streak);
       const streakPool = new T.Mesh(new T.CircleGeometry(3.4, 18),
