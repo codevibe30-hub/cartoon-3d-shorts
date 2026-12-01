@@ -334,15 +334,18 @@ export class World {
       return g;
     };
     // a pitchfork leaning by the hero's raised hand
-    // (shot 4): the handle top sits right where the
-    // hero's waving hand is, so it reads as held
+    // (shot 4): SHORT (1.6 m) and nearly upright, base just right
+    // of the hero's body — the handle passes CLEAR of the face and
+    // the prongs sit beside the head at hand height, so it reads as
+    // held. (v1: 1.9 m fork leaning 0.28 over the hero — the handle
+    // crossed his face and the prongs towered above his head.)
     const pitchfork = (parent: THREE.Object3D, x: number, z: number) => {
-      const g = new T.Group(); g.position.set(x, 0, z); g.rotation.z = 0.28; parent.add(g);
-      const handle = new T.Mesh(new T.CylinderGeometry(0.045, 0.045, 1.9, 6), woodM);
-      handle.position.y = 0.95; handle.castShadow = true; g.add(handle);
-      for (const tx of [-0.12, 0, 0.12]) {
-        const tine = new T.Mesh(new T.CylinderGeometry(0.025, 0.01, 0.35, 5), metalM);
-        tine.position.set(tx, 2.05, 0); g.add(tine);
+      const g = new T.Group(); g.position.set(x, 0, z); g.rotation.z = 0.10; parent.add(g);
+      const handle = new T.Mesh(new T.CylinderGeometry(0.045, 0.045, 1.6, 6), woodM);
+      handle.position.y = 0.8; handle.castShadow = true; g.add(handle);
+      for (const tx of [-0.09, 0, 0.09]) {
+        const tine = new T.Mesh(new T.CylinderGeometry(0.025, 0.01, 0.25, 5), metalM);
+        tine.position.set(tx, 1.68, 0); g.add(tine);
       }
       return g;
     };
@@ -506,14 +509,14 @@ export class World {
         // (cast hero spot: cx+0.02, z -7.0)
         sheep(g, cx - 4.0, -11, 1);
         sheep(g, cx - 3.0, -13, 0.9);
-        sheep(g, cx + 4.5, -12, 1.05);
-        cow(g, cx + 3.0, -14.5, 1);
+        sheep(g, cx + 3.9, -12, 1.05);
+        cow(g, cx + 2.2, -14.5, 1);
         chicken(g, cx + 1.5, -9.5);
         chicken(g, cx + 2.1, -9.0);
         chicken(g, cx + 1.0, -10.0);
         hayBale(g, cx - 5.5, -14);
         hayBale(g, cx + 6.0, -15);
-        pitchfork(g, cx + 0.45, -6.85);
+        pitchfork(g, cx + 0.55, -6.9);
         barn(g, cx + 8.0, -19, -0.15);
         cottage(g, cx - 8.0, -20, 4.8, 4.2, 2.5, 0.12, yellowCottageM);
         pine(g, cx - 6.0, -17, 1.1);
