@@ -390,11 +390,11 @@ export class World {
       const minTop = new T.Mesh(new T.ConeGeometry(0.6 * s, 0.9 * s, 8), domeM);
       minTop.position.set(2.9 * s, 5.6 * s, -1.2 * s); g.add(minTop);
       const pole = new T.Mesh(new T.CylinderGeometry(0.07 * s, 0.09 * s, 7.0 * s, 6), metalM);
-      pole.position.set(-3.2 * s, 3.5 * s, 1.6 * s); pole.castShadow = true; g.add(pole);
+      pole.position.set(3.2 * s, 3.5 * s, 1.6 * s); pole.castShadow = true; g.add(pole);
       const flag = new T.Mesh(new T.PlaneGeometry(1.3 * s, 0.8 * s), new T.MeshLambertMaterial({ color: "#d21f26", side: T.DoubleSide }));
-      flag.position.set(-2.5 * s, 6.5 * s, 1.6 * s); flag.castShadow = true; g.add(flag);
+      flag.position.set(3.9 * s, 6.5 * s, 1.6 * s); flag.castShadow = true; g.add(flag);
       const flagWhite = new T.Mesh(new T.PlaneGeometry(1.3 * s, 0.4 * s), whiteM);
-      flagWhite.position.set(-2.5 * s, 6.3 * s, 1.61 * s); g.add(flagWhite);
+      flagWhite.position.set(3.9 * s, 6.3 * s, 1.61 * s); g.add(flagWhite);
       return g;
     };
     // the sultan's palace: a bigger house with a double tiered terracotta roof
@@ -471,38 +471,40 @@ export class World {
       }
       if (si === 3) {
         // GATES + CANNONS: a row of arched gates along the wall and a
-        // cannon on its bastion, flanked by palms
+        // cannon on its bastion — gates close enough to read as a ROW
+        // in the narrow portrait frame, the cannon clear of the trio
+        // (round-1 lesson: the guard stood directly in front of it)
         fortWall(g, cx - 7, -12.5, 14, 7.5);
         fortWall(g, cx + 7, -12.5, 14, 7.5);
-        gate(g, cx - 5.5, -12.5, 4.4, 4.6);
-        gate(g, cx + 0.5, -12.5, 4.4, 4.6);
-        gate(g, cx + 6.5, -12.5, 4.4, 4.6);
-        cannon(g, cx - 2.6, -10.6, 0.15);
+        gate(g, cx - 3.2, -12.5, 3.6, 4.6);
+        gate(g, cx + 0.2, -12.5, 3.6, 4.6);
+        gate(g, cx + 3.6, -12.5, 3.6, 4.6);
+        cannon(g, cx - 2.8, -10.0, 0.15);
         tower(g, cx + 11.5, -12.5, 9.5);
         palm(g, cx - 6.0, -17, 1.1);
         palm(g, cx + 6.4, -17, 1.2);
       }
       if (si === 4) {
         // THE TOWN INSIDE (re-hook): houses with terracotta roofs
-        // lining a village street inside the walls, palms, the wall
-        // ring behind them
-        fortWall(g, cx, -13, 30, 7);
-        house(g, cx - 6.8, -12, 5.0, 4.4, 2.6, 0.18);
-        house(g, cx + 6.6, -13, 5.4, 4.6, 2.8, -0.15);
-        house(g, cx - 8.4, -20, 4.6, 4.2, 2.4, 0.35);
-        house(g, cx + 8.6, -21, 4.8, 4.4, 2.5, -0.3);
-        palm(g, cx - 5.2, -15, 1.2);
-        palm(g, cx + 5.4, -16, 1.1);
-        palm(g, cx - 7.8, -9, 1.0);
+        // lining a village street — the wall is now a BACKDROP RING
+        // at z=-24, the houses stand IN FRONT of it (round-1 lesson:
+        // a wall at z=-13 hid the entire town behind it)
+        fortWall(g, cx, -24, 30, 7);
+        house(g, cx - 3.4, -11.5, 4.6, 4.2, 2.6, 0.15);
+        house(g, cx + 3.6, -12.5, 4.8, 4.4, 2.7, -0.12);
+        house(g, cx + 0.3, -18, 4.4, 4.0, 2.4, 0.0);
+        palm(g, cx - 4.6, -11.5, 1.2);
+        palm(g, cx + 4.8, -12, 1.1);
       }
       if (si === 5) {
         // MOSQUE + PALACE: the mosque with its tall flagpole and the
-        // sultan's palace, palms framing the plaza
-        fortWall(g, cx, -13, 30, 7);
-        mosque(g, cx - 3.4, -14.5, 1.1);
-        palace(g, cx + 4.6, -15.5);
-        palm(g, cx - 8.0, -10, 1.1);
-        palm(g, cx + 8.2, -9.5, 1.0);
+        // sultan's palace — both IN FRONT of the backdrop wall ring
+        // (round-1 lesson: a wall at z=-13 hid them completely)
+        fortWall(g, cx, -24, 30, 7);
+        mosque(g, cx - 2.8, -13, 1.0);
+        palace(g, cx + 4.6, -14.5);
+        palm(g, cx - 5.0, -10.5, 1.1);
+        palm(g, cx + 5.2, -11, 1.0);
       }
       if (si === 6) {
         // FAREWELL: the whole fortress on its hilltop — the wall ring,
