@@ -162,7 +162,7 @@ export const camAt = (id: number, f: number): Cam => {
       // the trio ALREADY walking in, the hero
       // gaping and pointing at the flag; a slow
       // dolly toward the flagpole, Himalaya behind
-      return full(dolly([0.3, 2.6, 5.8], [0.3, 3.2, -12], Math.exp(-0.00035 * lf), { fov: 50 }));
+      return full(dolly([0.3, 2.2, 1.5], [0.3, 3.4, -12], Math.exp(-0.00035 * lf), { fov: 50 }));
     case 2: // THE HIMALAYA: snow peaks layered,
       // terraced hills, a village below — the
       // guide points at the two triangles, two
@@ -177,7 +177,7 @@ export const camAt = (id: number, f: number): Cam => {
       // book with the flag drawn on its page;
       // the hero reads, the guide points at the
       // article with a stick; a slow push-in
-      return full(dolly([60.1, 2.6, 3.2], [60.1, 2.8, -8.5], Math.exp(-0.0003 * lf), { fov: 46 }));
+      return full(dolly([60.1, 2.6, 3.2], [60.1, 2.2, -8.5], Math.exp(-0.0003 * lf), { fov: 46 }));
     case 5: // THE GEOMETRY (re-hook): a giant
       // compass draws an arc on a huge blue
       // sheet, a long ruler, glowing construction
@@ -189,15 +189,15 @@ export const camAt = (id: number, f: number): Cam => {
       // flag towering taller in the middle; the
       // hero measures with a tape, shocked; the
       // slowest dolly
-      return full(dolly([120.2, 2.5, 5.2], [120.2, 2.8, -10], Math.exp(-0.00022 * lf), { fov: 46 }));
+      return full(dolly([120.2, 2.5, 8.0], [120.2, 2.8, -10], Math.exp(-0.00022 * lf), { fov: 46 }));
     case 7: // FAREWELL + PUNCHLINE LOOP: the
       // mountain viewpoint — the giant flag
       // waving, prayer-flag strings, the trio
       // laughing and waving goodbye as the camera
       // pulls back and up over the whole range
       return full({
-        pos: mix3([150.2, 2.8, 5.0], [150.2, 5.2, 11.5], smooth(clamp01((u - 0.2) / 0.7))),
-        look: mix3([150.2, 3.2, -12], [150.2, 3.6, -14], smooth(clamp01((u - 0.2) / 0.7))),
+        pos: mix3([150.2, 2.8, 5.0], [150.2, 5.2, 14.0], smooth(clamp01((u - 0.2) / 0.7))),
+        look: mix3([150.2, 3.2, -12], [150.2, 4.5, -14], smooth(clamp01((u - 0.2) / 0.7))),
         fov: 50 + 4 * smooth(clamp01((u - 0.2) / 0.7)),
       });
     default:

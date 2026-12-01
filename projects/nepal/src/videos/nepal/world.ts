@@ -33,11 +33,13 @@ const lam2 = (map: THREE.Texture | null, color: THREE.ColorRepresentation, o: { 
   return twoTone(new T.MeshLambertMaterial({ map: map ?? undefined, color }));
 };
 
-// sky dome texture: the preset's sky colour
-// melting into its horizon (bright Himalaya day)
+// sky dome texture: a SATURATED Himalayan blue
+// (the pale preset colours wash out to white
+// on camera — the Bengkala pale-sky defect — so
+// the stops are forced deep blue here)
 const skyTexDay = (Lp: LightPreset, key: string) => {
-  const top = untone(Lp.sky).lerp(new THREE.Color("#2f6fd0"), 0.55), hor = untone(Lp.hor);
-  const mid = untone(Lp.sky).lerp(new THREE.Color("#7fb2e8"), 0.3);
+  const top = untone(Lp.sky).lerp(new THREE.Color("#1e63c8"), 0.8), hor = untone(Lp.hor).lerp(new THREE.Color("#8ab8e8"), 0.7);
+  const mid = untone(Lp.sky).lerp(new THREE.Color("#4a90d9"), 0.65);
   return ctex(`sky_${key}`, 64, 512, (g) => {
     const gr = g.createLinearGradient(0, 0, 0, 512);
     gr.addColorStop(0, `#${top.getHexString()}`);
@@ -74,7 +76,7 @@ const stoneTex = () => ctex("stoneHD", 512, 512, (g, r) => {
 });
 // mountain rock: cold grey-blue with snow speckle
 const rockTex = () => ctex("rockHD", 256, 256, (g, r) => {
-  g.fillStyle = "#6a7f9e"; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = "#7a8ba3"; g.fillRect(0, 0, 256, 256);
   for (let i = 0; i < 900; i++) {
     g.fillStyle = `rgba(${70 + r() * 60 | 0},${90 + r() * 60 | 0},${120 + r() * 60 | 0},${0.12 + r() * 0.22})`;
     g.fillRect(r() * 256, r() * 256, 2 + r() * 6, 2 + r() * 4);
@@ -164,7 +166,7 @@ export class World {
     const leafM = lam2(null, "#3f7d33", { rough: 1 });
     const leafLightM = lam2(null, "#5da244", { rough: 1 });
     const trunkM = lam2(rep(woodTex(), 1, 2), "#6b4a2e", { rough: 1 });
-    const rockM = lam2(rep(rockTex(), 3, 3), "#7d92b0", { rough: 1 });
+    const rockM = lam2(rep(rockTex(), 3, 3), "#8a9bb5", { rough: 1 });
     const snowM = lam2(null, "#f4f8ff", { rough: 1 });
     const crimsonM = new T.MeshLambertMaterial({ color: "#DC143C", side: T.DoubleSide });
     const blueM = new T.MeshLambertMaterial({ color: "#003893", side: T.DoubleSide });
@@ -199,12 +201,14 @@ export class World {
       ms.position.set(x, y, z); ms.receiveShadow = true; parent.add(ms); return ms;
     };
     // a snow mountain: rock cone + white cap cone
+    // (the cap sits nearly flush — a wide cap
+    // reads as a flat white shelf over the rock)
     const mountain = (parent: THREE.Object3D, x: number, z: number, h: number, rad: number) => {
       const g = new T.Group(); g.position.set(x, 0, z); parent.add(g);
       const cone = new T.Mesh(new T.ConeGeometry(rad, h, 7), rockM);
       cone.position.y = h / 2; cone.castShadow = true; g.add(cone);
-      const cap = new T.Mesh(new T.ConeGeometry(rad * 0.45, h * 0.38, 7), snowM);
-      cap.position.y = h * 0.81; g.add(cap);
+      const cap = new T.Mesh(new T.ConeGeometry(rad * 0.32, h * 0.28, 7), snowM);
+      cap.position.y = h * 0.86; g.add(cap);
       return g;
     };
     // a Nepali house: plastered walls + tiered
@@ -257,7 +261,6 @@ export class World {
         f.rotation.z = (r() - 0.5) * 0.2;
         g.add(f);
       }
-      this.sways.push({ g, ph: r() * 6.28, amp: 0.02 });
       return g;
     };
     // THE Nepal flag: blue border shape behind a
@@ -276,16 +279,16 @@ export class World {
       }
       const shape = nepalFlagShape();
       const border = new T.Mesh(new THREE.ShapeGeometry(shape), blueM);
-      border.scale.set(1.09, 1.05, 1); border.position.set(-0.06, -0.12, -0.02); g.add(border);
+      border.scale.set(1.09 * s, 1.05 * s, 1); border.position.set(-0.06 * s, -5.25 * s, -0.02); g.add(border);
       const field = new T.Mesh(new THREE.ShapeGeometry(shape), crimsonM);
-      field.scale.set(s, s, s); g.add(field);
+      field.scale.set(s, s, s); field.position.set(0, -5 * s, 0); g.add(field);
       // crescent moon: white disc + crimson disc offset
       const moon = new T.Mesh(new T.CircleGeometry(0.42 * s, 20), whiteM);
-      moon.position.set(0.78 * s, 4.05 * s, 0.03); g.add(moon);
+      moon.position.set(0.78 * s, -0.95 * s, 0.03); g.add(moon);
       const moonCut = new T.Mesh(new T.CircleGeometry(0.36 * s, 20), crimsonM);
-      moonCut.position.set(0.95 * s, 4.12 * s, 0.04); g.add(moonCut);
+      moonCut.position.set(0.95 * s, -0.88 * s, 0.04); g.add(moonCut);
       // twelve-rayed sun
-      const sunG = new T.Group(); sunG.position.set(1.0 * s, 1.45 * s, 0.03); g.add(sunG);
+      const sunG = new T.Group(); sunG.position.set(1.0 * s, -3.55 * s, 0.03); g.add(sunG);
       const disc = new T.Mesh(new T.CircleGeometry(0.34 * s, 20), whiteM);
       sunG.add(disc);
       for (let i = 0; i < 12; i++) {
@@ -321,25 +324,25 @@ export class World {
       box(stoneDarkM, 0.35, 0.3, 50, cx - 2.85, 0.15, -16, g);
       box(stoneDarkM, 0.35, 0.3, 50, cx + 2.85, 0.15, -16, g);
       // distant Himalaya behind EVERY set
-      mountain(g, cx - 14, -42, 26, 11);
-      mountain(g, cx + 12, -46, 30, 13);
-      mountain(g, cx + 26, -38, 20, 9);
+      mountain(g, cx - 14, -50, 26, 11);
+      mountain(g, cx + 12, -54, 30, 13);
+      mountain(g, cx + 26, -46, 20, 9);
 
       if (si === 0) {
         // FLAG PLAZA (hook): the GIANT flag on a
         // tall pole centre-back, prayer strings,
         // houses both sides, rhododendron
-        nepalFlag(g, cx - 0.2, 10.5, -13.5, 1.9, 10.5);
-        prayerString(g, [cx - 5.5, 6.5, -11], [cx - 0.4, 9.8, -13.2]);
-        prayerString(g, [cx + 5.5, 6.5, -11], [cx + 0.2, 9.8, -13.2]);
+        nepalFlag(g, cx - 0.2, 8.5, -13.5, 1.5, 8.5);
+        prayerString(g, [cx - 5.5, 6.0, -11], [cx - 0.4, 7.8, -13.2]);
+        prayerString(g, [cx + 5.5, 6.0, -11], [cx + 0.2, 7.8, -13.2]);
         house(g, cx - 7.6, -8, 5.2, 4.6, 2.6, 0.12);
         house(g, cx + 7.8, -10, 5.6, 4.8, 2.8, -0.1);
         house(g, cx - 8.2, -20, 4.8, 4.4, 2.5, 0.3);
         house(g, cx + 8.4, -22, 5.0, 4.4, 2.6, -0.28);
         rhodo(g, cx - 5.6, -13.5, 1.15);
         rhodo(g, cx + 5.8, -17.5, 1.0);
-        box(stoneDarkM, 6, 1.0, 0.4, cx - 6.4, 0.5, -5.2, g);
-        box(stoneDarkM, 6, 1.0, 0.4, cx + 6.4, 0.5, -5.2, g);
+        box(stoneDarkM, 6, 0.4, 0.4, cx - 6.4, 0.2, -5.2, g);
+        box(stoneDarkM, 6, 0.4, 0.4, cx + 6.4, 0.2, -5.2, g);
       }
       if (si === 1) {
         // HIMALAYA PANORAMA: stepped terraces
@@ -352,8 +355,8 @@ export class World {
             wt.rotation.x = -Math.PI / 2; wt.position.set(x, 0.92 - step * 0.12, -16); wt.receiveShadow = true; g.add(wt);
           }
         }
-        mountain(g, cx - 8, -30, 18, 8);
-        mountain(g, cx + 9, -33, 22, 9);
+        mountain(g, cx - 8, -38, 18, 8);
+        mountain(g, cx + 9, -41, 22, 9);
         house(g, cx - 8.6, -18, 4.6, 4.2, 2.4, 0.5);
         rhodo(g, cx + 6.2, -20, 1.1);
         prayerString(g, [cx - 6, 5.5, -10], [cx + 6, 5.5, -10]);
@@ -374,7 +377,7 @@ export class World {
           sunG.add(ray);
         }
         const standS = new T.Mesh(new T.CylinderGeometry(0.12, 0.16, 3.4, 8), woodDarkM);
-        standS.position.set(cx - 2.2, 1.7, -12.5); standS.castShadow = true; g.add(standS);
+        standS.position.set(cx - 2.2, 1.7, -13.5); standS.castShadow = true; g.add(standS);
         const moonShape = new THREE.Shape();
         moonShape.absarc(0, 0, 1.3, Math.PI * 0.12, Math.PI * 1.38, false);
         const moonHole = new THREE.Path();
@@ -383,8 +386,8 @@ export class World {
         const moon = new T.Mesh(new THREE.ShapeGeometry(moonShape, 24), whiteM);
         moon.position.set(cx + 2.2, 3.6, -12.5); g.add(moon);
         const standM = new T.Mesh(new T.CylinderGeometry(0.12, 0.16, 3.6, 8), woodDarkM);
-        standM.position.set(cx + 2.2, 1.8, -12.5); standM.castShadow = true; g.add(standM);
-        box(stoneDarkM, 14, 1.2, 0.5, cx, 0.6, -14.5, g);
+        standM.position.set(cx + 2.2, 1.8, -13.5); standM.castShadow = true; g.add(standM);
+        box(stoneDarkM, 14, 0.8, 0.5, cx, 0.4, -15.5, g);
         rhodo(g, cx - 5.2, -13.2, 1.3);
         rhodo(g, cx + 5.4, -13.4, 1.2);
       }
@@ -395,9 +398,9 @@ export class World {
         const lect = new T.Group(); lect.position.set(cx, 0, -12); g.add(lect);
         box(stoneDarkM, 2.2, 1.0, 1.6, 0, 0.5, 0, lect);
         box(stoneM, 1.8, 0.4, 1.3, 0, 1.2, 0, lect);
-        const pageL = new T.Group(); pageL.position.set(-0.85, 1.55, 0); pageL.rotation.set(-0.42, 0, 0.1); lect.add(pageL);
+        const pageL = new T.Group(); pageL.position.set(-0.85, 1.55, 0); pageL.rotation.set(0.42, 0, 0.1); lect.add(pageL);
         box(whiteM, 1.7, 0.08, 2.3, 0, 0, 0, pageL);
-        const pageR = new T.Group(); pageR.position.set(0.85, 1.55, 0); pageR.rotation.set(-0.42, 0, -0.1); lect.add(pageR);
+        const pageR = new T.Group(); pageR.position.set(0.85, 1.55, 0); pageR.rotation.set(0.42, 0, -0.1); lect.add(pageR);
         box(whiteM, 1.7, 0.08, 2.3, 0, 0, 0, pageR);
         // the flag drawn on the left page
         const flagShape = nepalFlagShape();
@@ -457,11 +460,11 @@ export class World {
         // THE FLAG ROW: dull grey rectangles on
         // both sides, the Nepal flag towering
         // taller in the middle
-        nepalFlag(g, cx - 0.2, 10.0, -13.5, 1.7, 10.0);
-        for (const [fx, fz] of [[-4.2, -11], [-5.6, -12.5], [-6.8, -10], [4.2, -11], [5.6, -12.5], [6.8, -10]] as [number, number][]) {
+        nepalFlag(g, cx - 0.2, 8.5, -13.5, 1.5, 8.5);
+        for (const [fx, fz] of [[-2.4, -11], [-3.4, -12.5], [-4.4, -10], [2.4, -11], [3.4, -12.5], [4.4, -10]] as [number, number][]) {
           rectFlag(g, cx + fx, fz, 5.2);
         }
-        box(stoneDarkM, 12, 1.0, 0.4, cx, 0.5, -5.2, g);
+        box(stoneDarkM, 12, 0.4, 0.4, cx, 0.2, -5.2, g);
         rhodo(g, cx - 7.6, -8.5, 1.0);
         rhodo(g, cx + 7.8, -8.0, 1.0);
       }
@@ -469,15 +472,15 @@ export class World {
         // MOUNTAIN FAREWELL: the viewpoint —
         // the giant flag, prayer strings, the
         // whole range behind
-        nepalFlag(g, cx - 0.2, 10.5, -13.5, 1.9, 10.5);
-        prayerString(g, [cx - 6.5, 6.5, -10], [cx - 0.4, 9.8, -13.2]);
-        prayerString(g, [cx + 6.5, 6.5, -10], [cx + 0.2, 9.8, -13.2]);
-        mountain(g, cx - 20, -48, 34, 14);
-        mountain(g, cx + 18, -52, 38, 16);
+        nepalFlag(g, cx - 0.2, 8.5, -13.5, 1.5, 8.5);
+        prayerString(g, [cx - 6.5, 6.0, -10], [cx - 0.4, 7.8, -13.2]);
+        prayerString(g, [cx + 6.5, 6.0, -10], [cx + 0.2, 7.8, -13.2]);
+        mountain(g, cx - 20, -54, 34, 14);
+        mountain(g, cx + 18, -58, 38, 16);
         house(g, cx - 9.0, -18, 5.0, 4.4, 2.5, 0.25);
         rhodo(g, cx + 7.8, -6.5, 1.1);
         rhodo(g, cx - 7.6, -6.0, 1.0);
-        box(stoneDarkM, 10, 0.9, 0.4, cx, 0.45, -5.0, g);
+        box(stoneDarkM, 10, 0.4, 0.4, cx, 0.2, -5.0, g);
       }
     };
     SET_CXS.forEach((cx, si) => buildSet(cx, si));
