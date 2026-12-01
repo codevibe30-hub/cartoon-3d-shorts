@@ -126,7 +126,7 @@ export const COMMITTEE_SPOTS: [number, number][] = [
 // family stands together.
 export const MOTHER_SPOTS: [number, number][] = [
   [-3.0, -9.0], [-3.0, -9.0], [-2.6, -9.0],
-  [-2.8, -8.0], [1.2, -9.5], [-1.2, -8.5], [-1.0, -8.5],
+  [-2.8, -8.0], [1.2, -9.5], [-2.6, -8.5], [-1.0, -8.5],
 ];
 export const FATHER_SPOTS: [number, number][] = [
   [-3.0, -9.0], [-3.0, -9.0], [2.6, -9.0],
@@ -140,14 +140,14 @@ export const FATHER_SPOTS: [number, number][] = [
 // mother (scale 0.45 in cast.ts).
 export const BABY_SPOTS: [number, number, number][] = [
   [0, 0, -8.0], [0, 0, -8.0], [-3.6, 0.5, -9.5],
-  [-2.8, 0.5, -9.5], [1.2, 0, -8.5], [-1.2, 0, -7.5], [-1.0, 0, -7.5],
+  [-2.8, 0.5, -9.5], [1.2, 0, -8.5], [-2.6, 0, -7.5], [-1.0, 0, -7.5],
 ];
 
 // The clerk's spot per shot: [x off set centre,
 // z]. Only shot 3 uses the clerk (registry
 // counter).
 export const CLERK_SPOTS: [number, number][] = [
-  [0, -8.0], [0, -8.0], [1.5, -12.2],
+  [0, -8.0], [0, -8.0], [0.6, -12.2],
   [0, -8.0], [0, -8.0], [0, -8.0], [0, -8.0],
 ];
 
@@ -266,14 +266,14 @@ export const camAt = (id: number, f: number): Cam => {
       // the big register book open, the middle
       // member raising the stamp; the trio
       // watching; slow push-in toward the desk
-      return full(dolly([-29.8, 2.4, 4.6], [-29.8, 3.4, -11], Math.exp(-0.0004 * lf), { fov: 48 }));
+      return full(dolly([-29.8, 4.0, 4.6], [-29.8, 2.8, -11], Math.exp(-0.0004 * lf), { fov: 48 }));
     case 3: // THE REGISTRY (close-up): the
       // counter up close — the clerk raising
       // the stamp to the certificate, the coin
       // stack (the fee) on the counter, the
       // parents + baby in the pram beside;
       // slow push-in
-      return full(dolly([30.1, 2.8, 3.2], [30.1, 3.6, -11], Math.exp(-0.0003 * lf), { fov: 46 }));
+      return full(dolly([30.1, 3.0, 5.5], [30.1, 3.2, -11], Math.exp(-0.0003 * lf), { fov: 52 }));
     case 4: // THE STREET: Reykjavík — giant
       // letter blocks C, Q, W, Z toppling off
       // the table, colourful houses + the
@@ -284,7 +284,7 @@ export const camAt = (id: number, f: number): Cam => {
       // judge's bench — the gavel, the mother
       // holding baby Blær, the trio counting
       // along; a slow dolly
-      return full(dolly([90.1, 2.6, 4.8], [90.1, 3.2, -11], Math.exp(-0.0003 * lf), { fov: 48 }));
+      return full(dolly([90.1, 4.0, 4.8], [90.1, 2.8, -11], Math.exp(-0.0003 * lf), { fov: 48 }));
     case 6: // HOME (golden evening): the family
       // home at sunset — the mother reading
       // the name book to the baby, the father

@@ -553,14 +553,14 @@ export class World {
       box(woodDarkM, 0.12, 1.1, 0.9, 0, 0.55, 0, g);
       box(woodDarkM, 2.2, 0.08, 1.2, 0, 1.12, 0, g);
       const pageL = new T.Mesh(new T.BoxGeometry(1.05, 0.06, 1.1), whiteM);
-      pageL.position.set(-0.52, 1.2, 0); pageL.rotation.z = 0.1; pageL.castShadow = true; g.add(pageL);
+      pageL.position.set(-0.52, 1.45, 0); pageL.rotation.z = 0.1; pageL.rotation.x = -0.5; pageL.castShadow = true; g.add(pageL);
       const pageR = new T.Mesh(new T.BoxGeometry(1.05, 0.06, 1.1),
         new T.MeshLambertMaterial({ map: ctex("blaer_page", 256, 256, (gg) => {
           gg.fillStyle = "#ffffff"; gg.fillRect(0, 0, 256, 256);
           gg.fillStyle = "#22222a"; gg.font = "bold 64px sans-serif"; gg.textAlign = "center"; gg.textBaseline = "middle";
           gg.fillText("Blær", 128, 128);
         }) }));
-      pageR.position.set(0.52, 1.2, 0); pageR.rotation.z = -0.1; pageR.castShadow = true; g.add(pageR);
+      pageR.position.set(0.52, 1.45, 0); pageR.rotation.z = -0.1; pageR.rotation.x = -0.5; pageR.castShadow = true; g.add(pageR);
       return g;
     };
     // THE SEA (shot 7): a wide blue band beyond the village
@@ -665,7 +665,7 @@ export class World {
         // house with warm windows, the name
         // book on its stand, the bench
         iceHouse(g, cx, -14, 7, 1.1, wallRedM);
-        nameBook(g, cx - 1.2, -10.5);
+        nameBook(g, cx - 2.6, -10.0);
         bench(g, cx + 2.8, -8.5);
         birchTree(g, cx - 9.0, -20, 1.4);
         pineTree(g, cx + 9.5, -21, 1.3);
