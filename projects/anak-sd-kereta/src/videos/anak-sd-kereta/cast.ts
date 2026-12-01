@@ -289,8 +289,31 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   }
 
   if (id === 2) {
-    // THE GROUP WALK (shudan toko): the line
-    // of yellow-hatted kids marching down the
+    // THE GIANT RANDOSERU (moved here in round
+    // 2 — v1 played the group walk in this slot
+    // under the randoseru VO line; see story.ts):
+    // the little first grader up close in
+    // front, his red randoseru nearly as wide
+    // as he is (the 3D prop sits on his back in
+    // world.ts) — the hero points at the
+    // backpack in awe, the leader shows the kid
+    // his flag, kids walk past waving.
+    trio(
+      { mode: "stand", expr: "smile", blink: lidAt(tt, 87), wave: q(0.95 + 0.04 * Math.sin(tt * 1.6), 30) },
+      { mode: "stand", expr: u < 0.4 ? "shock" : "grin", blink: lidAt(tt, 41), wave: q(0.95 + 0.04 * Math.sin(tt * 1.6), 30), headTilt: q(-0.11 + 0.04 * Math.sin(tt * 1.2), 30) },
+      { mode: "stand", expr: "nervous", blink: lidAt(tt, 63), wave: signWave(tt, 63, 2.0), headTilt: q(-0.09 + 0.05 * Math.sin(tt * 0.9 + 3), 30) },
+    );
+    // the first grader in front of the trio, randoseru on his back
+    out.places.push(person(cam, KID1, cx + 0.0, GROUND_Y + stamp(tt, 91) * 0.4, -5.2,
+      { mode: "stand", expr: "grin", blink: lidAt(tt, 91), wave: signWave(tt, 91, 2.6), headTilt: q(0.05 * Math.sin(tt * 1.0), 30) }, 0.8, 0.04));
+    blob(out, cx + 0.0, GROUND_Y, -5.2, 0.8);
+    villagers(DOOR_C, 1.5);
+  }
+
+  if (id === 3) {
+    // THE GROUP WALK (shudan toko, moved here
+    // in round 2 — see id===2): the line of
+    // yellow-hatted kids marching down the
     // street, the leader pointing along the
     // route, the trio walking beside the line,
     // two kids marching past waving as they go.
@@ -311,26 +334,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     blob(out, cx + kx, GROUND_Y, -4.6, 0.8);
     blob(out, cx + kx - 1.2, GROUND_Y, -4.2, 0.8);
     blob(out, cx + kx - 2.4, GROUND_Y, -4.4, 0.8);
-  }
-
-  if (id === 3) {
-    // THE GIANT RANDOSERU: the little first
-    // grader up close in front, his red
-    // randoseru nearly as wide as he is (the
-    // 3D prop sits on his back in world.ts) —
-    // the hero points at the backpack in awe,
-    // the leader shows the kid his flag, kids
-    // walk past waving.
-    trio(
-      { mode: "stand", expr: "smile", blink: lidAt(tt, 87), wave: q(0.95 + 0.04 * Math.sin(tt * 1.6), 30) },
-      { mode: "stand", expr: u < 0.4 ? "shock" : "grin", blink: lidAt(tt, 41), wave: q(0.95 + 0.04 * Math.sin(tt * 1.6), 30), headTilt: q(-0.11 + 0.04 * Math.sin(tt * 1.2), 30) },
-      { mode: "stand", expr: "nervous", blink: lidAt(tt, 63), wave: signWave(tt, 63, 2.0), headTilt: q(-0.09 + 0.05 * Math.sin(tt * 0.9 + 3), 30) },
-    );
-    // the first grader in front of the trio, randoseru on his back
-    out.places.push(person(cam, KID1, cx + 0.0, GROUND_Y + stamp(tt, 91) * 0.4, -5.2,
-      { mode: "stand", expr: "grin", blink: lidAt(tt, 91), wave: signWave(tt, 91, 2.6), headTilt: q(0.05 * Math.sin(tt * 1.0), 30) }, 0.8, 0.04));
-    blob(out, cx + 0.0, GROUND_Y, -5.2, 0.8);
-    villagers(DOOR_C, 1.5);
   }
 
   if (id === 4) {

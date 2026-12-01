@@ -49,12 +49,14 @@ export const lin = (pts: [number, number][], x: number) => {
 // ---------------- shared geography (world.ts + cast.ts MUST match) ----------------
 // Every camera looks roughly along -Z. Seven
 // Japan sets along X: A the station platform
-// with the giant train (0), B the group-walk
-// street (-30), C the randoseru close-up
-// (+30), D the kodomo 110-ban house (+60),
-// E the zebra crossing (+90), F the golden
-// evening street (+120), G the wide farewell
-// station (+150).
+// with the giant train (0), B the randoseru
+// close-up street (-30), C the group-walk
+// street (+30), D the kodomo 110-ban house
+// (+60), E the zebra crossing (+90), F the
+// golden evening street (+120), G the wide
+// farewell station (+150). (Round 2: shots 2
+// and 3 swapped slots so the visuals match
+// the VO lines — B/C are the swapped sets.)
 // Each set: a paved street/platform at y=0
 // (x within ±6.5 of the centre), layered
 // hills + houses far behind at z≈-95, and
@@ -181,19 +183,26 @@ export const camAt = (id: number, f: number): Cam => {
       // clouds all in frame, trio feet still
       // in frame, train spans past both edges.)
       return full(dolly([0.3, 4.2, 7.0], [0.3, 4.6, -13], Math.exp(-0.00035 * lf), { fov: 52 }));
-    case 2: // THE GROUP WALK (shudan toko): a
+    case 2: // THE GIANT RANDOSERU (moved here
+      // in round 2 — v1 had the group walk in
+      // this slot under the randoseru VO line;
+      // camera is the old shot-3 push-in,
+      // translated -60 in x to this set): the
+      // little first grader up close, his red
+      // randoseru nearly as wide as he is —
+      // the hero points at the backpack in awe,
+      // kids walk past waving; slow push-in
+      return full(dolly([-29.8, 2.4, 4.6], [-29.8, 3.4, -11], Math.exp(-0.0004 * lf), { fov: 48 }));
+    case 3: // THE GROUP WALK (shudan toko,
+      // moved here in round 2 — see case 2;
+      // camera is the old shot-2 tracking,
+      // translated +60 in x to this set): a
       // line of yellow-hatted kids marching
       // down a residential street, the 6th
       // grader leading with a little flag —
       // the leader points along the route, two
       // kids march past waving; gentle tracking
-      return full(dolly([-29.6, 3.6, 7.5], [-30, 3.2, -16], Math.exp(-0.0003 * lf), { fov: 52, roll: 0.005 }));
-    case 3: // THE GIANT RANDOSERU: the little
-      // first grader up close, his red
-      // randoseru nearly as wide as he is —
-      // the hero points at the backpack in awe,
-      // kids walk past waving; slow push-in
-      return full(dolly([30.2, 2.4, 4.6], [30.2, 3.4, -11], Math.exp(-0.0004 * lf), { fov: 48 }));
+      return full(dolly([30.4, 3.6, 7.5], [30, 3.2, -16], Math.exp(-0.0003 * lf), { fov: 52, roll: 0.005 }));
     case 4: // THE 110 HOUSE: the kodomo 110-ban
       // safe house on the school route — a
       // small house with the 110 sticker by

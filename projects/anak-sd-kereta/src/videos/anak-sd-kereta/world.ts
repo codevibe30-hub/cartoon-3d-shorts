@@ -338,34 +338,45 @@ export class World {
       box(poleM, 1.2, 0.1, 0.1, 0, 4.6, 0, g);
       return g;
     };
-    // the randoseru (shots 1 + 3): the first grader's
+    // the randoseru (shots 1 + 2): the first grader's
     // HUGE red backpack — a red box with a darker
-    // flap, wider + taller than the kid himself, so
-    // it peeks out around the sprite on all sides.
-    // It sits BEHIND the kid (z more negative), so
-    // the sprite occludes its centre and the red
-    // reads as a backpack on his back.
+    // flap + straps + top handle, wider than the
+    // kid himself. It sits BEHIND the kid (z more
+    // negative), so the sprite occludes its centre
+    // and the red reads as a backpack on his back.
+    // ROUND-2 FIX (v1): the first build was 1.5
+    // tall (top 1.75) — taller than the kid, so it
+    // read as a freestanding red booth and hid the
+    // hero behind it in the close-up. This build
+    // tops out at 1.15 — just above the kid's
+    // shoulders, below his chin — so the kid's
+    // head + the hero behind stay fully visible.
     const randoseru = (parent: THREE.Object3D, x: number, z: number) => {
       const g = new T.Group(); g.position.set(x, 0, z); parent.add(g);
-      box(redM, 1.3, 1.5, 0.45, 0, 1.0, 0, g);
-      box(new T.MeshLambertMaterial({ color: "#8a1e22" }), 1.34, 0.5, 0.06, 0, 1.35, 0.24, g);
-      box(new T.MeshLambertMaterial({ color: "#8a1e22" }), 0.2, 1.1, 0.06, -0.4, 0.95, 0.24, g);
-      box(new T.MeshLambertMaterial({ color: "#8a1e22" }), 0.2, 1.1, 0.06, 0.4, 0.95, 0.24, g);
+      box(redM, 1.05, 1.0, 0.42, 0, 0.65, 0, g);
+      box(new T.MeshLambertMaterial({ color: "#8a1e22" }), 1.09, 0.45, 0.06, 0, 0.95, 0.24, g);
+      box(new T.MeshLambertMaterial({ color: "#8a1e22" }), 0.14, 0.85, 0.06, -0.38, 0.6, 0.24, g);
+      box(new T.MeshLambertMaterial({ color: "#8a1e22" }), 0.14, 0.85, 0.06, 0.38, 0.6, 0.24, g);
+      box(new T.MeshLambertMaterial({ color: "#8a1e22" }), 0.3, 0.07, 0.07, 0, 1.18, 0, g);
       return g;
     };
     // the yellow hat (shot 5): the hero holds a
     // yellow first-grader cap up in his raised
-    // hand — same placement math as the Betang
-    // mandau (raised hand at hero.x+0.44, the
-    // -0.35 tilt pushes the prop +0.56 in x, so
-    // the group x is cx-0.10 for the hat to land
-    // IN the hand, never crossing the face).
+    // hand. ROUND-2 FIX (v1): the Betang mandau
+    // math (group cx-0.10 + -0.35 tilt) was built
+    // for a LONG blade — on this small cap it
+    // pushed the hat +0.70 in x, so it floated
+    // beside the hand, detached. Now NO tilt:
+    // the group sits right at the raised hand
+    // (hero.x+0.44) with the cap just above it,
+    // clear of the face (brim y 2.01 clears the
+    // head top ~1.93).
     const yellowHat = (parent: THREE.Object3D, x: number, z: number) => {
-      const g = new T.Group(); g.position.set(x, 0, z); g.rotation.z = -0.35; parent.add(g);
+      const g = new T.Group(); g.position.set(x, 0, z); parent.add(g);
       const cap = new T.Mesh(new T.CylinderGeometry(0.24, 0.26, 0.16, 12), yellowM);
-      cap.position.y = 2.05; cap.castShadow = true; g.add(cap);
+      cap.position.y = 2.08; cap.castShadow = true; g.add(cap);
       const brim = new T.Mesh(new T.CylinderGeometry(0.32, 0.32, 0.04, 12), yellowM);
-      brim.position.y = 1.98; brim.castShadow = true; g.add(brim);
+      brim.position.y = 2.01; brim.castShadow = true; g.add(brim);
       return g;
     };
     // the leader's little flag (shot 2): a short
@@ -450,11 +461,33 @@ export class World {
         sakuraTree(g, cx + 10, -22, 1.4);
       }
       if (si === 1) {
-        // THE GROUP WALK: a residential street —
-        // houses along the road, utility poles,
-        // sakura, the marching line; the leader's
-        // little flag in his raised hand (leader
-        // spot cx-1.25, hand at +0.44 → cx-0.81)
+        // THE GIANT RANDOSERU (moved here in
+        // round 2 — v1 played the group walk
+        // under the randoseru VO line, and the
+        // randoseru close-up under the group-walk
+        // line: the two shots were swapped vs
+        // the script. Slot 2 now carries the
+        // close-up, slot 3 the walk): the street
+        // up close — houses behind, a red
+        // vending machine at the side; the
+        // randoseru on the first grader's back
+        // (kid at cx+0, z -5.2 — prop 0.35
+        // behind him)
+        jpHouse(g, cx - 7.5, -18, 6, 1.0, wallBlueM, tileM);
+        jpHouse(g, cx + 7.0, -20, 6, 1.0, wallM, tileBrownM);
+        vendingMachine(g, cx - 5.8, -9.5);
+        randoseru(g, cx + 0.0, -5.55);
+        cityTree(g, cx - 8.5, -18, 1.3);
+        sakuraTree(g, cx + 8.0, -19, 1.2);
+      }
+      if (si === 2) {
+        // THE GROUP WALK (moved here in round 2
+        // — see the si===1 note): a residential
+        // street — houses along the road,
+        // utility poles, sakura, the marching
+        // line; the leader's little flag in his
+        // raised hand (leader spot cx-1.25,
+        // hand at +0.44 → cx-0.81)
         jpHouse(g, cx - 7.0, -20, 6, 1.0, wallM, tileM);
         jpHouse(g, cx + 6.5, -22, 6, 1.0, wallBlueM, tileBrownM);
         jpHouse(g, cx + 13, -25, 5, 0.9, wallPinkM, tileM);
@@ -464,26 +497,13 @@ export class World {
         cityTree(g, cx - 10, -26, 1.5);
         sakuraTree(g, cx + 11, -27, 1.3);
       }
-      if (si === 2) {
-        // THE GIANT RANDOSERU: the street up
-        // close — houses behind, a red vending
-        // machine at the side; the randoseru on
-        // the first grader's back (kid at cx+0,
-        // z -5.2 — prop 0.35 behind him)
-        jpHouse(g, cx - 7.5, -18, 6, 1.0, wallBlueM, tileM);
-        jpHouse(g, cx + 7.0, -20, 6, 1.0, wallM, tileBrownM);
-        vendingMachine(g, cx - 5.8, -9.5);
-        randoseru(g, cx + 0.0, -5.55);
-        cityTree(g, cx - 8.5, -18, 1.3);
-        sakuraTree(g, cx + 8.0, -19, 1.2);
-      }
       if (si === 3) {
         // THE 110 HOUSE: the safe house up close
         // — a cream house with the red 110 sticker
         // by its door (door at local x -w/2+1.2,
         // so the sign sits just right of it)
         jpHouse(g, cx, -14, 7, 1.0, wallM, tileM);
-        sign110(g, cx - 1.1, 1.6, -11.95);
+        sign110(g, cx + 0.9, 1.6, -11.95);
         cityTree(g, cx - 8.0, -20, 1.3);
         sakuraTree(g, cx + 7.5, -19, 1.2);
       }
@@ -492,8 +512,9 @@ export class World {
         // road, a blue car driving past behind,
         // a traffic-light pole, houses behind —
         // the yellow hat in the hero's raised
-        // hand (hero spot cx+0.02, same mandau
-        // math: group x cx-0.10)
+        // hand (hero spot cx+0.02, hand at +0.44
+        // → group x cx+0.46, no tilt — round-2
+        // fix, v1 floated beside the hand)
         for (let i = 0; i < 6; i++) {
           box(whiteM, 0.6, 0.02, 5.5, cx - 2.5 + i * 1.0, 0.03, -14, g);
         }
@@ -503,7 +524,7 @@ export class World {
         tl.position.set(cx - 4.5, 2.1, -16.5); tl.castShadow = true; g.add(tl);
         box(darkM, 0.4, 0.9, 0.3, cx - 4.5, 4.4, -16.5, g);
         box(redM, 0.22, 0.22, 0.06, cx - 4.5, 4.6, -16.3, g);
-        yellowHat(g, cx - 0.10, -6.9);
+        yellowHat(g, cx + 0.46, -6.95);
         jpHouse(g, cx - 7.5, -22, 6, 1.0, wallPinkM, tileM);
         jpHouse(g, cx + 7.0, -24, 6, 1.0, wallBlueM, tileBrownM);
         cityTree(g, cx - 8.5, -20, 1.3);
