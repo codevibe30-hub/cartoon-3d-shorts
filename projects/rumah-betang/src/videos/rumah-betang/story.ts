@@ -168,8 +168,16 @@ export const camAt = (id: number, f: number): Cam => {
       // toward it, the hero gaping up and
       // pointing at the long house, the kepala
       // adat waving from the 7-step stairs;
-      // a slow dolly toward the building
-      return full(dolly([0.3, 2.6, 1.5], [0.3, 3.4, -13], Math.exp(-0.00035 * lf), { fov: 50 }));
+      // a slow dolly toward the building.
+      // ROUND 2 REFRAME (v1: camera sat at
+      // z 1.5 / y 2.6, so the roof apex was cut
+      // and no sky showed — the house read as
+      // a dark wall): camera pulled back to
+      // z 7 and up to y 4.2, look raised to
+      // y 4.6 — roof pitch + sky + parked
+      // clouds all in frame, trio feet still
+      // in frame, house spans past both edges.
+      return full(dolly([0.3, 4.2, 7.0], [0.3, 4.6, -13], Math.exp(-0.00035 * lf), { fov: 52 }));
     case 2: // THE VILLAGE: a row of betang houses
       // along the river, layered jungle behind
       // — the kepala adat points along the

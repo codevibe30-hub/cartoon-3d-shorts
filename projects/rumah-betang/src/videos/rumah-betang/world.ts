@@ -431,9 +431,15 @@ export class World {
         // ULUK PALIN: the giant Kapuas Hulu
         // betang with an endless row of doors —
         // the mandau in the hero's raised hand
-        // (hero spot: cx+0.02, z -7.0)
+        // (hero spot: cx+0.02, z -7.0). ROUND 2:
+        // v1 put the mandau at cx+0.55 and it
+        // floated ~0.65 right of the hand — the
+        // raised hand sits at hero.x+0.44 and the
+        // -0.35 tilt pushes the handle +0.56 in
+        // x, so the group x must be cx-0.10 for
+        // the handle to land IN the hand.
         betangHouse(g, cx, -14, 14, 1.35);
-        mandau(g, cx + 0.55, -6.9);
+        mandau(g, cx - 0.10, -6.9);
         jungleTree(g, cx - 11, -22, 1.5);
         jungleTree(g, cx + 11, -21, 1.4);
         cairn(g, cx - 6.4, -10);
