@@ -351,11 +351,11 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
       { mode: "stand", expr: "nervous", blink: lidAt(tt, 63), wave: signWave(tt, 63, 2.0), headTilt: q(0.05 * Math.sin(tt * 0.8 + 2), 30) },
     );
     // the two kids, centre stage, signing fast
-    for (const [ox, oz, vi] of KIDS_F) {
+    for (const [ox, oz, sc, vi] of KIDS_F) {
       const who = VILLAGERS[vi];
       out.places.push(person(cam, who, cx + ox, GROUND_Y + stamp(tt, vi) * 0.5, oz,
-        { mode: "stand", expr: "laugh", blink: lidAt(tt, who.i), wave: signWave(tt, who.i, 3.0, 0.4, 0.98), headTilt: signTilt(tt, who.i) }, 0.8, 0.04));
-      blob(out, cx + ox, GROUND_Y, oz, 0.8);
+        { mode: "stand", expr: "laugh", blink: lidAt(tt, who.i), wave: signWave(tt, who.i, 3.0, 0.4, 0.98), headTilt: signTilt(tt, who.i) }, sc, 0.04));
+      blob(out, cx + ox, GROUND_Y, oz, sc);
     }
   }
 
@@ -367,12 +367,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // goodbye in sign as the camera pulls away.
     const punch = f >= L[7];
     // the dancers, signing arms high
-    for (const [ox, oz, vi] of DANCERS_G) {
+    for (const [ox, oz, sc, vi] of DANCERS_G) {
       const who = VILLAGERS[vi];
       const bob = Math.abs(Math.sin(tt * 5.2 + vi)) * 0.06;
       out.places.push(person(cam, who, cx + ox, GROUND_Y + bob, oz,
-        { mode: "stand", expr: "grin", blink: lidAt(tt, who.i), wave: signWave(tt, who.i, 1.6, 0.6, 0.98), headTilt: q(0.09 * Math.sin(tt * 1.4 + vi), 30) }, 1, 0.04));
-      blob(out, cx + ox, GROUND_Y, oz, 1);
+        { mode: "stand", expr: "grin", blink: lidAt(tt, who.i), wave: signWave(tt, who.i, 1.6, 0.6, 0.98), headTilt: q(0.09 * Math.sin(tt * 1.4 + vi), 30) }, sc, 0.04));
+      blob(out, cx + ox, GROUND_Y, oz, sc);
     }
     if (!punch) {
       trio(
