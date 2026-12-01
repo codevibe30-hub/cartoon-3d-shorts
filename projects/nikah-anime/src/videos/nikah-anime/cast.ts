@@ -361,9 +361,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
       { mode: "stand", expr: "laugh", blink: lidAt(tt, 41), wave: q(0.95 + 0.04 * Math.sin(tt * 2.4), 30), headTilt: q(0.11 + 0.04 * Math.sin(tt * 1.3), 30) },
       { mode: "stand", expr: "laugh", blink: lidAt(tt, 63), wave: signWave(tt, 63, 2.8), headTilt: q(0.05 * Math.sin(tt * 1.1 + 2), 30) },
     );
-    // the groom at the counter, head bowed over his paper
+    // the groom at the counter, head bowed over his paper —
+    // ROUND-2 FIX: his wave is HIGH (0.9) now — v1 had it low (0.3)
+    // while the paper prop floats at y 2.05, so the paper read as a
+    // floating white board detached from his hand
     kondo(
-      { mode: "stand", expr: "nervous", blink: lidAt(tt, 95), wave: q(0.3 + 0.05 * Math.sin(tt * 1.8), 30), headTilt: q(0.12 * Math.sin(tt * 0.9), 30) },
+      { mode: "stand", expr: "nervous", blink: lidAt(tt, 95), wave: q(0.9 + 0.05 * Math.sin(tt * 1.8), 30), headTilt: q(0.12 * Math.sin(tt * 0.9), 30) },
     );
     // the clerk behind the counter, shaking his head
     out.places.push(person(cam, VILLAGERS[6], cx - 1.6, GROUND_Y + stamp(tt, 17) * 0.4, -10.5,

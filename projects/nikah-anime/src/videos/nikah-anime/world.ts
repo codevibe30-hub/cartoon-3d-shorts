@@ -488,14 +488,11 @@ export class World {
       box(whiteM, 12.5, 0.25, 6.5, 0, 0.12, 3.2, g);
       box(whiteM, 11, 0.25, 5.5, 0, 0.37, 2.6, g);
       box(darkM, 1.6, 2.6, 0.12, 0, 1.3, 2.52, g);
-      // the service counter desk
-      box(woodM, 2.6, 0.15, 0.9, -0.5, 1.05, 0, g);
-      box(woodM, 2.6, 1.0, 0.8, -0.5, 0.5, 0, g);
-      // the paper on the counter, stamped red
-      box(whiteM, 0.45, 0.03, 0.6, -0.5, 1.15, 0, g);
-      const stamp = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 0.04, 12), redM);
-      stamp.position.set(-0.5, 1.18, 0.1); g.add(stamp);
       return g;
+      // NOTE (round-2 fix, v1): the service counter used to be built
+      // INSIDE this group at local z 0 (= world z -20) — buried inside
+      // the building body, invisible. The counter now lives as a
+      // standalone prop in buildSet si===4, in front of the clerk.
     };
     // THE GATEBOX (shot 6): a dark base + a glass
     // tube with the glowing hologram Miku inside
@@ -658,6 +655,14 @@ export class World {
         cityHall(g, cx, -20);
         jpHouse(g, cx - 8.5, -24, 6, 1.0, wallBlueM, tileM);
         jpHouse(g, cx + 8.0, -26, 6, 1.0, wallPinkM, tileBrownM);
+        // ROUND-2 FIX: the service counter stands in the plaza at
+        // (cx-0.5, -10) — a real desk between the camera and the clerk
+        // (cast: cx-1.6, z -10.5), with the stamped paper on top
+        box(woodM, 2.6, 0.15, 0.9, cx - 0.5, 1.05, -10, g);
+        box(woodM, 2.6, 1.0, 0.8, cx - 0.5, 0.5, -10, g);
+        box(whiteM, 0.45, 0.03, 0.6, cx - 0.5, 1.15, -10, g);
+        const stamp2 = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 0.04, 12), redM);
+        stamp2.position.set(cx - 0.5, 1.18, -9.9); stamp2.castShadow = true; g.add(stamp2);
         paperInHand(g, cx + 0.94, -7.95);
         cityTree(g, cx - 10, -26, 1.4);
         sakuraTree(g, cx + 11, -27, 1.3);
@@ -670,8 +675,11 @@ export class World {
         jpHouse(g, cx, -14, 7, 1.0, wallPinkM, tileBrownM);
         certificate(g, cx - 2.5, 2.2, -11.95);
         box(woodM, 5.0, 0.2, 2.0, cx, 0.1, -11.5, g);
-        box(woodM, 0.9, 0.9, 0.9, cx, 0.55, -10.5, g);
-        gatebox(g, cx, -10.5);
+        // ROUND-2 FIX: the Gatebox table sits at cx-1.8 (was cx) — v1 had
+        // it directly behind the hero, so the glowing tube + hologram
+        // were fully occluded; here it shows in the gap left of him
+        box(woodM, 0.9, 0.9, 0.9, cx - 1.8, 0.55, -10.5, g);
+        gatebox(g, cx - 1.8, -10.5);
         const pot1 = new T.Mesh(new T.CylinderGeometry(0.25, 0.2, 0.4, 8), redM);
         pot1.position.set(cx - 3.4, 0.2, -11.0); pot1.castShadow = true; g.add(pot1);
         const bloom1 = new T.Mesh(new T.SphereGeometry(0.3, 8, 6), sakuraM1);
@@ -687,18 +695,25 @@ export class World {
         // far behind
         const snow = new T.Mesh(new T.PlaneGeometry(30, 50), snowM);
         snow.rotation.x = -Math.PI / 2; snow.position.set(cx, 0.02, -16); snow.receiveShadow = true; g.add(snow);
-        bench(g, cx + 0.9, -8.2);
-        mikuDoll(g, cx + 1.3, -8.2, 0.5, undefined, 0.51);
+        bench(g, cx + 1.3, -8.2);
+        mikuDoll(g, cx + 1.7, -8.2, 0.6, undefined, 0.51);
         jpHouse(g, cx - 7.5, -20, 6, 1.0, wallBlueM, tileM);
         jpHouse(g, cx + 7.0, -22, 6, 1.0, wallM, tileBrownM);
-        box(snowM, 6.6, 0.3, 4.6, cx - 7.5, 2.75, -20, g);
-        box(snowM, 6.6, 0.3, 4.6, cx + 7.0, 2.75, -22, g);
+        // ROUND-2 FIX: snow ridge strips ON TOP of the roofs (y 4.3 —
+        // v1 buried them at y 2.75 inside the roof, invisible)
+        box(snowM, 6.6, 0.25, 1.0, cx - 7.5, 4.32, -20, g);
+        box(snowM, 6.6, 0.25, 1.0, cx + 7.0, 4.32, -22, g);
         snowTree(g, cx - 9.5, -18, 1.5);
         snowTree(g, cx + 9.5, -19, 1.4);
         snowTree(g, cx - 12, -26, 1.6);
+        // ROUND-2 FIX: snow drifts — flattened white mounds on the street
+        for (const [dx, dz, dr] of [[-3.5, -5.5, 1.1], [3.8, -6.0, 1.3], [-5.2, -11.5, 1.5], [5.0, -12.0, 1.2], [0.5, -13.5, 1.4]] as const) {
+          const drift = new T.Mesh(new T.SphereGeometry(dr, 10, 8), snowM);
+          drift.scale.y = 0.35; drift.position.set(cx + dx, 0.05, dz); drift.receiveShadow = true; g.add(drift);
+        }
+        // ROUND-2 FIX: no extra hills here — v1's cx+22 hill sat directly
+        // in front of Fuji from the pull-back camera, hiding it entirely
         fuji(g, cx + 34, -95);
-        hill(g, cx - 24, -60, 22, 15);
-        hill(g, cx + 22, -62, 24, 17);
       }
     };
     SET_CXS.forEach((cx, si) => buildSet(cx, si));
