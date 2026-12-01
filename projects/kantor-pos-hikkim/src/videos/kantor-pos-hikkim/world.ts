@@ -217,7 +217,7 @@ export class World {
       const g = new T.Group(); g.position.set(x, 0, z); parent.add(g);
       const cone = new T.Mesh(new T.ConeGeometry(rad, h, 8), rockM);
       cone.position.y = h / 2; cone.castShadow = true; g.add(cone);
-      const cap = new T.Mesh(new T.ConeGeometry(rad * 0.42, h * 0.36, 8), snowM);
+      const cap = new T.Mesh(new T.ConeGeometry(rad * 0.36, h * 0.36, 8), snowM);
       cap.position.y = h * 0.82; cap.castShadow = true; g.add(cap);
       return g;
     };
@@ -316,14 +316,16 @@ export class World {
       stripe.position.set(0, 1.7, 0.01); stripe.rotation.y = 0.15; g.add(stripe);
       return g;
     };
-    // the special stamp in Rinchen's raised hand (shot 3): a small
-    // dark stamp block on a handle, at hand height right of his body
-    const stampProp = (parent: THREE.Object3D, x: number, z: number) => {
+    // the special stamp (shot 4): a small dark stamp block on a handle,
+    // standing ON the stamping desk (y0 = desk-top height) — it used to
+    // float in the air beside Rinchen's hand and read as a stray dark
+    // blob; on the desk it is a legible prop
+    const stampProp = (parent: THREE.Object3D, x: number, z: number, y0 = 1.01) => {
       const g = new T.Group(); g.position.set(x, 0, z); g.rotation.z = 0.08; parent.add(g);
-      const handle = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 0.3, 6), woodM);
-      handle.position.y = 1.78; handle.castShadow = true; g.add(handle);
       const block = new T.Mesh(new T.BoxGeometry(0.2, 0.14, 0.2), darkM);
-      block.position.y = 1.98; block.castShadow = true; g.add(block);
+      block.position.y = y0 + 0.07; block.castShadow = true; g.add(block);
+      const handle = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 0.3, 6), woodM);
+      handle.position.y = y0 + 0.29; handle.castShadow = true; g.add(handle);
       return g;
     };
     // the stamping desk (shot 4): wooden table + letter piles + mail sacks
@@ -465,11 +467,11 @@ export class World {
       if (si === 3) {
         // ONE POSTMASTER: the stamping desk in
         // front of the red office — the stamp
-        // prop sits in Rinchen's raised hand
-        // (postmaster spot: cx-1.25, z -8.15)
+        // prop stands ON the desk (postmaster
+        // spot: cx-1.25, z -8.15)
         letterboxOffice(g, cx, -14, 0.9);
         desk(g, cx - 1.25, -9.3);
-        stampProp(g, cx - 0.7, -8.0);
+        stampProp(g, cx - 0.4, -9.05);
         mudHouse(g, cx - 8.0, -20, 4.8, 4.2, 2.5, 0.12);
         mudHouse(g, cx + 7.5, -19, 4.6, 4.0, 2.4, -0.1);
         poplar(g, cx - 6.0, -17, 1.1);
@@ -482,7 +484,7 @@ export class World {
         // at the side
         letterboxOffice(g, cx - 8.5, -16, 0.85);
         postcard(g, cx + 0.55, -6.9);
-        yak(g, cx + 3.6, -13.5, 0.4);
+        yak(g, cx + 3.4, -11.6, -0.5);
         bench(g, cx - 3.8, -12.5, 0.1);
         mudHouse(g, cx + 7.0, -19, 4.8, 4.2, 2.5, -0.12);
         cairn(g, cx - 6.2, -10);
@@ -516,19 +518,28 @@ export class World {
     };
     SET_CXS.forEach((cx, si) => buildSet(cx, si));
 
-    // drifting clouds — TWELVE, BIG, LOW, UNMISSABLE (the previous-episode
-    // lesson: 7 faint high clouds were almost invisible; these are
-    // large, low and opaque so the graded sky reads clearly)
+    // drifting clouds — TWO PARKED ABOVE EVERY SET (the twice-learned
+    // lesson: 12 random high clouds kept missing the narrow portrait
+    // corridor, leaving the day sky empty in 5 of 7 shots). Parked low
+    // (y 22-26, z -57..-61, just above the peaks) with a drift phase
+    // that zeroes the random x-offset, so every shot's camera sees its
+    // own clouds in the upper frame; plus 4 high ambient clouds for the
+    // wide farewell pull-back.
     const cloudT = cloudHD(12);
-    for (let i = 0; i < 12; i++) {
+    const mkCloud = (bx: number, by: number, bz: number, w: number, speed: number) => {
       const sm = new T.SpriteMaterial({ map: cloudT, transparent: true, depthWrite: false, opacity: 0.95 });
       const s = new T.Sprite(sm);
-      const w = rr2(26, 44);
       s.scale.set(w, w * 0.42, 1);
-      s.position.set(rr2(-140, 160), rr2(24, 38), rr2(-60, -30));
+      s.position.set(bx, by, bz);
       this.group.add(s);
-      this.clouds.push({ s, bx: s.position.x, by: s.position.y, bz: s.position.z, ph: r() * 6.28, speed: rr2(0.25, 0.6), w });
+      this.clouds.push({ s, bx, by, bz, ph: 5.625, speed, w });
+    };
+    for (let s = 0; s < 7; s++) {
+      const cx = SET_CXS[s];
+      mkCloud(cx - 6 + (s % 2) * 3, 22 + (s % 3) * 1.5, -57, 28 + ((s * 7) % 6), 0.12);
+      mkCloud(cx + 7 - (s % 2) * 3, 24 + (s % 3) * 1.5, -61, 26 + ((s * 11) % 6), 0.12);
     }
+    for (let i = 0; i < 4; i++) mkCloud(-120 + i * 80, 29 + (i % 3) * 3, -68, 32 + (i % 3) * 6, 0.2);
     // drifting dust motes (pale tan dots, high-altitude air)
     const petT = puffTex();
     for (let i = 0; i < 22; i++) {
