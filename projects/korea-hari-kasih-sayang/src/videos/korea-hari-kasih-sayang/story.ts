@@ -124,8 +124,11 @@ export const runPosM = (u: number): [number, number, number] => {
 };
 
 // Shot 2: the couple at the cafe table
-// (world.ts puts the table + chairs here).
-export const CAFE_SPOT: [number, number] = [1.8, -9.5];
+// (world.ts puts the table + chairs here — the
+// tables sit just in front of the terrace, at
+// the couple's feet, so the diary + chocolate
+// exchange reads as happening AT the table).
+export const CAFE_SPOT: [number, number] = [2.2, -10.8];
 // Shot 3: the single guy in black at his
 // noodle stall (world.ts puts the stall +
 // steaming bowl here).
@@ -134,10 +137,11 @@ export const NOODLE_SPOT: [number, number] = [2.2, -9.2];
 // (camera on tripod + wine table in world.ts).
 export const SELFIE_SPOT: [number, number] = [-2.2, -9.2];
 // Shot 6: the hugging couple under the string
-// lights — two adjacent spots, heads tilted
-// toward each other.
-export const HUG_SPOT_W: [number, number] = [-1.9, -9.0];
-export const HUG_SPOT_M: [number, number] = [-1.0, -9.0];
+// lights — two ADJACENT spots (0.45 apart, both
+// LEFT of the elder at -1.25 so neither is
+// occluded), heads tilted toward each other.
+export const HUG_SPOT_W: [number, number] = [-2.4, -9.0];
+export const HUG_SPOT_M: [number, number] = [-1.95, -9.0];
 
 // Background visitors per shot: [x off set
 // centre, z, scale, outfit index] — cast.ts
@@ -162,14 +166,14 @@ export const NOODLE_C: VillagerSpot[] = [
   [-3.2, -8.6, 0.8, 8], [-1.9, -8.9, 0.8, 0], [1.9, -8.9, 0.8, 4], [3.2, -8.6, 0.8, 5],
 ];
 export const PARK_D: VillagerSpot[] = [
-  [-3.6, -9.8, 1, 2], [4.0, -9.6, 1, 1], [-5.0, -7.0, 0.8, 6], [5.0, -7.2, 0.8, 7],
+  [-3.0, -9.0, 1, 2], [3.4, -9.0, 1, 1], [-5.0, -7.0, 0.8, 6], [5.0, -7.2, 0.8, 7],
 ];
 export const CINEMA_E: VillagerSpot[] = [
-  [-3.4, -9.5, 0.8, 0], [-2.9, -6.5, 0.8, 1], [3.6, -9.0, 0.8, 2], [2.9, -6.2, 0.8, 3],
+  [-4.4, -9.8, 0.8, 0], [-2.2, -6.2, 0.8, 1], [3.6, -9.0, 0.8, 2], [2.9, -6.2, 0.8, 3],
   [3.8, -11.0, 0.8, 8], [-3.8, -10.5, 0.8, 9],
 ];
 export const HUG_F: VillagerSpot[] = [
-  [-3.4, -9.0, 0.8, 1], [-1.1, -9.4, 0.8, 3], [0.0, -9.5, 0.8, 4], [1.1, -9.4, 0.8, 11], [2.2, -9.2, 0.8, 13],
+  [-4.2, -9.2, 0.8, 1], [-3.4, -9.0, 0.8, 3], [0.2, -9.4, 0.8, 4], [1.1, -9.4, 0.8, 11], [2.2, -9.2, 0.8, 13],
 ];
 export const STREET_G: VillagerSpot[] = [
   [-3.0, -9.6, 0.8, 11], [3.0, -9.6, 0.8, 12],
@@ -267,10 +271,14 @@ export const camAt = (id: number, f: number): Cam => {
       // banners, N Seoul Tower behind; the
       // trio and the visitors laughing and
       // waving goodbye as the camera pulls back
-      // and up over the whole street
+      // and up over the whole street. The pull-
+      // back STARTS further back and higher than
+      // v1 (the tower deck + antenna were cropped
+      // at the start) so the whole tower reads
+      // from the first frame of the shot.
       return full({
-        pos: mix3([150.2, 3.0, 5.0], [150.2, 7.0, 16.0], smooth(clamp01((u - 0.2) / 0.7))),
-        look: mix3([150.2, 3.4, -13], [150.2, 5.0, -15], smooth(clamp01((u - 0.2) / 0.7))),
+        pos: mix3([150.2, 5.0, 7.0], [150.2, 7.0, 16.0], smooth(clamp01((u - 0.2) / 0.7))),
+        look: mix3([150.2, 5.5, -13], [150.2, 5.0, -15], smooth(clamp01((u - 0.2) / 0.7))),
         fov: 50 + 4 * smooth(clamp01((u - 0.2) / 0.7)),
       });
     default:

@@ -268,12 +268,16 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     blob(out, B.friend[0], GROUND_Y, B.friend[2]);
   };
   // the couple (shots 1, 2, 4, 5, 6, 7) — her
-  // and him at the per-shot couple spot
+  // and him at the per-shot couple spot. In
+  // shot 7 he stands LEFT of her (gx-0.9) so
+  // neither is occluded by the elder at -1.25
+  // (v1 had him at gx+0.9, directly behind
+  // the elder, invisible for the whole shot).
   const couple = (wfo: FrontOpts, mfo: FrontOpts) => {
     out.places.push(person(cam, COUPLE_W, cx + gx, GROUND_Y + stamp(tt, 96) * 0.4, gz, wfo, 1, 0.04));
     blob(out, cx + gx, GROUND_Y, gz, 1);
-    out.places.push(person(cam, COUPLE_M, cx + gx + 0.9, GROUND_Y + stamp(tt, 97) * 0.4, gz + 0.2, mfo, 1, 0.04));
-    blob(out, cx + gx + 0.9, GROUND_Y, gz + 0.2, 1);
+    out.places.push(person(cam, COUPLE_M, cx + gx - 0.9, GROUND_Y + stamp(tt, 97) * 0.4, gz + 0.2, mfo, 1, 0.04));
+    blob(out, cx + gx - 0.9, GROUND_Y, gz + 0.2, 1);
   };
   // background visitors cheering / waving along the Seoul sets
   const villagers = (spots: VillagerSpot[], rate = 2.0) => {
@@ -359,8 +363,11 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
       { mode: "stand", expr: "laugh", blink: lidAt(tt, 41), wave: signWave(tt, 41, 1.8), headTilt: q(-0.07 + 0.05 * Math.sin(tt * 1.3), 30) },
       { mode: "stand", expr: "grin", blink: lidAt(tt, 63), wave: signWave(tt, 63, 2.2), headTilt: q(0.07 * Math.sin(tt * 1.0 + 1), 30) },
     );
-    // the couple strolling in with roses
-    const gx2 = -4.5 + 9 * u;
+    // the couple strolling in with roses — the
+    // path stays INSIDE the portrait corridor
+    // (v1 ran to +4.5 and the woman walked out
+    // of frame right at the end of the shot)
+    const gx2 = -4.0 + 7 * u;
     out.places.push(person(cam, COUPLE_W, cx + gx2, GROUND_Y, -4.6,
       { mode: "march", phase: u * 5, expr: "laugh", blink: lidAt(tt, 96), wave: signWave(tt, 96, 3.0) }, 0.8, 0.04));
     out.places.push(person(cam, COUPLE_M, cx + gx2 - 1.2, GROUND_Y, -4.2,
@@ -381,13 +388,15 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
       { mode: "march", phase: u * 2.5 + 0.3, expr: "laugh", blink: lidAt(tt, 41), wave: q(0.95 + 0.04 * Math.sin(tt * 2.4), 30), headTilt: q(0.11 + 0.04 * Math.sin(tt * 1.3), 30) },
       { mode: "march", phase: u * 2.5 + 0.6, expr: "laugh", blink: lidAt(tt, 63), wave: signWave(tt, 63, 2.8), headTilt: q(0.05 * Math.sin(tt * 1.1 + 2), 30) },
     );
-    // the couple at the selfie tripod (tripod + wine table are 3D props in world.ts)
+    // the couple at the selfie tripod (tripod + wine table are 3D props in world.ts) —
+    // she at the selfie spot, he LEFT of her so neither is occluded by the elder
+    // (v1 had him at +0.9, directly behind the elder, invisible)
     out.places.push(person(cam, COUPLE_W, cx + SELFIE_SPOT[0], GROUND_Y + stamp(tt, 96) * 0.4, SELFIE_SPOT[1],
       { mode: "stand", expr: "grin", blink: lidAt(tt, 96), wave: q(0.95 + 0.04 * Math.sin(tt * 2.2), 30), headTilt: q(0.1 * Math.sin(tt * 1.0), 30) }, 1, 0.04));
     blob(out, cx + SELFIE_SPOT[0], GROUND_Y, SELFIE_SPOT[1], 1);
-    out.places.push(person(cam, COUPLE_M, cx + SELFIE_SPOT[0] + 0.9, GROUND_Y + stamp(tt, 97) * 0.4, SELFIE_SPOT[1] + 0.2,
+    out.places.push(person(cam, COUPLE_M, cx + SELFIE_SPOT[0] - 0.9, GROUND_Y + stamp(tt, 97) * 0.4, SELFIE_SPOT[1] + 0.2,
       { mode: "stand", expr: "laugh", blink: lidAt(tt, 97), wave: q(0.6 + 0.2 * Math.sin(tt * 1.8), 30), headTilt: q(-0.08 * Math.sin(tt * 1.2), 30) }, 1, 0.04));
-    blob(out, cx + SELFIE_SPOT[0] + 0.9, GROUND_Y, SELFIE_SPOT[1] + 0.2, 1);
+    blob(out, cx + SELFIE_SPOT[0] - 0.9, GROUND_Y, SELFIE_SPOT[1] + 0.2, 1);
     villagers(CINEMA_E, 1.6);
   }
 

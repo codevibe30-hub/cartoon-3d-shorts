@@ -326,8 +326,11 @@ export class World {
       const awn = box(redM, 10, 0.25, 4.5, 0, 3.3, -1, g);
       awn.rotation.x = 0.12;
       box(whiteM, 10, 0.26, 1.1, 0, 3.35, 0.6, g);
-      // round tables + chairs — tables SIT on the ground, chairs tucked in
-      for (const [tx, tz] of [[-2.2, -1.5], [2.6, -1.2]] as const) {
+      // round tables + chairs — tables SIT on the ground, chairs tucked in.
+      // The tables stand on the open plaza just in front of the terrace
+      // (v1 parked them 6 m behind the couple, so the diary/chocolate
+      // exchange never read as happening AT a table).
+      for (const [tx, tz] of [[-2.2, 3.0], [2.6, 3.3]] as const) {
         const top = new T.Mesh(new T.CylinderGeometry(0.9, 0.9, 0.12, 12), woodM);
         top.position.set(tx, 0.85, tz); top.castShadow = true; g.add(top);
         const leg = new T.Mesh(new T.CylinderGeometry(0.08, 0.12, 0.85, 8), woodDarkM);
@@ -345,7 +348,7 @@ export class World {
       }
       // string lights across the terrace
       stringLights(g, -5, 5, 3.1, -2.5);
-      snowTree(g, -8.5, -4, 1.0);
+      snowTree(g, -4.5, -3.0, 1.0);
       return g;
     };
     // string lights: two poles + glowing bulbs
@@ -575,8 +578,10 @@ export class World {
         roseBush(g, 4.5, -11.5, 1.0);
         roseBush(g, -6.5, -8, 0.9);
         roseBush(g, 6.5, -8.5, 0.9);
+        // the picnic blanket sits CLEAR of the trio plaza (v1 put it
+        // under the elder + hero, who stood ON it for the whole shot)
         const blanket = new T.Mesh(new T.BoxGeometry(2.4, 0.06, 1.8), new T.MeshLambertMaterial({ map: blanketTex() }));
-        blanket.position.set(-1, 0.08, -8); blanket.receiveShadow = true; g.add(blanket);
+        blanket.position.set(0, 0.08, -11.5); blanket.receiveShadow = true; g.add(blanket);
         bench(g, 5, -6.5);
         blossomTree(g, -12, -20, 1.0);
         blossomTree(g, 12, -24, 1.1);
@@ -587,7 +592,9 @@ export class World {
         // tripod camera, the wine table, trees
         // framing the set
         cinemaScreen(g, 0, -16);
-        tripodCam(g, SELFIE_SPOT[0] - 1.4, -8.0);
+        // the tripod stands right of the couple, facing them (v1 put it
+        // at the far left edge, out of frame for the whole shot)
+        tripodCam(g, 2.6, -7.8);
         wineTable(g, 1.2, -9.0);
         blossomTree(g, -11, -20, 1.0);
         leafTree(g, 11, -20, 1.05);
@@ -596,16 +603,19 @@ export class World {
       }
       if (si === 5) {
         // F — THE HUG STREET (golden evening):
-        // string lights across the street,
-        // snow trees, a bench, warm buildings
-        stringLights(g, -6, 6, 3.4, -10);
-        snowTree(g, -8.5, -14, 1.1);
-        snowTree(g, 8.5, -15, 1.0);
-        bench(g, 4.5, -7.5);
-        building(g, -11, -24, 7, 12, 6);
-        building(g, 11, -26, 8, 14, 6);
-        streetLamp(g, -6.5, -11, 1);
-        streetLamp(g, 6.5, -11, 1);
+        // string lights across the street (poles INSIDE the narrow
+        // portrait corridor — v1's poles at ±6 were out of frame and
+        // the bulbs read as floating dots), snow trees, a bench,
+        // warm buildings pushed OUT so their dark sides leave the
+        // frame (v1's left building filled a quarter of the frame)
+        stringLights(g, -3.2, 1.2, 2.9, -9.0);
+        snowTree(g, -3.5, -12.5, 1.1);
+        snowTree(g, 3.0, -12.5, 1.0);
+        bench(g, 2.8, -7.5);
+        building(g, -15, -30, 7, 12, 6);
+        building(g, 15, -30, 8, 14, 6);
+        streetLamp(g, -2.5, -11, 1);
+        streetLamp(g, 1.5, -11, 1);
       }
       if (si === 6) {
         // G — THE WIDE STREET AT SUNSET: N
@@ -662,9 +672,9 @@ export class World {
       this.group.add(s);
       this.leaves.push({ s, bx: s.position.x, by: s.position.y, bz: s.position.z, ph: r() * 6.28, speed: rr2(0.25, 0.6), size: sz });
     }
-    // steam: puffs above the noodle bowl in set C (x=30+2.2) and above
-    // the cafe table in set B (x=-30+1.8)
-    for (const [bx, bz] of [[32.5, -11.3], [-27.4, -15.2]] as const) {
+    // steam: puffs above the noodle bowl in set C (x=30+2.2) only —
+    // the cafe table carries a diary + chocolate, not a hot drink
+    for (const [bx, bz] of [[32.5, -11.3]] as const) {
       for (let i = 0; i < 3; i++) {
         const sm = new T.SpriteMaterial({ map: petT, color: "#e8e8e8", transparent: true, depthWrite: false, opacity: 0.5 });
         const s = new T.Sprite(sm);
