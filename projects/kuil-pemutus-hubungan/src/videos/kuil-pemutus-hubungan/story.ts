@@ -256,7 +256,7 @@ export const camAt = (id: number, f: number): Cam => {
       const d = 1 - Math.pow(1 - u, 2);
       return full({
         pos: [120.2 + 0.5 * d, 3.4 - 0.2 * d, 6.0 + 0.8 * d],
-        look: [120 + tx * 0.4, 2.6, -12],
+        look: [120 + tx * 0.7, 2.6, -12],
         fov: 48,
       });
     }

@@ -337,8 +337,8 @@ export class World {
         const post = new T.Mesh(new T.CylinderGeometry(0.16, 0.18, 2.0, 8), woodDarkM);
         post.position.set(px, 1.0, 0); post.castShadow = true; g.add(post);
       }
-      const ropeM = lam2(null, "#c9b458", { rough: 1 });
-      const rope = new T.Mesh(new T.CylinderGeometry(0.09, 0.09, 8.0, 8), ropeM);
+      const ropeM = lam2(null, "#9a7f4a", { rough: 1 });
+      const rope = new T.Mesh(new T.CylinderGeometry(0.13, 0.13, 8.0, 8), ropeM);
       rope.rotation.z = Math.PI / 2; rope.position.set(0, 1.75, 0); rope.castShadow = true; g.add(rope);
       for (const sx of [-2.5, 0, 2.5]) {
         const shide = new T.Mesh(new T.BoxGeometry(0.14, 0.55, 0.02), paperM);
@@ -369,7 +369,7 @@ export class World {
         const post = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 1.2, 6), woodDarkM);
         post.position.set(px, 0.6, 0); post.castShadow = true; g.add(post);
       }
-      const thread = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 0.8, 6), threadM);
+      const thread = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.8, 6), threadM);
       thread.rotation.z = Math.PI / 2; thread.position.set(0, 1.1, 0); g.add(thread);
       return g;
     };

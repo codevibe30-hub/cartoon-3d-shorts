@@ -396,10 +396,11 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
       { mode: "stand", expr: u < 0.5 ? "grin" : "laugh", blink: lidAt(tt, 41), wave: q(0.95 + 0.04 * Math.sin(tt * 2.2), 30), headTilt: q(-0.08 + 0.04 * Math.sin(tt * 1.1), 30) },
       { mode: "stand", expr: "laugh", blink: lidAt(tt, 63), wave: signWave(tt, 63, 2.6), headTilt: q(0.06 * Math.sin(tt * 1.0 + 1), 30) },
     );
-    // the thread-cutter at her station (posts + red thread are 3D props in world.ts)
-    out.places.push(person(cam, VILLAGERS[8], cx + THREAD_SPOT[0], GROUND_Y + stamp(tt, 19) * 0.4, THREAD_SPOT[1],
+    // the thread-cutter at her station (posts + red thread are 3D props in world.ts) —
+    // she stands LEFT of the station, clear of the nun, reaching toward the thread
+    out.places.push(person(cam, VILLAGERS[8], cx + THREAD_SPOT[0] - 1.3, GROUND_Y + stamp(tt, 19) * 0.4, THREAD_SPOT[1] + 0.9,
       { mode: "stand", expr: "laugh", blink: lidAt(tt, 19), wave: q(0.7 + 0.25 * Math.sin(tt * 3.0), 30), headTilt: q(0.08 * Math.sin(tt * 1.2), 30) }, 1, 0.04));
-    blob(out, cx + THREAD_SPOT[0], GROUND_Y, THREAD_SPOT[1], 1);
+    blob(out, cx + THREAD_SPOT[0] - 1.3, GROUND_Y, THREAD_SPOT[1] + 0.9, 1);
     nun(
       { mode: "stand", expr: "grin", blink: lidAt(tt, 96), wave: q(0.95 + 0.04 * Math.sin(tt * 2.0), 30), headTilt: q(0.05 * Math.sin(tt * 1.0), 30) },
     );
