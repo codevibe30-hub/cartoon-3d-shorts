@@ -103,7 +103,7 @@ export const G_PLAZA = plazaSpots(150);
 // the sapundu); shot 7 waves in the closing;
 // other shots park him out of the corridor.
 export const BALIAN_SPOTS: [number, number][] = [
-  [0, -8.0], [2.2, -9.5], [-1.6, -9.5],
+  [0, -8.0], [2.2, -9.5], [-1.6, -12.5],
   [0, -8.0], [0, -8.0], [-2.6, -9.0], [-2.2, -8.5],
 ];
 // The DANCER's spot per shot: [x off set
@@ -145,7 +145,7 @@ export const FEST_E: KidSpot[] = [
   [3.8, -11.0, 0.8, 8], [-3.8, -10.5, 0.8, 9],
 ];
 export const SAPUNDU_F: KidSpot[] = [
-  [-4.2, -9.2, 0.8, 1], [-3.4, -9.0, 0.8, 3], [0.2, -9.4, 0.8, 4], [1.1, -9.4, 0.8, 11], [2.2, -9.2, 0.8, 13],
+  [-4.2, -9.2, 0.8, 1], [-3.4, -9.0, 0.8, 3], [-2.6, -9.4, 0.8, 4], [3.2, -9.4, 0.8, 11], [4.6, -7.5, 0.8, 13],
 ];
 export const SUNSET_G: KidSpot[] = [
   [-3.0, -9.6, 0.8, 11], [3.0, -9.6, 0.8, 12],
@@ -199,7 +199,7 @@ export const camAt = (id: number, f: number): Cam => {
       // at the plaza and the family carries a
       // red cloth bundle toward it. A slow
       // dolly toward the sandung.
-      return full(dolly([0.3, 5.2, 7.0], [0.3, 3.4, -13], Math.exp(-0.00035 * lf), { fov: 52 }));
+      return full(dolly([0.3, 5.6, 8.0], [0.3, 3.7, -13], Math.exp(-0.00035 * lf), { fov: 52 }));
     case 2: // THE GRAVE DIGGING: the family
       // digging open the grave mound, the
       // balian praying beside it, the red
@@ -212,7 +212,7 @@ export const camAt = (id: number, f: number): Cam => {
       // the hero holding the bundle carefully;
       // slow push-in. The basin sits LEFT of
       // the trio so the hero never occludes it.
-      return full(dolly([28.9, 2.8, 4.2], [28.9, 2.5, -11], Math.exp(-0.0003 * lf), { fov: 52 }));
+      return full(dolly([28.4, 3.0, 2.6], [28.4, 2.0, -10.5], Math.exp(-0.0003 * lf), { fov: 50 }));
     case 4: // THE SANDUNG CLOSE-UP: the ulin
       // wood bone house on its tall carved
       // stilts, the trio looking up at it;

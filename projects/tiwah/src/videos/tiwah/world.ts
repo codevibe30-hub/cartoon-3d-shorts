@@ -183,7 +183,8 @@ export class World {
     const boneM = lam2(null, "#f2ede2", { rough: 0.8 });
     const redClothM = lam2(null, "#c0353a", { rough: 0.9 });
     const goldClothM = lam2(null, "#e8c33a", { rough: 0.9 });
-    const buffaloM = lam2(null, "#2a2018", { rough: 0.9 });
+    const buffaloM = lam2(null, "#5a3d24", { rough: 0.9 });
+    const muzzleM = lam2(null, "#8a6a44", { rough: 0.85 });
     const hornM = lam2(null, "#d9c9a8", { rough: 0.7 });
     const gongM = lam2(null, "#c9a227", { rough: 0.35 });
     const drumM = lam2(null, "#8a5a2c", { rough: 0.9 });
@@ -370,11 +371,11 @@ export class World {
       water.position.set(-0.8, 0.46, 0); g.add(water);
       // stylised white bones laid out on the mat — smooth, respectful
       for (let i = 0; i < 4; i++) {
-        const bone = new T.Mesh(new T.CylinderGeometry(0.09, 0.09, 0.7, 8), boneM);
-        bone.position.set(0.3 + i * 0.35, 0.14, (i % 2 ? 0.3 : -0.3));
+        const bone = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 0.9, 8), boneM);
+        bone.position.set(0.2 + i * 0.42, 0.17, (i % 2 ? 0.3 : -0.3));
         bone.rotation.z = Math.PI / 2; bone.rotation.y = (i - 1.5) * 0.4; bone.castShadow = true; g.add(bone);
-        const knob = new T.Mesh(new T.SphereGeometry(0.12, 8, 6), boneM);
-        knob.position.set(0.3 + i * 0.35 + 0.35, 0.14, (i % 2 ? 0.3 : -0.3)); g.add(knob);
+        const knob = new T.Mesh(new T.SphereGeometry(0.16, 8, 6), boneM);
+        knob.position.set(0.2 + i * 0.42 + 0.45, 0.17, (i % 2 ? 0.3 : -0.3)); g.add(knob);
       }
       // red cloth bundles, wrapped and tied
       for (const [bx, bz] of [[1.6, -0.6], [2.2, 0.5]] as const) {
@@ -449,14 +450,22 @@ export class World {
       const g = new T.Group(); g.position.set(x, 0, z); parent.add(g);
       const body = new T.Mesh(new T.SphereGeometry(1.1, 16, 10), buffaloM);
       body.scale.set(1.7, 0.95, 0.9); body.position.set(0, 1.35, 0); body.castShadow = true; g.add(body);
-      const head = new T.Mesh(new T.BoxGeometry(0.8, 0.8, 0.7), buffaloM);
-      head.position.set(1.9, 1.5, 0); head.castShadow = true; g.add(head);
-      const muzzle = new T.Mesh(new T.BoxGeometry(0.5, 0.5, 0.6), woodDarkM);
-      muzzle.position.set(2.35, 1.3, 0); g.add(muzzle);
-      // curved horns — torus arcs sweeping back
+      const head = new T.Mesh(new T.BoxGeometry(1.0, 0.9, 0.85), buffaloM);
+      head.position.set(1.95, 1.55, 0); head.castShadow = true; g.add(head);
+      const muzzle = new T.Mesh(new T.BoxGeometry(0.55, 0.5, 0.6), muzzleM);
+      muzzle.position.set(2.5, 1.35, 0); g.add(muzzle);
+      // eyes on the camera-facing (+Z) side of the head — the buffalo
+      // must READ as an animal, not a dark mound
+      for (const ex of [1.7, 2.2]) {
+        const eye = new T.Mesh(new T.SphereGeometry(0.1, 8, 6), boneM);
+        eye.position.set(ex, 1.75, 0.44); g.add(eye);
+        const pupil = new T.Mesh(new T.SphereGeometry(0.05, 8, 6), darkM);
+        pupil.position.set(ex, 1.75, 0.52); g.add(pupil);
+      }
+      // curved horns — torus arcs sweeping back, BIGGER so they read
       for (const hz of [0.4, -0.4]) {
-        const horn = new T.Mesh(new T.TorusGeometry(0.55, 0.09, 6, 12, Math.PI * 0.9), hornM);
-        horn.position.set(1.9, 1.95, hz); horn.rotation.set(0, hz > 0 ? 0.4 : -0.4, 1.2); g.add(horn);
+        const horn = new T.Mesh(new T.TorusGeometry(0.72, 0.12, 6, 12, Math.PI * 0.9), hornM);
+        horn.position.set(1.9, 2.05, hz); horn.rotation.set(0, hz > 0 ? 0.4 : -0.4, 1.2); g.add(horn);
       }
       // ears
       for (const ez of [0.45, -0.45]) {
@@ -595,13 +604,13 @@ export class World {
         floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0.02, -12);
         floor.receiveShadow = true; g.add(floor);
         sapundu(g, -2.6, -11);
-        buffalo(g, 1.8, -11);
+        buffalo(g, 0.2, -9.0);
         gongStand(g, 4.6, -12.5);
         banner(g, -5.5, -11, redClothM, goldClothM);
         longhouse(g, -15, -30, 7, 3, 6);
         longhouse(g, 15, -30, 8, 3, 6);
         streetLamp(g, -2.5, -11, 1);
-        streetLamp(g, 1.5, -11, 1);
+        streetLamp(g, 4.0, -13.5, 1);
       }
       if (si === 6) {
         // G — SUNSET CLOSING: the sandung on its
