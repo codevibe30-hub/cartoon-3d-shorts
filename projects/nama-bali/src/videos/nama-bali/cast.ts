@@ -386,13 +386,14 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
       { mode: "stand", expr: u < 0.5 ? "shock" : "laugh", blink: lidAt(tt, 41), wave: q(0.95 + 0.04 * Math.sin(tt * 1.4), 30), headTilt: q(-0.08 + 0.04 * Math.sin(tt * 1.0), 30) },
       { mode: "stand", expr: "laugh", blink: lidAt(tt, 63), wave: q(0.95 + 0.04 * Math.sin(tt * 1.6), 30), headTilt: q(0.06 * Math.sin(tt * 0.8), 30) },
     );
-    // the mother holding the fifth baby (baby rides just in front of her chest)
+    // the mother holding the fifth baby (baby stands in front of her,
+    // big enough to read — scale 0.75, tag WAYAN BALIK on its chest)
     out.places.push(person(cam, MOTHER, cx + MOTHER_SPOT[0], GROUND_Y + stamp(tt, 96) * 0.4, MOTHER_SPOT[1],
       { mode: "stand", expr: "grin", blink: lidAt(tt, 96), wave: q(0.7 + 0.25 * Math.sin(tt * 2.4), 30), headTilt: q(0.1 * Math.sin(tt * 1.1), 30) }, 1, 0.04));
     blob(out, cx + MOTHER_SPOT[0], GROUND_Y, MOTHER_SPOT[1], 1);
-    out.places.push(person(cam, BABY, cx + BABY_SPOT[0], GROUND_Y + 0.55 + stamp(tt, 99) * 0.3, BABY_SPOT[1] + 0.9,
-      { mode: "stand", expr: "laugh", blink: lidAt(tt, 99), wave: q(0.6 + 0.2 * Math.sin(tt * 2.0), 30), headTilt: q(0.12 * Math.sin(tt * 0.9), 30) }, 0.55, 0.04, "WAYAN BALIK"));
-    blob(out, cx + BABY_SPOT[0], GROUND_Y, BABY_SPOT[1] + 0.9, 0.55);
+    out.places.push(person(cam, BABY, cx + BABY_SPOT[0], GROUND_Y + 0.35 + stamp(tt, 99) * 0.3, BABY_SPOT[1],
+      { mode: "stand", expr: "laugh", blink: lidAt(tt, 99), wave: q(0.6 + 0.2 * Math.sin(tt * 2.0), 30), headTilt: q(0.12 * Math.sin(tt * 0.9), 30) }, 0.75, 0.04, "WAYAN BALIK"));
+    blob(out, cx + BABY_SPOT[0], GROUND_Y, BABY_SPOT[1], 0.75);
     crowd(TEMPLE_C, 1.7);
   }
 
@@ -461,13 +462,13 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
       { mode: "stand", expr: u < 0.5 ? "grin" : "laugh", blink: lidAt(tt, 41), wave: q(0.95 + 0.04 * Math.sin(tt * 2.2), 30), headTilt: q(-0.08 + 0.04 * Math.sin(tt * 1.1), 30) },
       { mode: "stand", expr: "laugh", blink: lidAt(tt, 63), wave: signWave(tt, 63, 2.6), headTilt: q(0.06 * Math.sin(tt * 1.0 + 1), 30) },
     );
-    // the mother + baby (Wayan Balik) at the gate too
-    out.places.push(person(cam, MOTHER, cx + MOTHER_SPOT[0] - 1.0, GROUND_Y + stamp(tt, 96) * 0.4, MOTHER_SPOT[1],
+    // the mother + baby (Wayan Balik) at the gate too — same spots as shot 3
+    out.places.push(person(cam, MOTHER, cx + MOTHER_SPOT[0], GROUND_Y + stamp(tt, 96) * 0.4, MOTHER_SPOT[1],
       { mode: "stand", expr: "grin", blink: lidAt(tt, 96), wave: signWave(tt, 96, 2.0), headTilt: q(0.1 * Math.sin(tt * 1.0), 30) }, 1, 0.04));
-    blob(out, cx + MOTHER_SPOT[0] - 1.0, GROUND_Y, MOTHER_SPOT[1], 1);
-    out.places.push(person(cam, BABY, cx + BABY_SPOT[0] - 1.0, GROUND_Y + 0.55 + stamp(tt, 99) * 0.3, BABY_SPOT[1] + 0.9,
-      { mode: "stand", expr: "laugh", blink: lidAt(tt, 99), wave: q(0.6 + 0.2 * Math.sin(tt * 2.0), 30), headTilt: q(0.12 * Math.sin(tt * 0.9), 30) }, 0.55, 0.04, "WAYAN BALIK"));
-    blob(out, cx + BABY_SPOT[0] - 1.0, GROUND_Y, BABY_SPOT[1] + 0.9, 0.55);
+    blob(out, cx + MOTHER_SPOT[0], GROUND_Y, MOTHER_SPOT[1], 1);
+    out.places.push(person(cam, BABY, cx + BABY_SPOT[0], GROUND_Y + 0.35 + stamp(tt, 99) * 0.3, BABY_SPOT[1],
+      { mode: "stand", expr: "laugh", blink: lidAt(tt, 99), wave: q(0.6 + 0.2 * Math.sin(tt * 2.0), 30), headTilt: q(0.12 * Math.sin(tt * 0.9), 30) }, 0.75, 0.04, "WAYAN BALIK"));
+    blob(out, cx + BABY_SPOT[0], GROUND_Y, BABY_SPOT[1], 0.75);
     crowd(GATE_F, 1.6);
   }
 

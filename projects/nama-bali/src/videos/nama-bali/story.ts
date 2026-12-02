@@ -98,7 +98,7 @@ export const G_PLAZA = plazaSpots(150);
 // corridor.
 export const TEACHER_SPOTS: [number, number][] = [
   [-2.2, -9.2], [0, -8.0], [0, -8.0],
-  [2.2, -9.0], [-2.2, -9.2], [0, -8.0], [0, -8.0],
+  [2.2, -9.0], [-3.4, -9.4], [0, -8.0], [-2.6, -9.0],
 ];
 // Shot 2: the four kids in birth order —
 // [x off set centre, z, name tag]
@@ -107,11 +107,12 @@ export const KIDROW_B: [number, number, string][] = [
 ];
 // Shot 2: the proud parents behind the row
 export const PARENTS_B: [number, number][] = [[-1.6, -10.2], [1.6, -10.2]];
-// Shot 3: the fifth baby + mother (baby is
-// carried — mother holds the baby at her
-// chest, tag floats above the baby)
-export const BABY_SPOT: [number, number] = [0.5, -8.8];
-export const MOTHER_SPOT: [number, number] = [-1.5, -9.0];
+// Shot 3: the fifth baby + mother (baby stands
+// in front of the mother, clear of the elder
+// and the hero — v1 parked the baby behind the
+// hero at scale 0.55 and it was invisible)
+export const BABY_SPOT: [number, number] = [-1.9, -7.2];
+export const MOTHER_SPOT: [number, number] = [-2.6, -9.4];
 // Shot 4: the corridor kids march across the
 // frame (x from -4 to +4) — cast.ts drives
 // their x from u.

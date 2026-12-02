@@ -95,7 +95,7 @@ const blackboardTex = () => ctex("blackboardWayan", 1024, 576, (g) => {
   g.strokeStyle = "#f7f5ef"; g.lineWidth = 10; g.strokeRect(24, 24, 976, 528);
   g.fillStyle = "#f7f5ef"; g.font = "bold 54px sans-serif"; g.textAlign = "center";
   g.fillText("DAFTAR HADIR", 512, 92);
-  g.font = "bold 300px sans-serif";
+  g.font = "bold 230px sans-serif";
   g.fillText("WAYAN", 512, 380);
   g.font = "bold 44px sans-serif";
   g.fillText("WAYAN  •  WAYAN  •  WAYAN", 512, 500);
@@ -377,14 +377,16 @@ export class World {
       let y = 0.6, w = 4.6;
       for (let i = 0; i < tiers; i++) {
         for (const [px, pz] of [[-w / 2 + 0.3, -w / 2 + 0.3], [w / 2 - 0.3, -w / 2 + 0.3], [-w / 2 + 0.3, w / 2 - 0.3], [w / 2 - 0.3, w / 2 - 0.3]] as const) {
-          const post = new T.Mesh(new T.BoxGeometry(0.18, 1.1, 0.18), woodDarkM);
+          const post = new T.Mesh(new T.BoxGeometry(0.28, 1.1, 0.28), woodM);
           post.position.set(px, y + 0.55, pz); g.add(post);
         }
         roof(g, 0, y + 1.1, 0, w + 0.6, 1.0, w + 0.6, i % 2 ? thatchDarkM : thatchM);
         y += 1.9; w -= 1.1;
       }
+      // the finial sits ON the top roof's apex (v1 parked it 0.8 above the
+      // apex, so the gold ball floated in mid-air)
       const fin = new T.Mesh(new T.SphereGeometry(0.22, 8, 6), goldM);
-      fin.position.set(0, y + 1.0, 0); g.add(fin);
+      fin.position.set(0, 0.6 + (tiers - 1) * 1.9 + 2.1, 0); g.add(fin);
       for (const bx of [-1.8, 1.8]) {
         box(woodM, 0.7, 0.25, 0.7, bx, 0.75, 1.8, g);
         const fl = new T.Mesh(new T.SphereGeometry(0.14, 8, 6), roseM2);
@@ -461,14 +463,15 @@ export class World {
       let y = 0.8 * s, w = 6 * s;
       for (let i = 0; i < 5; i++) {
         for (const [px, pz] of [[-w / 2 + 0.3, -w / 2 + 0.3], [w / 2 - 0.3, -w / 2 + 0.3], [-w / 2 + 0.3, w / 2 - 0.3], [w / 2 - 0.3, w / 2 - 0.3]] as const) {
-          const post = new T.Mesh(new T.BoxGeometry(0.2 * s, 1.1 * s, 0.2 * s), woodDarkM);
+          const post = new T.Mesh(new T.BoxGeometry(0.28 * s, 1.1 * s, 0.28 * s), woodM);
           post.position.set(px, y + 0.55 * s, pz); g.add(post);
         }
         roof(g, 0, y + 1.1 * s, 0, (w + 0.6) * s, 1.0 * s, (w + 0.6) * s, i % 2 ? thatchDarkM : thatchM);
         y += 1.9 * s; w -= 1.05 * s;
       }
+      // the finial sits ON the top roof's apex, never floating above it
       const fin = new T.Mesh(new T.SphereGeometry(0.28 * s, 8, 6), goldM);
-      fin.position.set(0, y + 1.0 * s, 0); g.add(fin);
+      fin.position.set(0, 10.5 * s, 0); g.add(fin);
       return g;
     };
     // a penjor: a tall curved bamboo pole with
@@ -599,8 +602,10 @@ export class World {
         // so their dark sides leave the frame
         candiBentar(g, 0, -16);
         stringLights(g, -3.2, 1.2, 2.9, -9.0);
-        frangipaniTree(g, -3.5, -12.5, 1.1);
-        frangipaniTree(g, 3.0, -12.5, 1.0);
+        // frangipani kept SMALL and OUTSIDE the gate towers (v1 grew them
+        // to 1.1 and they swallowed the whole gate)
+        frangipaniTree(g, -4.6, -13.0, 0.7);
+        frangipaniTree(g, 4.3, -13.0, 0.65);
         bench(g, 2.8, -7.5);
         building(g, -15, -30, 7, 12, 6);
         building(g, 15, -30, 8, 14, 6);
