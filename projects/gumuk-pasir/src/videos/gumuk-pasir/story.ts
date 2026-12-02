@@ -106,14 +106,28 @@ export const GUIDE_SPOTS: [number, number][] = [
 ];
 
 // The hero's sandboard slide path (shot 6):
-// from the dune crest down to the flat sand at
-// the bottom, in set-relative coords. cast.ts
-// puts the hero sprite here AND world.ts puts
-// the 3D sandboard here — one function, both
-// sides, so they can never drift apart.
+// down the FACE of the big crescent dune in set
+// F — the hero rides the dome surface itself,
+// so he can never be buried or float. The set-F
+// crescent dome is centred at z=-22.5 (radius 9,
+// height 7.5, x-radius 13.5); the slide runs
+// from near the crest (z=-21, y≈7.4) down the
+// fall line to the lower face (z=-14.5, y≈3.3),
+// drifting slightly right as he descends.
+// cast.ts puts the hero sprite here AND world.ts
+// puts the 3D sandboard here — one function,
+// both sides, so they can never drift apart.
+// (R1 lesson: the old path ran FLAT at y≈1.7
+// while the dune face rose to 7.5 — the hero
+// slid straight INTO the mountain and vanished
+// for the whole shot.)
 export const slidePos = (u: number): [number, number, number] => {
-  const k = smooth(clamp01(u));
-  return [-2.0 + 4.0 * k, 1.7 * (1 - k) + 0.05 * k, -10.5 + 4.0 * k];
+  const t = clamp01(u / 0.85);
+  const z = -21.0 + 6.5 * t;
+  const x = 0.3 + 1.5 * t;
+  const inside = Math.max(0, 1 - (x / 13.5) ** 2 - ((z + 22.5) / 9) ** 2);
+  const y = 7.5 * Math.sqrt(inside) + 0.05;
+  return [x, y, z];
 };
 
 // Background tourists per shot: [x off set
@@ -142,8 +156,8 @@ export const RIVER_D: VillagerSpot[] = [
   [-3.6, -9.8, 1, 2], [4.0, -9.6, 1, 1],
 ];
 export const CRESCENT_E: VillagerSpot[] = [
-  [-3.4, -9.5, 0.8, 0], [-4.6, -6.5, 0.8, 1], [3.6, -9.0, 0.8, 2], [4.8, -6.2, 0.8, 3],
-  [3.8, -15.2, 0.8, 8], [-3.8, -13.5, 0.8, 9],
+  [-3.4, -9.5, 0.8, 0], [-2.9, -6.5, 0.8, 1], [3.6, -9.0, 0.8, 2], [2.9, -6.2, 0.8, 3],
+  [3.8, -11.0, 0.8, 8], [-3.8, -10.5, 0.8, 9],
 ];
 export const SLOPE_F: VillagerSpot[] = [
   [-2.2, -9.2, 0.8, 1], [-1.1, -9.4, 0.8, 3], [0.0, -9.5, 0.8, 4], [1.1, -9.4, 0.8, 11], [2.2, -9.2, 0.8, 13],
@@ -230,12 +244,21 @@ export const camAt = (id: number, f: number): Cam => {
       // its ridge, the guide measuring its
       // height with a long stick; a slow dolly
       return full(dolly([90.1, 4.0, 4.8], [90.1, 2.8, -11], Math.exp(-0.0003 * lf), { fov: 48 }));
-    case 6: // SANDBOARDING (golden evening): the
+    case 6: { // SANDBOARDING (golden evening): the
       // hero sliding down the dune face on his
       // board, sand spraying behind him, the
       // friend + elder cheering at the bottom;
-      // a slow tracking shot following the slide
-      return full(dolly([120.2, 2.6, 4.8], [120.2, 3.2, -11], Math.exp(-0.0003 * lf), { fov: 48 }));
+      // the camera TRACKS the hero down the face
+      // (look = slidePos + 1 m up) so he stays
+      // centred the whole slide.
+      const [hx, hy, hz] = slidePos(u);
+      const d = 1 - Math.pow(1 - u, 2);
+      return full({
+        pos: [120.2 + 0.7 * d, 2.6 - 0.2 * d, 4.8 + 1.2 * d],
+        look: [120 + hx, hy + 1.0, hz],
+        fov: 48,
+      });
+    }
     case 7: // DUNES + PUNCHLINE LOOP: the dune
       // field at sunset — dunes, the sea and
       // the beach; the trio and the tourists

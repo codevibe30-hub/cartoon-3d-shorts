@@ -198,11 +198,13 @@ export class World {
     };
     // a CRESCENT (barchan) dune: three mounds in an arc — tall centre,
     // lower horns sweeping forward toward the camera.
+    // (R1 lesson: dark horns read as a black triangle intruding at the
+    // frame edge — the horns are golden sand like the rest now.)
     const crescentDune = (parent: THREE.Object3D, x: number, z: number, h: number, rad: number) => {
       const g = new T.Group(); g.position.set(x, 0, z); parent.add(g);
       dune(g, 0, -1.5, h, rad);
-      dune(g, -rad * 1.15, 1.5, h * 0.55, rad * 0.7, sandDarkM);
-      dune(g, rad * 1.15, 1.5, h * 0.55, rad * 0.7, sandDarkM);
+      dune(g, -rad * 1.15, 1.5, h * 0.55, rad * 0.7, sandM);
+      dune(g, rad * 1.15, 1.5, h * 0.55, rad * 0.7, sandM);
       return g;
     };
     // a casuarina tree (cemara udang): slim trunk + stacked dark-green cones
@@ -235,25 +237,28 @@ export class World {
       this.sways.push({ g, ph: r() * 6.28, amp: 0.01 });
       return g;
     };
-    // MOUNT MERAPI far behind: a big grey-brown cone with a smoking crater.
-    // The smoke puffs rise and drift (animated in update via this.smokes).
+    // MOUNT MERAPI far behind: a distant brown cone with a smoking
+    // crater — SMALL and LIGHT, a volcano on the horizon, never a
+    // black pyramid filling the frame. (R1 lesson: radius 26 / height
+    // 34 at z=-95 read as a giant black pyramid with a white UFO disc
+    // on top in shots 3 AND 4. The crater cylinder is gone; the smoke
+    // is a loose cluster of soft overlapping puffs.)
     const merapi = (parent: THREE.Object3D, x: number, z: number) => {
       const g = new T.Group(); g.position.set(x, 0, z); parent.add(g);
-      const cone = new T.Mesh(new T.ConeGeometry(26, 34, 10), rockM);
-      cone.position.y = 17; g.add(cone);
-      const cap = new T.Mesh(new T.ConeGeometry(10, 12, 10), volcM);
-      cap.position.y = 28; g.add(cap);
-      const crater = new T.Mesh(new T.CylinderGeometry(3.2, 4.2, 1.6, 10), volcM);
-      crater.position.y = 34.2; g.add(crater);
+      const merapiM = lam2(null, "#8a7a68", { rough: 1 });
+      const cone = new T.Mesh(new T.ConeGeometry(11, 15, 10), merapiM);
+      cone.position.y = 7.5; g.add(cone);
+      const cap = new T.Mesh(new T.ConeGeometry(4.5, 4, 10), volcM);
+      cap.position.y = 13; g.add(cap);
       const smokeT = cloudHD(4);
       for (let i = 0; i < 5; i++) {
-        const sm = new T.SpriteMaterial({ map: smokeT, transparent: true, depthWrite: false, opacity: 0.8 });
+        const sm = new T.SpriteMaterial({ map: smokeT, transparent: true, depthWrite: false, opacity: 0.5 });
         const s = new T.Sprite(sm);
-        const sz = 5 + i * 1.6;
-        s.scale.set(sz, sz * 0.5, 1);
-        s.position.set(x + (i - 2) * 1.2, 37 + i * 1.4, z);
+        const sz = 6 + i * 1.4;
+        s.scale.set(sz, sz * 0.55, 1);
+        s.position.set(x + (i - 2) * 2.2, 16 + i * 1.6, z);
         this.group.add(s);
-        this.smokes.push({ s, bx: x + (i - 2) * 1.2, by: 37 + i * 1.4, bz: z, ph: i * 1.3, speed: 0.25 + i * 0.05, size: sz });
+        this.smokes.push({ s, bx: x + (i - 2) * 2.2, by: 16 + i * 1.6, bz: z, ph: i * 1.3, speed: 0.25 + i * 0.05, size: sz });
       }
       return g;
     };
@@ -302,15 +307,17 @@ export class World {
     };
     // THE SANDBOARD (shot 6): a flat board with bindings — driven along
     // slidePos(u) in update(), in lockstep with the hero sprite.
+    // Long axis along Z (the slide direction), nose upturned at the
+    // downhill (+Z) end; update() pitches it to the local slope.
     const sandboard = () => {
       const g = new T.Group();
-      const board = new T.Mesh(new T.BoxGeometry(1.15, 0.07, 0.42), woodM);
+      const board = new T.Mesh(new T.BoxGeometry(0.42, 0.07, 1.15), woodM);
       board.castShadow = true; g.add(board);
-      const nose = new T.Mesh(new T.BoxGeometry(0.25, 0.06, 0.42), redM);
-      nose.position.set(0.65, 0.01, 0); nose.rotation.z = 0.35; g.add(nose);
-      for (const bx of [-0.25, 0.25]) {
-        const bind = new T.Mesh(new T.BoxGeometry(0.16, 0.1, 0.3), darkM);
-        bind.position.set(bx, 0.08, 0); g.add(bind);
+      const nose = new T.Mesh(new T.BoxGeometry(0.42, 0.06, 0.25), redM);
+      nose.position.set(0, 0.02, 0.65); nose.rotation.x = -0.35; g.add(nose);
+      for (const bz of [-0.25, 0.25]) {
+        const bind = new T.Mesh(new T.BoxGeometry(0.3, 0.1, 0.16), darkM);
+        bind.position.set(0, 0.08, bz); g.add(bind);
       }
       this.group.add(g);
       return g;
@@ -324,26 +331,36 @@ export class World {
       // sand ground + the dune field behind the actors
       const grd = new T.Mesh(new T.PlaneGeometry(30, 50), sandM);
       grd.rotation.x = -Math.PI / 2; grd.position.set(cx, 0, -16); grd.receiveShadow = true; g.add(grd);
-      // dunes + trees behind EVERY set
+      // dunes + trees behind EVERY set — the trees stay OUTSIDE the
+      // narrow portrait corridor (R1 lesson: palms at |x| 11-13 let
+      // fronds poke into the frame edge as dark crosses)
       dune(g, cx - 16, -52, 7, 12);
       dune(g, cx + 14, -56, 9, 14);
       dune(g, cx + 28, -48, 6, 10);
-      casuarinaTree(g, cx - 11, -30, 1.4);
-      palmTree(g, cx + 12, -32, 1.5);
-      casuarinaTree(g, cx - 13, -24, 1.3);
-      palmTree(g, cx + 13, -26, 1.2);
+      casuarinaTree(g, cx - 14, -30, 1.4);
+      palmTree(g, cx + 15, -32, 1.5);
+      casuarinaTree(g, cx - 15, -24, 1.3);
+      palmTree(g, cx + 15, -26, 1.2);
 
       if (si === 0) {
         // THE GIANT CRESCENT DUNE (hook): the
         // dune fills the frame behind the trio,
         // sand blowing off its crest, the sea
-        // behind at the edges
-        crescentDune(g, cx, -15, 7.5, 9);
-        dune(g, cx - 13, -24, 5, 8, sandDarkM);
-        dune(g, cx + 13, -24, 5, 8, sandDarkM);
+        // behind at the edges.
+        // (R1 lesson: the dune sat at z=-15 with
+        // its front edge at z=-7.5 — the elder
+        // and the villagers STOOD INSIDE it and
+        // vanished, and the face filled the frame
+        // as a flat yellow wall. The dune now
+        // sits at z=-21, front edge -13.5: the
+        // whole plaza is clear sand in front of
+        // it, and the crest + sky read above it.)
+        crescentDune(g, cx, -21, 7.5, 9);
+        dune(g, cx - 14, -30, 5, 8, sandDarkM);
+        dune(g, cx + 14, -30, 5, 8, sandDarkM);
         seaStrip(g, cx, -52);
-        casuarinaTree(g, cx - 9.5, -20, 1.5);
-        palmTree(g, cx + 10, -22, 1.4);
+        casuarinaTree(g, cx - 12, -20, 1.5);
+        palmTree(g, cx + 13, -22, 1.4);
       }
       if (si === 1) {
         // THE DUNE FIELD: rows of crescent
@@ -352,50 +369,69 @@ export class World {
         crescentDune(g, cx - 4, -18, 5, 7);
         crescentDune(g, cx + 6, -26, 6, 8);
         dune(g, cx - 12, -32, 4, 7, sandDarkM);
-        casuarinaTree(g, cx - 9.5, -20, 1.5);
-        palmTree(g, cx + 10, -22, 1.4);
+        casuarinaTree(g, cx - 12, -20, 1.5);
+        palmTree(g, cx + 13, -22, 1.4);
       }
       if (si === 2) {
         // THE VOLCANIC SAND (close-up): a dark
         // volcanic-sand mound in front of the
-        // hero, Merapi smoking far behind
-        dune(g, cx, -11, 2.2, 5, volcM);
+        // hero, Merapi smoking far behind.
+        // (R1 lesson: the mound sat at z=-11 with
+        // its foot at z=-6 — the hero was buried
+        // to the neck in it and the elder +
+        // villagers vanished inside it. The mound
+        // is now smaller and at z=-14.5, front
+        // edge -10.3: everyone stands on clear
+        // sand in front of it.)
+        dune(g, cx, -14.5, 1.5, 4.2, volcM);
         dune(g, cx - 5.5, -16, 3.5, 6, sandDarkM);
-        merapi(g, cx + 2, -95);
-        casuarinaTree(g, cx - 9.5, -20, 1.5);
-        palmTree(g, cx + 10, -22, 1.4);
+        merapi(g, cx + 2, -125);
+        casuarinaTree(g, cx - 12, -20, 1.5);
+        palmTree(g, cx + 13, -22, 1.4);
       }
       if (si === 3) {
         // THE RIVER: the Opak carrying sand to
-        // the sea, dunes rising on both banks
+        // the sea, dunes rising on both banks.
+        // A low sandbar island sits mid-river so
+        // the water reads as a river, not a flat
+        // blue stripe (R1 lesson).
         riverStrip(g, cx, -14);
+        dune(g, cx, -14.5, 0.8, 2.5, sandLightM);
         dune(g, cx - 10, -26, 4.5, 7);
         dune(g, cx + 10, -26, 4.5, 7);
-        casuarinaTree(g, cx - 9.5, -20, 1.5);
-        palmTree(g, cx + 10, -22, 1.4);
+        casuarinaTree(g, cx - 12, -20, 1.5);
+        palmTree(g, cx + 13, -22, 1.4);
       }
       if (si === 4) {
         // THE CRESCENT (re-hook): the giant
         // moon-crescent dune to climb, the
         // guide's measuring stick planted at
-        // its foot
-        crescentDune(g, cx, -15, 8, 9.5);
-        dune(g, cx - 14, -28, 5, 8, sandDarkM);
-        measureStick(g, cx - 1.9, -8.6);
-        casuarinaTree(g, cx - 10, -26, 1.4);
-        palmTree(g, cx + 11, -27, 1.3);
+        // its foot. (R1 lesson: same burial as
+        // shot 1 — the dune is pushed back to
+        // z=-21 so the trio, the guide and the
+        // stick all stand on clear sand.)
+        crescentDune(g, cx, -21, 8, 9.5);
+        dune(g, cx - 14, -32, 5, 8, sandDarkM);
+        measureStick(g, cx - 2.6, -8.6);
+        casuarinaTree(g, cx - 13, -26, 1.4);
+        palmTree(g, cx + 14, -27, 1.3);
       }
       if (si === 5) {
         // THE SANDBOARDING SLOPE (golden): the
-        // big dune face the hero slides down —
-        // crest high at the back, flat sand at
-        // the front; the board + hero ride
-        // slidePos(u) down it
-        dune(g, cx, -13, 6, 10);
-        dune(g, cx - 12, -24, 4, 7, sandDarkM);
-        dune(g, cx + 12, -24, 4, 7, sandDarkM);
-        casuarinaTree(g, cx - 9.0, -20, 1.4);
-        palmTree(g, cx + 9.5, -21, 1.3);
+        // big crescent dune whose FACE the hero
+        // slides down — slidePos(u) in story.ts
+        // rides the dome surface, so the hero +
+        // board are always ON the face, never
+        // buried in it. (R1 lesson: the old slide
+        // dune sat at z=-13 with its foot at
+        // z=-3 — the whole slide path ran INSIDE
+        // the mountain and the frame was an empty
+        // orange wall for the full shot.)
+        crescentDune(g, cx, -21, 7.5, 9);
+        dune(g, cx - 12, -30, 4, 7, sandDarkM);
+        dune(g, cx + 12, -30, 4, 7, sandDarkM);
+        casuarinaTree(g, cx - 12, -20, 1.4);
+        palmTree(g, cx + 13, -21, 1.3);
       }
       if (si === 6) {
         // THE DUNE FIELD AT SUNSET: dunes, the
@@ -556,14 +592,19 @@ export class World {
       if (d.mode === "sine") d.g.position.x = d.bx + Math.sin(tt * d.speed + d.ph) * d.span;
       else d.g.position.x = d.bx + (((tt * d.speed + d.ph) % d.span) - d.span / 2);
     }
-    // the sandboard rides slidePos(u) in shot 6, hidden elsewhere
+    // the sandboard rides slidePos(u) in shot 6, hidden elsewhere —
+    // pitched to the local slope of the dune face (centred difference
+    // so it stays tilted while the hero stands at the bottom of the
+    // slide, instead of flattening out at u=1)
     if (id === 6) {
       const u = clamp01((f - s.a) / Math.max(1, s.b - s.a));
       const [bx, by, bz] = slidePos(u);
+      const [px, py, pz] = slidePos(Math.max(0, u - 0.01));
+      const [nx, ny, nz] = slidePos(Math.min(1, u + 0.01));
+      const tilt = Math.atan2(py - ny, Math.hypot(nx - px, nz - pz));
       this.board.visible = true;
       this.board.position.set(cx + bx, by + 0.06, bz);
-      this.board.rotation.z = -0.22;
-      this.board.rotation.y = 0.12;
+      this.board.rotation.set(tilt, 0.12, 0);
     } else {
       this.board.visible = false;
     }
