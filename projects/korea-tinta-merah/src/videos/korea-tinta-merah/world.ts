@@ -123,9 +123,13 @@ const namePaperTex = () => ctex("namePaper", 512, 384, (g) => {
   g.fillText("MIN-JUN", 256, 150);
   g.strokeStyle = "#c81e1e"; g.lineWidth = 7;
   g.beginPath(); g.moveTo(90, 210); g.lineTo(422, 210); g.stroke();
+  // a red dojang seal square under the name — the one red mark
+  // allowed for a name (headless Chrome has no CJK font, so no
+  // Korean glyphs in canvas textures: they render as tofu boxes)
   g.fillStyle = "#c81e1e";
-  g.font = "bold 44px sans-serif";
-  g.fillText("김민준", 256, 300);
+  g.fillRect(226, 262, 60, 60);
+  g.fillStyle = "#f7f5ef";
+  g.fillRect(246, 282, 20, 20);
 });
 // THE FAMILY REGISTER (jokbo): an old open book —
 // rows of names, the dead written in red
@@ -133,7 +137,7 @@ const jokboTex = () => ctex("jokbo", 512, 384, (g) => {
   g.fillStyle = "#e8dcc0"; g.fillRect(0, 0, 512, 384);
   g.strokeStyle = "rgba(90,70,40,0.4)"; g.lineWidth = 2;
   g.beginPath(); g.moveTo(256, 20); g.lineTo(256, 364); g.stroke();
-  const rows = ["김철수", "이영희", "박민수", "최지훈", "정수아", "강동원"];
+  const rows = ["KIM", "LEE", "PARK", "CHOI", "JUNG", "KANG"];
   g.font = "bold 40px sans-serif"; g.textAlign = "left"; g.textBaseline = "middle";
   rows.forEach((n, i) => {
     const y = 60 + i * 52;
@@ -150,12 +154,13 @@ const blackboardTex = () => ctex("blackboard", 512, 256, (g) => {
   g.strokeStyle = "rgba(255,255,255,0.25)"; g.lineWidth = 2;
   for (let i = 0; i < 40; i++) { g.beginPath(); g.moveTo(Math.random() * 512, Math.random() * 256); g.lineTo(Math.random() * 512, Math.random() * 256); g.stroke(); }
   g.font = "bold 64px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
-  g.fillStyle = "#f7f5ef"; g.fillText("이름", 256, 52);
-  const names = ["민준", "서연", "지우", "하은"];
+  g.fillStyle = "#f7f5ef"; g.fillText("NAMA", 256, 52);
+  const names = ["MIN-JUN", "SEO-YEON", "JI-WOO", "HA-EUN"];
   g.font = "bold 44px sans-serif";
   names.forEach((n, i) => {
     g.fillStyle = i === 2 ? "#e86e6e" : "#f7f5ef";
-    g.fillText(n, 90 + i * 110, 160);
+    g.font = "bold 36px sans-serif";
+    g.fillText(n, 64 + i * 128, 160);
   });
 });
 // THE GREETING CARD: a cream card with the
@@ -459,10 +464,11 @@ export class World {
       box(darkM, 3.7, 0.1, 1.4, 0, 0.95, 0, g);
       if (withPapers) {
         for (let i = 0; i < 3; i++) box(paperM, 0.9, 0.07, 0.65, -1.0 + i * 0.9, 1.03 + i * 0.07, 0.1, g);
-        // the grading red pen, lying ON the desk
-        const pen = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.7, 8), inkRedM);
+        // the grading red pen, lying ON the desk's front edge
+        // (R1: invisible at render scale)
+        const pen = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 0.9, 8), inkRedM);
         pen.rotation.z = Math.PI / 2; pen.rotation.y = 0.4;
-        pen.position.set(0.9, 1.08, 0.2); pen.castShadow = true; g.add(pen);
+        pen.position.set(0.9, 1.1, 0.45); pen.castShadow = true; g.add(pen);
       } else {
         // the name list: a sheet of paper ON the desk
         box(paperM, 1.1, 0.05, 0.8, -0.6, 1.02, 0.1, g);
@@ -516,13 +522,17 @@ export class World {
       stand.position.y = 0.6; g.add(stand);
       const ring = new T.Mesh(new T.TorusGeometry(1.5, 0.42, 10, 20), blossomM2);
       ring.position.y = 2.6; ring.castShadow = true; g.add(ring);
-      for (let i = 0; i < 10; i++) {
-        const a = (i / 10) * Math.PI * 2;
-        const b = new T.Mesh(new T.SphereGeometry(0.32, 8, 6), i % 2 ? blossomM : blossomM2);
-        b.position.set(Math.cos(a) * 1.5, 2.6 + Math.sin(a) * 1.5, 0.1); b.castShadow = true; g.add(b);
+      // blossom clusters sit IN FRONT of the ring (R1: the small
+      // spheres hid behind the ring plane and it read as a plain
+      // white donut) — big pink/white flowers all around it
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * Math.PI * 2;
+        const b = new T.Mesh(new T.SphereGeometry(0.45, 8, 6), i % 3 === 0 ? blossomM : blossomM2);
+        b.position.set(Math.cos(a) * 1.5, 2.6 + Math.sin(a) * 1.5, 0.4); b.castShadow = true; g.add(b);
       }
-      // the red name ribbon hanging below the wreath
-      box(inkRedM, 0.5, 1.1, 0.06, 0, 1.35, 0.45, g);
+      // the red name ribbon hanging below the wreath, LEFT of the
+      // hero so he never covers it (R1: it hid behind the hero)
+      box(inkRedM, 0.7, 1.4, 0.06, -1.0, 1.35, 0.45, g);
       return g;
     };
     // THE MEMORIAL TABLE: a framed photo, two
@@ -535,8 +545,12 @@ export class World {
       // framed photo: dark frame + pale photo
       box(woodDarkM, 0.9, 1.1, 0.08, 0, 1.55, -0.2, g);
       box(paperM, 0.7, 0.9, 0.09, 0, 1.55, -0.2, g);
-      const face = new T.Mesh(new T.SphereGeometry(0.16, 10, 8), new T.MeshLambertMaterial({ color: "#8a8a92" }));
-      face.position.set(0, 1.62, -0.14); g.add(face);
+      // a flat dark silhouette portrait ON the photo plane
+      // (R1: the grey ball on a stand read like a microphone)
+      const head = new T.Mesh(new T.CircleGeometry(0.14, 12), darkM);
+      head.position.set(0, 1.68, -0.14); g.add(head);
+      const shoulders = new T.Mesh(new T.PlaneGeometry(0.42, 0.22), darkM);
+      shoulders.position.set(0, 1.42, -0.14); g.add(shoulders);
       // candles with warm flames
       for (const cx of [-0.8, 0.8]) {
         const c = new T.Mesh(new T.CylinderGeometry(0.09, 0.11, 0.5, 8), candleM);
@@ -566,7 +580,7 @@ export class World {
     // THE OFFICE DESK: a desk with a monitor,
     // keyboard and the greeting card the
     // colleague is writing on
-    const officeDesk = (parent: THREE.Object3D, x: number, z: number) => {
+    const officeDesk = (parent: THREE.Object3D, x: number, z: number, withCard = true) => {
       const g = new T.Group(); g.position.set(x, 0, z); parent.add(g);
       const desk = box(deskM, 3.4, 0.9, 1.4, 0, 0.45, 0, g);
       desk.castShadow = true;
@@ -575,13 +589,17 @@ export class World {
       box(officeGlassM, 1.3, 0.85, 0.08, -0.9, 1.55, -0.4, g);
       box(steelM, 0.12, 0.5, 0.12, -0.9, 1.1, -0.4, g);
       box(paperM, 0.9, 0.05, 0.6, -0.9, 1.02, 0.1, g);
-      // the greeting card, propped open, name in red
-      const card = new T.Mesh(new T.PlaneGeometry(0.9, 0.68), lam2(cardTex(), "#fdf6e0", { rough: 0.9 }));
-      card.position.set(0.7, 1.28, 0.15); card.rotation.x = -0.5; card.rotation.y = -0.15; g.add(card);
+      // the greeting card, propped open on the desk's RIGHT side
+      // where the colleague stands, name in red — bigger so it
+      // reads at render scale (R1: small + covered by the elder)
+      if (withCard) {
+        const card = new T.Mesh(new T.PlaneGeometry(1.1, 0.85), lam2(cardTex(), "#fdf6e0", { rough: 0.9 }));
+        card.position.set(0.9, 1.35, 0.2); card.rotation.x = -0.5; card.rotation.y = -0.15; g.add(card);
+      }
       // the red pen in the colleague's hand zone
       const pen = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.7, 8), inkRedM);
       pen.rotation.z = Math.PI / 2; pen.rotation.y = 0.5;
-      pen.position.set(0.7, 1.15, 0.35); pen.castShadow = true; g.add(pen);
+      pen.position.set(0.9, 1.15, 0.4); pen.castShadow = true; g.add(pen);
       return g;
     };
     // THE OFFICE BUILDING: a tall grey-blue tower
@@ -696,7 +714,9 @@ export class World {
         // behind, the low table with the open
         // jokbo book in front of the elder
         hanok(g, 0, -24, 11);
-        jokboBook(g, -0.6, -10.0);
+        // the book sits LEFT of the elder so he never covers it
+        // (R1: the elder stood directly in front of the book)
+        jokboBook(g, -2.8, -9.8);
         cherryTree(g, -12, -22, 1.0);
         cherryTree(g, 12, -24, 1.05);
         bench(g, 4.5, -7.5);
@@ -722,9 +742,12 @@ export class World {
         // with the colleague standing BEHIND it
         // and a second desk + monitor on the
         // right, the office tower behind
-        officeDesk(g, -2.4, -9.9);
-        officeDesk(g, 3.2, -10.5);
-        officeBuilding(g, 0, -26, 12, 11);
+        officeDesk(g, -2.4, -9.9, true);
+        officeDesk(g, 3.2, -10.5, false);
+        // narrower + further back + a second shorter tower beside
+        // it (R1: the 12 m wide slab read as a flat grey wall)
+        officeBuilding(g, -2, -28, 9, 11);
+        officeBuilding(g, 7, -27, 7, 8);
         leafTree(g, -12, -22, 1.0);
         leafTree(g, 12, -24, 1.05);
         streetLamp(g, -5.5, -12, 1);
@@ -738,7 +761,7 @@ export class World {
         // the hero to lean on
         teacherDesk(g, -2.0, -9.7, true);
         blackboard(g, 0, -15, 8);
-        studentDesk(g, 3.8, -9.5);
+        studentDesk(g, 3.0, -9.5);
         cherryTree(g, -12, -22, 1.0);
         leafTree(g, 12, -24, 1.05);
         bench(g, 3.8, -7.5);
