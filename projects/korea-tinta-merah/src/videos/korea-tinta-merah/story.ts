@@ -114,6 +114,17 @@ export const COLLEAGUE_SPOTS: [number, number][] = [
   [0, -8.0], [0, -8.0], [0, -8.0],
   [0, -8.0], [-1.0, -9.4], [0, -8.0], [2.2, -8.5],
 ];
+// The FRIEND's spot per shot: [x off set centre, z].
+// Default [1.3, -6.0] (near camera, right of hero).
+// Shot 3 parks him LEFT of the hero ([-2.2, -7.5])
+// so the shot-3 push-in camera (look x = set centre,
+// portrait half-FOV ~14.7 deg) keeps him in frame —
+// at [1.3, -6.0] he sat ~18.6 deg off-axis, outside
+// the right edge (v2 defect, frame 300).
+export const FRIEND_SPOTS: [number, number][] = [
+  [1.3, -6.0], [1.3, -6.0], [-2.2, -7.5],
+  [1.3, -6.0], [1.3, -6.0], [1.3, -6.0], [1.3, -6.0],
+];
 
 // Background students / office workers per shot:
 // [x off set centre, z, scale, outfit index] —

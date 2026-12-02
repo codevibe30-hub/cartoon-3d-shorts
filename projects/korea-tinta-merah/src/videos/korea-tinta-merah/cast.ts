@@ -27,7 +27,7 @@ import {
   Pen, bodyFront, fxShadow, fxContact, INK,
   Outfit, Expr, FrontOpts,
 } from "./toon";
-import { FPS, SHOTS, L, clamp01, smooth, SET_CXS, GROUND_Y, A_PLAZA, B_PLAZA, C_PLAZA, D_PLAZA, E_PLAZA, F_PLAZA, G_PLAZA, TEACHER_SPOTS, COLLEAGUE_SPOTS, HOOK_A, CLASS_B, JOKBO_C, FUNERAL_D, OFFICE_E, GRADE_F, SUNSET_G } from "./story";
+import { FPS, SHOTS, L, clamp01, smooth, SET_CXS, GROUND_Y, A_PLAZA, B_PLAZA, C_PLAZA, D_PLAZA, E_PLAZA, F_PLAZA, G_PLAZA, TEACHER_SPOTS, COLLEAGUE_SPOTS, FRIEND_SPOTS, HOOK_A, CLASS_B, JOKBO_C, FUNERAL_D, OFFICE_E, GRADE_F, SUNSET_G } from "./story";
 import type { V3, KidSpot } from "./story";
 import { rng } from "./paint";
 import type { LightName } from "./lights";
@@ -284,6 +284,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   const f = tt * FPS, u = clamp01((f - s.a) / Math.max(1, s.b - s.a));
   const B = [A_PLAZA, B_PLAZA, C_PLAZA, D_PLAZA, E_PLAZA, F_PLAZA, G_PLAZA][id - 1];
   const cx = SET_CXS[id - 1];
+  const [fx, fz] = FRIEND_SPOTS[id - 1];
+  const friendX = cx + fx;
   const [mx, mz] = TEACHER_SPOTS[id - 1];
   const [sx, sz] = COLLEAGUE_SPOTS[id - 1];
   // the trio in Korea: the elder leading,
@@ -292,10 +294,10 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   const trio = (g: FrontOpts, h: FrontOpts, fr: FrontOpts, pitch = 0.04) => {
     out.places.push(person(cam, ELDER, B.elder[0], GROUND_Y + stamp(tt, 3) * 0.4, B.elder[2], g, 1, pitch));
     out.places.push(person(cam, HERO, B.hero[0], GROUND_Y + stamp(tt, 1) * 0.5, B.hero[2], h, 1, pitch));
-    out.places.push(person(cam, FRIEND, B.friend[0], GROUND_Y + stamp(tt, 2) * 0.5, B.friend[2], fr, 1, pitch));
+    out.places.push(person(cam, FRIEND, friendX, GROUND_Y + stamp(tt, 2) * 0.5, fz, fr, 1, pitch));
     blob(out, B.elder[0], GROUND_Y, B.elder[2]);
     blob(out, B.hero[0], GROUND_Y, B.hero[2]);
-    blob(out, B.friend[0], GROUND_Y, B.friend[2]);
+    blob(out, friendX, GROUND_Y, fz);
   };
   // The teacher — at the per-shot teacher spot
   const teacher = (fo: FrontOpts) => {
@@ -442,11 +444,11 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
         { mode: "stand", expr: "laugh", blink: lidAt(tt, 87), wave: q(0.7 + 0.15 * Math.sin(tt * 2.2), 30) }, 1, 0.04));
       out.places.push(person(cam, HERO, B.hero[0], GROUND_Y + shake, B.hero[2],
         { mode: "stand", expr: "laugh", blink: lidAt(tt, 41), wave: q(0.9 + 0.06 * Math.sin(tt * 2.8), 30) }, 1, 0.04));
-      out.places.push(person(cam, FRIEND, B.friend[0], GROUND_Y + shake * 0.8, B.friend[2],
+      out.places.push(person(cam, FRIEND, friendX, GROUND_Y + shake * 0.8, fz,
         { mode: "stand", expr: "laugh", blink: lidAt(tt, 63), wave: q(0.85 + 0.1 * Math.sin(tt * 2.6), 30) }, 1, 0.04));
       blob(out, B.elder[0], GROUND_Y, B.elder[2]);
       blob(out, B.hero[0], GROUND_Y, B.hero[2]);
-      blob(out, B.friend[0], GROUND_Y, B.friend[2]);
+      blob(out, friendX, GROUND_Y, fz);
       teacher(
         { mode: "stand", expr: "laugh", blink: lidAt(tt, 95), wave: q(0.9 + 0.06 * Math.sin(tt * 2.8), 30), headTilt: q(0.05 * Math.sin(tt * 1.0), 30) },
       );

@@ -159,7 +159,7 @@ const blackboardTex = () => ctex("blackboard", 512, 256, (g) => {
   g.font = "bold 44px sans-serif";
   names.forEach((n, i) => {
     g.fillStyle = i === 2 ? "#e86e6e" : "#f7f5ef";
-    g.font = "bold 36px sans-serif";
+    g.font = "bold 24px sans-serif";
     g.fillText(n, 64 + i * 128, 160);
   });
 });
