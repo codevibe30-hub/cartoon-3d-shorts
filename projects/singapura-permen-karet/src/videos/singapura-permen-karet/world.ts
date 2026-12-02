@@ -183,6 +183,7 @@ export class World {
     const mrtSilverM = lam2(null, "#c8ccd2", { rough: 0.4 });
     const mrtRedM = lam2(null, "#c8102e", { rough: 0.5 });
     const mrtGlassM = lam2(null, "#2a3440", { rough: 0.3 });
+    const doorDarkM = lam2(null, "#3a3a44", { rough: 0.9 });
     const shopTealM = lam2(null, "#2a9a8a", { rough: 0.9 });
     const shopYellowM = lam2(null, "#e8c33a", { rough: 0.9 });
     const shopCreamM = lam2(null, "#f2e6c8", { rough: 0.9 });
@@ -283,8 +284,11 @@ export class World {
       const g = new T.Group(); g.position.set(x, 0, z); parent.add(g);
       const body = box(c1, w, 5.0, 5, 0, 2.5, 0, g);
       body.castShadow = true;
-      // ground-floor shopfront: dark recessed front
-      box(darkM, w * 0.7, 2.2, 0.1, 0, 1.1, 2.55, g);
+      // ground-floor front: a dark DOOR + warm windows — NEVER a giant
+      // black void (the R1 defect: the 7 m black recess read as a hole)
+      box(darkM, 0.9, 2.0, 0.1, -w * 0.28, 1.0, 2.55, g);
+      box(warmWinM, 1.0, 1.1, 0.08, w * 0.05, 1.4, 2.55, g);
+      box(warmWinM, 1.0, 1.1, 0.08, w * 0.32, 1.4, 2.55, g);
       // upper windows with warm light + white trim
       for (let i = -1; i <= 1; i++) {
         box(warmWinM, 1.0, 1.2, 0.08, i * 2.2, 3.8, 2.55, g);
@@ -340,7 +344,7 @@ export class World {
       for (let i = -6; i <= 6; i += 2) box(mrtGlassM, 1.3, 0.9, 0.06, i, 2.4, 1.32, g);
       // doors at x = -3.2 and +3.2: dark opening + two sliding panels
       for (const dx of [-3.2, 3.2]) {
-        box(darkM, 1.6, 2.0, 0.08, dx, 1.6, 1.32, g);
+        box(doorDarkM, 1.6, 2.0, 0.08, dx, 1.6, 1.32, g);
         const jammed = opts.jammed && dx < 0;
         const open = opts.openDoors;
         const off = jammed ? 0.35 : open ? 0.7 : 0;
@@ -349,12 +353,13 @@ export class World {
         lp.castShadow = true; rp.castShadow = true;
       }
       // the sensor strip above the jammed door + pink gum stuck on it
+      // (blobs enlarged in R2 so the sensor gum reads at render scale)
       if (opts.jammed) {
         box(goldM, 1.8, 0.12, 0.1, -3.2, 2.72, 1.36, g);
-        gumBlob(g, -3.0, 2.62, 1.42, 0.2);
-        gumBlob(g, -2.55, 2.5, 1.42, 0.16);
-        gumBlob(g, -3.45, 2.68, 1.42, 0.14);
-        gumBlob(g, -2.85, 1.9, 1.42, 0.12);
+        gumBlob(g, -3.0, 2.62, 1.42, 0.24);
+        gumBlob(g, -2.55, 2.5, 1.42, 0.2);
+        gumBlob(g, -3.45, 2.68, 1.42, 0.18);
+        gumBlob(g, -2.85, 1.9, 1.42, 0.15);
       }
       return g;
     };
@@ -433,10 +438,9 @@ export class World {
       }
       const boat = box(mbsM, 12.0, 1.0, 3.4, 0, 9.6, 0, g);
       boat.castShadow = true;
-      const bow = new T.Mesh(new T.CylinderGeometry(1.7, 1.7, 1.0, 12), mbsM);
-      bow.rotation.x = Math.PI / 2; bow.position.set(-6.2, 9.6, 0); g.add(bow);
-      // Supertree beside the towers
-      const st = new T.Group(); st.position.set(9, 0, -2); g.add(st);
+      // Supertree beside the towers — on the LEFT so it stays inside the
+      // portrait frame (R1 parked it right, off-frame)
+      const st = new T.Group(); st.position.set(-7.5, 0, -2); g.add(st);
       const trunk = new T.Mesh(new T.CylinderGeometry(0.3, 0.5, 7.0, 8), trunkM);
       trunk.position.y = 3.5; trunk.castShadow = true; st.add(trunk);
       const canopy = new T.Mesh(new T.ConeGeometry(2.6, 2.2, 10), supertreeM);
@@ -489,12 +493,12 @@ export class World {
         streetLamp(g, 6.5, -19.5, 1.1);
       }
       if (si === 1) {
-        // B — THE EMPTY SHELF: the shophouse,
-        // the bare shelf in front of it (the
-        // shopkeeper stands BESIDE the shelf,
-        // never behind it — she would be hidden)
-        shophouse(g, 0, -16, 10, shopCreamM, gumPinkM);
-        shopShelf(g, -1.6, -11);
+        // B — THE EMPTY SHELF: the shophouse pushed
+        // BACK and narrower (R1: it filled the frame),
+        // the bare shelf CENTRED so the shopkeeper
+        // beside it stays in frame
+        shophouse(g, 0, -19, 8, shopCreamM, gumPinkM);
+        shopShelf(g, -0.8, -11);
         leafTree(g, -12, -22, 1.0);
         leafTree(g, 12, -24, 1.05);
         streetLamp(g, -5.5, -12, 1);
@@ -518,8 +522,8 @@ export class World {
         // platform, a shophouse peeking over
         // the train roof for depth
         mrtTrain(g, 0, -14, { openDoors: true });
-        suitcase(g, -4.0, -8.0);
-        suitcase(g, 4.0, -8.5);
+        suitcase(g, -3.4, -8.2);
+        suitcase(g, 3.4, -8.5);
         bench(g, -4.5, -7.5);
         bench(g, 4.5, -7.5);
         shophouse(g, 0, -26, 10, shopTealM, shopCreamM);
@@ -527,12 +531,12 @@ export class World {
         leafTree(g, 12, -24, 1.05);
       }
       if (si === 4) {
-        // E — CUSTOMS: the desk, the seized
-        // suitcase full of gum packs at the
-        // officer's feet, hall pillars + a
-        // shophouse behind
-        customsDesk(g, 0, -10);
-        suitcase(g, 2.2, -8.8);
+        // E — CUSTOMS: the desk moved LEFT of the
+        // trio (R1: it hid behind them) with the
+        // officer standing BEHIND it and the seized
+        // suitcase full of gum packs in front of it
+        customsDesk(g, -3.2, -10);
+        suitcase(g, -3.2, -9.0);
         box(darkM, 0.8, 6, 0.8, -6, 3, -16, g);
         box(darkM, 0.8, 6, 0.8, 6, 3, -16, g);
         shophouse(g, 0, -26, 10, shopYellowM, shopTealM);
@@ -543,12 +547,13 @@ export class World {
       }
       if (si === 5) {
         // F — THE CLOSED STALL (golden
-        // evening): the shutter-down stall, a
-        // shophouse behind, a bench for the
+        // evening): the shutter-down stall moved
+        // RIGHT (R1: cropped at the left edge),
+        // a shophouse behind, a bench for the
         // hero to lean on
-        closedStall(g, -2.2, -11);
+        closedStall(g, -1.6, -11);
         shophouse(g, 3, -20, 8, shopYellowM, shopTealM);
-        bench(g, 4.5, -7.5);
+        bench(g, 3.8, -7.5);
         leafTree(g, -12, -22, 1.0);
         leafTree(g, 12, -24, 1.05);
         streetLamp(g, -5.5, -12, 1);

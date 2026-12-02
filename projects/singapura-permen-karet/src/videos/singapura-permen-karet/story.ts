@@ -106,15 +106,15 @@ export const G_PLAZA = plazaSpots(150);
 // other shots park him out of the corridor.
 export const OFFICER_SPOTS: [number, number][] = [
   [0, -8.0], [0, -8.0], [0, -8.0],
-  [-2.6, -9.0], [2.2, -9.5], [0, -8.0], [-2.2, -8.5],
+  [-2.6, -9.0], [-3.2, -11.2], [0, -8.0], [-2.2, -8.5],
 ];
 // The SHOPKEEPER's spot per shot: [x off set
 // centre, z]. Only shots 2 and 6 use her (the
 // empty shelf, the closed stall); other shots
 // park her out of the corridor.
 export const SHOPKEEPER_SPOTS: [number, number][] = [
-  [0, -8.0], [-4.4, -10.5], [0, -8.0],
-  [0, -8.0], [0, -8.0], [-2.2, -9.0], [2.2, -8.5],
+  [0, -8.0], [-3.0, -10.5], [0, -8.0],
+  [0, -8.0], [0, -8.0], [-1.6, -9.0], [2.2, -8.5],
 ];
 
 // Background commuters per shot: [x off set
@@ -134,17 +134,17 @@ export const HOOK_A: KidSpot[] = [
   [-2.6, -11.5, 0.8, 4], [2.8, -12.0, 0.8, 5], [-5.4, -4.6, 1, 6], [5.6, -4.4, 1, 7],
 ];
 export const SHOP_B: KidSpot[] = [
-  [-3.8, -10.5, 0.8, 1], [4.2, -9.5, 0.8, 4], [-5.2, -6.0, 0.8, 6], [5.4, -7.5, 0.8, 2],
+  [-2.8, -10.5, 0.8, 1], [3.6, -9.5, 0.8, 4], [-4.0, -6.0, 0.8, 6], [4.0, -7.5, 0.8, 2],
 ];
 export const DOOR_C: KidSpot[] = [
   [-3.2, -8.6, 0.8, 8], [-1.9, -8.9, 0.8, 0], [1.9, -8.9, 0.8, 4], [3.2, -8.6, 0.8, 5],
 ];
 export const PLATFORM_D: KidSpot[] = [
-  [-3.0, -9.0, 1, 2], [3.4, -9.0, 1, 1], [-5.0, -7.0, 0.8, 6], [5.0, -7.2, 0.8, 7],
+  [-4.2, -9.0, 1, 2], [3.4, -9.0, 1, 1], [-5.0, -7.0, 0.8, 6], [5.0, -7.2, 0.8, 7],
 ];
 export const CUSTOMS_E: KidSpot[] = [
-  [-4.4, -9.8, 0.8, 0], [-2.2, -6.2, 0.8, 1], [3.6, -9.0, 0.8, 2], [2.9, -6.2, 0.8, 3],
-  [3.8, -11.0, 0.8, 8], [-3.8, -10.5, 0.8, 9],
+  [4.8, -9.8, 0.8, 0], [-2.2, -6.2, 0.8, 1], [3.6, -9.0, 0.8, 2], [2.9, -6.2, 0.8, 3],
+  [3.8, -11.0, 0.8, 8], [4.6, -6.5, 0.8, 9],
 ];
 export const STALL_F: KidSpot[] = [
   [-4.2, -9.2, 0.8, 1], [-3.4, -9.0, 0.8, 3], [-2.6, -9.4, 0.8, 4], [3.2, -9.4, 0.8, 11], [4.6, -7.5, 0.8, 13],
@@ -208,7 +208,10 @@ export const camAt = (id: number, f: number): Cam => {
       // hero pointing at the bare shelf in
       // disbelief; the trio walking along the
       // shophouse street; slow push-in
-      return full(dolly([-29.8, 4.0, 4.6], [-29.8, 2.8, -11], Math.exp(-0.0004 * lf), { fov: 48 }));
+      // the shophouse pushed BACK and the camera
+      // pulled OUT (R1: the shop filled the frame,
+      // shelf cropped, shopkeeper off-frame left)
+      return full(dolly([-29.8, 4.0, 6.5], [-29.8, 2.6, -11], Math.exp(-0.0004 * lf), { fov: 52 }));
     case 3: // THE JAMMED DOOR: pink gum stuck
       // on the MRT door sensor, the train door
       // half-open and stuck, commuters waiting
