@@ -169,18 +169,18 @@ export class World {
     const roofM = lam2(null, "#2c3e50", { rough: 0.9 });
     const thatchM = lam2(null, "#b89a5a", { rough: 1 });
     const thatchDarkM = lam2(null, "#8a6a3a", { rough: 1 });
-    const coffeeM = lam2(null, "#3a2314", { rough: 0.6 });
+    const coffeeM = lam2(null, "#241207", { rough: 0.6 });
     const foamM = lam2(null, "#e8c45a", { rough: 0.7 });
     const foamLightM = lam2(null, "#f2d06a", { rough: 0.7 });
     const yolkM = lam2(null, "#f2a516", { rough: 0.5 });
     const milkM = lam2(null, "#f7f5ef", { rough: 0.8 });
-    const lakeM = lam2(null, "#3a7a8a", { rough: 0.5 });
+    const lakeM = lam2(null, "#4a8ab8", { rough: 0.5 });
     const awningM = lam2(null, "#c0453a", { rough: 0.9 });
     const awningM2 = lam2(null, "#2c6a32", { rough: 0.9 });
     const shopGreenM = lam2(null, "#1e4a32", { rough: 0.9 });
     const paperM = new T.MeshLambertMaterial({ color: "#f7f5ef", side: T.DoubleSide });
     const warmWinM = new T.MeshBasicMaterial({ color: "#ffd98a" });
-    const glassM = new T.MeshLambertMaterial({ color: "#b8d8e8", transparent: true, opacity: 0.35, side: T.DoubleSide });
+    const glassM = new T.MeshLambertMaterial({ color: "#b8d8e8", transparent: true, opacity: 0.25, side: T.DoubleSide });
     const steelM = lam2(null, "#8a8a92", { rough: 0.4 });
     const rr2 = (a: number, b: number) => a + r() * (b - a);
 
@@ -531,7 +531,10 @@ export class World {
         // bowl with golden foam peaks, egg shells
         // and a sugar bowl on the table, a
         // shophouse behind
-        whiskingBowl(g, 0, -11);
+        // R2: the bowl sits LEFT of the trio
+        // (it was dead-centre behind the hero,
+        // who occluded it) with Giang at its side
+        whiskingBowl(g, -2.8, -11);
         streetCafeTable(g, -5.5, -9.5);
         streetCafeTable(g, 5.5, -9.5);
         shophouse(g, 0, -20, 9, 11, 5, awningM);
@@ -544,7 +547,10 @@ export class World {
         // D — THE POURING STATION: three phin
         // filters dripping into cups, the hot
         // water bowl, shelves behind
-        phinStation(g, 0, -11);
+        // R2: the station sits LEFT of the trio
+        // and nearer (it was a tiny line dead
+        // behind the hero) with Giang at its side
+        phinStation(g, -2.5, -9.5);
         streetCafeTable(g, -5.5, -9.5);
         streetCafeTable(g, 5.5, -9.5);
         shophouse(g, -8, -20, 7, 10, 5, awningM2);
@@ -649,7 +655,8 @@ export class World {
       this.leaves.push({ s, bx: s.position.x, by: s.position.y, bz: s.position.z, ph: r() * 6.28, speed: rr2(0.25, 0.6), size: sz });
     }
     // steam: puffs above the giant cup in set A and the hot-water bowl in set D
-    for (const [bx, by, bz] of [[0.3, 6.5, -13], [60, 1.6, -11.55]] as const) {
+    // (R2: the D steam follows the station's move to (-2.5, -9.5))
+    for (const [bx, by, bz] of [[0.3, 6.5, -13], [57.5, 1.6, -10.05]] as const) {
       for (let i = 0; i < 3; i++) {
         const sm = new T.SpriteMaterial({ map: petT, color: "#e8e8e8", transparent: true, depthWrite: false, opacity: 0.5 });
         const s = new T.Sprite(sm);
@@ -769,10 +776,13 @@ export class World {
       if (d.mode === "sine") d.g.position.x = d.bx + Math.sin(tt * d.speed + d.ph) * d.span;
       else d.g.position.x = d.bx + (((tt * d.speed + d.ph) % d.span) - d.span / 2);
     }
-    // the hero's held cup rides his raised hand in shots 5 and 6, hidden elsewhere
+    // the hero's held cup rides his raised hand in shots 5 and 6, hidden elsewhere.
+    // R2: lowered to the hand (1.55, was 1.82 — it floated above the hand) and
+    // scaled up 1.3x so it reads as held, not hovering.
     if (id === 5 || id === 6) {
       this.cupProp.visible = true;
-      this.cupProp.position.set(cx + 0.38, 1.82 + Math.sin(tt * 1.4) * 0.03, -7.05);
+      this.cupProp.scale.setScalar(1.3);
+      this.cupProp.position.set(cx + 0.30, 1.55 + Math.sin(tt * 1.4) * 0.03, -7.05);
       this.cupProp.rotation.set(-0.15, 0.2, 0.08);
     } else {
       this.cupProp.visible = false;

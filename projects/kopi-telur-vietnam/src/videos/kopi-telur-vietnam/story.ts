@@ -96,8 +96,8 @@ export const G_PLAZA = plazaSpots(150);
 // pouring at the station, serving in the alley);
 // other shots park him out of the corridor.
 export const GIANG_SPOTS: [number, number][] = [
-  [0, -8.0], [-1.5, -9.0], [-1.0, -8.2],
-  [1.8, -9.0], [0, -8.0], [2.4, -8.6], [0, -8.0],
+  [0, -8.0], [2.2, -9.5], [-2.4, -10.5],
+  [-2.0, -9.0], [0, -8.0], [2.4, -8.6], [0, -8.0],
 ];
 // The waiter's spot per shot: [x off set
 // centre, z]. Shots 1 and 5 use him (carrying
@@ -205,15 +205,21 @@ export const camAt = (id: number, f: number): Cam => {
       // golden yolk + sugar + condensed milk
       // beaten into thick custard peaks, the
       // whisk flashing; the hero pointing up
-      // with his raised hand; slow push-in
-      return full(dolly([30.1, 3.0, 5.5], [30.1, 3.2, -11], Math.exp(-0.0003 * lf), { fov: 52 }));
+      // with his raised hand; slow push-in.
+      // R2: camera closer + lower (the bowl was
+      // small and hidden behind the hero), and
+      // the bowl sits LEFT of the trio so the
+      // hero no longer occludes it.
+      return full(dolly([30.1, 2.8, 4.2], [30.1, 2.5, -11], Math.exp(-0.0003 * lf), { fov: 52 }));
     case 4: // THE POURING: the phin filter
       // dripping dark robusta into a small cup,
       // golden foam spooned on top, the cup set
       // in a bowl of hot water with steam
       // rising; the trio walking through the
-      // station; gentle tracking
-      return full(dolly([60.4, 3.6, 7.5], [60, 3.2, -16], Math.exp(-0.0003 * lf), { fov: 52, roll: 0.005 }));
+      // station; gentle tracking. R2: camera
+      // closer + station moved LEFT and nearer
+      // (it was a tiny line behind the hero).
+      return full(dolly([60.4, 3.2, 4.8], [60, 2.6, -11], Math.exp(-0.0003 * lf), { fov: 52, roll: 0.005 }));
     case 5: // THE TASTING (re-hook): the hero
       // spooning the golden foam, eyes wide;
       // the friend sipping coffee through the
