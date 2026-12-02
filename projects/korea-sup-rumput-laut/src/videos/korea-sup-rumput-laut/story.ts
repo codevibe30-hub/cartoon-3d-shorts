@@ -98,8 +98,8 @@ export const G_PLAZA = plazaSpots(150);
 // stirring the pot in the kitchen); other shots
 // park her out of the corridor.
 export const MOTHER_SPOTS: [number, number][] = [
-  [0, -8.0], [2.2, -9.5], [-2.6, -9.5],
-  [0, -8.0], [-2.4, -10.5], [0, -8.0], [0, -8.0],
+  [0, -8.0], [2.2, -9.5], [-1.6, -9.5],
+  [0, -8.0], [-1.2, -10.0], [0, -8.0], [-2.2, -8.5],
 ];
 // The STUDENT's spot per shot: [x off set
 // centre, z]. Only shot 6 uses him (at his
@@ -195,7 +195,7 @@ export const camAt = (id: number, f: number): Cam => {
       // ALREADY stand at the plaza and the
       // birthday family cheers from their seats.
       // A slow dolly toward the bowl.
-      return full(dolly([0.3, 4.2, 7.0], [0.3, 4.6, -13], Math.exp(-0.00035 * lf), { fov: 52 }));
+      return full(dolly([0.3, 5.2, 7.0], [0.3, 2.6, -13], Math.exp(-0.00035 * lf), { fov: 52 }));
     case 2: // THE BIRTHDAY MORNING: the mother
       // ladling miyeokguk from the pot into a
       // bowl at the breakfast table, the birthday
@@ -209,7 +209,7 @@ export const camAt = (id: number, f: number): Cam => {
       // hero pointing up with his raised hand;
       // slow push-in. The bed sits LEFT of the
       // trio so the hero never occludes it.
-      return full(dolly([30.1, 2.8, 4.2], [30.1, 2.5, -11], Math.exp(-0.0003 * lf), { fov: 52 }));
+      return full(dolly([28.9, 2.8, 4.2], [28.9, 2.5, -11], Math.exp(-0.0003 * lf), { fov: 52 }));
     case 4: // THE WHALE LEGEND: the open sea —
       // a GIANT whale surfacing and grazing on
       // floating seaweed strands, the trio on a

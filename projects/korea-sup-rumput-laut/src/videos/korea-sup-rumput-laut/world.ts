@@ -367,7 +367,7 @@ export class World {
       const ladle = new T.Mesh(new T.CylinderGeometry(0.09, 0.09, 2.6, 8), woodM);
       ladle.position.set(1.4, 3.6, 0.4); ladle.rotation.z = 0.5; g.add(ladle);
       const scoop = new T.Mesh(new T.SphereGeometry(0.35, 10, 8), woodDarkM);
-      scoop.scale.set(1, 0.5, 1); scoop.position.set(2.3, 4.6, 0.4); g.add(scoop);
+      scoop.scale.set(1, 0.5, 1); scoop.position.set(2.0, 4.7, 0.4); g.add(scoop);
       return g;
     };
     // the birthday breakfast table: a long low
@@ -438,21 +438,26 @@ export class World {
       body.scale.set(2.2, 0.85, 1.0); body.position.set(0, 1.4, 0); body.castShadow = true; g.add(body);
       const belly = new T.Mesh(new T.SphereGeometry(2.0, 18, 12), whaleBellyM);
       belly.scale.set(2.0, 0.55, 0.95); belly.position.set(0, 0.9, 0); g.add(belly);
-      // tail fluke raised at the rear
-      const flukeL = new T.Mesh(new T.BoxGeometry(1.6, 0.25, 1.0), whaleM);
-      flukeL.position.set(-4.6, 2.6, 0.5); flukeL.rotation.z = 0.7; flukeL.rotation.y = 0.3; g.add(flukeL);
-      const flukeR = new T.Mesh(new T.BoxGeometry(1.6, 0.25, 1.0), whaleM);
-      flukeR.position.set(-4.6, 2.6, -0.5); flukeR.rotation.z = 0.7; flukeR.rotation.y = -0.3; g.add(flukeR);
+      // tail fluke raised at the rear — BIG so it
+      // reads as a whale's tail, not debris
+      const flukeL = new T.Mesh(new T.BoxGeometry(2.2, 0.35, 1.4), whaleM);
+      flukeL.position.set(-4.9, 3.0, 0.5); flukeL.rotation.z = 0.85; flukeL.rotation.y = 0.3; g.add(flukeL);
+      const flukeR = new T.Mesh(new T.BoxGeometry(2.2, 0.35, 1.4), whaleM);
+      flukeR.position.set(-4.9, 3.0, -0.5); flukeR.rotation.z = 0.85; flukeR.rotation.y = -0.3; g.add(flukeR);
       // dorsal fin + pectoral fin
-      const dorsal = new T.Mesh(new T.ConeGeometry(0.5, 1.2, 8), whaleM);
-      dorsal.position.set(-0.8, 3.0, 0); dorsal.rotation.z = -0.3; g.add(dorsal);
+      const dorsal = new T.Mesh(new T.ConeGeometry(0.7, 1.6, 8), whaleM);
+      dorsal.position.set(-0.8, 3.2, 0); dorsal.rotation.z = -0.3; g.add(dorsal);
       const pec = new T.Mesh(new T.BoxGeometry(1.4, 0.2, 0.6), whaleM);
       pec.position.set(1.2, 0.6, 1.6); pec.rotation.z = -0.4; g.add(pec);
-      // spout spray above the blowhole
+      // an eye at the head end so the body reads as a whale
+      const eye = new T.Mesh(new T.SphereGeometry(0.22, 8, 6), darkM);
+      eye.position.set(4.3, 1.9, 0.95); g.add(eye);
+      // spout spray above the blowhole — SEATED on
+      // the back, not floating above it
       const spout = new T.Mesh(new T.ConeGeometry(0.7, 2.2, 10), whiteM);
-      spout.position.set(3.2, 4.2, 0); g.add(spout);
+      spout.position.set(3.2, 3.5, 0); g.add(spout);
       const spoutTop = new T.Mesh(new T.SphereGeometry(0.7, 10, 8), whiteM);
-      spoutTop.scale.set(1, 0.6, 1); spoutTop.position.set(3.2, 5.3, 0); g.add(spoutTop);
+      spoutTop.scale.set(1, 0.6, 1); spoutTop.position.set(3.2, 4.5, 0); g.add(spoutTop);
       return g;
     };
     // a small wooden fishing boat bobbing on the sea
@@ -651,7 +656,7 @@ export class World {
         postpartumBed(g, -3.2, -11);
         diningTable(g, 5.5, -9.5);
         soupBowl(g, 5.5, 0.4, -9.5, 1);
-        hanok(g, 0, -20, 9, 11, 5, awningM);
+        hanok(g, 0, -30, 6, 8, 5, awningM);
         leafTree(g, -12, -22, 1.0);
         leafTree(g, 12, -24, 1.05);
         streetLamp(g, -5.5, -12, 1);
@@ -678,10 +683,11 @@ export class World {
         this.bobs.push({ g: this.whale, by: 0, ph: 0.5, amp: 0.25, rate: 0.5 });
         this.boat = boat(g, -4.5, -18);
         this.bobs.push({ g: this.boat, by: 0, ph: 1.2, amp: 0.15, rate: 0.9 });
-        // floating seaweed strands the whale grazes on
+        // floating seaweed strands the whale grazes on — BIG and
+        // mid-green so they read as seaweed, near the whale's mouth
         for (let i = 0; i < 5; i++) {
-          const strand = new T.Mesh(new T.BoxGeometry(1.2, 0.06, 0.3), seaweedM);
-          strand.position.set(-2 + i * 1.4, 0.12, -22 - (i % 2) * 2);
+          const strand = new T.Mesh(new T.BoxGeometry(1.8, 0.08, 0.45), brothM);
+          strand.position.set(0.5 + i * 1.2, 0.12, -23 - (i % 2) * 2);
           strand.rotation.y = (i - 2) * 0.4; g.add(strand);
           this.bobs.push({ g: strand, by: 0.12, ph: i * 1.1, amp: 0.05, rate: 0.7 });
         }
@@ -693,10 +699,10 @@ export class World {
         // bubbling pot, the prep counter with the
         // soaking bowl, sesame oil and beef, a
         // hanok wall behind
-        kitchenStove(g, -2.8, -11);
-        prepCounter(g, 4.5, -9.5);
+        kitchenStove(g, -1.6, -10.5);
+        prepCounter(g, 3.4, -9.5);
         diningTable(g, -5.5, -9.5);
-        hanok(g, 0, -20, 10, 12, 5, awningM);
+        hanok(g, 0, -30, 6, 8, 5, awningM);
         leafTree(g, -11, -20, 1.0);
         leafTree(g, 11, -20, 1.05);
         streetLamp(g, -5.5, -12, 1);
@@ -785,8 +791,8 @@ export class World {
       this.leaves.push({ s, bx: s.position.x, by: s.position.y, bz: s.position.z, ph: r() * 6.28, speed: rr2(0.25, 0.6), size: sz });
     }
     // steam: puffs above the giant bowl in set A and the cooking pot in set E
-    // (the E steam follows the stove at (87.5, -10.5))
-    for (const [bx, by, bz] of [[0.3, 6.5, -13], [87.5, 2.2, -10.5]] as const) {
+    // (the E steam follows the stove at (88.4, -10.5))
+    for (const [bx, by, bz] of [[0.3, 6.5, -13], [88.4, 2.2, -10.5]] as const) {
       for (let i = 0; i < 3; i++) {
         const sm = new T.SpriteMaterial({ map: petT, color: "#e8e8e8", transparent: true, depthWrite: false, opacity: 0.5 });
         const s = new T.Sprite(sm);
@@ -881,12 +887,13 @@ export class World {
       const sc2 = pt.size * (1 + 0.15 * Math.sin(tt * 2 + pt.ph));
       pt.s.scale.set(sc2, sc2, 1);
     }
-    // steam rises and drifts
+    // steam rises and drifts — SHORT drift so puffs stay above the
+    // pot/bowl instead of wandering onto the wall behind
     for (const sm of this.smokes) {
       const cyc = (tt * sm.speed * 0.1 + sm.ph * 0.13) % 1;
       sm.s.position.set(
-        sm.bx + cyc * 6,
-        sm.by + cyc * 4,
+        sm.bx + cyc * 2.5,
+        sm.by + cyc * 2,
         sm.bz,
       );
       (sm.s.material as T.SpriteMaterial).opacity = 0.8 * (1 - cyc * 0.6);
