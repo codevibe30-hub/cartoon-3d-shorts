@@ -389,20 +389,21 @@ export class World {
     // with running water — the panning station
     const waterChannel = (parent: THREE.Object3D, x: number, z: number, w = 7) => {
       const g = new T.Group(); g.position.set(x, 0, z); parent.add(g);
-      box(woodDarkM, w, 0.5, 1.6, 0, 0.25, 0, g);
-      box(woodM, w, 0.25, 0.14, 0, 0.55, -0.75, g);
-      box(woodM, w, 0.25, 0.14, 0, 0.55, 0.75, g);
+      for (const lx of [-w / 2 + 0.4, w / 2 - 0.4]) for (const lz of [-0.7, 0.7]) box(woodDarkM, 0.14, 0.6, 0.14, lx, 0.3, lz, g);
+      box(woodDarkM, w, 0.5, 1.6, 0, 0.85, 0, g);
+      box(woodM, w, 0.25, 0.14, 0, 1.15, -0.75, g);
+      box(woodM, w, 0.25, 0.14, 0, 1.15, 0.75, g);
       const water = new T.Mesh(new T.PlaneGeometry(w - 0.3, 1.3), riverM);
-      water.rotation.x = -Math.PI / 2; water.position.y = 0.52; g.add(water);
+      water.rotation.x = -Math.PI / 2; water.position.y = 1.12; g.add(water);
       // white splash puffs riding the water
       const puffT = puffTex();
       for (let i = 0; i < 4; i++) {
         const sm = new T.SpriteMaterial({ map: puffT, color: "#f7f5ef", transparent: true, depthWrite: false, opacity: 0.7 });
         const s = new T.Sprite(sm);
         s.scale.set(0.6, 0.6, 1);
-        s.position.set(-w / 2 + 1 + i * (w - 2) / 3, 0.75, 0);
+        s.position.set(-w / 2 + 1 + i * (w - 2) / 3, 1.25, 0);
         g.add(s);
-        this.bobs.push({ g: s, by: 0.75, ph: i * 2.1, amp: 0.18, rate: 1.4 });
+        this.bobs.push({ g: s, by: 1.25, ph: i * 2.1, amp: 0.18, rate: 1.4 });
       }
       return g;
     };
@@ -451,10 +452,10 @@ export class World {
       for (const px of [-1.6, 1.6]) for (const pz of [-0.6, 0.6]) box(woodDarkM, 0.14, 0.9, 0.14, px, 0.45, pz, g);
       // the diamond on a small velvet cloth
       box(darkM, 1.0, 0.06, 0.8, -0.9, 1.0, 0, g);
-      diamond(g, -0.9, 1.25, 0, 0.45);
+      diamond(g, -0.9, 1.25, 0, 0.55);
       // piles of gold coins
       for (let i = 0; i < 9; i++) {
-        const c = new T.Mesh(new T.CylinderGeometry(0.22, 0.22, 0.07, 12), i % 2 ? goldM : goldBrightM);
+        const c = new T.Mesh(new T.CylinderGeometry(0.28, 0.28, 0.07, 12), i % 2 ? goldM : goldBrightM);
         c.position.set(0.5 + (i % 3) * 0.5, 1.0 + Math.floor(i / 3) * 0.08, -0.35 + Math.floor(i / 3) * 0.3);
         c.castShadow = true; g.add(c);
       }
@@ -576,11 +577,11 @@ export class World {
         // the dulang pans, the miner swirling
         // his pan in the channel, splash puffs
         // riding the water
-        waterChannel(g, -2.5, -10.0, 7);
-        dulangPan(g, -4.5, -8.5, 0.25);
-        dulangPan(g, 1.5, -9.0, -0.2);
-        dulangPan(g, 3.5, -8.0, 0.3);
-        stiltHouse(g, 0, -26, 11);
+        waterChannel(g, -2.5, -9.0, 8);
+        dulangPan(g, -3.2, -8.3, 0.25);
+        dulangPan(g, 0.8, -8.6, -0.2);
+        dulangPan(g, 2.5, -8.3, 0.3);
+        stiltHouse(g, 0, -30, 8);
         riverPlane(g, 0, -22, 26, 10);
         palmTree(g, -12, -22, 1.0);
         palmTree(g, 12, -24, 1.05);
@@ -623,7 +624,7 @@ export class World {
         // diamond + gold coins + scales on the
         // wooden table, the stilt house behind,
         // a bench for the hero to lean on
-        valueTable(g, -2.0, -10.0);
+        valueTable(g, -3.0, -9.0);
         stiltHouse(g, 0, -26, 11);
         riverPlane(g, 0, -22, 26, 10);
         palmTree(g, -12, -22, 1.0);
@@ -791,8 +792,8 @@ export class World {
     // Miner shot-5 spot: cx + (-1.0), z -9.4.
     if (id === 5) {
       this.diamondProp.visible = true;
-      this.diamondProp.scale.setScalar(1.3);
-      this.diamondProp.position.set(cx - 1.0 + 0.30, 1.55 + Math.sin(tt * 1.4) * 0.03, -9.05);
+      this.diamondProp.scale.setScalar(1.15);
+      this.diamondProp.position.set(cx - 1.0 + 0.85, 1.45 + Math.sin(tt * 1.4) * 0.03, -9.05);
       this.diamondProp.rotation.set(-0.15, 0.2, 0.08);
     } else {
       this.diamondProp.visible = false;

@@ -106,7 +106,7 @@ export const G_PLAZA = plazaSpots(150);
 // giant diamond); shot 7 waves in the closing;
 // other shots park him out of the corridor.
 export const MINER_SPOTS: [number, number][] = [
-  [0, -8.0], [0, -8.0], [-2.2, -9.4],
+  [0, -8.0], [0, -8.0], [-3.6, -9.2],
   [-2.0, -9.6], [-1.0, -9.4], [0, -8.0], [-2.2, -8.5],
 ];
 // The HELPER's spot per shot: [x off set
@@ -230,7 +230,7 @@ export const camAt = (id: number, f: number): Cam => {
       // water splashing; slow push-in. The
       // channel sits LEFT of the trio so the
       // hero never occludes the panning.
-      return full(dolly([28.4, 3.0, 2.6], [28.4, 2.0, -10.5], Math.exp(-0.0003 * lf), { fov: 50 }));
+      return full(dolly([28.4, 3.6, 2.6], [28.0, 1.8, -10.0], Math.exp(-0.0003 * lf), { fov: 50 }));
     case 4: // THE DEEP PIT: the tripod + rope +
       // bucket over the deep hole, the ladder
       // going down, mud piles around; the hero
@@ -255,7 +255,7 @@ export const camAt = (id: number, f: number): Cam => {
       const d = 1 - Math.pow(1 - u, 2);
       return full({
         pos: [120.2 + 0.5 * d, 3.4 - 0.2 * d, 6.0 + 0.8 * d],
-        look: [120 + tx * 0.7, 2.6, -12],
+        look: [120 + tx * 0.7 - 0.8, 2.6, -12],
         fov: 48,
       });
     }
