@@ -270,12 +270,9 @@ export class World {
         [7.5, 5.0, 24.5, 0], [6.0, 4.2, 27.0, 2.2], [5.2, 3.8, 27.5, -2.4],
       ];
       for (const [br, h, y, ox] of layers) {
-        const c = new T.Mesh(new T.ConeGeometry(br, h, 12, 1, true), cedarM);
+        const c = new T.Mesh(new T.ConeGeometry(br, h, 12), cedarM);
         c.position.set(ox, y, 0); c.castShadow = true; c.receiveShadow = true; canopy.add(c);
       }
-      const crown = new T.Mesh(new T.SphereGeometry(4.6, 12, 10), cedarM);
-      crown.scale.set(1.4, 0.7, 1.1); crown.position.set(0, 28.6, 0);
-      crown.castShadow = true; canopy.add(crown);
       this.canopies.push({ g: canopy, ph: r() * 6.28 });
       return g;
     };
@@ -375,9 +372,9 @@ export class World {
       // THE OBSERVATION DECK in front of it
       deck(g, cx);
       // Yakushima mountains towering behind
-      mountain(g, -10, -48, 14, 40);
-      mountain(g, 10, -52, 16, 44);
-      mountain(g, 0, -56, 18, 38);
+      mountain(g, -25, -62, 14, 30);
+      mountain(g, 25, -66, 16, 34);
+      mountain(g, 0, -70, 18, 28);
       // young cedars scattered at the set edges
       for (let i = 0; i < 8; i++) {
         cedar(g, (r() - 0.5) * 28, 0, -14 - r() * 24, 2.2 + r() * 2.2);
