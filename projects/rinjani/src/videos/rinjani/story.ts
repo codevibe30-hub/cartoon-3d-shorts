@@ -172,7 +172,15 @@ export const FLASH_AT = TOTAL + 100; // no white flash
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[0];
 
 // crossfades (frames) INTO each shot
-const XFADE: Record<number, number> = { 2: 8, 3: 8, 4: 8, 5: 10 };
+// RINJANI v2 FIX (3 Des 2026): NO crossfade into shot 4.
+// The 8-frame dissolve made the incoming layer semi-transparent
+// (CSS opacity on a full 3D render) so the Rinjani cone read as
+// GLASS for frames 514-521 — the lake showed through the mountain —
+// and finalize's temporal atadenoise then smeared the old shot for
+// ~13 more frames (522-534). A hard cut is the only clean transition
+// when the two shots differ this much in scale. XFADE[4] removed;
+// all other shot transitions keep their dissolve.
+const XFADE: Record<number, number> = { 2: 8, 3: 8, 5: 10 };
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
   for (const s of SHOTS) {
     const x = XFADE[s.id];
