@@ -77,17 +77,17 @@ export const SET_CXS = [0, -30, 30, 60, 90];
 // (the Bengkala lesson).
 export type KidSpot = [number, number, number, number, string?];
 export const CROWD_A: KidSpot[] = [
-  [-3.4, 0.5, 0.85, 0], [3.4, 0.5, 0.85, 1], [-3.8, -1.8, 0.85, 2], [3.8, -1.8, 0.85, 3],
+  [-4.3, -7, 0.85, 0], [4.3, -9, 0.85, 1], [-4.3, -13, 0.85, 2], [4.3, -16, 0.85, 3],
 ];
 export const CROWD_B: KidSpot[] = [
   [-4.4, -15, 0.85, 4], [4.4, -15, 0.85, 5], [-4.4, -21, 0.85, 6], [4.4, -21, 0.85, 7],
   [-3.6, 0.5, 0.85, 8], [3.6, 0.5, 0.85, 9],
 ];
 export const CROWD_C: KidSpot[] = [
-  [-3.5, 0.5, 0.85, 10], [3.5, 0.5, 0.85, 11], [-3.9, -2.0, 0.85, 12], [3.9, -2.0, 0.85, 13],
+  [-3.9, -3.5, 0.85, 10], [3.9, -3.5, 0.85, 11], [-3.9, -2.0, 0.85, 12], [3.9, -2.0, 0.85, 13],
 ];
 export const CROWD_D: KidSpot[] = [
-  [-3.6, 0.8, 0.85, 0], [3.6, 0.8, 0.85, 2], [-4.0, -1.6, 0.85, 4], [4.0, -1.6, 0.85, 5],
+  [-3.4, -6, 0.85, 0], [3.4, -6, 0.85, 2], [-2.2, -3.4, 0.85, 4], [2.2, -3.4, 0.85, 5],
 ];
 export const CROWD_E: KidSpot[] = [
   [-3.4, -6.5, 0.85, 6], [3.4, -6.5, 0.85, 7], [-3.8, 0.8, 0.85, 8], [3.8, 0.8, 0.85, 9],
@@ -156,7 +156,7 @@ export const camAt = (id: number, f: number): Cam => {
       // -10 deg -> ~y 1350 px, clear of the
       // subtitle zone. Hill top (y 15, z -34) at
       // 15.2 deg vs top edge 39.2 deg — fits.
-      return full(dolly([0.8, 2.2, 13.0], [0, 7.5, -24], Math.exp(-0.00015 * lf), { fov: 62 }));
+      return full(dolly([7.5, 4.5, 9.0], [0, 5.8, -19], Math.exp(-0.00015 * lf), { fov: 60 }));
     case 2: // THE RELEASE: wide from the foot —
       // the whole hill in frame, the master +
       // racers tiny at the crest, the cheese
@@ -166,7 +166,7 @@ export const camAt = (id: number, f: number): Cam => {
       // foot spectators (z 0.5) at -9.5 deg ->
       // ~y 1330 px, clear. Crest (y 15) at
       // 12.9 deg vs top edge 36.8 deg — fits.
-      return full(dolly([-29.0, 3.0, 16.0], [-30, 9.0, -28], Math.exp(-0.00015 * lf), { fov: 58 }));
+      return full(dolly([-20.5, 16.5, -22.0], [-30.5, 13.8, -31], Math.exp(-0.00015 * lf), { fov: 58 }));
     case 3: // THE CHASE (re-hook): mid-slope,
       // camera low looking up diagonally — the
       // racers somersault past, the cheese
@@ -176,7 +176,7 @@ export const camAt = (id: number, f: number): Cam => {
       // hero at shot end (z -8, y 2) at -10.1
       // deg -> ~y 1400 px, clear. Slope top at
       // 12 deg vs top edge 33.1 deg — fits.
-      return full(dolly([33.5, 4.5, 6.0], [29.5, 7.0, -22], Math.exp(-0.00015 * lf), { fov: 56 }));
+      return full(dolly([37.5, 5.0, 2.0], [29.0, 5.5, -18], Math.exp(-0.00015 * lf), { fov: 58 }));
     case 4: // THE FOAM TWIST: the finish field —
       // racers tumble in over the finish line,
       // the pale FOAM wheel bouncing gently,
@@ -186,14 +186,14 @@ export const camAt = (id: number, f: number): Cam => {
       // line (z -3, y 0) at -9.1 deg -> ~y 1360
       // px, clear. Hill top behind at 15.3 deg
       // vs top edge 29.2 deg — fits.
-      return full(dolly([60.5, 2.4, 12.0], [60, 3.4, -14], Math.exp(-0.00015 * lf), { fov: 54 }));
+      return full(dolly([66.5, 3.0, 12.5], [59.3, 3.0, -12.5], Math.exp(-0.00015 * lf), { fov: 56 }));
     case 5: // THE PUNCHLINE: the winner holds
       // the REAL cheese high at the finish line
       // as the camera pulls back and up over
       // the finish field, the hill behind.
       return full({
-        pos: mix3([90.2, 3.2, 10.0], [90.2, 6.5, 18.0], smooth(clamp01((u - 0.2) / 0.7))),
-        look: mix3([90.2, 3.2, -12], [90.2, 2.6, -14], smooth(clamp01((u - 0.2) / 0.7))),
+        pos: mix3([96.0, 3.6, 8.0], [97.0, 6.5, 16.0], smooth(clamp01((u - 0.2) / 0.7))),
+        look: mix3([89.0, 3.0, -12], [88.6, 2.8, -14], smooth(clamp01((u - 0.2) / 0.7))),
         fov: 50 + 6 * smooth(clamp01((u - 0.2) / 0.7)),
       });
     default:

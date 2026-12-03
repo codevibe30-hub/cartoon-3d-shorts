@@ -67,10 +67,19 @@ const slopeTex = () => ctex("slopeHD", 512, 512, (g, r) => {
   const gr = g.createLinearGradient(184, 0, 328, 0);
   gr.addColorStop(0, "rgba(146,116,72,0)");
   gr.addColorStop(0.25, "rgba(146,116,72,0.55)");
-  gr.addColorStop(0.5, "rgba(158,126,80,0.8)");
+  gr.addColorStop(0.5, "rgba(158,126,80,0.95)");
   gr.addColorStop(0.75, "rgba(146,116,72,0.55)");
   gr.addColorStop(1, "rgba(146,116,72,0)");
   g.fillStyle = gr; g.fillRect(184, 0, 144, 512);
+  // faint horizontal contour bands so the
+  // slope face reads as a steep hillside,
+  // never a flat wall
+  for (let y = 20; y < 512; y += 42) {
+    g.fillStyle = "rgba(30,70,26,0.10)";
+    g.fillRect(0, y, 512, 7);
+    g.fillStyle = "rgba(190,230,150,0.07)";
+    g.fillRect(0, y + 7, 512, 5);
+  }
   for (let i = 0; i < 260; i++) {
     g.fillStyle = `rgba(${120 + r() * 50 | 0},${95 + r() * 40 | 0},${58 + r() * 26 | 0},${0.25 + r() * 0.35})`;
     g.beginPath(); g.arc(200 + r() * 112, r() * 512, 2 + r() * 6, 0, Math.PI * 2); g.fill();
@@ -514,40 +523,39 @@ export class World {
       const sh = SHOTS[w.set];
       const u = clamp01((f - sh.a) / Math.max(1, sh.b - sh.a));
       const R = w.foam ? 0.95 : 1.05;
-      const setX = SET_CXS[w.set];
       if (w.set === 4) { w.g.visible = false; continue; } // shot 5: the 2D wheel in cast.ts
       w.g.visible = true;
-      let x = setX + 0.3, z = -30, bounce = 0, spinA = 0;
+      let x = 0.3, z = -30, bounce = 0, spinA = 0;
       if (w.set === 0) {
         // HOOK: already bouncing down at frame 0,
         // accelerating, growing toward the camera
-        const e = Math.pow(u, 1.35);
-        z = -27 + 22 * e;
-        const distT = z + 27;
+        const e = Math.pow(u, 1.2);
+        z = -19 + 14 * e;
+        const distT = z + 19;
         bounce = Math.abs(Math.sin(distT * 1.55)) * 0.62 * (1 - u * 0.35);
         spinA = distT / R;
-        x = setX + 0.3 + Math.sin(distT * 0.45) * 0.35;
+        x = 0.3 + Math.sin(distT * 0.45) * 0.35;
       } else if (w.set === 1) {
         // RELEASE: held at the crest until u 0.08,
         // then let go — gone down the hill
         if (u < 0.08) { z = -33.2; spinA = 0; bounce = 0.02 * Math.sin(tt * 2); }
         else {
           const e = easeIn(clamp01((u - 0.08) / 0.92));
-          z = -33.2 + 24.2 * e;
+          z = -33.2 + 13.2 * e;
           const distT = z + 33.2;
           bounce = Math.abs(Math.sin(distT * 1.55)) * 0.5 * (1 - e * 0.3);
           spinA = distT / R;
         }
-        x = setX + 0.4;
+        x = 0.4;
       } else if (w.set === 2) {
         // CHASE: far ahead of the racers, bouncing
         // wildly, never in reach
-        const e = Math.pow(u, 1.25);
-        z = -33 + 30 * e;
-        const distT = z + 33;
+        const e = Math.pow(u, 1.2);
+        z = -28 + 22 * e;
+        const distT = z + 28;
         bounce = Math.abs(Math.sin(distT * 1.7)) * 0.7 * (1 - u * 0.25);
         spinA = distT / R;
-        x = setX - 0.2 + Math.sin(distT * 0.4) * 0.4;
+        x = -0.2 + Math.sin(distT * 0.4) * 0.4;
       } else if (w.set === 3) {
         // FOAM TWIST: slow, gentle, almost floaty —
         // the comic opposite of the real wheel —
@@ -558,10 +566,10 @@ export class World {
         const distT = z + 13;
         bounce = Math.abs(Math.sin(u1 * Math.PI * 3)) * 0.85 * (1 - u1 * 0.55);
         spinA = distT / R * 0.7;
-        x = setX + 0.15;
+        x = 0.15;
         const held = smooth(clamp01((u - 0.6) / 0.25));
         if (held > 0) {
-          x = x + (setX - 0.55 - x) * held;
+          x = x + (-0.55 - x) * held;
           z = z + (-3.1 - z) * held;
           bounce = bounce * (1 - held) + held * (1.55 - R + 0.06 * Math.sin(tt * 2.2));
         }
