@@ -417,14 +417,14 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // stone stack, the hero watching them
     // with the big tower looming behind.
     const kid = CROWD[6], teen = CROWD[9];
-    const kb = Math.abs(Math.sin(tt * 5.2)) * 0.32;
-    out.places.push(person(cam, kid, cx - 2.4, GROUND_Y + kb, -8.5,
+    const kb = Math.abs(Math.sin(tt * 5.2)) * 0.62;
+    out.places.push(person(cam, kid, cx - 2.4, GROUND_Y + kb, -8.15,
       { mode: "stand", expr: "laugh", blink: lidAt(tt, kid.i), wave: q(0.7 + 0.2 * Math.sin(tt * 5.2), 30), headTilt: q(0.06 * Math.sin(tt * 1.3), 30) }, 0.72, 0.04));
-    blob(out, cx - 2.4, GROUND_Y, -8.5, 0.72);
-    const tb = Math.max(0, Math.sin(tt * 2.3)) * 0.5;
-    out.places.push(person(cam, teen, cx + 0.1, GROUND_Y + tb, -10.3,
+    blob(out, cx - 2.4, GROUND_Y, -8.15, 0.72);
+    const tb = Math.max(0, Math.sin(tt * 2.3)) * 0.95;
+    out.places.push(person(cam, teen, cx + 0.1, GROUND_Y + tb, -9.9,
       { mode: "stand", expr: "grin", blink: lidAt(tt, teen.i), wave: q(0.85 + 0.1 * Math.sin(tt * 2.3), 30), headTilt: q(-0.05 * Math.sin(tt * 1.1), 30) }, 0.88, tb > 0.25 ? -0.1 : 0.1));
-    blob(out, cx + 0.1, GROUND_Y, -10.3, 0.88);
+    blob(out, cx + 0.1, GROUND_Y, -9.9, 0.88);
     trio(
       { mode: "stand", expr: "smile", blink: lidAt(tt, 87), wave: signWave(tt, 87, 1.6, 0.5, 0.95), headTilt: q(0.06 * Math.sin(tt * 0.7), 30) },
       { mode: "stand", expr: "grin", blink: lidAt(tt, 41), wave: q(0.95 + 0.04 * Math.sin(tt * 2.2), 30), headTilt: q(-0.12 + 0.04 * Math.sin(tt * 1.1), 30) },

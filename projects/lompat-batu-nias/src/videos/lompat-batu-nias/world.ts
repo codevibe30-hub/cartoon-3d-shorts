@@ -416,7 +416,7 @@ export class World {
       }
       // the houses along the back of the plaza
       house(g, -8.5, -27, 1, false);
-      house(g, 0.5, -29, 1.1, false);
+      house(g, -5.0, -30, 1.1, false);
       house(g, 9.5, -27.5, 1, false);
       if (si === 0 || si === 4) house(g, 17, -30, 1.15, true); // the Omo Sebua
       if (si === 0 || si === 4) house(g, -17.5, -30, 1.05, false);
@@ -433,7 +433,7 @@ export class World {
       // grass tufts at the plaza rim
       for (let i = 0; i < 10; i++) {
         const a = r() * Math.PI * 2, rad = 12.5 + r() * 3.5;
-        tuft(g, Math.cos(a) * rad, 0, -8 + Math.sin(a) * rad * 0.7, 0.8 + r() * 0.9);
+        tuft(g, Math.cos(a) * rad, 0, -8 - Math.abs(Math.sin(a)) * rad * 0.7, 0.8 + r() * 0.9);
       }
       // dust drifting low over the plaza
       for (let i = 0; i < 4; i++) {

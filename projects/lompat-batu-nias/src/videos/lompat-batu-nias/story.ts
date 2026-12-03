@@ -129,19 +129,19 @@ export const HERO_SPOTS: [number, number][] = [
 ];
 export const ELDER_SPOTS: [number, number][] = [
   [-1.25, -7.3], [-2.6, -10.6], [-2.8, -8.0],
-  [-1.6, -7.3], [-1.25, -7.3],
+  [-1.35, -7.2], [-1.25, -7.3],
 ];
 // The FELLOW WARRIOR / second jumper's spot
 // per shot (the GUIDE slot of the scaffold).
 export const GUIDE_SPOTS: [number, number][] = [
-  [3.2, -7.2], [-3.1, -7.0], [1.9, -8.2],
-  [-3.0, -7.0], [2.6, -7.0],
+  [3.0, -7.2], [-3.1, -7.0], [1.9, -8.2],
+  [4.7, -8.6], [2.6, -7.0],
 ];
 // The CHIEF's spot per shot (the HIKER slot
 // of the scaffold): staff in hand, watching.
 export const HIKER_SPOTS: [number, number][] = [
-  [-3.1, -7.0], [3.0, -7.2], [-1.9, -8.2],
-  [-3.2, -7.2], [-2.6, -7.0],
+  [-2.95, -7.0], [3.0, -7.2], [-1.9, -8.2],
+  [-4.35, -8.6], [-2.6, -7.0],
 ];
 // The FRIEND's spot per shot: [x off set
 // centre, z]. Shot 2: at the tower's right
@@ -167,7 +167,7 @@ export const FRIEND_SPOTS: [number, number][] = [
 export type KidSpot = [number, number, number, number, string?];
 export const HOOK_A: KidSpot[] = [
   [-2.6, -7.4, 0.8, 0], [2.6, -7.4, 0.8, 1], [-2.0, -6.6, 0.8, 2], [2.2, -6.6, 0.8, 3],
-  [-3.4, -7.4, 0.8, 4], [3.4, -7.4, 0.8, 5],
+  [-3.05, -7.4, 0.8, 4], [3.05, -7.4, 0.8, 5],
 ];
 export const MEASURE_B: KidSpot[] = [
   [-2.9, -7.2, 0.8, 6], [2.9, -7.2, 0.8, 7], [-2.2, -6.6, 0.8, 8], [2.4, -6.6, 0.8, 9],
@@ -176,10 +176,10 @@ export const WAR_C: KidSpot[] = [
   [-2.8, -8.4, 0.8, 10], [2.8, -8.4, 0.8, 11], [-2.2, -7.6, 0.8, 12], [2.3, -7.6, 0.8, 13],
 ];
 export const TRAIN_D: KidSpot[] = [
-  [-3.2, -7.4, 0.8, 3], [3.3, -7.4, 0.8, 5], [-2.5, -6.6, 0.8, 7],
+  [-3.45, -7.9, 0.8, 3], [4.05, -7.4, 0.8, 5],
 ];
 export const CELEB_E: KidSpot[] = [
-  [-2.6, -7.4, 0.8, 11], [2.6, -7.4, 0.8, 12], [-3.4, -7.4, 0.8, 8], [3.4, -7.4, 0.8, 5],
+  [-2.6, -7.4, 0.8, 11], [2.6, -7.4, 0.8, 12], [-3.05, -7.4, 0.8, 8], [3.05, -7.4, 0.8, 5],
   [-1.8, -6.6, 0.8, 0], [1.9, -6.6, 0.8, 2],
 ];
 
@@ -281,7 +281,7 @@ export const camAt = (id: number, f: number): Cam => {
       // 400+ px. The jumper's peak head
       // (y ~4.7 at z -11.4) stays under the
       // top edge.
-      return full(dolly([0.4, 3.4, 8.5], [0, 2.2, -12], Math.exp(-0.00015 * lf), { fov: 58 }));
+      return full(dolly([0.3, 3.0, 4.6], [0, 2.05, -12], Math.exp(-0.00015 * lf), { fov: 58 }));
     case 2: // THE STONE TOP (close-up): the
       // hero + friend beside the tower at
       // z -11.2, the hero's hand spanning the
@@ -299,7 +299,7 @@ export const camAt = (id: number, f: number): Cam => {
       // fellow warriors watching. Same wide
       // framing family as shot 1.
       // Feet math as shot 1 -> ~y 1258, clear.
-      return full(dolly([30.4, 3.4, 8.5], [30, 2.2, -13], Math.exp(-0.00015 * lf), { fov: 58 }));
+      return full(dolly([30.3, 3.0, 4.6], [30, 2.05, -13], Math.exp(-0.00015 * lf), { fov: 58 }));
     case 4: // THE TRAINING LADDER: kids on the
       // rope + the low stack at the training
       // ground, the big tower looming behind
@@ -308,7 +308,7 @@ export const camAt = (id: number, f: number): Cam => {
       // -> bottom edge -31.8 deg; feet (z -7,
       // cam y 3.0) at -11.3 deg abs -> feet
       // ~y 1280, clear of the subtitle zone.
-      return full(dolly([60.3, 3.0, 8.0], [60, 1.9, -11], Math.exp(-0.00015 * lf), { fov: 56 }));
+      return full(dolly([60.3, 3.0, 8.0], [60, 1.9, -11], Math.exp(-0.00015 * lf), { fov: 58 }));
     case 5: // THE CELEBRATION PUNCHLINE: the
       // hero jumping again over the tower,
       // the whole village cheering as the
@@ -317,9 +317,9 @@ export const camAt = (id: number, f: number): Cam => {
       // (~y 1258) and rise as the camera pulls
       // back — always clear of the subtitles.
       return full({
-        pos: mix3([90.2, 3.6, 8.5], [90.2, 6.5, 16.5], smooth(clamp01((u - 0.2) / 0.7))),
-        look: mix3([90.2, 2.1, -12], [90.2, 1.8, -13], smooth(clamp01((u - 0.2) / 0.7))),
-        fov: 50 + 6 * smooth(clamp01((u - 0.2) / 0.7)),
+        pos: mix3([90.3, 3.0, 5.4], [90.2, 6.5, 16.5], smooth(clamp01((u - 0.2) / 0.7))),
+        look: mix3([90, 2.05, -12], [90.2, 1.8, -13], smooth(clamp01((u - 0.2) / 0.7))),
+        fov: 56 + 2 * smooth(clamp01((u - 0.2) / 0.7)),
       });
     default:
       return full({ pos: [0, 3, 13], look: [0, 2, -20] });
