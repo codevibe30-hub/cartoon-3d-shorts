@@ -14,7 +14,7 @@
 - Shot 4: panorama langit — korona aurora + pinggiran ungu-biru nitrogen di bawah, trio kecil di punggung salju.
 - Shot 5 (punchline): aurora + bintang + salju berkilau, trio + crowd melambai dari tanah bersalju.
 
-## Judul (82 karakter)
+## Judul (86 karakter)
 Di Norwegia, Langit Ini Menari Hijau 100 Km di Atasmu! #taugaksih #FaktaUnik #Norwegia
 
 ## Deskripsi ID

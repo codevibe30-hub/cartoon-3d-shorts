@@ -213,7 +213,19 @@ export const camAt = (id: number, f: number): Cam => {
       // curtain already rippling from frame 0,
       // the trio on the snow below pointing up
       // in awe, the fjord and mountains behind.
-      return full(dolly([0.5, 1.8, 7.0], [0.3, 14.0, -20], Math.exp(-0.00035 * lf), { fov: 55 }));
+      // AURORA v2 FIX (3 Des 2026): v1 looked
+      // up so steeply (look y 14, fov 55) that
+      // the characters' feet sat BELOW the
+      // bottom edge — frame 0 showed heads +
+      // shoulders only, and the subtitle sat on
+      // their faces. Lowered the look to y 8,
+      // widened fov to 58 and weakened the
+      // dolly push-in so the whole trio stays
+      // in frame with feet clear of the
+      // subtitle zone (~y 1730+) for the full
+      // shot; the aurora top (y 30, z -28)
+      // still fits inside the top edge.
+      return full(dolly([0.5, 2.0, 8.0], [0.3, 8.0, -20], Math.exp(-0.00015 * lf), { fov: 58 }));
     case 2: // THE SNOW RIDGE: on the snowy
       // ridge, the trio walking the trail with
       // the guide, the green aurora rippling
@@ -226,13 +238,34 @@ export const camAt = (id: number, f: number): Cam => {
       // brighter — the hero ducking, the friend
       // pointing at the sky, the explorer
       // pointing up; slow push-in.
-      return full(dolly([30.5, 3.0, 7.0], [30, 10.0, -20], Math.exp(-0.0003 * lf), { fov: 52 }));
+      // AURORA v2 FIX (3 Des 2026): v1's steep
+      // upward look (look y 10, camera y 3)
+      // put the DUCKING hero's face at the very
+      // bottom edge, so the "tirai hijau"
+      // subtitle covered his face at ~frame 520
+      // and the trio's feet were cut. Raised
+      // the camera and pulled it back, lowered
+      // the look to y 7, widened fov to 60 and
+      // weakened the dolly so faces sit ~150 px
+      // above the subtitle zone and feet stay
+      // in frame; the aurora red tops still
+      // graze the top edge at shot end.
+      return full(dolly([30.5, 4.0, 8.5], [30, 7.0, -20], Math.exp(-0.00015 * lf), { fov: 60 }));
     case 4: // THE SKY PANORAMA: very high
       // camera, the whole sky at once — the
       // aurora corona overhead, purple-blue
       // fringes below, the snowy ridge and the
       // trio small below; gentle drift.
-      return full(dolly([60.2, 30.0, 12.0], [60, 8.0, -20], Math.exp(-0.0002 * lf), { fov: 50 }));
+      // AURORA v2 FIX (3 Des 2026): v1's high
+      // camera at z 12 with look y 8 put the
+      // tiny trio at the very bottom edge, so
+      // the "neon raksasa" subtitle covered
+      // them at ~frame 780. Pulled the camera
+      // back to z 18 and lowered the look to
+      // y 4, so the trio sits ~150 px above
+      // the subtitle zone while the aurora body
+      // stays in frame.
+      return full(dolly([60.2, 30.0, 18.0], [60, 4.0, -20], Math.exp(-0.0002 * lf), { fov: 50 }));
     case 5: // THE FAREWELL PUNCHLINE: the
       // aurora dancing over the snow, the trio
       // and the crowd waving from the ridge as
