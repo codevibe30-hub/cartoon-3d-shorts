@@ -93,7 +93,17 @@ export const A_PLAZA = plazaSpots(0);
 export const B_PLAZA = plazaSpots(-30);
 export const C_PLAZA = plazaSpots(30);
 export const D_PLAZA = plazaSpots(60);
-export const E_PLAZA = plazaSpots(90);
+export const E_PLAZA = {
+  // FIX v2 (3 Des 2026): elder moved off the cone slope — plazaSpots(90)
+  // put him at (88.75, -8.15), INSIDE the volcano cone (axis (90,-15),
+  // base radius 7.5: dist 6.96 < 7.5), so only his white-capped head
+  // poked out at the stair edge in shot 5. New spot (88.3, -6.8) is on
+  // open sand in front of the cone front tip (z -7.5) and the stairs
+  // (front face z -7.2), fully visible, ~-9 deg in frame all shot.
+  elder: [88.3, GROUND_Y, -6.8] as V3,
+  hero: [90.02, GROUND_Y, -7.0] as V3,
+  friend: [91.3, GROUND_Y, -6.0] as V3,
+};
 export const F_PLAZA = plazaSpots(120);
 export const G_PLAZA = plazaSpots(150);
 export const H_PLAZA = plazaSpots(180);
@@ -105,7 +115,10 @@ export const H_PLAZA = plazaSpots(180);
 // of the corridor.
 export const GUIDE_SPOTS: [number, number][] = [
   [0, -8.0], [-2.0, -9.2], [0, -8.0],
-  [0, -8.0], [1.8, -9.0], [2.2, -9.4], [-2.2, -8.5], [2.4, -8.0],
+  // FIX v2: shot 5 was [1.8, -9.0] — inside the cone (dist 6.26 < 7.5),
+  // only his orange cap tip showed, floating right of the stairs.
+  // New spot (92.4, -6.8): open sand, ~+10 deg in frame all shot.
+  [0, -8.0], [2.4, -6.8], [2.2, -9.4], [-2.2, -8.5], [2.4, -8.0],
 ];
 // The DUKUN's spot per shot: [x off set centre, z].
 // Shot 6 leads the Kasada offering; shot 8
@@ -152,6 +165,22 @@ export const RIM_D: KidSpot[] = [
 export const CLIMB_E: KidSpot[] = [
   [4.8, -9.8, 0.8, 0], [-2.2, -6.2, 0.8, 1], [3.6, -9.0, 0.8, 2], [2.9, -6.2, 0.8, 3],
   [3.8, -11.0, 0.8, 8], [4.0, -7.0, 0.8, 9],
+];
+// CLIMB_E5 — shot-5-only crowd (FIX v2, 3 Des 2026). The v1 CLIMB_E put
+// three members inside the volcano cone / off-frame in shot 5: vi 0 at
+// (94.8, -9.8) was off-frame right (17.5 deg > 14.7 half-FOV), vi 2 teal
+// at (93.6, -9.0) was cut at the right edge (13.8 deg), vi 8 at
+// (93.8, -11.0) was fully inside the cone (invisible), vi 9 at
+// (94.0, -7.0) was off-frame right (17.1 deg). All five below stand on
+// open sand z -6.2..-6.9, in front of the cone tip (z -7.5) and the
+// stairs (front face z -7.2), angles -11.9..+12.9 deg across the whole
+// shot (u 0..1). vi 9 dropped — no open slot left without overlap or
+// an edge cut. CLIMB_E itself is UNCHANGED: shot 8 still uses it.
+// (Shot-5 angles verified by hand from camAt(5): pos
+// [90.8+0.4u, 3.6+1.2u, 5.5-0.6u], look [90, 3.2+1.0u, -11], fov 50.)
+export const CLIMB_E5: KidSpot[] = [
+  [-2.2, -6.2, 0.8, 1], [-1.0, -6.9, 0.8, 0], [-0.4, -6.4, 0.8, 8],
+  [1.9, -6.9, 0.8, 2], [2.9, -6.2, 0.8, 3],
 ];
 export const KASADA_F: KidSpot[] = [
   [-4.2, -9.2, 0.8, 1], [-3.4, -9.0, 0.8, 3], [-2.6, -9.4, 0.8, 4], [3.2, -9.4, 0.8, 11], [4.6, -7.5, 0.8, 13],

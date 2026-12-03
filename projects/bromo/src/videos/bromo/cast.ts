@@ -29,7 +29,7 @@ import {
   Pen, bodyFront, fxShadow, fxContact, INK,
   Outfit, Expr, FrontOpts,
 } from "./toon";
-import { FPS, SHOTS, L, clamp01, smooth, SET_CXS, GROUND_Y, A_PLAZA, B_PLAZA, C_PLAZA, D_PLAZA, E_PLAZA, F_PLAZA, G_PLAZA, H_PLAZA, GUIDE_SPOTS, DUKUN_SPOTS, FRIEND_SPOTS, HOOK_A, SAND_B, ERUPT_C, RIM_D, CLIMB_E, KASADA_F, STEPS_G, SUNRISE_H } from "./story";
+import { FPS, SHOTS, L, clamp01, smooth, SET_CXS, GROUND_Y, A_PLAZA, B_PLAZA, C_PLAZA, D_PLAZA, E_PLAZA, F_PLAZA, G_PLAZA, H_PLAZA, GUIDE_SPOTS, DUKUN_SPOTS, FRIEND_SPOTS, HOOK_A, SAND_B, ERUPT_C, RIM_D, CLIMB_E, CLIMB_E5, KASADA_F, STEPS_G, SUNRISE_H } from "./story";
 import type { V3, KidSpot } from "./story";
 import { rng } from "./paint";
 import type { LightName } from "./lights";
@@ -393,10 +393,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     guide(
       { mode: "march", phase: u * 4 + 0.9, expr: "smile", blink: lidAt(tt, 95), wave: q(0.5 + 0.1 * Math.sin(tt * 3.2), 30), headTilt: q(0.08 * Math.sin(tt * 1.0), 30) },
     );
-    dukun(
-      { mode: "march", phase: u * 4 + 1.2, expr: "smile", blink: lidAt(tt, 96), wave: q(0.5 + 0.1 * Math.sin(tt * 3.0), 30), headTilt: q(0.06 * Math.sin(tt * 1.0), 30) },
-    );
-    crowd(CLIMB_E, 1.6);
+    // FIX v2: NO extra dukun() here — the trio above already marches a
+    // dukun (E_PLAZA elder); the second dukun at DUKUN_SPOTS[4]
+    // (-1.8, -9.0) sat inside the cone and only his white cap tip
+    // showed, floating left of the stairs. No open slot left for a
+    // second dukun without crowding the trio corridor — deleted.
+    crowd(CLIMB_E5, 1.6);
   }
 
   if (id === 6) {
