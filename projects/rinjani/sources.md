@@ -1,0 +1,10 @@
+# Sumber — RINJANI / DANAU SEGARA ANAK (verifikasi 3 Des 2026)
+
+- VolcanoDiscovery, "Rinjani Volcano, Lombok, Indonesia: Facts & Information" — https://www.volcanodiscovery.com/rinjani.html
+  - Ketinggian puncak 3.726 m; gunung berapi tertinggi kedua di Indonesia (setelah Kerinci, Sumatra); kaldera Segara Anak 6 x 8,5 km, terbentuk dari letusan raksasa Samalas 1257; danau di bagian barat kaldera sedalam 230 m, bentuk bulan sabit karena pertumbuhan kerucut Barujari; Barujari 2.376 m, sumber semua letusan sejak pertengahan abad ke-19; episode besar 1994, 2009–10, 2015 dan 2016; letusan 2016 (1 Agt–27 Sep) menutup Bandara Internasional Lombok sementara dan mengevakuasi wisatawan dari gunung; letusan terakhir yang diketahui 2016.
+- Wikipedia, "Mount Rinjani" — https://en.wikipedia.org/wiki/rinjani
+  - Elevasi 3.726 m; gunung berapi tertinggi kedua di Indonesia; kaldera ~6 x 8,5 km berisi Danau Segara Anak ("Anak Laut" dalam bahasa Sasak, karena birunya seperti laut); danau di ketinggian ~2.000 m, kedalaman ~200 m; ada mata air panas; penting secara spiritual bagi masyarakat Sasak; April 2018 UNESCO mengakui Kaldera Rinjani sebagai bagian dari Global Geoparks Network; letusan 1257 termasuk salah satu letusan global terkuat dalam 2.000 tahun terakhir; letusan terakhir 27 September 2016.
+- Smithsonian Global Volcanism Program, laporan mingguan 2015–2016 — https://volcano.si.edu/showreport.cfm?wvar=GVP.WVAR20151104-264030 (dan laporan 2016)
+  - 2015: kolom abu hingga 2,6 km di atas kawah Barujari, aliran lava masuk Danau Segara Anak, permukaan danau naik; 2016: letusan 27 Sep menghasilkan kolom abu 2 km, bandara ditutup sementara, wisatawan dievakuasi.
+
+Fakta yang dipakai di naskah (semua terverifikasi dari sumber di atas): 3.726 m, tertinggi kedua di Indonesia; kaldera 6 x 8,5 km; Danau Segara Anak sedalam 230 m di ketinggian ~2.000 m; Barujari kerucut di tengah danau, sumber semua letusan modern; letusan 2015 dan 2016, abu menutup bandara Lombok dan pendaki dievakuasi; letusan terakhir 2016.
