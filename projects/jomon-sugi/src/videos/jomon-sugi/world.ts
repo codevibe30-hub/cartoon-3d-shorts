@@ -377,7 +377,14 @@ export class World {
       mountain(g, 0, -70, 18, 28);
       // young cedars scattered at the set edges
       for (let i = 0; i < 8; i++) {
-        cedar(g, (r() - 0.5) * 28, 0, -14 - r() * 24, 2.2 + r() * 2.2);
+        const sx = (r() - 0.5) * 28, sz = -14 - r() * 24, ss = 2.2 + r() * 2.2;
+        // JOMON v3 FIX (3 Des 2026): never plant a
+        // young cedar in the camera corridor (|x| < 5,
+        // z > -18, in front of the trunk face) — set C
+        // cedar #0 stood at x 0.9 / z -16 and hid the
+        // giant trunk for all of shot 3 (frames 405-515)
+        const px = (Math.abs(sx) < 5 && sz > -18) ? (sx >= 0 ? 7 : -7) : sx;
+        cedar(g, px, 0, sz, ss);
       }
       // edge cedars framing the clearing — at
       // the set edges only, never in the corridor
