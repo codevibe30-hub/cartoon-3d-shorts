@@ -541,7 +541,7 @@ export class World {
         if (u < 0.08) { z = -33.2; spinA = 0; bounce = 0.02 * Math.sin(tt * 2); }
         else {
           const e = easeIn(clamp01((u - 0.08) / 0.92));
-          z = -33.2 + 13.2 * e;
+          z = -33.2 + 7.2 * e;
           const distT = z + 33.2;
           bounce = Math.abs(Math.sin(distT * 1.55)) * 0.5 * (1 - e * 0.3);
           spinA = distT / R;
@@ -551,7 +551,7 @@ export class World {
         // CHASE: far ahead of the racers, bouncing
         // wildly, never in reach
         const e = Math.pow(u, 1.2);
-        z = -28 + 22 * e;
+        z = -28 + 19 * e;
         const distT = z + 28;
         bounce = Math.abs(Math.sin(distT * 1.7)) * 0.7 * (1 - u * 0.25);
         spinA = distT / R;

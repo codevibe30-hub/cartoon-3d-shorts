@@ -192,8 +192,8 @@ export const camAt = (id: number, f: number): Cam => {
       // as the camera pulls back and up over
       // the finish field, the hill behind.
       return full({
-        pos: mix3([96.0, 3.6, 8.0], [97.0, 6.5, 16.0], smooth(clamp01((u - 0.2) / 0.7))),
-        look: mix3([89.0, 3.0, -12], [88.6, 2.8, -14], smooth(clamp01((u - 0.2) / 0.7))),
+        pos: mix3([94.5, 3.6, 8.0], [97.0, 6.5, 16.0], smooth(clamp01((u - 0.2) / 0.7))),
+        look: mix3([88.2, 3.0, -12], [88.6, 2.8, -14], smooth(clamp01((u - 0.2) / 0.7))),
         fov: 50 + 6 * smooth(clamp01((u - 0.2) / 0.7)),
       });
     default:
