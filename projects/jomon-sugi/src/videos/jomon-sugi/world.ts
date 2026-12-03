@@ -72,7 +72,7 @@ const canopyTex = () => ctex("canopyHD", 512, 512, (g, r) => {
 // cedar bark: warm brown-grey with vertical
 // fissure strokes — the colossal trunk
 const barkTex = () => ctex("barkHD", 512, 512, (g, r) => {
-  g.fillStyle = "#5a4030"; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = "#6a4a34"; g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 160; i++) {
     g.fillStyle = `rgba(${40 + r() * 30 | 0},${28 + r() * 22 | 0},${18 + r() * 16 | 0},${0.25 + r() * 0.4})`;
     g.fillRect(r() * 512, 0, 3 + r() * 7, 512);
@@ -190,9 +190,9 @@ export class World {
 
   constructor(_kit?: unknown) {
     const r = rng(4242);
-    const mossM = lam2(rep(mossTex(), 8, 8), "#3a6a30", { rough: 1 });
-    const barkM = lam2(rep(barkTex(), 2, 4), "#5a4030", { rough: 1 });
-    const cedarM = lam2(rep(canopyTex(), 3, 3), "#1f4a26", { rough: 1 });
+    const mossM = lam2(rep(mossTex(), 12, 12), "#3a6a30", { rough: 1 });
+    const barkM = lam2(rep(barkTex(), 2, 4), "#6a4a34", { rough: 1 });
+    const cedarM = lam2(rep(canopyTex(), 3, 3), "#2f6a35", { rough: 1 });
     const woodM = lam2(rep(woodTex(), 8, 1), "#8a5a30", { rough: 0.85 });
     const woodDarkM = lam2(null, "#5a3a20", { rough: 0.9 });
     const steelM = lam2(null, "#5a6a6a", { rough: 0.5 });
@@ -200,7 +200,7 @@ export class World {
     const rockM = lam2(rep(rockTex(), 4, 4), "#6a5a48", { rough: 1 });
     const grassM = lam2(rep(grassTex(), 4, 4), "#4a8a3a", { rough: 1 });
     const hillM = lam2(rep(canopyTex(), 3, 3), "#2f6a2e", { rough: 1 });
-    const hillTopM = lam2(null, "#7ab85a", { rough: 1 });
+    const hillTopM = lam2(null, "#5f9a52", { rough: 1 });
     const leafM = lam2(null, "#2f7a2e", { rough: 1 });
     const trunkM = lam2(null, "#4a3626", { rough: 1 });
     // Day palette: blue sky, mossy green forest,
@@ -270,7 +270,7 @@ export class World {
         [7.5, 5.0, 24.5, 0], [6.0, 4.2, 27.0, 2.2], [5.2, 3.8, 27.5, -2.4],
       ];
       for (const [br, h, y, ox] of layers) {
-        const c = new T.Mesh(new T.ConeGeometry(br, h, 12), cedarM);
+        const c = new T.Mesh(new T.ConeGeometry(br, h, 12, 1, true), cedarM);
         c.position.set(ox, y, 0); c.castShadow = true; c.receiveShadow = true; canopy.add(c);
       }
       const crown = new T.Mesh(new T.SphereGeometry(4.6, 12, 10), cedarM);
@@ -341,7 +341,7 @@ export class World {
     // drifting over the moss, looping
     const mistT = puffTex();
     const mist = (parent: THREE.Object3D, x: number, y: number, z: number, s: number) => {
-      const mat = new T.SpriteMaterial({ map: mistT, color: "#dfeaf2", transparent: true, depthWrite: false, opacity: 0.22 });
+      const mat = new T.SpriteMaterial({ map: mistT, color: "#dfeaf2", transparent: true, depthWrite: false, opacity: 0.15 });
       const sp = new T.Sprite(mat);
       sp.scale.set(s, s * 0.35, 1);
       sp.position.set(x, y, z);
@@ -367,17 +367,17 @@ export class World {
       // THE MOSSY FOREST FLOOR: deep green moss
       // (z -5 to -50, y 0) — the primeval floor
       // of Yakushima, soft under every footstep
-      const floor = new T.Mesh(new T.PlaneGeometry(34, 46), mossM);
-      floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -28);
+      const floor = new T.Mesh(new T.PlaneGeometry(60, 80), mossM);
+      floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -12);
       floor.receiveShadow = true; g.add(floor);
       // THE GIANT CEDAR towering over the set
       tree(g, cx);
       // THE OBSERVATION DECK in front of it
       deck(g, cx);
       // Yakushima mountains towering behind
-      mountain(g, -10, -42, 14, 24);
-      mountain(g, 10, -46, 16, 28);
-      mountain(g, 0, -50, 18, 22);
+      mountain(g, -10, -48, 14, 40);
+      mountain(g, 10, -52, 16, 44);
+      mountain(g, 0, -56, 18, 38);
       // young cedars scattered at the set edges
       for (let i = 0; i < 8; i++) {
         cedar(g, (r() - 0.5) * 28, 0, -14 - r() * 24, 2.2 + r() * 2.2);
@@ -389,11 +389,11 @@ export class World {
       cedar(g, -14.5, 0, -4.5, 1.8);
       // ferns carpeting the moss at the edges
       for (let i = 0; i < 12; i++) {
-        fern(g, (r() - 0.5) * 26, 0, -4 - r() * 12, 0.8 + r() * 0.8);
+        fern(g, (r() < 0.5 ? -1 : 1) * (5 + r() * 8), 0, -12 - r() * 8, 0.8 + r() * 0.8);
       }
       // ground mist drifting over the moss
       for (let i = 0; i < 5; i++) {
-        mist(g, (r() - 0.5) * 22, 0.6 + r() * 0.8, -10 - r() * 14, 6 + r() * 5);
+        mist(g, (r() < 0.5 ? -1 : 1) * (6 + r() * 5), 0.6 + r() * 0.8, -8 - r() * 10, 6 + r() * 5);
       }
       // drifting leaves in the sun rays
       for (let i = 0; i < 10; i++) {
@@ -497,7 +497,7 @@ export class World {
     // the ground mist drifts and breathes
     for (const mi of this.mists) {
       mi.s.position.x = mi.bx + Math.sin(tt * mi.speed + mi.ph) * 1.6;
-      mi.mat.opacity = 0.18 + 0.07 * Math.sin(tt * 0.4 + mi.ph);
+      mi.mat.opacity = 0.12 + 0.05 * Math.sin(tt * 0.4 + mi.ph);
     }
     // leaves drift down and loop forever
     for (const fl of this.leaves) {
