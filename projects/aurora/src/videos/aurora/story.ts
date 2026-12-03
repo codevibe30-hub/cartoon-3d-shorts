@@ -231,7 +231,20 @@ export const camAt = (id: number, f: number): Cam => {
       // the guide, the green aurora rippling
       // above them, the fjord behind; slow
       // push-in.
-      return full(dolly([-31.5, 3.5, 9.0], [-30, 8.0, -16], Math.exp(-0.0004 * lf), { fov: 54 }));
+      // AURORA v2 FIX ROUND 2 (3 Des 2026):
+      // v1's strong dolly (exp -0.0004) dragged
+      // the camera forward through the shot, so
+      // the trio's feet sank into the subtitle
+      // zone — frame 260 was still OK (subtitle
+      // only touched the foot shadow) but by
+      // frame 440 the "tiap malam" subtitle
+      // covered their legs. Weakened the dolly
+      // to -0.00015, lowered the look to y 7
+      // and widened fov to 56 so feet stay
+      // above the subtitle zone for the whole
+      // shot; the aurora top still grazes the
+      // top edge.
+      return full(dolly([-31.5, 3.5, 9.0], [-30, 7.0, -16], Math.exp(-0.00015 * lf), { fov: 56 }));
     case 3: // THE SOLAR STORM (re-hook): the
       // aurora curtain flares — red tops
       // appear, the curtain drops lower and
