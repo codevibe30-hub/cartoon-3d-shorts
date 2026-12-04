@@ -11,7 +11,7 @@ import { bundle } from "@remotion/bundler";
 import { selectComposition, renderMedia } from "@remotion/renderer";
 import { execFileSync } from "node:child_process";
 
-const TOTAL = 1040; // OnsenMonyetFrame full episode
+const TOTAL = 1800; // OnsenMonyetFrame full episode (60 s, 4 Des 2026 format)
 const CHUNK = Number(process.argv[2] || 75);
 // Optional frame window [FROM, TO) on the chunk grid, for hybrid multi-machine renders.
 const FROM = Number(process.env.FROM || 0);

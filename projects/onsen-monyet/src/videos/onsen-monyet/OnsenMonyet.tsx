@@ -70,7 +70,7 @@ const useSubtitleFont = () => {
         const face = new FontFace("Nunito", `url(${staticFile("fonts/Nunito.ttf")})`, { weight: "200 1000" });
         const loaded = await face.load();
         (document.fonts as FontFaceSet & { add: (f: FontFace) => void }).add(loaded);
-        await document.fonts.load('500 99px "Nunito"', "Ag");
+        await document.fonts.load('500 150px "Nunito"', "Ag");
         await document.fonts.ready;
       } catch { /* fall through: overlay falls back to sans-serif rather than hanging */ }
       finish();
@@ -146,22 +146,25 @@ const ShotView: React.FC<{ id: number; kit: Kit; alpha: number }> = ({ id, kit, 
   </AbsoluteFill>
 );
 
-/** Bottom subtitles: ONE line, TWO WORDS per display, karaoke-synced. Nunito 500 99px. */
+/** Centre subtitles (REVISI 4 Des 2026): ONE
+ *  WORD per display in the CENTRE of frame,
+ *  karaoke word-synced. Nunito 500, 150px —
+ *  long words shrink just enough to fit the
+ *  1080px width. Clean 5px ring textShadow
+ *  outline, NO WebkitTextStroke. */
 const TextOverlay: React.FC = () => {
   const f = useCurrentFrame();
   const cap = CAPTIONS.find((c) => f >= c.from && f < c.to);
   if (!cap) return null;
-  const popIn = interpolate(f, [cap.from, cap.from + 3], [0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const popIn = interpolate(f, [cap.from, cap.from + 3], [0.9, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const fontSize = Math.min(150, Math.floor(1000 / Math.max(1, cap.text.length) / 0.52));
   return (
-    <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div style={{
-        position: "absolute", bottom: 124, left: 0, right: 0, display: "flex", justifyContent: "center",
-        transform: `scale(${popIn})`,
-      }}>
+    <AbsoluteFill style={{ pointerEvents: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <div style={{ transform: `scale(${popIn})` }}>
         <div style={{
-          maxWidth: "96%", whiteSpace: "nowrap", color: "#ffffff",
+          whiteSpace: "nowrap", color: "#ffffff",
           fontFamily: "'Nunito', sans-serif", fontWeight: 500,
-          fontSize: 99, lineHeight: 1.15, textAlign: "center", letterSpacing: 0.5,
+          fontSize, lineHeight: 1.15, textAlign: "center", letterSpacing: 0.5,
           textShadow: "0 5px 0 #000, 5px 0 0 #000, -5px 0 0 #000, 0 -5px 0 #000, 3.5px 3.5px 0 #000, -3.5px 3.5px 0 #000, 3.5px -3.5px 0 #000, -3.5px -3.5px 0 #000, 0 19px 38px rgba(0,0,0,0.55)",
         }}>{cap.text}</div>
       </div>
@@ -176,7 +179,7 @@ export const OnsenMonyetShort: React.FC = () => {
   if (!kit) return null;
   const flash = f >= FLASH_AT && f < FLASH_AT + 4 ? [1, 0.75, 0.45, 0.2][f - FLASH_AT] : 0;
   return (
-    <AbsoluteFill style={{ background: "#e8a06a" }}>
+    <AbsoluteFill style={{ background: "#8fb0d4" }}>
       {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} kit={kit} alpha={l.alpha} />)}
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
       <TextOverlay />

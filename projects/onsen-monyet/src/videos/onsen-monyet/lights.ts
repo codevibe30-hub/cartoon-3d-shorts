@@ -17,7 +17,12 @@ export const LIGHTS: Record<LightName, LightPreset> = {
   day: {
     az: 150, el: 34,
     lit: [1.58, 1.5, 1.33], shade: [0.3, 0.29, 0.36], lift: [0.05, 0.06, 0.11], lambert: 0.35, sideK: 0.84, term: 0.2,
-    charTint: [1.0, 0.94, 0.92], charShade: 0.86, charGrad: 0.07, bodyGrad: 0.2, sideTint: [0.92, 0.90, 0.96],
+    // FACES UNLIT (4 Des 2026 rule): character
+    // cards take NO scene tint and NO gradient —
+    // charTint 1/1/1, charGrad 0, sideTint 1/1/1;
+    // the grade applies to the world only. The
+    // torso keeps a whisper of body gradient.
+    charTint: [1.0, 1.0, 1.0], charShade: 0.92, charGrad: 0.0, bodyGrad: 0.08, sideTint: [1.0, 1.0, 1.0],
     blob: [0.62, 0.58, 0.58], actorShadow: false,
     top: "#3e7fd2", hor: "#b8d0ec", skyCurve: [0.0, 0.5, 0.6], fog: "#b8d0ec", fogNear: 25, fogFar: 300, sunDisc: "#000000",
     sunCol: "#fff3e0", sunI: 2.8, sky: "#dcecff", ground: "#b49a78", hemiI: 0.55,

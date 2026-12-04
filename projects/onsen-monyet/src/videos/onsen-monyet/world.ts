@@ -441,8 +441,7 @@ export class World {
     const cloudWinterT = cloudHD(11, CLOUD_WINTER);
     const cloudGoldenT = cloudHD(41, { lit: "#ffe0b8", mid: "#f0a878", shade: "#c07888" });
     for (let i = 0; i < 9; i++) {
-      const golden = i % 3 !== 2;
-      const sm = new T.SpriteMaterial({ map: golden ? cloudGoldenT : cloudWinterT, transparent: true, depthWrite: false, opacity: golden ? 0.7 : 0.5, color: "#ffffff" });
+      const sm = new T.SpriteMaterial({ map: cloudWinterT, transparent: true, depthWrite: false, opacity: 0.5, color: "#ffffff" });
       const s = new T.Sprite(sm);
       const w = rr2(20, 38);
       s.scale.set(w, w * 0.45, 1);
@@ -511,7 +510,7 @@ export class World {
     // out once the warm-season shot starts
     const discMat = this.sunDisc.material as T.SpriteMaterial;
     discMat.color.set(Lp.sunDisc);
-    discMat.opacity = s.light === "golden" ? 0.85 : id === 5 ? 0.12 : 0.55;
+    discMat.opacity = s.light === "golden" ? 0.85 : id === 10 ? 0.5 : 0.55;
     this.sunDisc.position.copy(cam.position).add(new T.Vector3(40, 18, -140));
     // a soft warm bounce rides the current set
     const cx = SET_CXS[id - 1];
@@ -538,7 +537,9 @@ export class World {
     }
     // ---- THE PUFFS + FLAKES ----
     const uSet = (setI: number) => {
-      const sh = SHOTS[setI];
+      // set C (index 2) hosts the 1963 dive in
+      // shot 4 (index 3) of the 10-shot timeline
+      const sh = SHOTS[setI === 2 ? 3 : setI];
       return clamp01((f - sh.a) / Math.max(1, sh.b - sh.a));
     };
     for (const g of this.gases) {
@@ -567,9 +568,9 @@ export class World {
       }
     }
     // snowflakes fall in the winter shots
-    // (1-4); the warm-season shot (5) has none
+    // (winter shots); the warm-season shot (10) has none
     for (const fl of this.flakes) {
-      if (id === 5) { fl.mat.opacity = 0; continue; }
+      if (id === 10) { fl.mat.opacity = 0; continue; }
       const fall = (tt * fl.speed * 0.55 + fl.ph * 0.37) % 1;
       fl.s.position.set(fl.bx + Math.sin(tt * 0.9 + fl.ph) * 0.6, 9 - fall * 9, fl.bz);
       fl.mat.opacity = 0.55 + 0.3 * Math.sin(tt * 2 + fl.ph);

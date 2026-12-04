@@ -1,43 +1,44 @@
-// Timeline of the ONSEN MONYET JEPANG short
-// (Fafnir-ID format BARU 29 Nov 2026: FAKTA
-// EKSTRIM, NO claim boards, EVERY character
-// moves in every shot, brighter tone) — in the
-// SAMPLE three.js style: flat 2D bean-head
-// sprites acting inside a 3D toon world.
-// ONSEN MONYET, JIGOKUDANI NAGANO — the only
-// place on Earth where wild monkeys bathe in a
-// hot spring. Every winter the Japanese
-// macaque troop comes down from the snowy
-// mountains to soak in the onsen pool, snow
-// piled on their heads, bodies in steaming
-// water. The habit began in 1963, when a young
-// monkey slipped into the Korakukan inn's
-// outdoor bath after watching human guests
-// soak — the troop copied it, and it is now
-// culture passed down the generations. A 2018
-// Kyoto University study proved bathing lowers
-// their stress hormones. When the weather
-// warms up, the pool stands empty — the
-// monkeys refuse to bathe until the snow falls
-// again.
-// Line boundaries live in the L array (start
-// frame of each script line + total), derived
-// from voice/line_starts.json — REGENERATE
-// after the VO is assembled.
-// 5 VO lines over 5 shots: one line per shot.
+// Timeline of the ONSEN MONYET JEPANG short — REBUILT
+// for the 4 Des 2026 format: ±60 s (1.800 frames),
+// 10 VO lines over 10 shots, Ricks 8-beat structure
+// (hook → context → MOCKERY → origin → escalation →
+// "Wait…?" → twist → explanation+analogy → research
+// → warm-season callback), NO claim boards, EVERY
+// character moves, expressions cycle with the
+// sentence, faces unlit. In the SAMPLE three.js
+// style: flat 2D bean-head sprites acting inside a
+// 3D toon world.
+// ONSEN MONYET, JIGOKUDANI NAGANO — the only place
+// on Earth where wild monkeys bathe in a hot
+// spring. ±160 Japanese macaques soak in the
+// steaming pool, snow piled on their heads. The
+// habit began in 1963, when a young monkey slipped
+// into the Korakukan inn's bath after watching
+// human guests soak; the troop copied it, and in
+// 1967 a pool was built just for the monkeys. A
+// 2018 Kyoto University study proved bathing
+// lowers female macaques' stress hormones. When
+// the weather warms, the pool stands empty until
+// the first snow lands on their heads again.
+// Line boundaries live in the L array (start frame
+// of each script line + total), derived from
+// voice/line_starts.json — REGENERATE after the VO
+// is assembled.
 // VISUAL CORE: frame 0 is the anomaly itself —
 // the steaming onsen pool ALREADY full of
 // snow-capped bathing monkeys, huge and moving
 // from the very first frame.
+// TIME OF DAY: every scene is midday (siang cerah,
+// blue graded sky + layered clouds) — the monkeys
+// bathe all day; no morning/night scene is staged.
 import type { LightName } from "./lights";
 
 export const FPS = 30;
-// Timing — from voice/line_starts.json.
-// TOTAL stays 1040 = 34.67 s so the render splits
-// into exactly 20 windows of 52 frames — the
-// 20-parallel rule, 29 Nov 2026.
-export const L: number[] = [2, 167, 389, 619, 829, 1040];
-export const TOTAL = L[5];
+// Timing — from voice/line_starts.json (VO total
+// 59.95 s). TOTAL = 1800 frames = 60.0 s, so the
+// render splits into exactly 24 windows of 75.
+export const L: number[] = [2, 184, 349, 592, 753, 938, 1059, 1197, 1405, 1577, 1800];
+export const TOTAL = L[10];
 export type V3 = [number, number, number];
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -54,26 +55,20 @@ export const lin = (pts: [number, number][], x: number) => {
 };
 
 // ---------------- shared geography (world.ts + cast.ts MUST match) ----------------
-// Every camera looks roughly along -Z. Five
-// sets along X: A the hook pool (0), B the
-// close pool edge (-30), C the Korakukan inn
-// of 1963 (+30), D the mother-and-baby pool
-// edge (+60), E the same pool in warm season,
-// empty (+90).
-// Snow ground is y = 0 everywhere; the onsen
-// pool water sits just below at y = -0.06.
-// The pool basin (local coords) spans x -4..4,
-// z -14..-6, ringed with stones; the snow
-// bank the cast stands on is z >= -5.
-export const SET_CXS = [0, -30, 30, 60, 90];
+// Every camera looks roughly along -Z. Five sets
+// along X: A the hook pool (0), B the close pool
+// edge (-30), C the Korakukan inn of 1963 (+30),
+// D the mother-and-baby pool edge (+60), E the
+// same pool in warm season, empty (+90). Ten
+// shots visit them in story order:
+// 1A 2B 3A 4C 5C 6B 7D 8B 9D 10E.
+export const SET_CXS = [0, -30, 0, 30, 30, -30, 60, -30, 60, 90];
 export const GROUND_Y = 0;
-// pool centre (local coords) + the dive rock
-// on set C: the young monkey jumps from the
-// rock top into the pool at DIVE_X/DIVE_Z
-// Pool basin v2 (bigger — v1 pool 8.4 wide
-// read as a thin band): water x -6.5..6.5,
-// z -15.5..-4.5, ringed with stones; the snow
-// bank the cast stands on is z >= -5.
+// pool centre (local coords) + the dive rock on
+// set C: the young monkey jumps from the rock top
+// into the pool at DIVE_X/DIVE_Z. Water x
+// -6.5..6.5, z -15.5..-4.5, ringed with stones;
+// the snow bank the cast stands on is z >= -5.
 export const POOL: [number, number] = [0, -10];
 export const ROCK: [number, number] = [2.5, -6.2];
 export const ROCK_TOP_Y = 1.6;
@@ -83,13 +78,10 @@ export const DIVE_Z = -10;
 // ---------------- shots ----------------
 export type Light = LightName;
 export type ShotDef = { id: number; a: number; b: number; light: Light; tau: (t: number) => number };
-// Winter day light for the snowy present
-// (shots 1, 2, 4, 5); shot 3 was GOLDEN in v1
-// but golden turned the snow beige like desert
-// sand — the 1963 flashback is "day" now, the
-// inn's warm windows carry the period.
-const LIGHTS_OF_SHOT: Light[] = ["day", "day", "day", "day", "day"];
-const SHOT_SPANS: [number, number][] = [[L[0], L[1]], [L[1], L[2]], [L[2], L[3]], [L[3], L[4]], [L[4], L[5]]];
+// Midday throughout (see header): the "day"
+// preset — bright, blue graded sky, layered clouds.
+const LIGHTS_OF_SHOT: Light[] = ["day", "day", "day", "day", "day", "day", "day", "day", "day", "day"];
+const SHOT_SPANS: [number, number][] = L.slice(0, 10).map((a, i) => [a, L[i + 1]] as [number, number]);
 export const SHOTS: ShotDef[] = SHOT_SPANS.map(([a, b], i) => ({
   id: i + 1, a, b, light: LIGHTS_OF_SHOT[i] as Light, tau: (t: number) => t,
 }));
@@ -97,11 +89,9 @@ export const FLASH_AT = TOTAL + 100; // no white flash
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[0];
 
-// crossfades (frames) INTO each shot — all
-// HARD cuts here: every shot is a different
-// scale/framing (pool wide / pool close /
-// inn flashback / mother-baby / empty pool),
-// no dissolve.
+// crossfades (frames) INTO each shot — all HARD
+// cuts here, landing exactly on line onsets; every
+// shot is a different scale/framing.
 const XFADE: Record<number, number> = {};
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
   for (const s of SHOTS) {
@@ -112,60 +102,105 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
 };
 
 // ---------------- camera ----------------
-// AURORA v1 LESSON (3 Des 2026): characters
-// must be WHOLE in frame AND clear of the
-// subtitle zone (~y 1682-1920 px). Everyone
-// stands on snow at y 0 (or soaks in the pool
-// with head + shoulders above water); every
-// camera below keeps feet around y 1000-1250 px —
-// clear of the subtitle zone for the FULL shot.
+// Shot sizes are MIXED by rule (4 Des 2026):
+// WIDE 1/5/7/10, MEDIUM 2/3/4, CLOSE-UP 9,
+// EXTREME CLOSE-UP 6/8 — never two medium shots
+// in a row, close-ups reserved for reaction and
+// detail. Every camera MOVES (dolly / pan / push)
+// and reframes inside the shot, so a new
+// composition lands about every ±2 s. Subjects
+// are staged toward the left/right thirds or the
+// upper/lower thirds — the centre of frame is
+// kept clear for the one-word centre subtitles.
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 type Shot = Partial<Cam> & { pos: V3; look: V3 };
 const full = (c: Shot): Cam => ({ fov: 40, roll: 0, ...c });
-const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
-  ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
 const mix3 = (a: V3, b: V3, u: number): V3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+const seg = (u: number, a: number, b: number) => smooth(clamp01((u - a) / (b - a)));
 
 export const camAt = (id: number, f: number): Cam => {
   const s = SHOTS[id - 1];
-  const lf = Math.max(0, f - s.a); // shot-local frame
   const u = clamp01((f - s.a) / Math.max(1, s.b - s.a));
   switch (id) {
-    case 1: // HOOK: low at the pool edge — the
-      // steaming pool fills the frame, ALREADY
-      // full of snow-capped soaking monkeys;
-      // hero + friend stand at the rim, pointing.
-      // v2: closer + lower look — v1's pool was
-      // a thin band with 55% empty snow foreground.
-      return full(dolly([0.6, 2.6, 5.4], [-0.3, 0.2, -10], Math.exp(-0.00012 * lf), { fov: 50 }));
-    case 2: // THE SOAK: closer over the pool —
-      // monkeys submerged to the chin, eyes
-      // closed in bliss, a little one rubbing
-      // the snow on its head; hero crouches at
-      // the rim, friend lifts a camera.
-      // v2: closer + tighter (v1 was as wide as shot 1).
-      return full(dolly([-29.2, 2.4, 6.2], [-30, 0.6, -10], Math.exp(-0.00015 * lf), { fov: 48 }));
-    case 3: // 1963: the wooden Korakukan inn —
-      // the young monkey peeks from behind a
-      // snow rock, then SPLASHES into the bath;
-      // the troop at the rim turns, gasps, then
-      // follows one by one.
-      return full(dolly([31.2, 2.4, 11.5], [29.3, 2.6, -11], Math.exp(-0.00012 * lf), { fov: 56 }));
-    case 4: // MOTHER + BABY: at the pool rim a
-      // mother soaks with the baby's head peeking
-      // from the water beside her; hero + friend
-      // watch from a respectful distance.
-      // v2: camera closer — in v1 the friend was
-      // half out of frame and the hero invisible.
-      return full(dolly([60.4, 2.2, 7.5], [60, 0.6, -10], Math.exp(-0.00015 * lf), { fov: 48 }));
-    case 5: // WARM SEASON (twist): bright day —
-      // the same pool EMPTY and still, not a
-      // monkey in sight; the hero stands at the
-      // rim looking around, the friend points
-      // at the clear sky and shrugs.
+    case 1: // HOOK — WIDE: the whole steaming pool
+      // ALREADY full of soaking monkeys; a slow
+      // push-in tightens to medium by the end.
       return full({
-        pos: mix3([91.6, 2.3, 8.8], [91.0, 2.1, 8.4], smooth(clamp01((u - 0.2) / 0.7))),
-        look: mix3([90.0, 1.0, -12], [89.8, 1.0, -12.5], smooth(clamp01((u - 0.2) / 0.7))),
+        pos: mix3([0, 3.8, 12.5], [0.6, 2.6, 5.6], seg(u, 0, 1)),
+        look: mix3([0, 0.3, -10], [-0.3, 0.2, -10], seg(u, 0, 1)),
+        fov: 56 - 6 * seg(u, 0, 1),
+      });
+    case 2: // CONTEXT — MEDIUM: pan right + push
+      // over the close pool edge as the troop
+      // comes down to the water.
+      return full({
+        pos: mix3([-32.5, 2.5, 7.5], [-29.0, 2.3, 6.0], seg(u, 0, 1)),
+        look: mix3([-30.6, 0.7, -10], [-29.9, 0.6, -10], seg(u, 0, 1)),
+        fov: 48,
+      });
+    case 3: // MOCKERY — MEDIUM: hero + friend in
+      // the side thirds trading the joke, monkeys
+      // soaking mid-frame behind them; slow push.
+      return full({
+        pos: mix3([3.1, 2.3, 8.6], [2.6, 2.1, 6.8], seg(u, 0, 1)),
+        look: mix3([0.2, 0.9, -5.5], [0.2, 0.85, -6], seg(u, 0, 1)),
+        fov: 46,
+      });
+    case 4: // 1963 — MEDIUM into CLOSE: the inn
+      // wide first, then the camera pushes toward
+      // the dive rock as the young monkey jumps.
+      return full({
+        pos: mix3(mix3([31.2, 2.4, 11.5], [30.9, 2.2, 9.0], seg(u, 0, 0.45)), [30.9, 2.1, 3.2], seg(u, 0.45, 1)),
+        look: mix3(mix3([29.3, 2.4, -11], [30.2, 2.0, -9], seg(u, 0, 0.45)), [32.4, 1.5, -6.4], seg(u, 0.45, 1)),
+        fov: 56 - 6 * seg(u, 0.45, 1),
+      });
+    case 5: // ESCALATION — WIDE: the whole troop
+      // follows the young one into the inn pool.
+      return full({
+        pos: mix3([30, 3.6, 14.5], [30, 3.2, 12.0], seg(u, 0, 1)),
+        look: [30, 0.4, -10],
+        fov: 58,
+      });
+    case 6: // "WAIT…?" — EXTREME CLOSE-UP: one
+      // soaking monkey's face fills the LEFT of
+      // the frame (centre kept clear for the
+      // subtitle word), blinking at the camera;
+      // slow push.
+      return full({
+        pos: mix3([-32.2, 0.95, -5.6], [-32.3, 0.9, -6.0], seg(u, 0, 1)),
+        look: [-32.5, 0.3, -8.4],
+        fov: 42,
+      });
+    case 7: // TWIST — WIDE: the pool built just
+      // for the monkeys; they move in one by one.
+      return full({
+        pos: mix3([60, 3.4, 11.8], [60.4, 2.6, 7.8], seg(u, 0, 1)),
+        look: mix3([60, 0.5, -10], [60, 0.5, -10], seg(u, 0, 1)),
+        fov: 54,
+      });
+    case 8: // EXPLANATION — EXTREME CLOSE-UP:
+      // macro over the milky water surface, steam
+      // and foam; a monkey's head at the frame
+      // edge, the hero blowing at the rim.
+      return full({
+        pos: mix3([-28.9, 0.8, -6.2], [-29.2, 0.75, -6.8], seg(u, 0, 1)),
+        look: [-30.3, -0.05, -10.6],
+        fov: 40,
+      });
+    case 9: // RESEARCH — CLOSE-UP: mother + baby
+      // at the rim; the camera pushes in gently
+      // for the reaction.
+      return full({
+        pos: mix3([60.4, 2.2, 7.5], [60.3, 1.8, 4.8], seg(u, 0, 1)),
+        look: mix3([60, 0.6, -10], [59.9, 0.5, -9.0], seg(u, 0, 1)),
+        fov: 48 - 2 * seg(u, 0, 1),
+      });
+    case 10: // CALLBACK — WIDE: the same pool in
+      // warm season, EMPTY; a slow drift as the
+      // hero looks around for the missing troop.
+      return full({
+        pos: mix3([90.5, 3.0, 12.0], [91.0, 2.1, 8.4], seg(u, 0.15, 1)),
+        look: mix3([90.0, 1.0, -12], [89.8, 1.0, -12.5], seg(u, 0.15, 1)),
         fov: 50,
       });
     default:

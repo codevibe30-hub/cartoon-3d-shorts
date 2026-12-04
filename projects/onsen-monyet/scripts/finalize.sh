@@ -6,7 +6,7 @@
 # Output: $EPISODE_OUTPUT (default episode-55s.mp4) in the project root.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-OUT="${EPISODE_OUTPUT:-onsen-monyet-35s.mp4}"
+OUT="${EPISODE_OUTPUT:-onsen-monyet-60s.mp4}"
 
 ls out/chunks/chunk-*.mp4 | sort > out/chunks/list.txt
 # the concat demuxer wants "file '<name>'" lines relative to the list file
