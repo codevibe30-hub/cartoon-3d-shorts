@@ -556,6 +556,32 @@ export class World {
         rock(g, pathX - 6.8, fenceZ - 0.6, 0.75, !warm);
         rock(g, pathX + 7.4, fenceZ + 0.5, 0.6, !warm);
         rock(g, pathX - 8.6, fenceZ + 1.8, 0.5, !warm);
+        // NEAR CLUSTER (fix round, second pass):
+        // the portrait hfov is only ~±15°, so
+        // the fence posts land OUTSIDE the wide
+        // frames — the foreground that actually
+        // reads must sit near the centre line,
+        // inside each wide camera's visible
+        // ground band yet outside the neighbouring
+        // medium shots' bands (per-set z ranges):
+        // two rocks + a drift hump straddling
+        // the footprint trail, plus a wooden
+        // signpost on set A.
+        const clusterZ: [number, number] = role === "inn" ? [8.3, 9.5] : role === "mother" ? [4.2, 5.9] : role === "warm" ? [4.6, 6.4] : [5.2, 7.2];
+        rock(g, pathX - 1.5, clusterZ[0] + 0.4, 0.55, !warm);
+        rock(g, pathX + 1.45, clusterZ[1] - 0.5, 0.7, !warm);
+        const cdrift = new T.Mesh(new T.SphereGeometry(1.5, 10, 8), warm ? grassM : rockSnowM);
+        cdrift.position.set(pathX + 0.1, 0.02, clusterZ[1] + 0.15); cdrift.scale.set(1.25, 0.38, 0.85);
+        cdrift.receiveShadow = true; g.add(cdrift);
+        if (role === "soak" && cx === 0) {
+          const sign = new T.Group(); sign.position.set(pathX + 2.05, 0, 5.8); sign.rotation.y = -0.15; g.add(sign);
+          const spost = new T.Mesh(new T.BoxGeometry(0.16, 1.7, 0.16), woodDarkM);
+          spost.position.y = 0.85; spost.castShadow = true; sign.add(spost);
+          const board = new T.Mesh(new T.BoxGeometry(1.1, 0.5, 0.07), woodM);
+          board.position.y = 1.35; board.castShadow = true; sign.add(board);
+          const scap = new T.Mesh(new T.BoxGeometry(1.16, 0.07, 0.12), rockSnowM);
+          scap.position.y = 1.63; sign.add(scap);
+        }
         if (!warm) {
           for (const [dx, dz, ds] of [[7.8, -1.6, 1.15], [-8.2, 1.2, 0.9]] as const) {
             const drift = new T.Mesh(new T.SphereGeometry(1.5, 10, 8), rockSnowM);
