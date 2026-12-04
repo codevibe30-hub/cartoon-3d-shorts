@@ -347,19 +347,35 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     out.places.push(person(cam, who, cx + ox, gy + stamp(tt, who.i) * 0.45, oz, fo, sc, 0.04));
     blob(out, cx + ox, gy, oz, sc);
   };
-  // the golden key lifted high, with twinkling
-  // sparkles orbiting it
-  const goldKey = (x: number, y: number, z: number, w: number, tt2: number, seed: number) => {
+  // Bundo's GIANT GOLDEN KEY, held IN her raised
+  // hand: the key centre rides 0.28*w above the
+  // hand, so the shaft runs through her grip and
+  // the bow clears her crown — it never floats
+  // free. Hand height from the toon drawing
+  // (stout build, wave ~0.97): 1.45 m at scale 1,
+  // plus her stamp bob, which the key tracks
+  // exactly. Key x is the hand's screen x at the
+  // key's depth (z -2.9), parallax-corrected:
+  // shot 1 kx -0.86, shot 5 kx +0.05. Verified
+  // by projection — shot 1 f30: hand px (217,1277),
+  // bow top (217,1099), teeth (218,1318), face
+  // right edge px 203 (shaft clears it); shot 5
+  // f750: hand px (351,1197), bow top (350,1027),
+  // teeth (351,1236), face right edge px 327.
+  // Sparkles orbit just outside the key, scaled
+  // with w so a giant key gets a giant halo.
+  const bundoKey = (kx: number, z: number, w: number, tt2: number, seed: number, scale: number) => {
+    const ky = 1.45 * scale + stamp(tt2, 71) * 0.45 + 0.28 * w;
     out.fx.push({
       key: "fx|key-gold", cw: 256, ch: 256, draw: drawGoldKey,
-      x, y: y + 0.05 * Math.sin(tt2 * 2.0 + seed), z, w, h: w, rot: q(0.06 * Math.sin(tt2 * 1.6 + seed), 60),
+      x: cx + kx, y: ky, z, w, h: w, rot: q(0.06 * Math.sin(tt2 * 1.6 + seed), 60),
     });
     for (let k = 0; k < 3; k++) {
-      const a = tt2 * 0.9 + seed + k * 2.1, r = 0.9 + 0.25 * Math.sin(tt2 * 1.3 + k);
-      const sw = 0.22 + 0.1 * Math.sin(tt2 * 3 + k * 1.7);
+      const a = tt2 * 0.9 + seed + k * 2.1, r = (0.47 + 0.13 * Math.sin(tt2 * 1.3 + k)) * w;
+      const sw = (0.115 + 0.05 * Math.sin(tt2 * 3 + k * 1.7)) * w;
       out.fx.push({
         key: "fx|sparkle", cw: 64, ch: 64, draw: drawSparkle,
-        x: x + Math.cos(a) * r, y: y + 0.35 + Math.sin(a) * 0.55, z: z + 0.1, w: sw, h: sw,
+        x: cx + kx + Math.cos(a) * r, y: ky + 0.18 * w + Math.sin(a) * 0.29 * w, z: z + 0.1, w: sw, h: sw,
       });
     }
   };
@@ -371,7 +387,10 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // walking away with their backpacks.
     stand(BUNDO, -1.5, -3,
       { mode: "stand", expr: "grin", blink: lidAt(tt, 71), wave: q(0.97 + 0.02 * Math.sin(tt * 2.2), 30), headTilt: q(-0.05 + 0.03 * Math.sin(tt * 1.1), 30) }, 1.15);
-    goldKey(cx - 0.95, 3.35, -2.9, 1.7, tt, 71);
+    // GIANT key IN her raised hand (w 3.3: drawn
+    // 219 px tall at f30, matching shot 5's 209 px
+    // at f750 — big from frame 0).
+    bundoKey(-0.86, -2.9, 3.3, tt, 71, 1.15);
     walkAway(HERO, -7, 5, -1.5, -4, 0, 1, u < 0.5 ? "grin" : "smile");
     walkAway(FRIEND, -8.5, 3.5, -2, -5, 0, 1, "smile");
     walkAway(CROWD[5], -6, 7, -1, -3.5, 0, 1, "grin");
@@ -411,11 +430,21 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // at the green rice fields and the house
     // while the young men hurry to the bus and
     // board it to leave (world.ts drives the bus).
-    stand(IBU, -1, -3,
+    // she stands LEFT of the bus lane (x -3, not
+    // -1): the stopped bus (world x 34.7..39.3)
+    // would hide her behind its roof from the
+    // shot-3 camera if she stood at x -1 — the
+    // sightline to her chest passes left of the
+    // bus only from x -3 (ray-test verified).
+    stand(IBU, -3, -3,
       { mode: "stand", expr: "grin", blink: lidAt(tt, 72), wave: q(0.95 + 0.03 * Math.sin(tt * 2.0), 30), headTilt: q(-0.08 + 0.03 * Math.sin(tt * 1.1), 30) }, 1.1);
-    if (u < 0.62) walkAway(HERO, -8, -0.5, -1.5, -0.6, 0, 0.62, "grin");
-    if (u < 0.66) walkAway(FRIEND, -9.5, -1.8, -2.2, -0.9, 0, 0.66, "smile");
-    if (u < 0.6) walkAway(CROWD[6], -7, 1.2, -1, -0.4, 0, 0.6, "grin");
+    // the young men hurry to the BUS DOOR (the bus
+    // stops at local x +3, left edge +0.7) and
+    // vanish as they board — their old endpoints
+    // (-0.5 / -1.8 / 1.2) stopped metres short of it.
+    if (u < 0.62) walkAway(HERO, -8, 1.6, -1.5, -0.6, 0, 0.62, "grin");
+    if (u < 0.66) walkAway(FRIEND, -9.5, 1.2, -2.2, -0.9, 0, 0.66, "smile");
+    if (u < 0.6) walkAway(CROWD[6], -7, 2.0, -1, -0.4, 0, 0.6, "grin");
     crowd(CROWD_C, 2.4);
   }
 
@@ -457,7 +486,9 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // far away as the camera pulls back and up.
     stand(BUNDO, -0.5, -3,
       { mode: "stand", expr: "grin", blink: lidAt(tt, 71), wave: q(0.97 + 0.02 * Math.sin(tt * 2.2), 30), headTilt: q(-0.06 + 0.03 * Math.sin(tt * 1.1), 30) }, 1.2);
-    goldKey(cx + 0.1, 3.6, -2.9, 1.9, tt, 71);
+    // the key rides IN her raised hand again,
+    // shaft through her grip, bow above her crown.
+    bundoKey(0.05, -2.9, 1.9, tt, 71, 1.2);
     stand(IBU, -3.5, -4,
       { mode: "stand", expr: "laugh", blink: lidAt(tt, 72), wave: signWave(tt, 72, 2.8), headTilt: signTilt(tt, 72) });
     stand(NENEK, 2.8, -4,

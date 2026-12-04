@@ -162,11 +162,12 @@ export const camAt = (id: number, f: number): Cam => {
       // green rice fields — the mother points at
       // the fields and the house while the young
       // men board the bus to leave.
-      // FOV math: look elev -2.9 deg, fov 60
-      // (half 30) -> bottom edge -32.9 deg;
-      // mother feet (z -3) at -16.2 deg ->
-      // ~y 1420 px, clear. Bus wheels (z 0) at
-      // -18.4 deg -> ~y 1370 px.
+      // FOV math (projection-verified): the bus
+      // rolls in f440, stops f468-509 at px x
+      // 242..750, y 1177..1539 (wheels ~y 1535,
+      // clear of the subtitle zone), out by f547.
+      // Mother at (-3,-3): feet px (176,1320),
+      // head (174,1160) — clear of the bus lane.
       return full(dolly([44, 6, 15], [34, 4.5, -8], Math.exp(-0.00015 * lf), { fov: 60 }));
     case 4: // THE TWIST: medium on the wife's
       // house — the married young man arrives,

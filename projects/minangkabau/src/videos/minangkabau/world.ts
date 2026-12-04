@@ -517,17 +517,28 @@ export class World {
     // ---- THE BUS (shot 3 only) ----
     // It rolls in from the left, stops at the
     // house so the young men can board, then
-    // drives off to the right.
+    // drives off to the right. bx is LOCAL to
+    // set C's group (already at cx +34): the old
+    // `34 + bx` double-counted the set offset
+    // and parked the bus at world x 68, ~81 deg
+    // off the shot-3 camera axis — outside the
+    // frame in every shot-3 sample. It stops at
+    // local +3, clear of the mother at local -3,
+    // and the men walk to its door. Verified
+    // by projection: f440 px x -192..246 (rolling
+    // in), stopped f468-509 px x 242..750,
+    // y 1177..1535 (clear of the subtitle zone),
+    // out of frame by f547.
     if (this.bus) {
       const sh = SHOTS[2];
       const u = clamp01((f - sh.a) / Math.max(1, sh.b - sh.a));
       if (id === 3) {
         this.bus.g.visible = true;
         let bx = 0, moving = false;
-        if (u < 0.45) { bx = -16 + 16 * smooth(u / 0.45); moving = true; }
-        else if (u < 0.7) { bx = 0; }
-        else { bx = 20 * easeIn((u - 0.7) / 0.3); moving = true; }
-        this.bus.g.position.set(34 + bx, moving ? 0.02 * Math.abs(Math.sin(tt * 9)) : 0, 0);
+        if (u < 0.45) { bx = -16 + 19 * smooth(u / 0.45); moving = true; }
+        else if (u < 0.7) { bx = 3; }
+        else { bx = 3 + 20 * easeIn((u - 0.7) / 0.3); moving = true; }
+        this.bus.g.position.set(bx, moving ? 0.02 * Math.abs(Math.sin(tt * 9)) : 0, 0);
         for (const w of this.bus.wheels) w.rotation.z = -bx / 0.42;
       } else {
         this.bus.g.visible = false;
