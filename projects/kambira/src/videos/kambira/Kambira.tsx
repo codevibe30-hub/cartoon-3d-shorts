@@ -158,17 +158,25 @@ const TextOverlay: React.FC = () => {
   if (!cap) return null;
   const popIn = interpolate(f, [cap.from, cap.from + 3], [0.9, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const fontSize = Math.min(150, Math.floor(880 / Math.max(1, cap.text.length) / 0.52));
-  // centre the word box on 65% of the 1920px height
-  const marginTop = Math.round(0.65 * 1920 - (fontSize * 1.15) / 2);
+  // centre the word box on 65% of the 1920px height.
+  // FIX (4 Des, verification round): explicit absolute
+  // positioning — the old flex version silently kept
+  // AbsoluteFill's default flexDirection:"column", so
+  // justifyContent:"center" centred the box VERTICALLY
+  // (marginTop included) and alignItems:"flex-start"
+  // pinned it LEFT: the word rendered at ~80% height,
+  // left-aligned, long words cropped. Measured, not
+  // guessed — do not go back to flex here.
+  const top = Math.round(0.65 * 1920 - (fontSize * 1.15) / 2);
   return (
-    <AbsoluteFill style={{ pointerEvents: "none", display: "flex", alignItems: "flex-start", justifyContent: "center" }}>
-      <div style={{ transform: `scale(${popIn})`, marginTop }}>
-        <div style={{
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <div style={{ position: "absolute", top, left: 0, width: 1080, textAlign: "center", transform: `scale(${popIn})` }}>
+        <span style={{
           whiteSpace: "nowrap", color: "#ffffff",
           fontFamily: "'Nunito', sans-serif", fontWeight: 500,
-          fontSize, lineHeight: 1.15, textAlign: "center", letterSpacing: 0.5,
+          fontSize, lineHeight: 1.15, letterSpacing: 0.5,
           textShadow: "0 5px 0 #000, 5px 0 0 #000, -5px 0 0 #000, 0 -5px 0 #000, 3.5px 3.5px 0 #000, -3.5px 3.5px 0 #000, 3.5px -3.5px 0 #000, -3.5px -3.5px 0 #000, 0 19px 38px rgba(0,0,0,0.55)",
-        }}>{cap.text}</div>
+        }}>{cap.text}</span>
       </div>
     </AbsoluteFill>
   );
