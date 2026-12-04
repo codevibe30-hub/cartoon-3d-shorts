@@ -116,6 +116,86 @@ const pineTex = () => ctex("pineHD", 256, 256, (g, r) => {
     g.beginPath(); g.arc(r() * 256, r() * 256, 3 + r() * 9, 0, Math.PI * 2); g.fill();
   }
 });
+// rock face: warm gray with darker cracks and
+// pale lichen speckles — never a flat fill
+const rockTex = () => ctex("rockHD", 256, 256, (g, r) => {
+  g.fillStyle = "#8a8578"; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 1500; i++) {
+    const v = r();
+    g.fillStyle = v < 0.5 ? `rgba(${100 + r() * 40 | 0},${96 + r() * 36 | 0},${84 + r() * 30 | 0},${0.2 + r() * 0.3})` : `rgba(${60 + r() * 26 | 0},${58 + r() * 24 | 0},${50 + r() * 20 | 0},${0.18 + r() * 0.28})`;
+    g.fillRect(r() * 256, r() * 256, 2 + r() * 7, 2 + r() * 5);
+  }
+  g.strokeStyle = "rgba(52,50,44,0.4)"; g.lineWidth = 1.4;
+  for (let i = 0; i < 22; i++) {
+    g.beginPath();
+    let x = r() * 256, y = r() * 256;
+    g.moveTo(x, y);
+    for (let j = 0; j < 4; j++) { x += (r() - 0.5) * 46; y += r() * 30; g.lineTo(x, y); }
+    g.stroke();
+  }
+  for (let i = 0; i < 260; i++) {
+    g.fillStyle = `rgba(${196 + r() * 40 | 0},${198 + r() * 36 | 0},${170 + r() * 30 | 0},${0.15 + r() * 0.25})`;
+    g.beginPath(); g.arc(r() * 256, r() * 256, 1 + r() * 3, 0, Math.PI * 2); g.fill();
+  }
+});
+// mountain: exposed rock low, patchy snowline,
+// clean snow cap high (canvas top = cone top)
+const mountTex = () => ctex("mountHD", 512, 512, (g, r) => {
+  g.fillStyle = "#7d7668"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 2600; i++) {
+    const v = r();
+    g.fillStyle = v < 0.5 ? `rgba(${96 + r() * 44 | 0},${90 + r() * 40 | 0},${78 + r() * 32 | 0},${0.2 + r() * 0.3})` : `rgba(${56 + r() * 28 | 0},${54 + r() * 26 | 0},${48 + r() * 22 | 0},${0.18 + r() * 0.26})`;
+    g.fillRect(r() * 512, r() * 512, 2 + r() * 9, 2 + r() * 6);
+  }
+  // snow drifts creeping down from the top in
+  // irregular tongues (canvas y 0 = summit)
+  for (let i = 0; i < 46; i++) {
+    const x = r() * 512, len = 60 + r() * 240, w = 14 + r() * 46;
+    const gr = g.createLinearGradient(0, 0, 0, len);
+    gr.addColorStop(0, "rgba(238,243,249,0.95)"); gr.addColorStop(1, "rgba(238,243,249,0)");
+    g.fillStyle = gr;
+    g.save(); g.translate(x, 0); g.fillRect(-w / 2, 0, w, len); g.restore();
+  }
+  const cap = g.createLinearGradient(0, 0, 0, 190);
+  cap.addColorStop(0, "rgba(240,245,251,1)"); cap.addColorStop(1, "rgba(240,245,251,0)");
+  g.fillStyle = cap; g.fillRect(0, 0, 512, 190);
+  for (let i = 0; i < 1500; i++) {
+    g.fillStyle = `rgba(${235 + r() * 20 | 0},${240 + r() * 15 | 0},${248},${0.1 + r() * 0.25})`;
+    g.fillRect(r() * 512, r() * 190, 1 + r() * 4, 1 + r() * 3);
+  }
+});
+// pine bark: vertical dark streaks on brown
+const barkTex = () => ctex("barkHD", 128, 256, (g, r) => {
+  g.fillStyle = "#4a3220"; g.fillRect(0, 0, 128, 256);
+  for (let i = 0; i < 130; i++) {
+    const v = r();
+    g.fillStyle = v < 0.5 ? `rgba(${26 + r() * 22 | 0},${18 + r() * 14 | 0},${10 + r() * 8 | 0},${0.3 + r() * 0.35})` : `rgba(${104 + r() * 36 | 0},${76 + r() * 26 | 0},${46 + r() * 18 | 0},${0.2 + r() * 0.3})`;
+    g.fillRect(r() * 128, r() * 256, 1 + r() * 3, 12 + r() * 44);
+  }
+});
+// inn plaster: warm cream with faint noise and
+// horizontal siding seams
+const plasterTex = () => ctex("plasterHD", 256, 256, (g, r) => {
+  g.fillStyle = "#e8dcc4"; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 1100; i++) {
+    const v = r();
+    g.fillStyle = v < 0.5 ? `rgba(${196 + r() * 30 | 0},${178 + r() * 26 | 0},${142 + r() * 22 | 0},${0.16 + r() * 0.24})` : `rgba(${246 + r() * 9 | 0},${238 + r() * 12 | 0},${216 + r() * 16 | 0},${0.2 + r() * 0.25})`;
+    g.fillRect(r() * 256, r() * 256, 2 + r() * 6, 1 + r() * 3);
+  }
+  g.fillStyle = "rgba(120,96,64,0.28)";
+  for (let y = 42; y < 256; y += 43) g.fillRect(0, y, 256, 2);
+});
+// roof tiles: rows of dark red-brown arcs
+const tileTex = () => ctex("tileHD", 256, 256, (g, r) => {
+  g.fillStyle = "#7a4a3a"; g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 22) {
+    for (let x = 0; x < 256; x += 26) {
+      g.fillStyle = `rgba(${96 + r() * 34 | 0},${56 + r() * 22 | 0},${42 + r() * 16 | 0},0.55)`;
+      g.beginPath(); g.arc(x + 13 + (y % 44 === 0 ? 0 : 13), y + 20, 13, Math.PI, 0); g.fill();
+    }
+    g.fillStyle = "rgba(46,26,20,0.5)"; g.fillRect(0, y + 20, 256, 2.4);
+  }
+});
 const puffTex = () => ctex("puffSoft", 256, 256, (g) => {
   const gr = g.createRadialGradient(128, 128, 8, 128, 128, 124);
   gr.addColorStop(0, "rgba(255,255,255,0.85)"); gr.addColorStop(0.55, "rgba(255,255,255,0.38)"); gr.addColorStop(1, "rgba(255,255,255,0)");
@@ -176,15 +256,15 @@ export class World {
     const waterM = new T.MeshBasicMaterial({ map: rep(this.waterTex, 2, 2) });
     const snowM = lam2(rep(snowTex(), 5, 5), "#ffffff", { rough: 1 });
     const grassM = lam2(rep(grassTex(), 5, 5), "#ffffff", { rough: 1 });
-    const hillSnowM = lam2(rep(snowTex(), 6, 3), "#ffffff", { rough: 1 });
+    const hillSnowM = lam2(rep(mountTex(), 3, 1), "#ffffff", { rough: 1 });
     const woodM = lam2(rep(woodTex(), 2, 1), "#ffffff", { rough: 0.9 });
-    const woodDarkM = lam2(null, "#5a3a20", { rough: 0.9 });
+    const woodDarkM = lam2(rep(woodTex(), 1, 1), "#9a7a58", { rough: 0.9 });
     const pineM = lam2(rep(pineTex(), 1, 1), "#ffffff", { rough: 1 });
-    const trunkM = lam2(null, "#4a3220", { rough: 1 });
-    const wallM = lam2(null, "#e8dcc4", { rough: 0.95 });
-    const roofM = lam2(null, "#7a4a3a", { rough: 0.95 });
-    const rockM = lam2(null, "#8a8578", { rough: 1 });
-    const rockSnowM = lam2(null, "#dfe8f0", { rough: 1 });
+    const trunkM = lam2(rep(barkTex(), 1, 2), "#ffffff", { rough: 1 });
+    const wallM = lam2(rep(plasterTex(), 2, 1), "#ffffff", { rough: 0.95 });
+    const roofM = lam2(rep(tileTex(), 3, 1), "#ffffff", { rough: 0.95 });
+    const rockM = lam2(rep(rockTex(), 1, 1), "#ffffff", { rough: 1 });
+    const rockSnowM = lam2(rep(snowTex(), 1, 1), "#ffffff", { rough: 1 });
     const steelM = lam2(null, "#c8ccd2", { rough: 0.45 });
     const rr2 = (a: number, b: number) => a + r() * (b - a);
 
@@ -247,7 +327,7 @@ export class World {
     };
     // FOAM: a white bubbling patch on the pool
     const foam = (parent: THREE.Object3D, setI: number, x: number, z: number, big: boolean) => {
-      const mat = new T.MeshBasicMaterial({ color: "#eef7f2", transparent: true, opacity: 0.55, depthWrite: false });
+      const mat = new T.MeshBasicMaterial({ map: puffT, color: "#eef7f2", transparent: true, opacity: 0.55, depthWrite: false });
       const m = new T.Mesh(new T.CircleGeometry(1, 26), mat);
       m.rotation.x = -Math.PI / 2;
       m.position.set(x, 0.03, z);
@@ -256,13 +336,48 @@ export class World {
       this.foams.push({ m, mat, setI, big });
       return m;
     };
-    // HILL: a big snow cone — the valley slopes
+    // MOUNTAIN: a JAGGED MULTI-PEAK massif, not
+    // a plain cone (Baginda Raja's correction,
+    // 4 Des 2026: "gunung cuman kerucut aja"
+    // reads as a bug). One craggy main peak —
+    // cone vertices pushed in/out by layered
+    // angular noise so the silhouette breaks
+    // into ridges and shoulders, facets
+    // recomputed flat — plus two satellite
+    // peaks of different heights fused at the
+    // base. The mountain texture bands exposed
+    // rock low to snow high.
+    const craggyCone = (rad: number, h: number, seed: number) => {
+      const geo = new T.ConeGeometry(rad, h, 18, 5);
+      const pos = geo.attributes.position as THREE.BufferAttribute;
+      const v = new T.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i);
+        const th = Math.atan2(v.z, v.x);
+        const t = THREE.MathUtils.clamp(v.y / h + 0.5, 0, 1); // 0 base, 1 summit
+        const radNow = Math.hypot(v.x, v.z);
+        if (radNow > 0.01) {
+          const n = 0.16 * Math.sin(3 * th + seed) + 0.11 * Math.sin(7 * th + seed * 2.7) + 0.06 * Math.sin(13 * th + seed * 4.3);
+          const k = 1 + n * (1 - t * 0.45);
+          pos.setX(i, v.x * k); pos.setZ(i, v.z * k);
+        }
+        if (t > 0.02 && t < 0.98) pos.setY(i, v.y + 0.22 * Math.sin(5 * th + seed * 1.9) * Math.sin(t * Math.PI));
+      }
+      const faceted = geo.toNonIndexed();
+      faceted.computeVertexNormals();
+      return faceted;
+    };
     const hill = (parent: THREE.Object3D, x: number, z: number, rad: number, h: number, mat: THREE.Material) => {
-      const m = new T.Mesh(new T.ConeGeometry(rad, h, 9), mat);
-      m.position.set(x, h / 2 - 1.5, z);
-      m.rotation.y = r() * 3;
-      parent.add(m);
-      return m;
+      const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = r() * 3; parent.add(g);
+      const main = new T.Mesh(craggyCone(rad, h, r() * 10), mat);
+      main.position.y = h / 2 - 1.5; main.castShadow = true; main.receiveShadow = true; g.add(main);
+      const sat1 = new T.Mesh(craggyCone(rad * 0.62, h * 0.58, r() * 10), mat);
+      sat1.position.set(rad * 0.52, h * 0.29 - 1.5, rad * 0.18); sat1.rotation.y = r() * 3;
+      sat1.castShadow = true; sat1.receiveShadow = true; g.add(sat1);
+      const sat2 = new T.Mesh(craggyCone(rad * 0.5, h * 0.42, r() * 10), mat);
+      sat2.position.set(-rad * 0.55, h * 0.21 - 1.5, -rad * 0.22); sat2.rotation.y = r() * 3;
+      sat2.castShadow = true; sat2.receiveShadow = true; g.add(sat2);
+      return g;
     };
     // SNOW PINE: trunk + layered dark-green cones
     // with white snow caps (snow=false in the
@@ -272,13 +387,19 @@ export class World {
       const trunk = new T.Mesh(new T.CylinderGeometry(0.14, 0.22, 1.6, 7), trunkM);
       trunk.position.set(0, 0.8, 0); trunk.castShadow = true; g.add(trunk);
       const crown = new T.Group(); crown.position.set(0, 1.6, 0); g.add(crown);
-      for (const [cy, cr] of [[0.6, 1.5], [1.5, 1.15], [2.3, 0.8]] as const) {
-        const c = new T.Mesh(new T.ConeGeometry(cr, 1.6, 9), pineM);
-        c.position.set(0, cy, 0); c.castShadow = true; crown.add(c);
-        if (!snow) continue;
-        const cap = new T.Mesh(new T.ConeGeometry(cr * 0.82, 0.5, 9), rockSnowM);
-        cap.position.set(0, cy + 0.75, 0); crown.add(cap);
-      }
+      const tiers = [[0.55, 1.55], [1.35, 1.22], [2.05, 0.9], [2.65, 0.58]] as const;
+      tiers.forEach(([cy, cr], ti) => {
+        const c = new T.Mesh(new T.ConeGeometry(cr, 1.6, 10), pineM);
+        // slight per-tier rotation + lean so the
+        // crown reads grown, not stamped out
+        c.position.set((r() - 0.5) * 0.09, cy, (r() - 0.5) * 0.09);
+        c.rotation.y = r() * 3; c.rotation.z = (r() - 0.5) * 0.045;
+        c.castShadow = true; crown.add(c);
+        if (!snow) return;
+        const cap = new T.Mesh(new T.ConeGeometry(cr * 0.82, 0.5, 10), rockSnowM);
+        cap.position.set(c.position.x, cy + 0.75, c.position.z); cap.rotation.y = c.rotation.y; crown.add(cap);
+        void ti;
+      });
       this.sways.push({ g: crown, ph: r() * 6.28, amp: 0.02 });
       return g;
     };
