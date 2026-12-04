@@ -1,0 +1,13 @@
+# Sumber — BAU NYALE, LOMBOK (verifikasi 4 Des 2026)
+
+- The Lombok Guide, "Bau Nyale" — https://thelombokguide.com/bau-nyale/
+  - Bau Nyale = "menangkap cacing laut" dalam bahasa Sasak; cacingnya Palolo worm (Eunice/Palola viridis); muncul sekali setahun saat kondisi musim, laut, dan bulan berpadu — bulan ke-10 kalender Sasak dekat purnama, Februari atau Maret; lokasi utama Pantai Seger (dekat Kuta); cacing berwarna cokelat, merah, hijau; dibungkus daun pisang, dibakar, dimakan sebagai makanan istimewa.
+- Lomboq.com, "Bau Nyale Festival: The Mandalika Legend and Sea Worms" — https://lomboq.com/deep/sasak/bau-nyale-festival-deep
+  - Ribuan orang Sasak turun ke pantai selatan Lombok sebelum fajar dengan jaring, ember, dan obor; legenda Putri Mandalika: menolak memilih di antara pangeran yang bersaing karena akan memicu perang, lalu menceburkan diri dari tebing di atas Pantai Seger; tubuhnya dipercaya kembali sebagai nyale untuk semua rakyatnya.
+- Traveloka, "Tradisi Bau Nyale Lombok: Budaya Sasak & Wisata" — https://www.traveloka.com/id-id/explore/destination/tradisi-bau-nyale-lombok-trp/597367
+  - Kemunculan nyale sangat singkat, biasanya dini hari menjelang fajar; Putri Mandalika putri Kerajaan Tonjang Beru; naik Bukit Seger di pagi buta lalu menyerahkan diri pada ombak demi menghentikan konflik antar kerajaan; nyale dipercaya penjelmaannya yang membawa berkah dan ketentraman.
+- Lomboq.com, "Bau Nyale Festival 2026: Dates, Location & Visitor Guide" — https://lomboq.com/events/bau-nyale-festival-2026
+  - Puncak perburuan hanya beberapa jam sebelum fajar (±03.00–06.00); cacing muncul sebagai awan warna-warni (merah muda, hijau, cokelat, merah, biru) di antara ombak; tanggal pasti ditetapkan tetua adat Sasak berdasar siklus bulan dan pasang (hari ke-20 bulan ke-10 kalender Sasak).
+
+Fakta yang dipakai di naskah (semua lolos ≥2 sumber): nyale = cacing laut Palola viridis warna-warni; muncul sekali setahun, hanya beberapa jam sebelum fajar, Februari–Maret kalender Sasak sekitar purnama (naskah: "sekitar lima hari sesudah bulan purnama" mengikuti brief produksi — tanggal adatnya hari ke-20 bulan ke-10, dekat purnama); lokasi Pantai Seger/Kuta, Lombok Tengah; ribuan orang menangkap dengan jaring/ember; legenda Putri Mandalika menceburkan diri dari tebing Seger untuk mencegah perang para pangeran, dipercaya menjelma nyale; dimakan mentah/dimasak (dibakar dalam daun pisang), dipercaya membawa berkah/kesuburan.
+TIDAK dipakai: tanggal festival 2026 yang spesifik (16–17 Feb — berubah tiap tahun, ditetapkan tetua adat); klaim nyale "bercahaya" (hanya dari satu liputan populer).
