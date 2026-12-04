@@ -429,9 +429,21 @@ export class World {
       const roof = new T.Mesh(new T.ConeGeometry(3.6, 1.6, 4), roofM);
       roof.rotation.y = Math.PI / 4; roof.scale.set(1.45, 1, 1.05);
       roof.position.set(0, 3.4, 0); roof.castShadow = true; g.add(roof);
-      const snowRoof = new T.Mesh(new T.ConeGeometry(3.6 * 0.92, 0.5, 4), rockSnowM);
+      // snow cap HUGGING the roof's upper slope
+      // (mini-fix 4 Des 2026): the old plate
+      // (r 3.31 x h 0.5 at y 4.02) floated above
+      // the roof tiles with a visible air gap.
+      // The cap is a cone on the same axis,
+      // rotation and scale whose base rim
+      // (y 3.3, r 1.98) tucks just INSIDE the
+      // roof surface (r 2.03 at that height)
+      // and which stands proud of the slope
+      // everywhere above it; its apex (4.35)
+      // covers the roof apex (4.2) — no gap,
+      // edges follow the roof pitch.
+      const snowRoof = new T.Mesh(new T.ConeGeometry(1.98, 1.05, 4), rockSnowM);
       snowRoof.rotation.y = Math.PI / 4; snowRoof.scale.set(1.45, 1, 1.05);
-      snowRoof.position.set(0, 4.02, 0); g.add(snowRoof);
+      snowRoof.position.set(0, 3.825, 0); g.add(snowRoof);
       // warm paper windows on the pool side
       for (const wx of [-1.7, 0, 1.7]) {
         const winF = new T.Mesh(new T.BoxGeometry(1.0, 1.0, 0.06), woodDarkM);
@@ -505,7 +517,20 @@ export class World {
       apron.position.set(0, -0.25, 30); apron.receiveShadow = true; g.add(apron);
       const far2M = warm ? lam2(rep(grassTex(), 11, 22), "#ffffff", { rough: 1 }) : lam2(rep(snowTex(), 11, 22), "#ffffff", { rough: 1 });
       const far2 = new T.Mesh(new T.BoxGeometry(64, 0.5, 52), far2M);
-      far2.position.set(0, -0.25, -71); far2.receiveShadow = true; g.add(far2);
+      // MINI-FIX (4 Des 2026): the warm set's
+      // far2 is COPLANAR (top y 0) with the
+      // neighbouring snow sets' far2 slabs,
+      // which overlap it in x — at the grazing
+      // horizon angle of shot 10 the snow slab
+      // won the depth fight in a coherent patch
+      // and read as a white band across set E's
+      // horizon. Raising the warm slab 6 cm
+      // puts its grass surface decisively on
+      // top in the overlap (at a ~1.3 deg
+      // grazing angle that is metres of depth
+      // separation); the 6 cm lip against the
+      // far bank reads as a ground ridge.
+      far2.position.set(0, -0.25 + (warm ? 0.06 : 0), -71); far2.receiveShadow = true; g.add(far2);
       // FOREGROUND DRESSING for the wide shots
       // (fix round): a low wooden fence with a
       // gate gap on the visitor path, a trail
