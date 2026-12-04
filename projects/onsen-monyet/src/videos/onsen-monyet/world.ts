@@ -335,9 +335,15 @@ export class World {
     };
 
     // ---------- VALLEY SET builder (A..E) ----------
-    const valleySet = (si: number) => {
-      const cx = SET_CXS[si];
-      const warm = si === 4; // warm season: no snow
+    // Sets are keyed by LOCATION + ROLE, not by
+    // shot number (the 10-shot timeline revisits
+    // sets): A(0) + B(-30) soak, C(+30) the 1963
+    // inn, D(+60) mother + baby, E(+90) warm.
+    // setI keeps the legacy indices the gas /
+    // foam animation timing keys off (inn = 2).
+    const valleySet = (cx: number, role: "soak" | "inn" | "mother" | "warm") => {
+      const si = role === "inn" ? 2 : role === "mother" ? 3 : role === "warm" ? 4 : cx === -30 ? 1 : 0;
+      const warm = role === "warm"; // warm season: no snow
       const g = new T.Group(); g.position.set(cx, 0, 0); this.group.add(g);
       const groundM = warm ? grassM : snowM;
       // the onsen pool v2 (x -6.5..6.5, z -15.5..-4.5)
@@ -371,7 +377,7 @@ export class World {
       pine(g, -9, -20, 1.2, !warm); pine(g, 10.5, -21, 1.3, !warm);
       rock(g, -6.5, -3.5, 1.0, !warm); rock(g, 7.5, -4, 0.8, !warm); rock(g, 10.5, 1.5, 0.9, !warm);
 
-      if (si === 0 || si === 1) {
+      if (role === "soak") {
         // THE SOAK: steam rising off the pool +
         // gentle bubbles + falling snowflakes
         for (let i = 0; i < 8; i++) gas(g, "steam", si, POOL[0] + rr2(-5, 5), 0.2, POOL[1] + rr2(-5, 5), rr2(1.6, 3.0));
@@ -381,7 +387,7 @@ export class World {
         const deck = new T.Mesh(new T.BoxGeometry(3.6, 0.16, 1.6), woodM);
         deck.position.set(-1.5, 0.08, -4.6); deck.receiveShadow = true; g.add(deck);
       }
-      if (si === 2) {
+      if (role === "inn") {
         // 1963: the Korakukan inn behind the pool,
         // the dive rock at the pool's near edge,
         // steam + snowflakes in golden light
@@ -399,7 +405,7 @@ export class World {
         for (let i = 0; i < 6; i++) gas(g, "steam", si, POOL[0] + rr2(-5, 5), 0.2, POOL[1] + rr2(-5, 5), rr2(1.6, 2.6));
         for (let i = 0; i < 20; i++) flake(g, si, rr2(-9, 9), rr2(1, 9), rr2(-16, 6), rr2(0.12, 0.3));
       }
-      if (si === 3) {
+      if (role === "mother") {
         // MOTHER + BABY: steam + snowflakes, a
         // low snow drift the mother leans on
         for (let i = 0; i < 8; i++) gas(g, "steam", si, POOL[0] + rr2(-5, 5), 0.2, POOL[1] + rr2(-5, 5), rr2(1.6, 3.0));
@@ -411,7 +417,7 @@ export class World {
         drift.position.set(-4.2, 0.05, -3.0); drift.scale.set(0.9, 0.35, 0.7);
         drift.receiveShadow = true; g.add(drift);
       }
-      if (si === 4) {
+      if (role === "warm") {
         // WARM SEASON: the same pool, EMPTY — a
         // faint haze only, no steam, no snow,
         // green banks, one tipped bucket of
@@ -429,11 +435,11 @@ export class World {
       return g;
     };
 
-    valleySet(0);
-    valleySet(1);
-    valleySet(2);
-    valleySet(3);
-    valleySet(4);
+    valleySet(0, "soak");
+    valleySet(-30, "soak");
+    valleySet(30, "inn");
+    valleySet(60, "mother");
+    valleySet(90, "warm");
 
     // drifting clouds — pale winter puffs for
     // the day shots, warm gold for the flashback
@@ -517,7 +523,7 @@ export class World {
     const flick = 1 + 0.03 * Math.sin(tt * 5) + 0.02 * Math.sin(tt * 3.1 + 1);
     this.bounce.position.set(cx, 3.2, -8);
     this.bounce.intensity = 3 * flick;
-    this.bounce.color.set(id === 3 ? "#ffd9a8" : "#e8f0f8");
+    this.bounce.color.set(id === 4 ? "#ffd9a8" : "#e8f0f8");
 
     // ---- STANDAR GERAK: everything that should move, moves ----
     // the pool water itself drifts: texture offset
