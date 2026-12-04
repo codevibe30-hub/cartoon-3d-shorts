@@ -489,6 +489,84 @@ export class World {
       // far bank beyond the pool (z -15 .. -46)
       const far = new T.Mesh(new T.BoxGeometry(30, 0.5, 30), groundM);
       far.position.set(0, -0.25, -30); far.receiveShadow = true; g.add(far);
+      // FIX ROUND (4 Des 2026, gerbang visual
+      // agent utama): the WIDE shots showed the
+      // WORLD EDGE — the bank ended at z +6.5
+      // with void filling the frame's lower
+      // third (plus black edge lines), and the
+      // far bank ended at z -45 leaving a hard
+      // horizon line between the hills. The
+      // ground now runs far past every camera:
+      // a front apron to z +53 and a far slab
+      // to z -97, texture density matched to
+      // the bank's 6 m x 2.4 m tile.
+      const apronM = warm ? lam2(rep(grassTex(), 6, 20), "#ffffff", { rough: 1 }) : lam2(rep(snowTex(), 6, 20), "#ffffff", { rough: 1 });
+      const apron = new T.Mesh(new T.BoxGeometry(38, 0.5, 47), apronM);
+      apron.position.set(0, -0.25, 30); apron.receiveShadow = true; g.add(apron);
+      const far2M = warm ? lam2(rep(grassTex(), 11, 22), "#ffffff", { rough: 1 }) : lam2(rep(snowTex(), 11, 22), "#ffffff", { rough: 1 });
+      const far2 = new T.Mesh(new T.BoxGeometry(64, 0.5, 52), far2M);
+      far2.position.set(0, -0.25, -71); far2.receiveShadow = true; g.add(far2);
+      // FOREGROUND DRESSING for the wide shots
+      // (fix round): a low wooden fence with a
+      // gate gap on the visitor path, a trail
+      // of footprints running from the gate to
+      // the pool rim, snow-capped rocks and
+      // drifts flanking the path — the lower
+      // frame must never be empty white again.
+      // fenceZ is tuned per set so the fence
+      // lands inside each wide camera's visible
+      // ground band. Set B (cx -30) is skipped:
+      // it only hosts medium / ECU shots whose
+      // cameras sit inside this zone.
+      if (cx !== -30) {
+        const fenceZ = role === "inn" ? 9.2 : role === "mother" ? 5.6 : role === "warm" ? 5.8 : 8.6;
+        const pathX = role === "inn" || role === "warm" ? 0.5 : -0.5;
+        const postGeo = new T.BoxGeometry(0.18, 1.05, 0.18);
+        const capGeo = new T.BoxGeometry(0.26, 0.09, 0.26);
+        for (let px = -9.6; px <= 9.61; px += 2.4) {
+          if (Math.abs(px - pathX) < 1.9) continue;
+          const post = new T.Mesh(postGeo, woodDarkM);
+          post.position.set(px, 0.52, fenceZ); post.castShadow = true; g.add(post);
+          if (!warm) { const cap = new T.Mesh(capGeo, rockSnowM); cap.position.set(px, 1.09, fenceZ); g.add(cap); }
+        }
+        for (const segRun of [[-9.6, pathX - 1.9], [pathX + 1.9, 9.6]] as const) {
+          const len = segRun[1] - segRun[0];
+          if (len <= 0.4) continue;
+          for (const ry of [0.52, 0.86]) {
+            const rail = new T.Mesh(new T.BoxGeometry(len, 0.11, 0.07), woodM);
+            rail.position.set((segRun[0] + segRun[1]) / 2, ry, fenceZ); rail.castShadow = true; g.add(rail);
+          }
+        }
+        // footprints: gate -> pool rim (snow
+        // sets only; the warm bank is grass)
+        if (!warm) {
+          const printM = lam2(null, "#d3dfec", { rough: 1 });
+          const printGeo = new T.CircleGeometry(0.15, 10);
+          let side = 1;
+          for (let pz = fenceZ - 0.7; pz > -3.4; pz -= 0.58) {
+            const pr = new T.Mesh(printGeo, printM);
+            pr.rotation.x = -Math.PI / 2; pr.rotation.z = side * 0.16;
+            pr.position.set(pathX + side * 0.27, 0.012, pz);
+            pr.scale.set(0.75, 1.3, 1);
+            g.add(pr);
+            side = -side;
+          }
+        }
+        // rocks + drifts flanking the path
+        rock(g, pathX - 6.8, fenceZ - 0.6, 0.75, !warm);
+        rock(g, pathX + 7.4, fenceZ + 0.5, 0.6, !warm);
+        rock(g, pathX - 8.6, fenceZ + 1.8, 0.5, !warm);
+        if (!warm) {
+          for (const [dx, dz, ds] of [[7.8, -1.6, 1.15], [-8.2, 1.2, 0.9]] as const) {
+            const drift = new T.Mesh(new T.SphereGeometry(1.5, 10, 8), rockSnowM);
+            drift.position.set(pathX + dx, 0.02, fenceZ + dz); drift.scale.set(ds, ds * 0.32, ds * 0.7);
+            drift.receiveShadow = true; g.add(drift);
+          }
+        } else {
+          pine(g, pathX - 8.4, fenceZ + 2.2, 0.8, false);
+          pine(g, pathX + 8.8, fenceZ + 1.4, 0.95, false);
+        }
+      }
       // valley slopes across the gorge + behind
       hill(g, -16, -32, 12, 9, hillSnowM); hill(g, 17, -30, 11, 8, hillSnowM);
       hill(g, -15, 8, 10, 7, hillSnowM); hill(g, 16, 10, 10, 6.5, hillSnowM);

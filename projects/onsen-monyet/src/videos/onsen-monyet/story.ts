@@ -126,9 +126,9 @@ export const camAt = (id: number, f: number): Cam => {
       // ALREADY full of soaking monkeys; a slow
       // push-in tightens to medium by the end.
       return full({
-        pos: mix3([0, 3.8, 12.5], [0.6, 2.6, 5.6], seg(u, 0, 1)),
-        look: mix3([0, 0.3, -10], [-0.3, 0.2, -10], seg(u, 0, 1)),
-        fov: 56 - 6 * seg(u, 0, 1),
+        pos: mix3([0, 2.9, 12.2], [0.6, 2.1, 4.8], seg(u, 0, 1)),
+        look: mix3([0, 0.35, -10], [-0.3, 0.25, -10], seg(u, 0, 1)),
+        fov: 52 - 6 * seg(u, 0, 1),
       });
     case 2: // CONTEXT — MEDIUM: pan right + push
       // over the close pool edge as the troop
@@ -157,9 +157,9 @@ export const camAt = (id: number, f: number): Cam => {
     case 5: // ESCALATION — WIDE: the whole troop
       // follows the young one into the inn pool.
       return full({
-        pos: mix3([30, 3.6, 14.5], [30, 3.2, 12.0], seg(u, 0, 1)),
-        look: [30, 0.4, -10],
-        fov: 58,
+        pos: mix3([30, 2.7, 14.0], [30, 2.35, 10.5], seg(u, 0, 1)),
+        look: [30, 0.35, -10],
+        fov: 52,
       });
     case 6: // "WAIT…?" — EXTREME CLOSE-UP: one
       // soaking monkey's face fills the LEFT of
@@ -174,9 +174,9 @@ export const camAt = (id: number, f: number): Cam => {
     case 7: // TWIST — WIDE: the pool built just
       // for the monkeys; they move in one by one.
       return full({
-        pos: mix3([60, 3.4, 11.8], [60.4, 2.6, 7.8], seg(u, 0, 1)),
-        look: mix3([60, 0.5, -10], [60, 0.5, -10], seg(u, 0, 1)),
-        fov: 54,
+        pos: mix3([60, 2.8, 10.6], [60.4, 2.2, 6.4], seg(u, 0, 1)),
+        look: mix3([60, 0.45, -10], [60, 0.45, -10], seg(u, 0, 1)),
+        fov: 50,
       });
     case 8: // EXPLANATION — EXTREME CLOSE-UP:
       // macro over the milky water surface, steam
@@ -199,9 +199,9 @@ export const camAt = (id: number, f: number): Cam => {
       // warm season, EMPTY; a slow drift as the
       // hero looks around for the missing troop.
       return full({
-        pos: mix3([90.5, 3.0, 12.0], [91.0, 2.1, 8.4], seg(u, 0.15, 1)),
+        pos: mix3([90.5, 2.4, 10.4], [91.0, 1.9, 7.4], seg(u, 0.15, 1)),
         look: mix3([90.0, 1.0, -12], [89.8, 1.0, -12.5], seg(u, 0.15, 1)),
-        fov: 50,
+        fov: 48,
       });
     default:
       return full({ pos: [0, 3, 13], look: [0, 2, -20] });

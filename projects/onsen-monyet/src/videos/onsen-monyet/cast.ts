@@ -548,7 +548,11 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // for the monkeys in 1967 — the troop moves
     // in one by one; hero + friend watch,
     // relieved, from the side thirds.
-    soak(MONKEYS[0], -2.6, -9.4, cyc(tt, 11, ["grin", "smile_closed"]), 0, 1);
+    // FIX ROUND: MONKEYS[0] shifted sideways
+    // (-2.6,-9.4 -> -4.8,-8.8): it sat directly
+    // behind the hero and its head merged with
+    // the hero's head (frame ~1100 rejection).
+    soak(MONKEYS[0], -4.8, -8.8, cyc(tt, 11, ["grin", "smile_closed"]), 0, 1);
     soak(MONKEYS[2], 0.6, -11.4, cyc(tt, 13, ["smile_closed", "neutral"]), 0, 0.95);
     if (u < 0.4) monkeyStand(MONKEYS[1], 2.9, -3.6, "neutral", 0, 0.95);
     else soak(MONKEYS[1], 2.7, -9.2, "grin", 0, 0.95);
