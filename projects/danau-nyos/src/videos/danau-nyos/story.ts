@@ -117,12 +117,12 @@ export const camAt = (id: number, f: number): Cam => {
       // ALREADY bursting out of the vent and
       // rolling toward camera; hero + friend
       // recoil on the path at the sides.
-      return full(dolly([3.5, 1.7, 9.5], [0, 1.3, -12], Math.exp(-0.00015 * lf), { fov: 58 }));
+      return full(dolly([0.8, 1.8, 10.5], [-0.3, 1.5, -13], Math.exp(-0.00015 * lf), { fov: 58 }));
     case 2: // THE ERUPTION: closer over the
       // water — the vent boils, a white column
       // mushrooms up and spills outward; hero
       // points from the shore ledge at left.
-      return full(dolly([-26.0, 2.3, 4.5], [-30, 0.9, -14], Math.exp(-0.00015 * lf), { fov: 56 }));
+      return full(dolly([-28.6, 2.4, 7.5], [-29.9, 1.6, -15], Math.exp(-0.00015 * lf), { fov: 56 }));
     case 3: // THE VILLAGE (re-hook): the street
       // runs away from camera between houses;
       // villagers stroll home while the gas
@@ -137,8 +137,8 @@ export const camAt = (id: number, f: number): Cam => {
       // over the lake centre-back; hero +
       // friend grin on the shore in front.
       return full({
-        pos: mix3([94.0, 2.1, 8.5], [93.0, 2.4, 10.0], smooth(clamp01((u - 0.2) / 0.7))),
-        look: mix3([90.0, 1.7, -15], [90.2, 1.6, -14], smooth(clamp01((u - 0.2) / 0.7))),
+        pos: mix3([91.8, 2.2, 10.2], [91.2, 2.0, 9.6], smooth(clamp01((u - 0.2) / 0.7))),
+        look: mix3([90.0, 1.7, -14], [89.8, 1.7, -14.5], smooth(clamp01((u - 0.2) / 0.7))),
         fov: 56,
       });
     default:

@@ -327,7 +327,7 @@ export class World {
       // the boiling foam at the vent + the gas column
       foam(g, si, VENT[0], VENT[1], si === 1);
       if (si !== 4) {
-        for (let i = 0; i < (si === 1 ? 9 : 6); i++) {
+        for (let i = 0; i < (si === 1 ? 9 : si === 0 ? 4 : 6); i++) {
           gas(g, "plume", si, VENT[0] + rr2(-1.2, 1.2), 0.4, VENT[1] + rr2(-1.2, 1.2), rr2(3, 4.6));
         }
       }
@@ -535,7 +535,7 @@ export class World {
         g.s.position.set(g.bx + Math.sin(tt * 0.6 + g.ph) * 0.8, 0.9 + e * 1.1 - e * e * 0.4, g.bz + e * 17.5);
         const sc2 = g.size * (0.5 + e * 1.15);
         g.s.scale.set(sc2, sc2 * 0.55, 1);
-        g.mat.opacity = 0.45 * Math.sin(Math.PI * Math.min(1, p * 1.12));
+        g.mat.opacity = 0.4 * Math.sin(Math.PI * Math.min(1, p * 1.12));
       } else if (g.kind === "creep") {
         const p = clamp01(u * 1.05 + 0.12 - g.delay);
         const e = easeOut(p);
