@@ -299,10 +299,10 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // ALREADY walking at its foot from frame 0,
     // two residents hurrying past, neighbours
     // waving from the walkway sides.
-    walk(HERO, -1.5, -10, -6.5, 0, 1, u < 0.45 ? "shock" : "grin", 0.1);
-    walk(FRIEND, 1.15, -11, -7.5, 0, 1, u < 0.5 ? "shock" : "nervous", 0.12);
-    hurry(CROWD[1], -2.4, -12, -8, 0, 1, "laugh", 0.22);
-    hurry(CROWD[4], 2.4, -11, -7, 0, 1, "shock", 0.22);
+    walk(HERO, -1.5, -9.3, -6.5, 0, 1, u < 0.45 ? "shock" : "grin", 0.1);
+    walk(FRIEND, 1.15, -9.3, -7.5, 0, 1, u < 0.5 ? "shock" : "nervous", 0.12);
+    hurry(CROWD[1], -2.4, -9.3, -7.5, 0, 1, "laugh", 0.22);
+    hurry(CROWD[4], 2.4, -9.3, -7, 0, 1, "shock", 0.22);
     crowd(CROWD_A, 2.6);
   }
 
@@ -311,11 +311,11 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // round at the entrance, the hero + friend
     // step out with shopping, residents come
     // and go — the fjord and snowy peaks behind.
-    walk(POSTMAN, -1.9, -12, -8.5, 0, 1, "smile", 0.1);
-    walk(HERO, -0.7, -11, -7.5, 0, 1, u < 0.3 ? "stern" : "grin", 0.1);
-    walk(FRIEND, 0.6, -11.5, -8, 0, 1, u < 0.3 ? "stern" : "nervous", 0.12);
-    hurry(CROWD[3], -2.5, -12, -8.5, 0, 1, "laugh", 0.22);
-    walk(CROWD[6], 2.4, -11, -7.5, 0, 1, "grin", 0.1);
+    walk(POSTMAN, -1.9, -9.3, -8, 0, 1, "smile", 0.1);
+    walk(HERO, -0.7, -9.3, -7.5, 0, 1, u < 0.3 ? "stern" : "grin", 0.1);
+    walk(FRIEND, 0.6, -9.3, -7.5, 0, 1, u < 0.3 ? "stern" : "nervous", 0.12);
+    hurry(CROWD[3], -2.5, -9.3, -8, 0, 1, "laugh", 0.22);
+    walk(CROWD[6], 2.4, -9.3, -7.5, 0, 1, "grin", 0.1);
     crowd(CROWD_B, 2.2);
   }
 

@@ -77,10 +77,10 @@ export const SET_CXS = [0, -30, 30, 60, 90];
 // (the Bengkala lesson).
 export type KidSpot = [number, number, number, number, string?];
 export const CROWD_A: KidSpot[] = [
-  [-4.3, -7, 0.85, 0], [4.3, -9, 0.85, 1], [-4.3, -11, 0.85, 2], [4.3, -12, 0.85, 3],
+  [-4.3, -6.5, 0.85, 0], [4.3, -8, 0.85, 1], [-4.3, -9, 0.85, 2], [4.3, -9.3, 0.85, 3],
 ];
 export const CROWD_B: KidSpot[] = [
-  [-4.4, -9, 0.85, 4], [4.4, -9, 0.85, 5], [-4.4, -12, 0.85, 6], [4.4, -12, 0.85, 7],
+  [-4.4, -8, 0.85, 4], [4.4, -8, 0.85, 5], [-4.4, -9, 0.85, 6], [4.4, -9, 0.85, 7],
   [-3.6, -6.5, 0.85, 8], [3.6, -6.5, 0.85, 9],
 ];
 export const CROWD_C: KidSpot[] = [
@@ -173,27 +173,48 @@ export const camAt = (id: number, f: number): Cam => {
       // length — residents walking with bags,
       // kids running, snow hammering the
       // windows outside.
-      // FOV math: look elev 0.8 deg, fov 55
-      // (half 27.5) -> bottom edge -26.7 deg;
-      // nearest feet (z -2) at -12.4 deg ->
-      // ~y 1420 px, clear.
-      return full(dolly([31.5, 2.2, 9.0], [30, 2.5, -14], Math.exp(-0.00015 * lf), { fov: 55 }));
+      // CAMERA MUST SIT INSIDE THE ROOM (room
+      // front edge z +4, ceiling 4.2): a camera
+      // outside at z 9 looks OVER the ceiling
+      // front edge into the sky — v1 showed a
+      // blue sky + cloud band at the frame top.
+      // FOV math: look elev 1.1 deg, fov 55
+      // (half 27.5) -> top edge 28.6 deg; the
+      // ceiling (y 4.2) is hit at z -2.7, inside
+      // its span, so no sky. Bottom edge
+      // -26.4 deg; nearest feet (z -7) at
+      // -13 deg -> ~y 1500 px, clear.
+      return full(dolly([31.5, 2.2, 1.0], [30, 2.5, -14], Math.exp(-0.00015 * lf), { fov: 55 }));
     case 4: // THE SCHOOL TUNNEL: the underground
       // tunnel — kids walking in line toward
       // the glowing school door at the far end,
       // warm lamps overhead.
-      // FOV math: look elev 0.9 deg, fov 55
-      // (half 27.5) -> bottom edge -26.6 deg;
-      // nearest feet (z -4) at -8.9 deg ->
-      // ~y 1390 px, clear. Door glow at the
-      // far end fits inside the top edge.
-      return full(dolly([60, 2.2, 10.0], [60, 2.5, -16], Math.exp(-0.00015 * lf), { fov: 55 }));
+      // CAMERA INSIDE THE ROOM (front edge z +4,
+      // ceiling 3.6) — same sky-band fix as
+      // shot 3: v1 camera at z 10 looked over
+      // the ceiling into the sky.
+      // FOV math: look elev 1.0 deg, fov 55
+      // (half 27.5) -> top edge 28.5 deg; the
+      // ceiling (y 3.6) is hit at z -1.6, inside
+      // its span. Bottom edge -26.5 deg; nearest
+      // feet (z -7) at -15 deg -> ~y 1450 px.
+      return full(dolly([60, 2.2, 1.0], [60, 2.5, -16], Math.exp(-0.00015 * lf), { fov: 55 }));
     case 5: // THE LOBBY + ELEVATOR: the punchline
       // — the hero waving at the open elevator
       // doors as the camera pulls back over the
       // lobby, the whole town gathered.
+      // CAMERA INSIDE THE ROOM (front edge z +4,
+      // ceiling 4.6, camera y MUST stay < 4.6):
+      // v1 dollied out to z 15 / y 5.5 — above
+      // the ceiling, sky filled the top 30% of
+      // the frame and the void below the floor
+      // front edge showed at the bottom.
+      // End camera y 4.0, z 3.0: top edge 21.4
+      // deg hits the ceiling at z 1.5, inside
+      // its span; nearest feet (z -6.5) at
+      // -22.7 deg vs bottom edge -34.6 deg.
       return full({
-        pos: mix3([94.0, 3.0, 10.0], [96.5, 5.5, 15.0], smooth(clamp01((u - 0.2) / 0.7))),
+        pos: mix3([93.0, 3.0, 2.0], [94.5, 4.0, 3.0], smooth(clamp01((u - 0.2) / 0.7))),
         look: mix3([89.5, 2.5, -8], [89.8, 2.4, -10], smooth(clamp01((u - 0.2) / 0.7))),
         fov: 50 + 6 * smooth(clamp01((u - 0.2) / 0.7)),
       });
