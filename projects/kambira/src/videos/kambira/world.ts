@@ -153,13 +153,49 @@ const rockTex = () => ctex("rockHD", 256, 256, (g, r) => {
     g.beginPath(); g.arc(r() * 256, r() * 256, 1 + r() * 3.5, 0, Math.PI * 2); g.fill();
   }
 });
-// forested hill: deep green with canopy bumps
+// forested hill: deep green canopy in UNEVEN
+// masses (big soft blobs over fine speckle),
+// dark gully streaks running downhill, and
+// exposed rock/earth patches breaking through
+// toward the summit (canvas top = cone top) —
+// a uniform green wash reads as a plastic cone
 const hillTex = () => ctex("hillHD", 512, 512, (g, r) => {
   g.fillStyle = "#3d7040"; g.fillRect(0, 0, 512, 512);
+  // large uneven canopy masses
+  for (let i = 0; i < 420; i++) {
+    const v = r();
+    g.fillStyle = v < 0.5 ? `rgba(${30 + r() * 26 | 0},${84 + r() * 34 | 0},${34 + r() * 20 | 0},${0.16 + r() * 0.22})` : `rgba(${92 + r() * 48 | 0},${146 + r() * 46 | 0},${66 + r() * 30 | 0},${0.14 + r() * 0.2})`;
+    g.beginPath(); g.arc(r() * 512, r() * 512, 6 + r() * 15, 0, Math.PI * 2); g.fill();
+  }
+  // fine canopy speckle
   for (let i = 0; i < 2400; i++) {
     const v = r();
     g.fillStyle = v < 0.5 ? `rgba(${34 + r() * 30 | 0},${92 + r() * 40 | 0},${38 + r() * 24 | 0},${0.25 + r() * 0.3})` : `rgba(${96 + r() * 46 | 0},${150 + r() * 44 | 0},${70 + r() * 30 | 0},${0.2 + r() * 0.28})`;
     g.beginPath(); g.arc(r() * 512, r() * 512, 2 + r() * 8, 0, Math.PI * 2); g.fill();
+  }
+  // gullies: dark streaks running downhill
+  // (canvas +y = downhill)
+  for (let i = 0; i < 110; i++) {
+    let x = r() * 512, y = r() * 300;
+    g.strokeStyle = `rgba(${24 + r() * 18 | 0},${52 + r() * 22 | 0},${24 + r() * 14 | 0},${0.12 + r() * 0.16})`;
+    g.lineWidth = 1.5 + r() * 3.5;
+    g.beginPath(); g.moveTo(x, y);
+    const len = 50 + r() * 130;
+    for (let j = 0; j < 4; j++) { x += (r() - 0.5) * 16; y += len / 4; g.lineTo(x, y); }
+    g.stroke();
+  }
+  // exposed rock + earth breaking through,
+  // denser toward the summit (canvas top)
+  for (let i = 0; i < 300; i++) {
+    const y = Math.pow(r(), 1.6) * 512;
+    const v = r();
+    g.fillStyle = v < 0.55 ? `rgba(${100 + r() * 40 | 0},${96 + r() * 36 | 0},${84 + r() * 30 | 0},${0.16 + r() * 0.26})` : `rgba(${122 + r() * 30 | 0},${98 + r() * 26 | 0},${66 + r() * 20 | 0},${0.14 + r() * 0.22})`;
+    g.fillRect(r() * 512, y, 2 + r() * 8, 2 + r() * 5);
+  }
+  for (let i = 0; i < 30; i++) {
+    const y = Math.pow(r(), 1.5) * 380;
+    g.fillStyle = `rgba(${110 + r() * 34 | 0},${100 + r() * 30 | 0},${80 + r() * 24 | 0},${0.10 + r() * 0.14})`;
+    g.beginPath(); g.arc(r() * 512, y, 7 + r() * 15, 0, Math.PI * 2); g.fill();
   }
 });
 // bamboo: green culm with pale node rings
@@ -275,24 +311,50 @@ export class World {
     this.bounce = new T.PointLight(0xffe0a8, 3, 30, 1.6);
     this.group.add(this.bounce);
 
-    // JAGGED MULTI-PEAK hill (never a plain cone):
-    // cone vertices pushed by layered angular
-    // noise, facets recomputed flat, + satellites
+    // JAGGED MULTI-PEAK MASSIF (never a plain
+    // cone): the first version only scaled each
+    // spoke radially by an angle-only factor, so
+    // every spoke stayed STRAIGHT and the
+    // silhouette stayed a perfect triangle (the
+    // bug Baginda Raja flagged, 4 Des). Now the
+    // radial noise VARIES along the slope (spokes
+    // wave in/out -> jagged silhouette), vertical
+    // ridge noise steps the slope, and the summit
+    // is SPLIT: ConeGeometry's apex is one vertex
+    // per segment at the same point — pushing them
+    // apart per-angle (angle recovered from uv.x)
+    // tears the top into a crown of mini-peaks.
+    // Facets recomputed flat; satellite peaks of
+    // different heights fused at the base, offset
+    // toward the camera side so the group reads
+    // multi-peak from the front.
     const craggyCone = (rad: number, h: number, seed: number) => {
-      const geo = new T.ConeGeometry(rad, h, 18, 5);
+      const geo = new T.ConeGeometry(rad, h, 30, 9);
       const pos = geo.attributes.position as THREE.BufferAttribute;
+      const uv = geo.attributes.uv as THREE.BufferAttribute;
       const v = new T.Vector3();
       for (let i = 0; i < pos.count; i++) {
         v.fromBufferAttribute(pos, i);
         const th = Math.atan2(v.z, v.x);
-        const t = THREE.MathUtils.clamp(v.y / h + 0.5, 0, 1);
+        const t = THREE.MathUtils.clamp(v.y / h + 0.5, 0, 1); // 0 base, 1 summit
         const radNow = Math.hypot(v.x, v.z);
         if (radNow > 0.01) {
-          const n = 0.16 * Math.sin(3 * th + seed) + 0.11 * Math.sin(7 * th + seed * 2.7) + 0.06 * Math.sin(13 * th + seed * 4.3);
-          const k = 1 + n * (1 - t * 0.45);
-          pos.setX(i, v.x * k); pos.setZ(i, v.z * k);
+          const n =
+            0.13 * Math.sin(3 * th + seed) * (1 - 0.3 * t) +
+            0.105 * Math.sin(8 * th + seed * 2.7) * Math.sin(Math.PI * t) +
+            0.06 * Math.sin(14 * th + seed * 4.3) * Math.sin(2 * Math.PI * t + 1.3) +
+            0.05 * Math.sin(5 * th + seed * 1.9) * Math.sin(3 * Math.PI * t);
+          const k = 1 + n;
+          const ny = v.y + h * (0.045 * Math.sin(4 * th + seed * 0.8) * Math.sin(Math.PI * t) + 0.028 * Math.sin(9 * th + seed * 3.3) * Math.sin(2 * Math.PI * t));
+          pos.setXYZ(i, v.x * k, ny, v.z * k);
+        } else if (v.y > 0) {
+          // summit vertex: its own angle lives in
+          // uv.x (three builds the cone with
+          // x = r*sin(a), z = r*cos(a))
+          const a = uv.getX(i) * Math.PI * 2;
+          const push = rad * (0.10 + 0.07 * Math.sin(3 * a + seed) + 0.045 * Math.sin(8 * a + seed * 2.7));
+          pos.setXYZ(i, Math.sin(a) * push, v.y + h * (0.05 * Math.sin(5 * a + seed * 2.0) - 0.012), Math.cos(a) * push);
         }
-        if (t > 0.02 && t < 0.98) pos.setY(i, v.y + 0.22 * Math.sin(5 * th + seed * 1.9) * Math.sin(t * Math.PI));
       }
       const faceted = geo.toNonIndexed();
       faceted.computeVertexNormals();
@@ -302,11 +364,11 @@ export class World {
       const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = r() * 3; parent.add(g);
       const main = new T.Mesh(craggyCone(rad, h, r() * 10), hillM);
       main.position.y = h / 2 - 1.5; main.castShadow = true; main.receiveShadow = true; g.add(main);
-      const sat1 = new T.Mesh(craggyCone(rad * 0.62, h * 0.58, r() * 10), hillM);
-      sat1.position.set(rad * 0.52, h * 0.29 - 1.5, rad * 0.18); sat1.rotation.y = r() * 3;
+      const sat1 = new T.Mesh(craggyCone(rad * 0.62, h * 0.62, r() * 10), hillM);
+      sat1.position.set(rad * 0.60, h * 0.31 - 1.5, rad * 0.10); sat1.rotation.y = r() * 3;
       sat1.castShadow = true; sat1.receiveShadow = true; g.add(sat1);
-      const sat2 = new T.Mesh(craggyCone(rad * 0.5, h * 0.42, r() * 10), hillM);
-      sat2.position.set(-rad * 0.55, h * 0.21 - 1.5, -rad * 0.22); sat2.rotation.y = r() * 3;
+      const sat2 = new T.Mesh(craggyCone(rad * 0.5, h * 0.46, r() * 10), hillM);
+      sat2.position.set(-rad * 0.62, h * 0.23 - 1.5, rad * 0.06); sat2.rotation.y = r() * 3;
       sat2.castShadow = true; sat2.receiveShadow = true; g.add(sat2);
       return g;
     };
