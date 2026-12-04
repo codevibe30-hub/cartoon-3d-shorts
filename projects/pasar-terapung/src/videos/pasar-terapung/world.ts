@@ -58,17 +58,20 @@ const skyTexDay = () => ctex("sky_day", 64, 512, (g) => {
 // river water: deep teal-green with pale
 // glints and slow ripple streaks — never flat
 const riverTex = () => ctex("riverHD", 512, 512, (g, r) => {
-  g.fillStyle = "#2a6a72"; g.fillRect(0, 0, 512, 512);
+  // blue-teal base: the golden dawn light skews
+  // warm, so the texture itself must lean BLUE
+  // or the river reads as a grass field
+  g.fillStyle = "#2e7d99"; g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 1400; i++) {
-    g.fillStyle = `rgba(${90 + r() * 70 | 0},${170 + r() * 60 | 0},${170 + r() * 50 | 0},${0.1 + r() * 0.25})`;
+    g.fillStyle = `rgba(${70 + r() * 60 | 0},${160 + r() * 60 | 0},${190 + r() * 50 | 0},${0.1 + r() * 0.25})`;
     g.fillRect(r() * 512, r() * 512, 3 + r() * 18, 1 + r() * 2);
   }
   for (let i = 0; i < 80; i++) {
-    g.fillStyle = `rgba(${230 + r() * 25 | 0},${240 + r() * 15 | 0},${220},${0.15 + r() * 0.3})`;
+    g.fillStyle = `rgba(${225 + r() * 30 | 0},${235 + r() * 20 | 0},${245},${0.15 + r() * 0.3})`;
     g.fillRect(r() * 512, r() * 512, 10 + r() * 30, 1 + r() * 2);
   }
   for (let i = 0; i < 40; i++) {
-    g.fillStyle = `rgba(${20 + r() * 30 | 0},${60 + r() * 30 | 0},${60 + r() * 25 | 0},${0.12 + r() * 0.2})`;
+    g.fillStyle = `rgba(${15 + r() * 25 | 0},${70 + r() * 30 | 0},${100 + r() * 30 | 0},${0.12 + r() * 0.2})`;
     g.beginPath(); g.ellipse(r() * 512, r() * 512, 20 + r() * 50, 4 + r() * 8, 0, 0, Math.PI * 2); g.fill();
   }
 });
@@ -167,14 +170,20 @@ export class World {
     const r = rng(6969);
     this.waterTex = riverTex();
     this.waterTex.wrapS = this.waterTex.wrapT = T.RepeatWrapping;
-    const waterM = lam2(rep(this.waterTex, 6, 6), "#2a6a72", { rough: 0.35 });
-    const bankM = lam2(rep(bankTex(), 4, 4), "#7a8a4a", { rough: 1 });
-    const woodM = lam2(rep(woodTex(), 2, 1), "#8a5a32", { rough: 0.9 });
+    // the river is UNLIT (MeshBasicMaterial):
+    // the golden twoTone preset crushes blue to
+    // 0.24, so a twoTone river can never read
+    // teal at dawn — it goes grass-green. Basic
+    // keeps the texture's teal true; fog still
+    // applies, so the distance hazes peach.
+    const waterM = new T.MeshBasicMaterial({ map: rep(this.waterTex, 5, 13) });
+    const bankM = lam2(rep(bankTex(), 4, 4), "#ffffff", { rough: 1 });
+    const woodM = lam2(rep(woodTex(), 2, 1), "#ffffff", { rough: 0.9 });
     const woodDarkM = lam2(null, "#5a3a20", { rough: 0.9 });
-    const thatchM = lam2(rep(thatchTex(), 2, 2), "#c8a24a", { rough: 1 });
-    const palmM = lam2(rep(palmTex(), 1, 1), "#2e7a3a", { rough: 1 });
+    const thatchM = lam2(rep(thatchTex(), 2, 2), "#ffffff", { rough: 1 });
+    const palmM = lam2(rep(palmTex(), 1, 1), "#ffffff", { rough: 1 });
     const trunkM = lam2(null, "#6a4a2a", { rough: 1 });
-    const wallM = lam2(rep(woodTex(), 3, 1), "#a87a48", { rough: 0.95 });
+    const wallM = lam2(rep(woodTex(), 3, 1), "#ffffff", { rough: 0.95 });
     const fruitOrangeM = lam2(null, "#e8722a", { rough: 0.7 });
     const fruitGreenM = lam2(null, "#5a9a3a", { rough: 0.7 });
     const fruitYellowM = lam2(null, "#f2c230", { rough: 0.7 });
@@ -336,16 +345,21 @@ export class World {
     const BOAT_SETS: BoatSpot[][] = [BOATS_A, BOATS_B, BOATS_C, BOATS_D, BOATS_E];
     SET_CXS.forEach((cx, si) => {
       const g = new T.Group(); g.position.set(cx, 0, 0); this.group.add(g);
-      // the river itself — a wide water plane,
-      // nudged a hair per set so overlapping
-      // neighbours never z-fight
-      const water = new T.Mesh(new T.PlaneGeometry(70, 48), waterM);
-      water.rotation.x = -Math.PI / 2; water.position.set(0, si * 0.002, -8);
+      // the river itself — a wide water plane.
+      // Sets sit 30 m apart, so each set's water
+      // spans only x +/-15: any wider and the
+      // NEIGHBOUR set's bank (y 0.35) intrudes
+      // into this set's view and fills the
+      // foreground with grass (smoke-test lesson).
+      const water = new T.Mesh(new T.PlaneGeometry(30, 80), waterM);
+      water.rotation.x = -Math.PI / 2; water.position.set(0, si * 0.002, -24);
       water.receiveShadow = true; g.add(water);
       // grassy banks on both sides of the river
+      // (x 11..17 — inside the +/-15 water edge
+      // is open river, outside it the bank)
       for (const sx of [-1, 1]) {
-        const bank = new T.Mesh(new T.PlaneGeometry(12, 48), bankM);
-        bank.rotation.x = -Math.PI / 2; bank.position.set(sx * 21, 0.35 + si * 0.002, -8);
+        const bank = new T.Mesh(new T.PlaneGeometry(6, 80), bankM);
+        bank.rotation.x = -Math.PI / 2; bank.position.set(sx * 14, 0.35 + si * 0.002, -24);
         bank.receiveShadow = true; g.add(bank);
       }
       // the boats of this shot — same spots
@@ -362,27 +376,27 @@ export class World {
         stiltHouse(g, -18.5, -14, 1.1, 0.15);
         stiltHouse(g, -19.5, -22, 0.95, -0.1);
         stiltHouse(g, 18.5, -18, 1.05, -0.2);
-        palm(g, -16, -6, 1.2, 0.1); palm(g, -17, -26, 1.4, -0.08); palm(g, 16.5, -10, 1.1, 0.12);
-        palm(g, 17.5, -24, 1.3, -0.1); palm(g, -15.5, -18, 1.0, 0.06);
+        palm(g, -13.5, -6, 1.2, 0.1); palm(g, -14.5, -26, 1.4, -0.08); palm(g, 13.5, -10, 1.1, 0.12);
+        palm(g, 14.5, -24, 1.3, -0.1); palm(g, -13, -18, 1.0, 0.06);
       } else if (si === 2) {
         // ---- TRADE: one stilt house + palms
         // watching from the left bank
         stiltHouse(g, -18.5, -16, 1.05, 0.12);
-        palm(g, -16, -8, 1.2, 0.08); palm(g, 16.5, -14, 1.15, -0.1); palm(g, -17, -24, 1.3, 0.05);
+        palm(g, -13.5, -8, 1.2, 0.08); palm(g, 13.5, -14, 1.15, -0.1); palm(g, -14.5, -24, 1.3, 0.05);
       } else if (si === 0) {
         // ---- HOOK: palms framing the flotilla,
         // a stilt house far on the right bank
-        palm(g, -16, -8, 1.25, 0.1); palm(g, 16.5, -12, 1.2, -0.08); palm(g, -17, -20, 1.35, 0.06);
+        palm(g, -13.5, -8, 1.25, 0.1); palm(g, 13.5, -12, 1.2, -0.08); palm(g, -14.5, -20, 1.35, 0.06);
         stiltHouse(g, 19, -22, 1.0, -0.15);
       } else if (si === 3) {
         // ---- JAM: palms on both banks, a
         // stilt house peeking through
-        palm(g, -16, -10, 1.2, -0.06); palm(g, 16.5, -16, 1.25, 0.1); palm(g, -17, -22, 1.1, 0.08);
+        palm(g, -13.5, -10, 1.2, -0.06); palm(g, 13.5, -16, 1.25, 0.1); palm(g, -14.5, -22, 1.1, 0.08);
         stiltHouse(g, -19, -18, 1.0, 0.1);
       } else {
         // ---- EMPTY RIVER: quiet banks, one
         // stilt house, palms in the morning sun
-        palm(g, -16, -10, 1.2, 0.08); palm(g, 16.5, -14, 1.3, -0.06); palm(g, -17, -22, 1.15, 0.1);
+        palm(g, -13.5, -10, 1.2, 0.08); palm(g, 13.5, -14, 1.3, -0.06); palm(g, -14.5, -22, 1.15, 0.1);
         stiltHouse(g, 18.5, -20, 1.05, -0.12);
       }
       // dawn mist hugging the water (shots 1-2
@@ -404,7 +418,7 @@ export class World {
       const s = new T.Sprite(sm);
       const w = rr2(20, 38);
       s.scale.set(w, w * 0.45, 1);
-      s.position.set(rr2(-60, 220), rr2(22, 38), rr2(-48, -30));
+      s.position.set(rr2(-60, 220), rr2(14, 26), rr2(-48, -30));
       this.group.add(s);
       this.clouds.push({ s, bx: s.position.x, by: s.position.y, bz: s.position.z, ph: r() * 6.28, speed: rr2(0.8, 1.6), w });
     }

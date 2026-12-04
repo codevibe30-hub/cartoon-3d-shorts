@@ -147,11 +147,11 @@ export const camAt = (id: number, f: number): Cam => {
     case 1: // HOOK: low over the water, inside
       // the flotilla — boats packed around the
       // camera, mist drifting, dawn gold.
-      // FOV math: look elev -1.2 deg, fov 56
-      // (half 28) -> bottom edge -29.2 deg;
-      // nearest deck (z -7, y 0.35) at -4.4 deg
-      // -> ~y 1100 px, clear of the subtitle zone.
-      return full(dolly([6.5, 1.7, 11.0], [0, 1.0, -12], Math.exp(-0.00015 * lf), { fov: 56 }));
+      // FOV math: look elev -1.4 deg, fov 58
+      // (half 29) -> bottom edge -30.4 deg;
+      // nearest deck (z -6, y 0.35) at -3.8 deg
+      // -> ~y 1050 px, clear of the subtitle zone.
+      return full(dolly([4.5, 1.4, 8.0], [0, 1.0, -10], Math.exp(-0.00015 * lf), { fov: 58 }));
     case 2: // THE WIDE RIVER: high over the
       // water — stilt houses + palms on the
       // banks, boats streaming to market, the
