@@ -22,7 +22,7 @@ import {
   Pen, bodyFront, fxShadow, fxContact, INK,
   Outfit, Expr, FrontOpts,
 } from "./toon";
-import { FPS, SHOTS, clamp01, smooth, SET_CXS, GROUND_Y, CLIFF, CLIFF_TOP_Y, DIVE_Z } from "./story";
+import { FPS, SHOTS, clamp01, smooth, SET_CXS, GROUND_Y, CLIFF, CLIFF_TOP_Y, DIVE_X, DIVE_Z } from "./story";
 import type { LightName } from "./lights";
 import { NOINK } from "./ink";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
@@ -268,16 +268,16 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // toward the worm beds, marching in the
     // water, grinning in disbelief.
     const p = 0.1 + 0.9 * u;
-    walk(HERO, -1.9, -3.4, -1.3, -7.6, p, u < 0.35 ? "shock" : "grin", "march", 1, 0.3);
-    walk(FRIEND, 1.7, -4.2, 1.25, -8.4, p, "grin", "march", 1, 0.3);
+    walk(HERO, -1.9, -2.2, -1.3, -5.4, p, u < 0.35 ? "shock" : "grin", "march", 1, 0.3);
+    walk(FRIEND, 1.7, -2.8, 1.25, -6.0, p, "grin", "march", 1, 0.3);
     // the crowd is ALREADY in the water all
     // around them, scooping from frame 0
-    wade(CROWD[0], -4.6, -10.5, "grin", 0.1, 0.85, 2.8, 0.95);
-    wade(CROWD[1], 4.4, -11.5, "grin", 0.1, 0.85, 2.4, 0.95);
-    wade(CROWD[2], -7.6, -13.5, "neutral", 0.15, 0.8, 2.2, 0.9);
-    wade(CROWD[3], 7.4, -14.5, "grin", 0.1, 0.85, 2.6, 0.9);
-    wade(CROWD[4], -3.1, -16.5, "neutral", 0.15, 0.8, 2.0, 0.85);
-    wade(CROWD[5], 3.3, -17.5, "grin", 0.1, 0.85, 2.5, 0.85);
+    wade(CROWD[0], -4.6, -8.6, "grin", 0.1, 0.85, 2.8, 0.95);
+    wade(CROWD[1], 4.4, -9.4, "grin", 0.1, 0.85, 2.4, 0.95);
+    wade(CROWD[2], -7.6, -11.5, "neutral", 0.15, 0.8, 2.2, 0.9);
+    wade(CROWD[3], 7.4, -12.5, "grin", 0.1, 0.85, 2.6, 0.9);
+    wade(CROWD[4], -3.1, -13.5, "neutral", 0.15, 0.8, 2.0, 0.85);
+    wade(CROWD[5], 3.3, -14.5, "grin", 0.1, 0.85, 2.5, 0.85);
   }
 
   if (id === 2) {
@@ -304,7 +304,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
         { mode: "stand", expr: u < 0.2 ? "neutral" : "smile_closed", blink: lidAt(tt, PRINCESS.i), wave: signWave(tt, PRINCESS.i, 1.1, 0.55, 0.99), headTilt: signTilt(tt, PRINCESS.i) }, 1));
     } else if (u < 0.7) {
       const du = (u - 0.42) / 0.28;
-      const x = cx + px;
+      const x = cx + px + (DIVE_X - px) * du;
       const y = CLIFF_TOP_Y * (1 - du * du) + 0.1 * du * du;
       const z = pz + (DIVE_Z - pz) * du;
       out.places.push(person(cam, PRINCESS, x, y, z,

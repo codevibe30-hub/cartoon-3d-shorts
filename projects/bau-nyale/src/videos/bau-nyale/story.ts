@@ -69,7 +69,8 @@ export const GROUND_Y = 0;
 // dives toward the water at DIVE_Z
 export const CLIFF: [number, number] = [-3.5, -9];
 export const CLIFF_TOP_Y = 5.4;
-export const DIVE_Z = -16;
+export const DIVE_X = 1.5;
+export const DIVE_Z = -13.5;
 
 // ---------------- shots ----------------
 export type Light = LightName;
@@ -123,7 +124,7 @@ export const camAt = (id: number, f: number): Cam => {
       // wriggling nyale; the crowd surges in
       // through the shallows scooping, hero +
       // friend wading toward camera with nets.
-      return full(dolly([0.8, 1.9, 11], [-0.3, 1.2, -12], Math.exp(-0.00015 * lf), { fov: 58 }));
+      return full(dolly([0.6, 1.5, 7.6], [-0.3, 0.9, -11], Math.exp(-0.00015 * lf), { fov: 58 }));
     case 2: // THE SCOOP: closer over the water —
       // nets dip and lift full of red-green
       // worms around the hero + friend, buckets

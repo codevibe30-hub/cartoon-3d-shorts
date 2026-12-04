@@ -24,7 +24,7 @@
 // crushes blue to green).
 import * as THREE from "three";
 import * as T from "three";
-import { FPS, SHOTS, camAt, clamp01, easeOut, ShotDef, SET_CXS, CLIFF, CLIFF_TOP_Y, DIVE_Z } from "./story";
+import { FPS, SHOTS, camAt, clamp01, easeOut, ShotDef, SET_CXS, CLIFF, CLIFF_TOP_Y, DIVE_X, DIVE_Z } from "./story";
 import { ctex, rep, rng, cloudHD, CLOUD_DAY } from "./paint";
 import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, untone, twoTone } from "./shade";
@@ -336,7 +336,7 @@ export class World {
     const worm = (parent: THREE.Object3D, setI: number, ox: number, oz: number, ring = false) => {
       const mat = new T.MeshBasicMaterial({ color: WORM_COLS[Math.floor(r() * WORM_COLS.length)] });
       const m = new T.Mesh(WORM_GEO, mat);
-      if (ring) m.position.set(CLIFF[0] + ox * 0.3, 0.03, DIVE_Z + oz * 0.3);
+      if (ring) m.position.set(DIVE_X + ox * 0.3, 0.03, DIVE_Z + oz * 0.3);
       else m.position.set(ox, 0.03, oz);
       m.rotation.y = r() * 3.14;
       m.renderOrder = 2;
@@ -393,9 +393,9 @@ export class World {
         // + foam where the swarm churns the water
         // + spray puffs around the scoopers' nets
         if (si === 0) {
-          wormBed(g, si, -2, -11, 16); wormBed(g, si, 3.5, -15, 14); wormBed(g, si, -6.5, -17, 10);
-          foam(g, si, -2, -11, false); foam(g, si, 3.5, -15, false);
-          for (let i = 0; i < 5; i++) gas(g, "spray", si, rr2(-3.4, 3.4), 0.2, rr2(-9.5, -6.5), rr2(1.2, 2.0));
+          wormBed(g, si, -2, -9, 16); wormBed(g, si, 3.5, -12, 14); wormBed(g, si, -6.5, -14, 10);
+          foam(g, si, -2, -9, false); foam(g, si, 3.5, -12, false);
+          for (let i = 0; i < 5; i++) gas(g, "spray", si, rr2(-3.4, 3.4), 0.2, rr2(-8.5, -6), rr2(1.2, 2.0));
         } else {
           wormBed(g, si, -0.5, -9.5, 22, 3.4); wormBed(g, si, -4.5, -14.5, 12); wormBed(g, si, 4, -13, 10);
           foam(g, si, -0.5, -9.5, false); foam(g, si, -4.5, -14.5, false);
@@ -424,8 +424,8 @@ export class World {
         // the splash burst where she lands + the
         // foam ring + the ring of nyale spreading
         // from the entry point (driven in update)
-        for (let i = 0; i < 7; i++) gas(g, "splash", si, CLIFF[0], 0.4, DIVE_Z, rr2(2.2, 3.6));
-        foam(g, si, CLIFF[0], DIVE_Z, true);
+        for (let i = 0; i < 7; i++) gas(g, "splash", si, DIVE_X, 0.4, DIVE_Z, rr2(2.2, 3.6));
+        foam(g, si, DIVE_X, DIVE_Z, true);
         for (let i = 0; i < 14; i++) {
           const a = (i / 14) * Math.PI * 2, rad = rr2(1.6, 3.2);
           worm(g, si, Math.cos(a) * rad, Math.sin(a) * rad, true);
@@ -619,7 +619,7 @@ export class World {
       const sq = Math.sin(tt * 8 + w.ph);
       if (w.ring) {
         const e = easeOut(clamp01((uSet(2) - 0.68) / 0.22));
-        w.m.position.set(CLIFF[0] + w.bx * (0.3 + e), 0.03, DIVE_Z + w.bz * (0.3 + e));
+        w.m.position.set(DIVE_X + w.bx * (0.3 + e), 0.03, DIVE_Z + w.bz * (0.3 + e));
         const sc3 = w.size * Math.max(0.001, e);
         w.m.scale.set(sc3, sc3, sc3);
       } else {
