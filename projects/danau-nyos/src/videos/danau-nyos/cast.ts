@@ -254,16 +254,16 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // up the shore path toward camera, marching
     // backward in shock, arms up.
     const p = 0.15 + 0.85 * u;
-    walk(HERO, -2.3, -0.5, -2.7, 2.3, p, "shock");
-    walk(FRIEND, 1.7, -1.0, 2.2, 1.7, p, u < 0.5 ? "nervous" : "shock");
+    walk(HERO, -1.9, -1.2, -0.9, 3.6, p, "shock");
+    walk(FRIEND, 1.6, -1.8, 0.9, 3.0, p, u < 0.5 ? "nervous" : "shock");
   }
 
   if (id === 2) {
     // THE ERUPTION: from the shore ledge the
     // hero POINTS at the boiling vent, the
     // friend grips his sleeve, both bouncing.
-    stand(HERO, -3.6, -2.0, u < 0.4 ? "shock" : "stern", 0.78, 0.99, 2.6);
-    stand(FRIEND, 3.2, -2.6, "nervous", 0.15, 0.45, 1.4);
+    stand(HERO, -1.2, -0.5, u < 0.4 ? "shock" : "stern", 0.78, 0.99, 2.6);
+    stand(FRIEND, 1.2, -1.1, "nervous", 0.15, 0.45, 1.4);
   }
 
   if (id === 3) {
@@ -275,12 +275,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     const hurry = u > 0.55;
     const pOf = (rate: number) => u < 0.55 ? u * rate * 0.72 : 0.55 * rate * 0.72 + (u - 0.55) * rate * 1.45;
     const expr: Expr = hurry ? "nervous" : "grin";
-    walk(CROWD[0], -1.6, 5, -1.9, -17, clamp01(pOf(0.9)), expr, hurry ? "march" : "stroll");
-    walk(CROWD[1], 1.7, 2, 1.5, -20, clamp01(pOf(0.8)), expr, hurry ? "march" : "stroll");
-    walk(CROWD[2], -1.4, -6, -1.7, -24, clamp01(pOf(0.7)), hurry ? "nervous" : "neutral", hurry ? "march" : "stroll", 0.95);
-    walk(CROWD[3], 1.5, -10, 1.8, 4, clamp01(pOf(0.75)), expr, hurry ? "march" : "stroll", 0.95);
-    walk(CROWD[4], -1.8, -14, -1.5, -1, clamp01(pOf(0.65)), hurry ? "nervous" : "neutral", hurry ? "march" : "stroll", 0.9);
-    walk(CROWD[5], 1.9, -19, 1.6, -6, clamp01(pOf(0.6)), hurry ? "nervous" : "neutral", hurry ? "march" : "stroll", 0.9);
+    walk(CROWD[0], -1.3, 5, -1.5, -17, clamp01(pOf(0.9)), expr, hurry ? "march" : "stroll");
+    walk(CROWD[1], 1.4, 2, 1.3, -20, clamp01(pOf(0.8)), expr, hurry ? "march" : "stroll");
+    walk(CROWD[2], -1.2, -6, -1.4, -24, clamp01(pOf(0.7)), hurry ? "nervous" : "neutral", hurry ? "march" : "stroll", 0.95);
+    walk(CROWD[3], 1.3, -10, 1.5, 4, clamp01(pOf(0.75)), expr, hurry ? "march" : "stroll", 0.95);
+    walk(CROWD[4], -1.5, -14, -1.3, -1, clamp01(pOf(0.65)), hurry ? "nervous" : "neutral", hurry ? "march" : "stroll", 0.9);
+    walk(CROWD[5], 1.5, -19, 1.4, -6, clamp01(pOf(0.6)), hurry ? "nervous" : "neutral", hurry ? "march" : "stroll", 0.9);
   }
 
   if (id === 4) {
@@ -296,8 +296,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // THE PIPE TODAY: on the shore in front of
     // the fountain, the hero + friend grin and
     // wave — the lake vents slowly now.
-    stand(HERO, -2.4, -0.5, "grin", 0.55, 0.98, 2.2);
-    stand(FRIEND, 2.6, -1.2, "laugh", 0.5, 0.95, 2.4);
+    stand(HERO, -1.5, 1.2, "grin", 0.55, 0.98, 2.2);
+    stand(FRIEND, 1.3, 0.4, "laugh", 0.5, 0.95, 2.4);
   }
 
   return out;

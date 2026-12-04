@@ -240,7 +240,7 @@ export class World {
     };
     // FOAM: a white boiling patch on the water at the vent
     const foam = (parent: THREE.Object3D, setI: number, x: number, z: number, big: boolean) => {
-      const mat = new T.MeshBasicMaterial({ color: "#f4fbfa", transparent: true, opacity: 0.6, depthWrite: false });
+      const mat = new T.MeshBasicMaterial({ color: "#e9f5f2", transparent: true, opacity: 0.6, depthWrite: false });
       const m = new T.Mesh(new T.CircleGeometry(1, 26), mat);
       m.rotation.x = -Math.PI / 2;
       m.position.set(x, 0.03, z);
@@ -326,16 +326,18 @@ export class World {
       rock(g, -6.5, -4.5, 1.2); rock(g, 7.5, -5, 0.9); rock(g, -9, -1, 0.7); rock(g, 10.5, 0.5, 1.0);
       // the boiling foam at the vent + the gas column
       foam(g, si, VENT[0], VENT[1], si === 1);
-      for (let i = 0; i < (si === 1 ? 9 : 6); i++) {
-        gas(g, "plume", si, VENT[0] + rr2(-1.2, 1.2), 0.4, VENT[1] + rr2(-1.2, 1.2), rr2(3.5, 5.5));
+      if (si !== 4) {
+        for (let i = 0; i < (si === 1 ? 9 : 6); i++) {
+          gas(g, "plume", si, VENT[0] + rr2(-1.2, 1.2), 0.4, VENT[1] + rr2(-1.2, 1.2), rr2(3, 4.6));
+        }
       }
       if (si === 0) {
         // HOOK: the cloud bursts at the vent and
         // ROLLS toward the shore — staggered puffs
         // with a head start so frame 0 already
         // shows the cloud huge and moving.
-        for (let i = 0; i < 11; i++) {
-          gas(g, "erupt", si, rr2(-2.5, 2.5), 1.0, VENT[1], rr2(6, 10), i * 0.055);
+        for (let i = 0; i < 9; i++) {
+          gas(g, "erupt", si, rr2(-3.5, 3.5), 1.0, VENT[1], rr2(5, 8), i * 0.055);
         }
       }
       if (withPipe) {
@@ -355,7 +357,7 @@ export class World {
         // the fountain spray: puffs cycling up
         // and raining back down
         for (let i = 0; i < 9; i++) {
-          gas(g, "fountain", si, VENT[0], 4.4, VENT[1], rr2(2.2, 3.6), 0, "#eaf6ff");
+          gas(g, "fountain", si, VENT[0], 4.4, VENT[1], rr2(1.8, 2.8), 0, "#eaf6ff");
         }
         for (let i = 0; i < 5; i++) {
           gas(g, "fountain2", si, 4.2, 2.4, -19, rr2(1.2, 2.0), 0, "#eaf6ff");
@@ -393,7 +395,7 @@ export class World {
         // DUSK: the gas creeps in from the far
         // end of the street (the lake side)
         for (let i = 0; i < 10; i++) {
-          gas(g, "creep", si, rr2(-3.4, 3.4), 0.9, -30, rr2(9, 15), i * 0.05);
+          gas(g, "creep", si, rr2(-3.4, 3.4), 0.9, -30, rr2(8, 12), i * 0.05);
         }
       } else {
         // MORNING AFTER: thin leftover wisps
@@ -524,44 +526,44 @@ export class World {
         g.s.position.set(g.bx + Math.sin(tt * 0.7 + g.ph) * 0.4, 0.3 + cyc * 5.2, g.bz);
         const sc2 = g.size * (0.55 + cyc * 1.7);
         g.s.scale.set(sc2, sc2 * 0.6, 1);
-        g.mat.opacity = (g.setI === 1 ? 0.62 : 0.5) * (1 - cyc * 0.55);
+        g.mat.opacity = (g.setI === 1 ? 0.5 : 0.4) * (1 - cyc * 0.55);
       } else if (g.kind === "erupt") {
         // head start +0.22: at frame 0 the front
         // is already rolling toward the shore
-        const p = clamp01(u * 1.05 + 0.22 - g.delay);
+        const p = clamp01(u * 1.05 + 0.34 - g.delay);
         const e = easeOut(p);
         g.s.position.set(g.bx + Math.sin(tt * 0.6 + g.ph) * 0.8, 0.9 + e * 1.1 - e * e * 0.4, g.bz + e * 17.5);
-        const sc2 = g.size * (0.45 + e * 1.5);
+        const sc2 = g.size * (0.5 + e * 1.15);
         g.s.scale.set(sc2, sc2 * 0.55, 1);
-        g.mat.opacity = 0.6 * Math.sin(Math.PI * Math.min(1, p * 1.12));
+        g.mat.opacity = 0.45 * Math.sin(Math.PI * Math.min(1, p * 1.12));
       } else if (g.kind === "creep") {
         const p = clamp01(u * 1.05 + 0.12 - g.delay);
         const e = easeOut(p);
         g.s.position.set(g.bx + Math.sin(tt * 0.4 + g.ph) * 0.7, 0.85 + Math.sin(tt * 0.8 + g.ph) * 0.15, g.bz + e * 33);
         const sc2 = g.size * (0.6 + e * 1.1);
         g.s.scale.set(sc2, sc2 * 0.42, 1);
-        g.mat.opacity = 0.52 * Math.sin(Math.PI * Math.min(1, p * 1.1));
+        g.mat.opacity = 0.4 * Math.sin(Math.PI * Math.min(1, p * 1.1));
       } else if (g.kind === "wisp") {
         g.s.position.set(g.bx + Math.sin(tt * 0.1 + g.ph) * 2.0, g.by + Math.sin(tt * 0.16 + g.ph) * 0.12, g.bz);
         g.s.scale.set(g.size, g.size * 0.4, 1);
         g.mat.opacity = 0.13 + 0.03 * Math.sin(tt * 0.4 + g.ph);
       } else if (g.kind === "fountain" || g.kind === "fountain2") {
-        const top = g.kind === "fountain" ? 8.6 : 4.6;
+        const top = g.kind === "fountain" ? 7.2 : 4.2;
         const cyc = (tt * 0.85 + g.ph * 0.61) % 1;
         const arc = 1 - (2 * cyc - 1) * (2 * cyc - 1);
         g.s.position.set(g.bx + Math.sin(g.ph * 9) * cyc * 1.7, g.by + top * arc, g.bz + Math.cos(g.ph * 7) * cyc * 1.7);
         const sc2 = g.size * (0.5 + cyc * 1.3);
         g.s.scale.set(sc2, sc2 * 0.7, 1);
-        g.mat.opacity = 0.6 * (1 - cyc * 0.45);
+        g.mat.opacity = 0.5 * (1 - cyc * 0.45);
       }
     }
     // the boiling foam patches pulse + grow
     for (const fm of this.foams) {
       const u = uSet(fm.setI);
-      const base = fm.big ? 2.2 + u * 6.5 : fm.setI === 4 ? 2.6 : 1.8 + u * 2.2;
+      const base = fm.big ? 1.7 + u * 4.2 : fm.setI === 4 ? 2.2 : 1.4 + u * 1.6;
       const sc2 = base * (1 + 0.07 * Math.sin(tt * 6 + fm.setI * 2));
       fm.m.scale.set(sc2, sc2, 1);
-      fm.mat.opacity = fm.setI === 4 ? 0.5 : 0.55 + 0.2 * Math.sin(tt * 5 + fm.setI);
+      fm.mat.opacity = fm.setI === 4 ? 0.36 : 0.34 + 0.1 * Math.sin(tt * 5 + fm.setI);
     }
 
     // ---------------- cast + effects ----------------
