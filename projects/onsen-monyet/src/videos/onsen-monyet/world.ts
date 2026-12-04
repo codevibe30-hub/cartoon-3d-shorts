@@ -265,8 +265,9 @@ export class World {
       return m;
     };
     // SNOW PINE: trunk + layered dark-green cones
-    // with white snow caps; the crown sways
-    const pine = (parent: THREE.Object3D, x: number, z: number, s = 1) => {
+    // with white snow caps (snow=false in the
+    // warm season); the crown sways
+    const pine = (parent: THREE.Object3D, x: number, z: number, s = 1, snow = true) => {
       const g = new T.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); parent.add(g);
       const trunk = new T.Mesh(new T.CylinderGeometry(0.14, 0.22, 1.6, 7), trunkM);
       trunk.position.set(0, 0.8, 0); trunk.castShadow = true; g.add(trunk);
@@ -274,19 +275,22 @@ export class World {
       for (const [cy, cr] of [[0.6, 1.5], [1.5, 1.15], [2.3, 0.8]] as const) {
         const c = new T.Mesh(new T.ConeGeometry(cr, 1.6, 9), pineM);
         c.position.set(0, cy, 0); c.castShadow = true; crown.add(c);
+        if (!snow) continue;
         const cap = new T.Mesh(new T.ConeGeometry(cr * 0.82, 0.5, 9), rockSnowM);
         cap.position.set(0, cy + 0.75, 0); crown.add(cap);
       }
       this.sways.push({ g: crown, ph: r() * 6.28, amp: 0.02 });
       return g;
     };
-    // ROCKS on the snow bank (snow-capped)
-    const rock = (parent: THREE.Object3D, x: number, z: number, s = 1) => {
+    // ROCKS on the snow bank (snow-capped;
+    // snow=false in the warm season)
+    const rock = (parent: THREE.Object3D, x: number, z: number, s = 1, snow = true) => {
       const m = new T.Mesh(new T.DodecahedronGeometry(0.7, 0), rockM);
       m.position.set(x, 0.2, z); m.scale.set(s, s * 0.7, s);
       m.rotation.set(r() * 3, r() * 3, r() * 3);
       m.castShadow = true; m.receiveShadow = true;
       parent.add(m);
+      if (!snow) return m;
       const cap = new T.Mesh(new T.SphereGeometry(0.55, 8, 6), rockSnowM);
       cap.position.set(x, 0.2 + s * 0.45, z); cap.scale.set(s, s * 0.45, s);
       parent.add(cap);
@@ -306,7 +310,7 @@ export class World {
       roof.position.set(0, 3.4, 0); roof.castShadow = true; g.add(roof);
       const snowRoof = new T.Mesh(new T.ConeGeometry(3.6 * 0.92, 0.5, 4), rockSnowM);
       snowRoof.rotation.y = Math.PI / 4; snowRoof.scale.set(1.45, 1, 1.05);
-      snowRoof.position.set(0, 4.15, 0); g.add(snowRoof);
+      snowRoof.position.set(0, 4.02, 0); g.add(snowRoof);
       // warm paper windows on the pool side
       for (const wx of [-1.7, 0, 1.7]) {
         const winF = new T.Mesh(new T.BoxGeometry(1.0, 1.0, 0.06), woodDarkM);
@@ -336,36 +340,41 @@ export class World {
       const warm = si === 4; // warm season: no snow
       const g = new T.Group(); g.position.set(cx, 0, 0); this.group.add(g);
       const groundM = warm ? grassM : snowM;
-      // the onsen pool (x -4..4, z -14..-6)
-      const water = new T.Mesh(new T.PlaneGeometry(8.4, 8.4), waterM);
+      // the onsen pool v2 (x -6.5..6.5, z -15.5..-4.5)
+      // — v1's 8.4-wide pool read as a thin band
+      const water = new T.Mesh(new T.PlaneGeometry(13, 11), waterM);
       water.rotation.x = -Math.PI / 2; water.position.set(POOL[0], -0.06 + si * 0.001, POOL[1]);
       water.receiveShadow = true; g.add(water);
       // stone rim ring around the pool
-      const rimRing = new T.Mesh(new T.RingGeometry(4.1, 5.0, 28), rockM);
+      const rimRing = new T.Mesh(new T.RingGeometry(6.3, 7.3, 32), rockM);
       rimRing.rotation.x = -Math.PI / 2; rimRing.position.set(POOL[0], 0.02, POOL[1]);
       rimRing.receiveShadow = true; g.add(rimRing);
       for (let i = 0; i < 12; i++) {
         const a = (i / 12) * Math.PI * 2;
-        rock(g, POOL[0] + Math.cos(a) * 4.6, POOL[1] + Math.sin(a) * 4.6, rr2(0.7, 1.15));
+        // no rocks on the camera side (60/90/120°)
+        // — they hid the soaking monkeys in v1
+        if (a > Math.PI / 4 && a < Math.PI * 0.75) continue;
+        rock(g, POOL[0] + Math.cos(a) * 7.0, POOL[1] + Math.sin(a) * 7.0, rr2(0.55, 0.85), !warm);
       }
-      // the snow bank / grass the cast stands on (z -5 .. +9)
-      const bank = new T.Mesh(new T.BoxGeometry(30, 0.5, 15), groundM);
-      bank.position.set(0, -0.25, 2); bank.receiveShadow = true; g.add(bank);
+      // the snow bank / grass the cast stands on (z -5.5 .. +6.5)
+      const bank = new T.Mesh(new T.BoxGeometry(30, 0.5, 12), groundM);
+      bank.position.set(0, -0.25, 0.5); bank.receiveShadow = true; g.add(bank);
       // far bank beyond the pool (z -15 .. -46)
       const far = new T.Mesh(new T.BoxGeometry(30, 0.5, 30), groundM);
       far.position.set(0, -0.25, -30); far.receiveShadow = true; g.add(far);
       // valley slopes across the gorge + behind
       hill(g, -16, -32, 12, 9, hillSnowM); hill(g, 17, -30, 11, 8, hillSnowM);
       hill(g, -15, 8, 10, 7, hillSnowM); hill(g, 16, 10, 10, 6.5, hillSnowM);
-      // snow pines + rocks on the banks
-      pine(g, -11.5, 4.5, 1.25); pine(g, 12, 3.5, 1.4); pine(g, -13, 9, 1.0); pine(g, 13.5, 10, 1.1);
-      pine(g, -9, -20, 1.2); pine(g, 10.5, -21, 1.3);
-      rock(g, -6.5, -3.5, 1.0); rock(g, 7.5, -4, 0.8); rock(g, 10.5, 1.5, 0.9);
+      // snow pines + rocks on the banks (no snow
+      // caps in the warm season)
+      pine(g, -11.5, 4.5, 1.25, !warm); pine(g, 12, 3.5, 1.4, !warm); pine(g, -13, 9, 1.0, !warm); pine(g, 13.5, 10, 1.1, !warm);
+      pine(g, -9, -20, 1.2, !warm); pine(g, 10.5, -21, 1.3, !warm);
+      rock(g, -6.5, -3.5, 1.0, !warm); rock(g, 7.5, -4, 0.8, !warm); rock(g, 10.5, 1.5, 0.9, !warm);
 
       if (si === 0 || si === 1) {
         // THE SOAK: steam rising off the pool +
         // gentle bubbles + falling snowflakes
-        for (let i = 0; i < 8; i++) gas(g, "steam", si, POOL[0] + rr2(-3.4, 3.4), 0.2, POOL[1] + rr2(-3.4, 3.4), rr2(1.6, 3.0));
+        for (let i = 0; i < 8; i++) gas(g, "steam", si, POOL[0] + rr2(-5, 5), 0.2, POOL[1] + rr2(-5, 5), rr2(1.6, 3.0));
         foam(g, si, POOL[0] - 1, POOL[1], false); foam(g, si, POOL[0] + 1.5, POOL[1] - 1, false);
         for (let i = 0; i < 26; i++) flake(g, si, rr2(-9, 9), rr2(1, 9), rr2(-16, 6), rr2(0.12, 0.3));
         // wooden deck planks at the near rim
@@ -387,17 +396,19 @@ export class World {
         // the splash burst where the young monkey lands + the foam ring
         for (let i = 0; i < 7; i++) gas(g, "splash", si, DIVE_X, 0.4, DIVE_Z, rr2(2.2, 3.6));
         foam(g, si, DIVE_X, DIVE_Z, true);
-        for (let i = 0; i < 6; i++) gas(g, "steam", si, POOL[0] + rr2(-3, 3), 0.2, POOL[1] + rr2(-3, 3), rr2(1.6, 2.6));
+        for (let i = 0; i < 6; i++) gas(g, "steam", si, POOL[0] + rr2(-5, 5), 0.2, POOL[1] + rr2(-5, 5), rr2(1.6, 2.6));
         for (let i = 0; i < 20; i++) flake(g, si, rr2(-9, 9), rr2(1, 9), rr2(-16, 6), rr2(0.12, 0.3));
       }
       if (si === 3) {
         // MOTHER + BABY: steam + snowflakes, a
         // low snow drift the mother leans on
-        for (let i = 0; i < 8; i++) gas(g, "steam", si, POOL[0] + rr2(-3.4, 3.4), 0.2, POOL[1] + rr2(-3.4, 3.4), rr2(1.6, 3.0));
+        for (let i = 0; i < 8; i++) gas(g, "steam", si, POOL[0] + rr2(-5, 5), 0.2, POOL[1] + rr2(-5, 5), rr2(1.6, 3.0));
         foam(g, si, POOL[0], POOL[1], false);
         for (let i = 0; i < 26; i++) flake(g, si, rr2(-9, 9), rr2(1, 9), rr2(-16, 6), rr2(0.12, 0.3));
+        // a small snow drift at the pool's edge
+        // (v1's 4.5 m mound ate the frame)
         const drift = new T.Mesh(new T.SphereGeometry(1.6, 10, 8), rockSnowM);
-        drift.position.set(-3.4, 0.1, -4.2); drift.scale.set(1.4, 0.45, 1.0);
+        drift.position.set(-4.2, 0.05, -3.0); drift.scale.set(0.9, 0.35, 0.7);
         drift.receiveShadow = true; g.add(drift);
       }
       if (si === 4) {
@@ -540,7 +551,7 @@ export class World {
         g.s.position.set(g.bx + Math.sin(tt * 0.7 + g.ph) * 0.5, 0.2 + cyc * 2.4, g.bz);
         const sc2 = g.size * (0.6 + cyc * 1.4);
         g.s.scale.set(sc2, sc2 * 0.6, 1);
-        g.mat.opacity = 0.3 * (1 - cyc * 0.65);
+        g.mat.opacity = 0.45 * (1 - cyc * 0.65);
       } else if (g.kind === "splash") {
         // the young monkey hits the water at
         // u~0.66 of shot 3: a burst blooms + fades

@@ -9,7 +9,8 @@
 // in warm season.
 // EVERYONE moves in every shot: soaking, rubbing
 // snow off, diving, pointing, walking, watching.
-// Tone: winter day, golden hour for 1963.
+// Tone: winter day throughout (v2: golden
+// dropped — it turned the snow beige).
 // NO claim boards anywhere: the facts ride on
 // the VO, the subtitles and the action.
 // Pool machinery as the house style: one canvas
@@ -194,11 +195,63 @@ export type MonkeyOpts = {
   light?: number; seed?: number; baby?: boolean; snowCap?: boolean;
   armUp?: number; // 0..1 how high the right arm rubs the head
   tail?: boolean;
+  // headOnly: draw ONLY head + shoulders (canvas
+  // y 0..~560), nothing below — the soaking look.
+  // Sprites are NOT occluded by the water plane
+  // (verified in bau-nyale f100: crowd legs show
+  // through the sea), so a soaking monkey MUST
+  // be drawn chin-deep, never sunk whole-body.
+  headOnly?: boolean;
 };
 export const monkeyFront = (p: Pen, o: MonkeyOpts) => {
-  const { expr = "neutral", blink = 0, wave = 0, headTilt = 0, light = 0, seed = 1, baby = false, snowCap = true, armUp = 0, tail = true } = o;
+  const { expr = "neutral", blink = 0, wave = 0, headTilt = 0, light = 0, seed = 1, baby = false, snowCap = true, armUp = 0, tail = true, headOnly = false } = o;
   const fur = baby ? "#9a7a58" : FUR;
   const furD = baby ? "#7a5c40" : FUR_DARK;
+  if (headOnly) {
+    // shoulders emerging from the water: a fur
+    // arc below the chin, bottom at canvas y~560
+    p.ell(300, 545, 165, 75, fur, 12);
+    p.ell(300, 520, 120, 55, FACE_DARK, 0);
+    // ---- head (rotates slightly with headTilt) ----
+    p.rot = headTilt ? [headTilt, 300, 300] : null;
+    p.ell(148, 300, 46, 52, fur, 12);
+    p.ell(452, 300, 46, 52, fur, 12);
+    p.ell(148, 300, 24, 28, FACE, 0);
+    p.ell(452, 300, 24, 28, FACE, 0);
+    p.ell(300, 300, 168, 158, fur, 12);
+    p.ell(300, 320, 118, 100, FACE, 8);
+    if (snowCap) {
+      p.ell(300, 168, 120, 58, SNOW, 6);
+      p.ell(235, 195, 42, 26, SNOW, 0);
+      p.ell(365, 190, 40, 24, SNOW, 0);
+    }
+    const closed = expr === "smile_closed" || expr === "grin" || expr === "laugh";
+    const wide = expr === "shock";
+    if (closed) {
+      p.arc(252, 300, 22, 12, 200, 340, 9);
+      p.arc(348, 300, 22, 12, 200, 340, 9);
+    } else {
+      const er = wide ? 15 : 12;
+      p.dot(252, 300, er + blink * 6);
+      p.dot(348, 300, er + blink * 6);
+      p.dot(256, 296, 4, "#ffffff");
+      p.dot(352, 296, 4, "#ffffff");
+    }
+    p.ell(300, 348, 14, 10, "#a06a5a", 0);
+    if (expr === "grin" || expr === "laugh") {
+      p.arc(300, 360, 34, 22, 15, 165, 9);
+      p.ell(300, 392, 16, 10, "#5a1e28", 0);
+    } else if (expr === "shock") {
+      p.ell(300, 385, 16, 20, "#5a1e28", 6);
+    } else {
+      p.arc(300, 368, 26, 14, 20, 160, 8);
+    }
+    p.dot(215, 355, 10, "rgba(214,120,110,0.5)");
+    p.dot(385, 355, 10, "rgba(214,120,110,0.5)");
+    p.rot = null;
+    void light; void seed; void wave;
+    return;
+  }
   // tail behind the body (curled, swaying with wave)
   if (tail) {
     p.rot = [headTilt * 0.4, 300, 700];
@@ -346,19 +399,21 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
       { mode, phase: dist * 1.15 + who.i, expr, blink: lidAt(tt, who.i), headTilt: q(0.05 * Math.sin(tt * 1.2 + who.i), 30) }, sc));
     blob(out, x, GROUND_Y, z, sc);
   };
-  // a monkey SOAKING in the pool: sunk so the
-  // water plane cuts it at the shoulders — head
-  // + shoulders above water, body below. The
-  // soak bob + slow arm rub keep it moving.
+  // a monkey SOAKING in the pool — drawn
+  // headOnly (head + shoulders, canvas y
+  // 0..~560) with the shoulder bottom at the
+  // water line, so it reads chin-deep. The
+  // water plane does NOT occlude sprites, so
+  // a whole-body monkey would show its legs
+  // standing on the water (v1 defect).
   const soak = (who: MonkeyWho, ox: number, oz: number, expr: Expr, armUp = 0, sc = 1) => {
     const x = cx + ox, z = oz;
-    // sunk so the water plane cuts at the chin:
-    // chin (canvas y~420) sits at water level,
-    // head + shoulders above, body below.
-    const bobY = -0.85 + Math.sin(tt * 1.3 + who.i) * 0.04;
+    // shoulder bottom (canvas y~560) at water
+    // level y=-0.06: bobY = -0.06 - 0.896 = -0.95
+    const bobY = -0.95 + Math.sin(tt * 1.3 + who.i) * 0.04;
     const rub = armUp > 0 ? 0.5 + 0.5 * Math.sin(tt * 2.2 + who.i) : 0;
     out.places.push(monkey(cam, who, x, bobY, z,
-      { expr, blink: lidAt(tt, who.i), wave: signWave(tt, who.i, 1.4, 0.2, 0.6), headTilt: signTilt(tt, who.i), armUp: armUp * rub, snowCap: true }, sc));
+      { expr, blink: lidAt(tt, who.i), wave: signWave(tt, who.i, 1.4, 0.2, 0.6), headTilt: signTilt(tt, who.i), armUp: armUp * rub, snowCap: true, headOnly: true }, sc));
   };
   // a monkey standing on the snow bank
   const monkeyStand = (who: MonkeyWho, ox: number, oz: number, expr: Expr, armUp = 0, sc = 1) => {
@@ -371,17 +426,18 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   if (id === 1) {
     // HOOK: the pool ALREADY full of soaking
     // monkeys from frame 0 — heads capped with
-    // snow, steam rising; hero + friend walk in
-    // along the bank toward the rim, pointing.
-    soak(MONKEYS[0], -2.6, -9.5, "smile_closed", 0, 1);
+    // snow, steam rising; hero + friend stand
+    // at the rim from frame 0, pointing (a
+    // walk-in would start out of the narrow
+    // portrait FOV — v1 defect).
+    soak(MONKEYS[0], -3.5, -8.2, "smile_closed", 0, 1);
     soak(MONKEYS[1], 0.2, -11.5, "grin", 0, 1);
-    soak(MONKEYS[2], 2.8, -9.0, "smile_closed", 0, 0.95);
+    soak(MONKEYS[2], 2.8, -8.8, "smile_closed", 0, 0.95);
     soak(MONKEYS[3], -0.8, -13.0, "neutral", 0, 0.9);
-    soak(MONKEYS[4], 3.4, -12.5, "grin", 0, 0.9);
-    soak(MONKEYS[5], -3.8, -12.0, "neutral", 0, 0.85);
-    const p = 0.1 + 0.9 * u;
-    walk(HERO, -2.6, 2.6, -1.4, -3.4, p, u < 0.35 ? "shock" : "grin", "march", 1);
-    walk(FRIEND, 2.4, 3.2, 1.3, -3.8, p, "grin", "march", 1);
+    soak(MONKEYS[4], 4.5, -11.0, "grin", 0, 0.9);
+    soak(MONKEYS[5], -5.0, -11.5, "neutral", 0, 0.85);
+    stand(HERO, -1.3, -3.2, u < 0.35 ? "shock" : "grin", 0.55, 0.95, 1.6);
+    stand(FRIEND, 1.3, -3.6, "grin", 0.55, 0.95, 1.5, 0.95);
   }
 
   if (id === 2) {
@@ -427,26 +483,28 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     monkeyStand(MONKEYS[1], 0.6, -2.8, expr, 0, 0.95);
     soak(MONKEYS[2], -1.6, -9.0, u < 0.72 ? expr : "grin", 0, 0.9);
     soak(MONKEYS[3], 1.8, -10.5, u < 0.72 ? expr : "grin", 0, 0.9);
-    stand(HERO, -3.6, 2.4, expr, 0.2, 0.65, 1.2);
-    stand(FRIEND, 3.8, 2.0, expr, 0.2, 0.65, 1.1, 0.95);
+    stand(HERO, -1.2, -3.0, expr, 0.2, 0.65, 1.2);
+    stand(FRIEND, 1.2, -3.4, expr, 0.2, 0.65, 1.1, 0.95);
   }
 
   if (id === 4) {
     // MOTHER + BABY: the mother soaks at the
-    // rim hugging the baby clinging to her
-    // chest; another monkey soaks beside them;
-    // hero + friend watch from a respectful
-    // distance, taking notes.
-    soak(MONKEYS[0], -1.4, -8.6, "smile_closed", 0, 1.05);
-    // the baby clings to the mother's chest —
-    // drawn at 0.45 scale, just in front of her
-    const mx = cx - 1.4, mz = -8.6;
-    out.places.push(monkey(cam, BABY, mx + 0.15, -0.1 + Math.sin(tt * 1.3 + BABY.i) * 0.03, mz + 0.55,
-      { expr: "neutral", blink: lidAt(tt, BABY.i), wave: signWave(tt, BABY.i, 1.8, 0.3, 0.7), headTilt: signTilt(tt, BABY.i), armUp: 0, snowCap: true, tail: false }, 0.45));
+    // rim, the baby's head peeking from the
+    // water beside her (both headOnly — a
+    // whole-body baby would paint over the
+    // water); another monkey soaks beside
+    // them; hero + friend watch from a
+    // respectful distance, taking notes.
+    soak(MONKEYS[0], -1.2, -8.6, "smile_closed", 0, 1.05);
+    // the baby peeks from the water beside its
+    // mother — head + shoulders only, 0.45 scale
+    const mx = cx - 1.2, mz = -8.6;
+    out.places.push(monkey(cam, BABY, mx + 0.62, -0.46 + Math.sin(tt * 1.3 + BABY.i) * 0.03, mz + 0.35,
+      { expr: "neutral", blink: lidAt(tt, BABY.i), wave: signWave(tt, BABY.i, 1.8, 0.3, 0.7), headTilt: signTilt(tt, BABY.i), armUp: 0, snowCap: true, tail: false, headOnly: true }, 0.45));
     soak(MONKEYS[1], 1.6, -10.0, "grin", 0, 0.95);
     soak(MONKEYS[2], 3.2, -8.8, "neutral", 0, 0.9);
-    stand(HERO, -2.8, 1.8, "grin", 0.1, 0.5, 1.2);
-    stand(FRIEND, 2.6, 2.4, "grin", 0.1, 0.5, 1.1, 0.95);
+    stand(HERO, -1.0, 1.8, "grin", 0.1, 0.5, 1.2);
+    stand(FRIEND, 1.0, 2.2, "grin", 0.1, 0.5, 1.1, 0.95);
   }
 
   if (id === 5) {

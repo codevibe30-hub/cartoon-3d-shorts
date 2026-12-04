@@ -70,6 +70,10 @@ export const GROUND_Y = 0;
 // pool centre (local coords) + the dive rock
 // on set C: the young monkey jumps from the
 // rock top into the pool at DIVE_X/DIVE_Z
+// Pool basin v2 (bigger — v1 pool 8.4 wide
+// read as a thin band): water x -6.5..6.5,
+// z -15.5..-4.5, ringed with stones; the snow
+// bank the cast stands on is z >= -5.
 export const POOL: [number, number] = [0, -10];
 export const ROCK: [number, number] = [2.5, -6.2];
 export const ROCK_TOP_Y = 1.6;
@@ -80,9 +84,11 @@ export const DIVE_Z = -10;
 export type Light = LightName;
 export type ShotDef = { id: number; a: number; b: number; light: Light; tau: (t: number) => number };
 // Winter day light for the snowy present
-// (shots 1, 2, 4, 5); warm GOLDEN hour for the
-// 1963 flashback at the wooden inn (shot 3).
-const LIGHTS_OF_SHOT: Light[] = ["day", "day", "golden", "day", "day"];
+// (shots 1, 2, 4, 5); shot 3 was GOLDEN in v1
+// but golden turned the snow beige like desert
+// sand — the 1963 flashback is "day" now, the
+// inn's warm windows carry the period.
+const LIGHTS_OF_SHOT: Light[] = ["day", "day", "day", "day", "day"];
 const SHOT_SPANS: [number, number][] = [[L[0], L[1]], [L[1], L[2]], [L[2], L[3]], [L[3], L[4]], [L[4], L[5]]];
 export const SHOTS: ShotDef[] = SHOT_SPANS.map(([a, b], i) => ({
   id: i + 1, a, b, light: LIGHTS_OF_SHOT[i] as Light, tau: (t: number) => t,
@@ -128,35 +134,39 @@ export const camAt = (id: number, f: number): Cam => {
     case 1: // HOOK: low at the pool edge — the
       // steaming pool fills the frame, ALREADY
       // full of snow-capped soaking monkeys;
-      // hero + friend walk in from the side,
-      // pointing in disbelief.
-      return full(dolly([0.6, 1.5, 7.6], [-0.3, 0.9, -11], Math.exp(-0.00015 * lf), { fov: 58 }));
+      // hero + friend stand at the rim, pointing.
+      // v2: closer + lower look — v1's pool was
+      // a thin band with 55% empty snow foreground.
+      return full(dolly([0.6, 2.6, 5.4], [-0.3, 0.2, -10], Math.exp(-0.00012 * lf), { fov: 50 }));
     case 2: // THE SOAK: closer over the pool —
       // monkeys submerged to the chin, eyes
       // closed in bliss, a little one rubbing
       // the snow on its head; hero crouches at
       // the rim, friend lifts a camera.
-      return full(dolly([-29.2, 2.1, 8.5], [-30, 0.9, -11], Math.exp(-0.00015 * lf), { fov: 56 }));
-    case 3: // 1963: the wooden Korakukan inn at
-      // golden hour — the young monkey peeks
-      // from behind a snow rock, then SPLASHES
-      // into the bath; the troop at the rim
-      // turns, gasps, then follows one by one.
+      // v2: closer + tighter (v1 was as wide as shot 1).
+      return full(dolly([-29.2, 2.4, 6.2], [-30, 0.6, -10], Math.exp(-0.00015 * lf), { fov: 48 }));
+    case 3: // 1963: the wooden Korakukan inn —
+      // the young monkey peeks from behind a
+      // snow rock, then SPLASHES into the bath;
+      // the troop at the rim turns, gasps, then
+      // follows one by one.
       return full(dolly([31.2, 2.4, 11.5], [29.3, 2.6, -11], Math.exp(-0.00012 * lf), { fov: 56 }));
     case 4: // MOTHER + BABY: at the pool rim a
-      // mother soaks hugging the baby clinging
-      // to her chest; hero + friend watch from
-      // a respectful distance, taking notes.
-      return full(dolly([60.4, 2.0, 10.5], [60, 1.0, -10], Math.exp(-0.00015 * lf), { fov: 56 }));
+      // mother soaks with the baby's head peeking
+      // from the water beside her; hero + friend
+      // watch from a respectful distance.
+      // v2: camera closer — in v1 the friend was
+      // half out of frame and the hero invisible.
+      return full(dolly([60.4, 2.2, 7.5], [60, 0.6, -10], Math.exp(-0.00015 * lf), { fov: 48 }));
     case 5: // WARM SEASON (twist): bright day —
       // the same pool EMPTY and still, not a
       // monkey in sight; the hero stands at the
       // rim looking around, the friend points
       // at the clear sky and shrugs.
       return full({
-        pos: mix3([91.6, 2.1, 10.4], [91.0, 1.9, 9.8], smooth(clamp01((u - 0.2) / 0.7))),
-        look: mix3([90.0, 1.4, -12], [89.8, 1.4, -12.5], smooth(clamp01((u - 0.2) / 0.7))),
-        fov: 56,
+        pos: mix3([91.6, 2.3, 8.8], [91.0, 2.1, 8.4], smooth(clamp01((u - 0.2) / 0.7))),
+        look: mix3([90.0, 1.0, -12], [89.8, 1.0, -12.5], smooth(clamp01((u - 0.2) / 0.7))),
+        fov: 50,
       });
     default:
       return full({ pos: [0, 3, 13], look: [0, 2, -20] });
