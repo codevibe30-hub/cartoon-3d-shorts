@@ -173,19 +173,17 @@ export const camAt = (id: number, f: number): Cam => {
       // out — blue, glittering, a saw mid-stroke.
       // The block sits at set B local (-0.5,-5.5)
       // = world (-30.5, -5.5).
-      // FIX v1 (final check 5 Des, frames 600/680/
-      // 720): the first crane ran straight down
-      // the block's centre line and ended 2 m
-      // above it — the whole shot was a flat blue
-      // block top + empty snow + a plain white
-      // cone hill, no saw, no carvers, no rig.
-      // The crane now approaches from the FRONT-
-      // SIDE (x -27..-28) and ends ~4 m out, so
-      // the block + rocking saw + both carvers +
-      // the rig posts all read in one frame.
+      // FIX v1b (final check 5 Des, frames 600v2/
+      // 680v2/720v2): the side approach passed
+      // within 2.6 m of carver B, so the crane
+      // ended on a giant face filling half the
+      // frame. Straight-on instead, ending 6 m
+      // out (z 0.5): the block + rocking saw +
+      // both carvers flanking it + the rig posts
+      // all read, nobody in the near field.
       return full({
-        pos: mix3([-27.2, 3.8, -0.8], [-28.0, 1.9, -2.0], seg(u, 0, 1)),
-        look: mix3([-30.5, 1.2, -5.5], [-30.5, 1.0, -5.5], seg(u, 0, 1)),
+        pos: mix3([-30.5, 4.5, 2.0], [-30.5, 2.2, 0.5], seg(u, 0, 1)),
+        look: mix3([-30.5, 2.0, -5.5], [-30.5, 1.0, -5.5], seg(u, 0, 1)),
         fov: 44,
       });
     case 5: // THE TRUCK — PUSH-IN: wide on the
