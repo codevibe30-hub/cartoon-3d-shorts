@@ -596,7 +596,7 @@ export class World {
         mm.position.set(x, h / 2 - 0.5, z); mm.castShadow = true; mm.receiveShadow = true; g.add(mm);
       };
       const stoneMixM = lam2(rep(stoneTex(), 3, 3), "#a89880", { rough: 1 });
-      peak(-26, -52, 20, 15, grassM); peak(4, -58, 24, 18, grassM); peak(30, -50, 19, 13, stoneMixM);
+      peak(-26, -52, 20, 15, grassM); peak(4, -58, 24, 18, grassM); peak(-38, -58, 19, 13, stoneMixM);
       peak(-12, -44, 13, 9, grassM); peak(18, -42, 12, 8.5, grassM);
     }
     // SET D — the dialogue square under the banyan

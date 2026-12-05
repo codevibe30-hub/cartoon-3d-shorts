@@ -400,10 +400,10 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // "??" (FUJI LESSON: the whip lands on the
     // pair + their bubbles, never a bare wall).
     stand(HERO, -1.85, -5.2, cyc(tt, 41, ["shock", "nervous", "dazed"], 0.45), 0.3, 0.7, 1.5, 1.3);
-    stand(JAWA, -0.5, -4.6, cyc(tt, 71, ["neutral", "grin"]), 0.5, 0.9, 1.6);
-    bubble(-0.5, -4.6, "Aku tresna…", 0.25);
-    stand(SUNDA, 1.35, -4.6, cyc(tt, 73, ["dazed", "shock"], 0.5), 0.3, 0.7, 1.4);
-    bubble(1.35, -4.6, "??", 0.45);
+    stand(JAWA, -0.3, -4.6, cyc(tt, 71, ["neutral", "grin"]), 0.5, 0.9, 1.6);
+    bubble(-0.3, -4.6, "Aku tresna…", 0.25);
+    stand(SUNDA, 1.1, -4.6, cyc(tt, 73, ["dazed", "shock"], 0.5), 0.3, 0.7, 1.4);
+    bubble(1.1, -4.6, "??", 0.45);
     stand(FRIEND, 2.9, -5.4, cyc(tt, 63, ["nervous", "shock"], 0.5), 0.3, 0.7, 1.4, 0.95);
   }
 
