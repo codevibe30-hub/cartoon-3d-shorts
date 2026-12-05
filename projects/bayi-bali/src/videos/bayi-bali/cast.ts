@@ -269,16 +269,21 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   // blob (the baby is in arms, not on the earth).
   // y lowers toward 0.15 only when the ceremony
   // puts tiny feet on the ground (shot 6).
-  const held = (hx: number, hz: number, expr: Expr, y = 1.05, sc = 0.42) => {
-    out.places.push(person(cam, BAYI, cx + hx, y + stamp(tt, BAYI.i) * 0.4, hz,
+  const held = (hx: number, hz: number, expr: Expr, y = 0.70, sc = 0.38) => {
+    // FIX v2 (5 Des, frames f0000/f0864/f1449/f0249): the baby
+    // at y 1.05 centred on the holder read as "standing on
+    // the mother's head". Now: waist height (feet ~0.70,
+    // head just below the holder's chin) + offset to the
+    // holder's side, clearly in arms.
+    out.places.push(person(cam, BAYI, cx + hx + 0.55, y + stamp(tt, BAYI.i) * 0.4, hz + 0.15,
       { mode: "stand", expr, blink: lidAt(tt, BAYI.i), look: dart(tt, BAYI.i), wave: signWave(tt, BAYI.i, 1.6, 0.2, 0.5), headTilt: signTilt(tt, BAYI.i) }, sc));
   };
   // the baby on the ground (only AFTER turun tanah):
   // sitting on the mat, with its own contact blob.
   const grounded = (ox: number, oz: number, expr: Expr) => {
     out.places.push(person(cam, BAYI, cx + ox, GROUND_Y + 0.1, oz,
-      { mode: "stand", expr, blink: lidAt(tt, BAYI.i), look: dart(tt, BAYI.i), wave: signWave(tt, BAYI.i, 1.4, 0.2, 0.5), headTilt: signTilt(tt, BAYI.i) }, 0.42));
-    blob(out, cx + ox, GROUND_Y, oz, 0.42);
+      { mode: "stand", expr, blink: lidAt(tt, BAYI.i), look: dart(tt, BAYI.i), wave: signWave(tt, BAYI.i, 1.4, 0.2, 0.5), headTilt: signTilt(tt, BAYI.i) }, 0.38));
+    blob(out, cx + ox, GROUND_Y, oz, 0.38);
   };
 
   if (id === 1) {
@@ -304,7 +309,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     walk(IBU, -1.3, 4.6, -1.9, -5.4, u, cyc(tt, 71, ["grin", "neutral"]), "march");
     // the baby rides in the mother's arms along the path
     {
-      const bx = lerp(-1.3, -1.9, u) + 0.25, bz = lerp(4.6, -5.4, u) + 0.35;
+      const bx = lerp(-1.3, -1.9, u), bz = lerp(4.6, -5.4, u);
       held(bx, bz, cyc(tt, 103, ["neutral", "grin"], 0.6));
     }
     walk(HERO, 1.7, 5.6, 1.1, -4.4, u, cyc(tt, 41, ["grin", "laugh"]), "march", 0.95);
@@ -371,7 +376,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     stand(IBU, -1.2, -4.8, cyc(tt, 71, ["relief", "grin"], 0.5), 0.5, 0.9, 1.3, 0.98);
     {
       const drop = smooth(clamp01((u - 0.3) / 0.6));
-      held(-0.95, -4.45, cyc(tt, 103, ["neutral", "shock"], 0.5), 1.05 - 0.9 * drop);
+      held(-0.95, -4.45, cyc(tt, 103, ["neutral", "shock"], 0.5), 0.70 - 0.55 * drop);
     }
     stand(BAPAK, -2.8, -5.0, cyc(tt, 79, ["relief", "grin"]), 0.3, 0.7, 1.2, 0.95);
     stand(NENEK, 2.4, -4.6, cyc(tt, 89, ["relief", "grin"]), 0.3, 0.7, 1.2, 0.95);
@@ -400,13 +405,17 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // placed among the offerings on the table and
     // reaches for one small object — the family
     // leaning in, the priest watching.
-    grounded(0, -5.5, cyc(tt, 103, ["neutral", "grin"], 0.5));
+    // FIX v2: was grounded(0,-5.5) — directly behind the
+    // table, invisible from the tracking camera (f1308).
+    // Now on the near side of the table, reaching for the
+    // objects, the table + fruits behind it.
+    grounded(0.2, -4.4, cyc(tt, 103, ["neutral", "grin"], 0.5));
     stand(IBU, -2.0, -4.0, cyc(tt, 71, ["nervous", "grin"]), 0.3, 0.7, 1.3, 0.98);
     stand(BAPAK, 2.2, -4.2, cyc(tt, 79, ["nervous", "relief"]), 0.3, 0.7, 1.2, 0.95);
     stand(PEDANDA, 0.6, -7.0, cyc(tt, 83, ["neutral", "grin"], 0.6), 0.5, 0.9, 1.2, 0.9);
     stand(NENEK, -3.2, -5.5, cyc(tt, 89, ["grin", "neutral"]), 0.4, 0.8, 1.3, 0.9);
     stand(HERO, 3.6, -3.4, cyc(tt, 41, ["shock", "grin"]), 0.3, 0.65, 1.4);
-    stand(FRIEND, -4.0, -3.2, cyc(tt, 63, ["grin", "shock"]), 0.3, 0.65, 1.3, 0.95);
+    stand(FRIEND, -3.2, -3.6, cyc(tt, 63, ["grin", "shock"]), 0.3, 0.65, 1.3, 0.95);
   }
 
   if (id === 9) {
@@ -431,7 +440,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // small in the wide vista — the village stands on.
     walk(IBU, -1.5, 2.0, -2.2, -6.0, u, cyc(tt, 71, ["relief", "grin"]), "stroll");
     {
-      const bx = lerp(-1.5, -2.2, u) + 0.25, bz = lerp(2.0, -6.0, u) + 0.35;
+      const bx = lerp(-1.5, -2.2, u), bz = lerp(2.0, -6.0, u);
       held(bx, bz, cyc(tt, 103, ["grin", "neutral"], 0.6));
     }
     walk(HERO, 1.3, 3.0, 0.6, -5.0, u, cyc(tt, 41, ["relief", "grin"]), "stroll");

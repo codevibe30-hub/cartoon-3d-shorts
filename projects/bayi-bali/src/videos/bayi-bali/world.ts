@@ -68,7 +68,7 @@ const yardTex = () => ctex("yardHD", 512, 512, (g, r) => {
 });
 // rice-terrace grass: layered greens
 const grassTex = () => ctex("grassHD", 512, 512, (g, r) => {
-  g.fillStyle = "#4a8a3a"; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = "#2f6b28"; g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 2600; i++) {
     const v = r();
     g.fillStyle = v < 0.5 ? `rgba(${60 + r() * 40 | 0},${140 + r() * 60 | 0},${40 + r() * 30 | 0},${0.25 + r() * 0.35})` : `rgba(${30 + r() * 30 | 0},${90 + r() * 40 | 0},${30 + r() * 20 | 0},${0.2 + r() * 0.3})`;
@@ -256,14 +256,19 @@ export class World {
           const ny = v.y + h * (0.045 * Math.sin(4 * th + seed * 0.8) * Math.sin(Math.PI * t) + 0.028 * Math.sin(9 * th + seed * 3.3) * Math.sin(2 * Math.PI * t));
           pos.setXYZ(i, v.x * k, ny, v.z * k);
         } else if (v.y > 0) {
+          // FIX v2 (5 Des): the old apex branch pushed the
+          // summit into a spiky crown that read as black
+          // scribbles (f0000/f0864/f1308). Gentle now.
           const a = uv.getX(i) * Math.PI * 2;
-          const push = rad * (0.10 + 0.07 * Math.sin(3 * a + seed) + 0.045 * Math.sin(8 * a + seed * 2.7));
-          pos.setXYZ(i, Math.sin(a) * push, v.y + h * (0.05 * Math.sin(5 * a + seed * 2.0) - 0.012), Math.cos(a) * push);
+          const push = rad * (0.05 + 0.03 * Math.sin(3 * a + seed));
+          pos.setXYZ(i, Math.sin(a) * push, v.y + h * (0.02 * Math.sin(5 * a + seed * 2.0) - 0.006), Math.cos(a) * push);
         }
       }
-      const faceted = geo.toNonIndexed();
-      faceted.computeVertexNormals();
-      return faceted;
+      // FIX v2: smooth shading, NOT toNonIndexed — the
+      // faceted edges drew black ink lines all over the
+      // green hills (the "scribble" in f0000/f1308).
+      geo.computeVertexNormals();
+      return geo;
     };
     // PARAS STONE: a mossy boulder
     const rock = (parent: THREE.Object3D, x: number, z: number, s = 1, y = 0.2) => {
@@ -322,7 +327,7 @@ export class World {
       const ornament = new T.Mesh(new T.SphereGeometry(0.35, 8, 6), glowGold);
       ornament.position.set(0.55, 4.6, 0); g.add(ornament);
       const flag = new T.Mesh(new T.BoxGeometry(0.5, 0.7, 0.02), basic("#ff5a5a"));
-      flag.position.set(0.6, 3.6, 0); g.add(flag);
+      flag.position.set(0.35, 3.3, 0); flag.rotation.z = 0.12; g.add(flag);
       this.sways.push({ g, ph: r() * 6.28, amp: 0.02 });
       return g;
     };
@@ -370,9 +375,9 @@ export class World {
       }
       const floor = new T.Mesh(new T.BoxGeometry(4.0, 0.25, 3.0), matM);
       floor.position.y = 0.35; floor.castShadow = true; floor.receiveShadow = true; g.add(floor);
-      const roof = new T.Mesh(new T.ConeGeometry(3.2, 1.6, 4), thatchM);
+      const roof = new T.Mesh(new T.ConeGeometry(3.2, 1.6, 8), thatchM);
       roof.position.y = 3.4; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof);
-      const roof2 = new T.Mesh(new T.ConeGeometry(2.4, 1.2, 4), thatchM);
+      const roof2 = new T.Mesh(new T.ConeGeometry(2.4, 1.2, 8), thatchM);
       roof2.position.y = 2.6; roof2.rotation.y = Math.PI / 4; g.add(roof2);
       const finial = new T.Mesh(new T.SphereGeometry(0.16, 8, 6), glowGold);
       finial.position.y = 4.35; g.add(finial);
@@ -458,7 +463,7 @@ export class World {
       base.position.y = 0.5; base.castShadow = true; base.receiveShadow = true; g.add(base);
       const roofs: [number, number][] = [[2.6, 1.4], [2.0, 1.2], [1.4, 1.0], [0.9, 0.9]];
       roofs.forEach(([w, h], i) => {
-        const roof = new T.Mesh(new T.ConeGeometry(w, h, 4), thatchM);
+        const roof = new T.Mesh(new T.ConeGeometry(w, h, 8), thatchM);
         roof.position.y = 1.6 + i * 1.15; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof);
       });
       const finial = new T.Mesh(new T.SphereGeometry(0.18, 8, 6), glowGold);
@@ -537,9 +542,10 @@ export class World {
         penjor(g, -5.0, -3.0); penjor(g, 5.0, -3.0);
         frangipani(g, -8, -6, 1.1); frangipani(g, 8.5, -7, 0.9); frangipani(g, 3, 9, 1.0);
         canang(g, -2.5, -2.0); canang(g, 2.5, -2.0); canang(g, -4.0, 0.5); canang(g, 4.0, 0.5);
+        canang(g, -2.5, -1.5); canang(g, 2.5, -1.5); rock(g, -4, -1, 0.8); rock(g, 4, -1, 0.9);
         rock(g, -9, -3, 1.3); rock(g, 9.5, 1, 1.0); rock(g, -5, 7, 0.8); rock(g, 6, 8, 1.1);
         wovenMat(g, 0, -2.0);
-        hill(-30, -60, 12, 6); hill(30, -64, 13, 6.5);
+        hill(-32, -75, 12, 4.5); hill(32, -78, 13, 5);
       } else if (role === "path") {
         candiBentar(g, 0, -13, 1.35);
         penjor(g, -3.5, -4.0); penjor(g, 3.5, -4.0);
@@ -568,13 +574,14 @@ export class World {
         // green slopes + a mist cap
         const agung = new T.Mesh(craggyCone(26, 22, 7), grassM);
         agung.position.set(0, 8, -95); agung.castShadow = true; g.add(agung);
-        const mist = new T.Mesh(new T.SphereGeometry(6, 12, 8), new T.MeshBasicMaterial({ color: "#e8eef4", transparent: true, opacity: 0.5 }));
-        mist.scale.set(1, 0.35, 1); mist.position.set(0, 20, -95); g.add(mist);
+        const mist = new T.Mesh(new T.SphereGeometry(6, 12, 8), new T.MeshBasicMaterial({ color: "#e8eef4", transparent: true, opacity: 0.35 }));
+        mist.scale.set(1, 0.3, 1); mist.position.set(0, 17.5, -95); g.add(mist);
         candiBentar(g, 0, -13, 1.1);
         penjor(g, -4.5, -4.0); penjor(g, 4.5, -4.0);
         const path = new T.Mesh(new T.BoxGeometry(2.4, 0.08, 20), stoneM);
         path.position.set(0, 0.05, -2); path.receiveShadow = true; g.add(path);
         frangipani(g, -7, 3.5, 1.1); frangipani(g, 7.5, 4.5, 1.0); frangipani(g, -11, -2, 0.9); frangipani(g, 10.5, -3, 1.2); frangipani(g, 3.5, 7, 0.8);
+        frangipani(g, -3.5, 8, 0.9); frangipani(g, 4, 9, 0.8); canang(g, -1.5, 6); canang(g, 1.5, 6.5); rock(g, -2.5, 10, 0.8);
         rock(g, -5.5, 6, 1.0); rock(g, 5, 7.5, 0.8); rock(g, -9, 8, 1.2); rock(g, 9.5, 9, 0.9);
         canang(g, -2.0, 1.0); canang(g, 2.0, 1.0);
       }
