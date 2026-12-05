@@ -512,10 +512,10 @@ export class World {
     };
 
     // ---- the five sets ----
-    const baseSet = (cx: number, groundM: THREE.Material) => {
+    const baseSet = (cx: number, groundM: THREE.Material, depth = 120, zc = -10) => {
       const g = new T.Group(); g.position.set(cx, 0, 0); this.group.add(g);
-      const slab = new T.Mesh(new T.BoxGeometry(46, 0.5, 120), groundM);
-      slab.position.set(0, -0.25, -10); slab.receiveShadow = true; g.add(slab);
+      const slab = new T.Mesh(new T.BoxGeometry(46, 0.5, depth), groundM);
+      slab.position.set(0, -0.25, zc); slab.receiveShadow = true; g.add(slab);
       const apron = new T.Mesh(new T.BoxGeometry(80, 0.5, 80), grassM);
       apron.position.set(0, -0.25, 30); apron.receiveShadow = true; g.add(apron);
       return g;
@@ -526,7 +526,9 @@ export class World {
         const m = new T.Mesh(craggyCone(rad, h, r() * 10 + seedBase), forestM);
         m.position.set(x, h / 2 - 0.4, z); m.castShadow = true; m.receiveShadow = true; g.add(m);
       };
-      hill(-34, -95, 13, 6.5); hill(36, -100, 14, 7); hill(0, -112, 20, 8.5);
+      hill(-34, -95, 13, 6.5); hill(36, -100, 14, 7);
+      const mc = new T.Mesh(craggyCone(18, 8, r() * 10 + seedBase), grassM);
+      mc.position.set(0, 8 / 2 - 0.4, -100); mc.castShadow = true; mc.receiveShadow = true; g.add(mc);
     };
 
     // SET A — the festival plaza
@@ -618,13 +620,13 @@ export class World {
     }
     // SET E — the archipelago lookout
     {
-      const g = baseSet(90, grassM);
+      const g = baseSet(90, grassM, 44, 3);
       // the headland point the lookout stands on
       const point = new T.Mesh(new T.BoxGeometry(30, 0.6, 26), grassM);
       point.position.set(0, -0.28, 2); point.receiveShadow = true; g.add(point);
       // the sea: from the shore (z -18) to the horizon
       const sea = new T.Mesh(new T.PlaneGeometry(300, 210), seaM);
-      sea.rotation.x = -Math.PI / 2; sea.position.set(0, -0.35, -125); sea.receiveShadow = true; g.add(sea);
+      sea.rotation.x = -Math.PI / 2; sea.position.set(0, -0.35, -124); sea.receiveShadow = true; g.add(sea);
       // islands with mini villages — each island
       // its own little world on the water
       const islet = (x: number, z: number, rad: number, h: number, village: boolean) => {
@@ -636,13 +638,13 @@ export class World {
           tree(g, x + rad * 0.05, z - rad * 0.3, 0.55);
         }
       };
-      islet(-34, -52, 11, 6, true);
-      islet(6, -64, 14, 7.5, true);
-      islet(42, -50, 10, 5.5, true);
+      islet(-28, -42, 11, 6, true);
+      islet(0, -48, 14, 7.5, true);
+      islet(36, -40, 10, 5.5, true);
       islet(-14, -48, 7, 4, false);
       islet(28, -44, 6, 3.4, false);
-      islet(-52, -78, 15, 8, true);
-      islet(58, -82, 16, 8.5, false);
+      islet(-44, -60, 15, 8, true);
+      islet(48, -64, 16, 8.5, false);
       // a small perahu boat bobbing off the point
       {
         const bg = new T.Group(); bg.position.set(-6.5, -0.3, -20); g.add(bg);

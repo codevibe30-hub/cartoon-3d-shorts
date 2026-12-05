@@ -345,14 +345,14 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // houses; locals wave greeting bubbles from
     // their doorways as the pair passes.
     walk(HERO, -1.3, 4.6, -1.9, -5.4, u, cyc(tt, 41, ["grin", "neutral"]), "march");
-    walk(FRIEND, 1.7, 5.6, 1.1, -4.4, u, cyc(tt, 63, ["grin", "laugh"]), "march", 0.95);
+    walk(FRIEND, -3.4, 5.2, -3.9, -5.0, u, cyc(tt, 63, ["grin", "laugh"]), "march", 0.95);
     stand(JAWA, -3.6, -3.2, cyc(tt, 71, ["grin", "neutral"]), 0.6, 0.99, 1.8);
     bubble(-3.6, -3.2, "Sugeng rawuh!", 0.05);
-    stand(SUNDA, 3.6, -4.6, cyc(tt, 73, ["grin", "laugh"]), 0.6, 0.99, 1.7);
-    bubble(3.6, -4.6, "Kumaha, damang?", 0.3);
+    stand(SUNDA, 0.4, -7.6, cyc(tt, 73, ["grin", "laugh"]), 0.6, 0.99, 1.7);
+    bubble(0.4, -7.6, "Kumaha, damang?", 0.3);
     stand(MINANG, -3.8, -7.2, cyc(tt, 75, ["grin", "neutral"]), 0.6, 0.99, 1.6);
     bubble(-3.8, -7.2, "Ba a kaba?", 0.55);
-    walk(ELDER, 4.4, 5.0, 3.6, -5.0, u, "neutral", "stroll", 0.97);
+    walk(ELDER, -4.6, 5.0, -4.2, -5.2, u, "neutral", "stroll", 0.97);
     walk(KID, -4.2, 6.0, -3.4, -4.0, u, "grin", "march", KID_SCALE);
   }
 

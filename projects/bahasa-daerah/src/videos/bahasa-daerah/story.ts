@@ -154,9 +154,9 @@ export const camAt = (id: number, f: number): Cam => {
       // the village street of mixed regional
       // houses, locals waving greeting bubbles.
       return full({
-        pos: mix3([23.8, 2.2, 4.6], [33.5, 2.0, 3.0], seg(u, 0, 1)),
-        look: mix3([26.5, 1.25, -1.8], [31.5, 1.25, -2.4], seg(u, 0, 1)),
-        fov: 47,
+        pos: mix3([27.4, 2.7, 14.6], [27.4, 2.5, 4.6], seg(u, 0, 1)),
+        look: mix3([27.6, 1.3, 3.4], [27.6, 1.3, -4.4], seg(u, 0, 1)),
+        fov: 52,
       });
     case 3: // MOCKERY — ARC: the camera swings in
       // a wide arc around hero + friend as the
@@ -186,8 +186,8 @@ export const camAt = (id: number, f: number): Cam => {
       // bare wall.
       return full({
         pos: u < 0.2
-          ? mix3([57.4, 1.7, -2.2], [60.8, 1.95, -2.6], easeIn(seg(u, 0.02, 0.2)))
-          : mix3([60.8, 1.95, -2.6], [60.5, 1.9, -2.4], seg(u, 0.2, 1)),
+          ? mix3([57.4, 1.7, -2.2], [60.7, 2.0, -1.6], easeIn(seg(u, 0.02, 0.2)))
+          : mix3([60.7, 2.0, -1.6], [60.4, 2.0, -0.9], seg(u, 0.2, 1)),
         look: u < 0.2
           ? mix3([58.2, 1.35, -5.5], [60.4, 1.3, -4.6], easeIn(seg(u, 0.02, 0.2)))
           : [60.4, 1.3, -4.6],
@@ -198,8 +198,8 @@ export const camAt = (id: number, f: number): Cam => {
       // bubble pops, the Sundanese bubble answers,
       // both citizens dazed, then laughing.
       return full({
-        pos: mix3([60, 2.0, 3.2], [60, 1.9, 0.2], seg(u, 0, 1)),
-        look: [60, 1.25, -4.4],
+        pos: mix3([60, 2.1, 3.2], [60, 2.05, 0.2], seg(u, 0, 1)),
+        look: [60, 1.45, -4.4],
         fov: 46 - 6 * seg(u, 0, 1),
       });
     case 7: // EXPLANATION — ORBIT: the camera
@@ -208,8 +208,8 @@ export const camAt = (id: number, f: number): Cam => {
       // serumah" lands; islands with their own
       // mini villages scattered over the sea.
       return full({
-        pos: mix3([97.5, 3.6, 7.0], [82.5, 5.2, 5.5], seg(u, 0, 1)),
-        look: mix3([90, 1.8, -24], [90, 2.2, -30], seg(u, 0, 1)),
+        pos: mix3([94, 3.2, 6.5], [86, 4.0, 5.0], seg(u, 0, 1)),
+        look: mix3([90, 1.6, -10], [90, 1.9, -14], seg(u, 0, 1)),
         fov: 52,
       });
     case 8: // THE UNITY TABLE — TRACKING: the
