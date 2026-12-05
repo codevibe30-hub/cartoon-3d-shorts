@@ -376,7 +376,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     stand(IBU, -1.2, -4.8, cyc(tt, 71, ["relief", "grin"], 0.5), 0.5, 0.9, 1.3, 0.98);
     {
       const drop = smooth(clamp01((u - 0.3) / 0.6));
-      held(-0.95, -4.45, cyc(tt, 103, ["neutral", "shock"], 0.5), 0.70 - 0.55 * drop);
+      // FIX v3: was (-0.95,-4.45) — directly behind the
+      // offerings table, so the table hid the descent
+      // (v2f0950: only head+torso showed above the
+      // table). Now in open ground left of the table,
+      // feet visible reaching the earth.
+      held(-1.8, -4.2, cyc(tt, 103, ["neutral", "shock"], 0.5), 0.70 - 0.55 * drop);
     }
     stand(BAPAK, -2.8, -5.0, cyc(tt, 79, ["relief", "grin"]), 0.3, 0.7, 1.2, 0.95);
     stand(NENEK, 2.4, -4.6, cyc(tt, 89, ["relief", "grin"]), 0.3, 0.7, 1.2, 0.95);

@@ -575,7 +575,7 @@ export class World {
         const agung = new T.Mesh(craggyCone(26, 22, 7), grassM);
         agung.position.set(0, 8, -95); agung.castShadow = true; g.add(agung);
         const mist = new T.Mesh(new T.SphereGeometry(6, 12, 8), new T.MeshBasicMaterial({ color: "#e8eef4", transparent: true, opacity: 0.35 }));
-        mist.scale.set(1, 0.3, 1); mist.position.set(0, 17.5, -95); g.add(mist);
+        mist.scale.set(1.5, 0.25, 1); mist.position.set(0, 14.5, -95); g.add(mist);
         candiBentar(g, 0, -13, 1.1);
         penjor(g, -4.5, -4.0); penjor(g, 4.5, -4.0);
         const path = new T.Mesh(new T.BoxGeometry(2.4, 0.08, 20), stoneM);
@@ -734,6 +734,14 @@ export class World {
       a.r = this.pool.req(p.key, w, h, k, p.draw);
       a.mesh.visible = true;
       a.mesh.position.set(p.x, p.y, p.z);
+      // FIX v3 (5 Des, frames v2f0040/v2f0950/v2f1350):
+      // Place.scale NEVER scaled the mesh — it only
+      // picked a canvas tier. The baby (scale 0.38)
+      // rendered at FULL adult height in v1+v2. The
+      // mesh itself must carry the scale (feet stay
+      // at p.y: the BODY geometry origin is at the
+      // figure's feet).
+      a.mesh.scale.setScalar(sc2);
       a.mesh.rotation.set(p.pitch ?? 0, p.yaw ?? Math.atan2(cam.position.x - p.x, cam.position.z - p.z), p.roll ?? 0);
       a.mesh.castShadow = true;
       used.push(a);
