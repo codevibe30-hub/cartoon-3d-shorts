@@ -123,7 +123,7 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
 };
 
 // ---------------- camera ----------------
-// Shot sizes MIXED (WIDE 7/10, MEDIUM 2/3/4/8, CLOSE-UP 1/5/9, EXTREME CLOSE-UP 6) and every
+// Shot sizes MIXED (WIDE 7/10, MEDIUM 2/3/4/6/8, CLOSE-UP 1/5/9) and every
 // camera move is BIG (revisi 19:00): 1 close-up on the rabbit swarm, fast pull-back to wide,
 // 2 tracking alongside the family on the island path, 3 arc around the joking pair, 4 crane down
 // over the gas-factory ruins, 5 whip-pan from the puzzled hero to the museum plaque,
@@ -180,9 +180,9 @@ export const camAt = (id: number, f: number): Cam => {
       // sign — the hero staring, shocked, a rabbit
       // hopping through the rubble.
       return full({
-        pos: mix3([-30.5, 4.5, 2.0], [-30.5, 2.2, 0.5], seg(u, 0, 1)),
-        look: mix3([-30.5, 2.0, -5.5], [-30.5, 1.0, -5.5], seg(u, 0, 1)),
-        fov: 44,
+        pos: mix3([-30.5, 4.5, 4.5], [-30.5, 2.6, 2.0], seg(u, 0, 1)),
+        look: mix3([-30.2, 1.8, -5.5], [-30.2, 1.1, -5.5], seg(u, 0, 1)),
+        fov: 50,
       });
     case 5: // "WAIT…?" — WHIP-PAN + PUSH: a fast
       // whip from the hero's puzzled face (left)
@@ -205,9 +205,9 @@ export const camAt = (id: number, f: number): Cam => {
       // EXTREME CLOSE-UP on a cage, then the
       // rabbit hopping away.
       return full({
-        pos: mix3([-30, 3.2, 1.5], [-30, 1.6, -1.0], seg(u, 0, 1)),
-        look: mix3([-30, 1.8, -5.5], [-30, 0.8, -5.5], seg(u, 0, 1)),
-        fov: 46 - 6 * seg(u, 0, 1),
+        pos: mix3([-30, 3.4, 3.5], [-30, 2.0, 1.0], seg(u, 0, 1)),
+        look: mix3([-30.2, 1.5, -5.5], [-30.2, 0.9, -5.5], seg(u, 0, 1)),
+        fov: 50 - 6 * seg(u, 0, 1),
       });
     case 7: // EXPLANATION — ORBIT: the camera
       // orbits the rabbit circle ~55° as "kayak

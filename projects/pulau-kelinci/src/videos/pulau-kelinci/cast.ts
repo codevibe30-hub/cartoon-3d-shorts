@@ -350,9 +350,9 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // concrete walls + rusted pipes of the gas
     // factory — hero staring shocked, the guide
     // solemn, a rabbit hopping through the rubble.
-    stand(HERO, 1.15, -2.7, cyc(tt, 41, ["shock", "neutral"]), 0.3, 0.65, 1.4);
-    stand(FRIEND, -2.1, -2.3, cyc(tt, 63, ["shock", "nervous"]), 0.3, 0.65, 1.3, 0.95);
-    stand(GUIDE, 0.2, -6.2, cyc(tt, 71, ["stern", "neutral"], 0.6), 0.5, 0.9, 1.2, 0.98);
+    stand(HERO, 0.5, -3.0, cyc(tt, 41, ["shock", "neutral"]), 0.3, 0.65, 1.4);
+    stand(FRIEND, -1.2, -2.6, cyc(tt, 63, ["shock", "nervous"]), 0.3, 0.65, 1.3, 0.95);
+    stand(GUIDE, 0.4, -5.6, cyc(tt, 71, ["stern", "neutral"], 0.6), 0.5, 0.9, 1.2, 0.98);
     hopRabbit(60, -1.2, -4.2);
     hopRabbit(61, 2.4, -5.0);
     hopRabbit(62, -3.4, -3.4);
@@ -380,9 +380,9 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // hops past them as the guide bows her head;
     // hero + friend sombre, the family of the
     // island's dark past held for one beat.
-    stand(GUIDE, 1.2, -6.4, cyc(tt, 71, ["stern", "relief"], 0.6), 0.75, 0.99, 1.3, 0.98);
-    stand(HERO, -1.2, -4.8, cyc(tt, 41, ["shock", "neutral"], 0.5), 0.5, 0.9, 1.3, 0.98);
-    stand(FRIEND, -2.8, -5.0, cyc(tt, 63, ["shock", "neutral"]), 0.3, 0.7, 1.2, 0.95);
+    stand(GUIDE, 0.8, -6.2, cyc(tt, 71, ["stern", "relief"], 0.6), 0.75, 0.99, 1.3, 0.98);
+    stand(HERO, -0.6, -4.8, cyc(tt, 41, ["shock", "neutral"], 0.5), 0.5, 0.9, 1.3, 0.98);
+    stand(FRIEND, -1.6, -5.0, cyc(tt, 63, ["shock", "neutral"]), 0.3, 0.7, 1.2, 0.95);
     hopRabbit(80, -0.5, -4.2);
     hopRabbit(81, -2.2, -3.6);
     hopRabbit(82, 1.8, -3.8);

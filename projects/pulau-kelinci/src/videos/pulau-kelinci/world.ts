@@ -399,15 +399,19 @@ export class World {
       br1.position.set(-4.2, 2.8, -1.2); br1.rotation.z = -0.7; g.add(br1);
       const br2 = new T.Mesh(new T.CylinderGeometry(0.04, 0.07, 1.1, 6), woodDarkM);
       br2.position.set(-5.0, 2.6, -1.2); br2.rotation.z = 0.8; g.add(br2);
-      // warning board: yellow, on two posts
-      for (const sx of [-0.5, 0.5]) {
+      // warning board: yellow, on two posts — v2 fix:
+      // moved to the SIDE of the ruins (local x -2.8)
+      // after v1 put it dead-centre on the shot 4/6
+      // camera axis, a big blank yellow card hiding
+      // the actors (read as a banned claim board).
+      for (const sx of [-3.3, -2.3]) {
         const post = new T.Mesh(new T.BoxGeometry(0.1, 1.4, 0.1), woodDarkM);
-        post.position.set(sx, 0.7, 2.2); g.add(post);
+        post.position.set(sx, 0.7, 1.2); g.add(post);
       }
-      const board = new T.Mesh(new T.BoxGeometry(1.3, 0.9, 0.06), basic("#ffd23e"));
-      board.position.set(0, 1.6, 2.2); board.castShadow = true; g.add(board);
-      const boardEdge = new T.Mesh(new T.BoxGeometry(1.4, 0.1, 0.08), basic("#d42f2f"));
-      boardEdge.position.set(0, 1.15, 2.2); g.add(boardEdge);
+      const board = new T.Mesh(new T.BoxGeometry(1.15, 0.8, 0.06), basic("#ffd23e"));
+      board.position.set(-2.8, 1.5, 1.2); board.castShadow = true; g.add(board);
+      const boardEdge = new T.Mesh(new T.BoxGeometry(1.25, 0.09, 0.08), basic("#d42f2f"));
+      boardEdge.position.set(-2.8, 1.08, 1.2); g.add(boardEdge);
       return g;
     };
     // THE MUSEUM: a small white building with a
