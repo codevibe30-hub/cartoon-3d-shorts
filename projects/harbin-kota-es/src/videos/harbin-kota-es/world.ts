@@ -558,7 +558,15 @@ export class World {
         pine(g, -7.5, -8, 1.2); pine(g, 7.8, -9.5, 1.0); pine(g, -4.5, 9, 0.9);
         rock(g, -8.5, 4.5, 1.4); rock(g, 8.2, 5.5, 1.1); rock(g, -4.2, 7.5, 0.8);
         drift(-6, -6, 1.4); drift(6.5, -7, 1.2); drift(-3, 8, 1.0);
-        hill(-26, -58, 13, 7.5); hill(28, -62, 15, 8.5);
+        // FIX v1 (final check 5 Des): the big near
+        // hills read as plain white cones at 55 m —
+        // craggyCone facets are invisible at that
+        // distance. Smaller, further back, with
+        // pines planted on them to break the cone
+        // silhouette.
+        hill(-30, -72, 9, 5.5); hill(32, -78, 10, 6);
+        pine(g, -32, -70, 1.0); pine(g, -28, -74, 1.3); pine(g, -26, -68, 0.9);
+        pine(g, 30, -76, 1.1); pine(g, 34, -80, 0.9); pine(g, 36, -74, 1.2);
       } else if (role === "river") {
         harvest(g, HARVEST_B[0], HARVEST_B[1], true);
         // FIX (still check 5 Des): the ground
