@@ -500,10 +500,10 @@ export class World {
     // holy-water sparkles above the ceremony table
     // (shot 6 only — update() shows them)
     {
-      const sg = new T.Group(); sg.position.set(TABLE_B[0], 1.6, TABLE_B[1]); this.group.add(sg);
+      const sg = new T.Group(); sg.position.set(-0.5, 1.0, -4.2); this.group.add(sg);
       for (let i = 0; i < 8; i++) {
         const s = new T.Mesh(new T.SphereGeometry(0.05, 6, 5), glowGold);
-        s.position.set(rr2(-0.5, 0.5), rr2(-0.3, 0.5), rr2(-0.4, 0.4));
+        s.position.set(rr2(-0.3, 0.3), rr2(-0.2, 0.3), rr2(-0.25, 0.25));
         sg.add(s);
       }
       sg.visible = false;
@@ -707,7 +707,10 @@ export class World {
     if (this.sprinkle) {
       const u = clamp01((f - s.a) / Math.max(1, s.b - s.a));
       this.sprinkle.visible = id === 6;
-      this.sprinkle.position.set(-30 + TABLE_B[0], 1.6 + Math.sin(tt * 2.2) * 0.08, TABLE_B[1]);
+      // FIX v4: was above the table at y 1.6 — read as
+      // random floating dots (v3f0950). Now above the
+      // baby's drop spot (-30.5, -4.2), y 1.0.
+      this.sprinkle.position.set(-30.5, 1.0 + Math.sin(tt * 2.2) * 0.08, -4.2);
       this.sprinkle.rotation.y = tt * 0.8;
       this.sprinkle.scale.setScalar(1 + 0.1 * Math.sin(tt * 3));
       void u;

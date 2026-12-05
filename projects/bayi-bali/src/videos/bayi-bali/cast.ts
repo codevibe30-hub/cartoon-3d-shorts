@@ -269,13 +269,15 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   // blob (the baby is in arms, not on the earth).
   // y lowers toward 0.15 only when the ceremony
   // puts tiny feet on the ground (shot 6).
-  const held = (hx: number, hz: number, expr: Expr, y = 0.70, sc = 0.38) => {
-    // FIX v2 (5 Des, frames f0000/f0864/f1449/f0249): the baby
-    // at y 1.05 centred on the holder read as "standing on
-    // the mother's head". Now: waist height (feet ~0.70,
-    // head just below the holder's chin) + offset to the
-    // holder's side, clearly in arms.
-    out.places.push(person(cam, BAYI, cx + hx + 0.55, y + stamp(tt, BAYI.i) * 0.4, hz + 0.15,
+  const held = (hx: number, hz: number, expr: Expr, y = 0.95, sc = 0.38) => {
+    // FIX v4 (5 Des, frame v3f0040): y 0.70 + x +0.55 put
+    // the baby at the holder's KNEE height, half a metre
+    // to the side — it read as "standing on the ground
+    // next to them". Now: feet at chest height (0.95,
+    // head just below the holder's chin) + a small
+    // side offset (+0.30) so the baby overlaps the
+    // holder's torso, clearly held in arms.
+    out.places.push(person(cam, BAYI, cx + hx + 0.30, y + stamp(tt, BAYI.i) * 0.4, hz + 0.35,
       { mode: "stand", expr, blink: lidAt(tt, BAYI.i), look: dart(tt, BAYI.i), wave: signWave(tt, BAYI.i, 1.6, 0.2, 0.5), headTilt: signTilt(tt, BAYI.i) }, sc));
   };
   // the baby on the ground (only AFTER turun tanah):
@@ -376,12 +378,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     stand(IBU, -1.2, -4.8, cyc(tt, 71, ["relief", "grin"], 0.5), 0.5, 0.9, 1.3, 0.98);
     {
       const drop = smooth(clamp01((u - 0.3) / 0.6));
-      // FIX v3: was (-0.95,-4.45) — directly behind the
-      // offerings table, so the table hid the descent
-      // (v2f0950: only head+torso showed above the
-      // table). Now in open ground left of the table,
+      // FIX v4: was (-1.8,-4.2) — 1.8 m left of the
+      // camera axis, OUT OF FRAME at fov 44 (v3f0950:
+      // only a sliver at the left edge). Now (-0.5,-4.2):
+      // open ground in front of the table, on-axis,
       // feet visible reaching the earth.
-      held(-1.8, -4.2, cyc(tt, 103, ["neutral", "shock"], 0.5), 0.70 - 0.55 * drop);
+      held(-0.5, -4.2, cyc(tt, 103, ["neutral", "shock"], 0.5), 0.95 - 0.80 * drop);
     }
     stand(BAPAK, -2.8, -5.0, cyc(tt, 79, ["relief", "grin"]), 0.3, 0.7, 1.2, 0.95);
     stand(NENEK, 2.4, -4.6, cyc(tt, 89, ["relief", "grin"]), 0.3, 0.7, 1.2, 0.95);
@@ -429,7 +431,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // parents relieved, the priest smiling, petals
     // drifting over the ceremony yard.
     stand(IBU, -3.5, -3.2, cyc(tt, 71, ["relief", "grin"], 0.5), 0.5, 0.9, 1.3, 0.98);
-    held(-3.25, -2.85, cyc(tt, 103, ["grin", "neutral"], 0.5), 0.7);
+    held(-3.25, -2.85, cyc(tt, 103, ["grin", "neutral"], 0.5), 0.95);
     stand(BAPAK, -2.2, -5.0, cyc(tt, 79, ["relief", "grin"]), 0.3, 0.7, 1.2, 0.95);
     stand(PEDANDA, -4.8, -6.0, cyc(tt, 83, ["relief", "grin"], 0.6), 0.5, 0.9, 1.2, 0.9);
     stand(NENEK, -1.6, -6.2, cyc(tt, 89, ["relief", "neutral"]), 0.25, 0.6, 1.1, 0.9);
