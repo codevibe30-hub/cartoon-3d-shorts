@@ -320,9 +320,16 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // puzzled face big at the counter's flank as
     // the question lands, the friend mirroring
     // him on the right — then the camera whips
-    // away to the stamp macro (both leave frame).
+    // to the counter where the postman works the
+    // stamp (FIX 5 Des: the whip used to land on
+    // a bare wall because nobody stood at the
+    // counter — the postman behind it keeps a
+    // character + the stamp in frame).
     stand(HERO, -1.85, -5.2, cyc(tt, 41, ["shock", "nervous", "neutral"], 0.45), 0.3, 0.7, 1.5, 1.3);
     stand(FRIEND, 1.7, -4.9, cyc(tt, 63, ["nervous", "shock"], 0.5), 0.3, 0.7, 1.4, 1.15);
+    // RONDE 2: ox 0.9 (right of the stamp) so the
+    // stamp head never covers his face.
+    stand(POSTMAN, 0.9, -6.2, cyc(tt, 71, ["neutral", "stern"], 0.6), 0.75, 0.99, 1.2, 0.98);
   }
 
   if (id === 7) {
@@ -340,10 +347,18 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   }
 
   if (id === 8) {
-    // EXPLANATION (MACRO DOLLY, set D): no faces
-    // — the pictorial stamp presses the red Fuji
-    // mark onto the postcard (world-animated)
-    // while the everyday-analogy line lands.
+    // EXPLANATION (DOLLY, set D): the postman
+    // presses the pictorial stamp onto the
+    // postcard (world-animated stamp head, red
+    // Fuji mark fades in) while the
+    // everyday-analogy line lands — FIX 5 Des:
+    // the shot was a bare wall because no one
+    // stood at the counter; the postman behind
+    // it keeps a character + the stamping action
+    // in frame throughout. RONDE 2: ox 0.9 (right
+    // of the stamp) so the stamp head never
+    // covers his face.
+    stand(POSTMAN, 0.9, -6.2, cyc(tt, 71, ["neutral", "stern"], 0.6), 0.75, 0.99, 1.2, 0.98);
   }
 
   if (id === 9) {

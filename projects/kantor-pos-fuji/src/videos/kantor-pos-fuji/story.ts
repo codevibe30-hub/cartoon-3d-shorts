@@ -179,16 +179,23 @@ export const camAt = (id: number, f: number): Cam => {
       });
     case 6: // "WAIT…?" — WHIP-PAN + PUSH: a fast
       // whip from the hero's puzzled face (left)
-      // to the pictorial Fuji stamp macro, then a
-      // slow push into the stamp.
+      // to the counter where the postman works the
+      // pictorial stamp — FIX 5 Des: the old whip
+      // landed on the hut wall (look 60.4, 1.7,
+      // -5.9): no character, door knob in the
+      // subtitle band. It now lands on the
+      // postman behind the counter + stamp + cards.
+      // (RONDE 2: the postman stands right of the
+      // stamp — ox 0.9 — so the stamp head never
+      // covers his face; fov 48 fits them both.)
       return full({
         pos: u < 0.2
-          ? mix3([57.4, 1.7, -2.2], [61.4, 1.9, -3.4], easeIn(seg(u, 0.02, 0.2)))
-          : mix3([61.4, 1.9, -3.4], [60.7, 1.75, -4.6], seg(u, 0.2, 1)),
+          ? mix3([57.4, 1.7, -2.2], [60.9, 1.9, -3.0], easeIn(seg(u, 0.02, 0.2)))
+          : mix3([60.9, 1.9, -3.0], [60.6, 1.75, -3.5], seg(u, 0.2, 1)),
         look: u < 0.2
-          ? mix3([58.2, 1.35, -5.5], [60.4, 1.7, -5.9], easeIn(seg(u, 0.02, 0.2)))
-          : [60.4, 1.7, -5.9],
-        fov: 42,
+          ? mix3([58.2, 1.35, -5.5], [60.55, 1.3, -5.5], easeIn(seg(u, 0.02, 0.2)))
+          : [60.55, 1.3, -5.5],
+        fov: 48,
       });
     case 7: // TWIST — ORBIT: the camera orbits
       // the hut ~55° as "sejak 1906" lands; the
@@ -199,14 +206,22 @@ export const camAt = (id: number, f: number): Cam => {
         look: mix3([0, 1.6, -10], [0, 2.2, -13], seg(u, 0, 1)),
         fov: 50,
       });
-    case 8: // EXPLANATION — MACRO DOLLY: extreme
-      // close on the stamp pressing the postcard —
-      // "Mt. Fuji Kengamine 3,776m" prints as the
-      // camera dollies along the card; no faces.
+    case 8: // EXPLANATION — PUSH-IN along the
+      // counter as the stamp presses the postcard
+      // — the postman works the stamp behind the
+      // counter (FIX 5 Des: the old macro aimed
+      // at an empty wall point (60.9, ~1.15,
+      // -5.9), so the whole shot was bare planks.
+      // RONDE 2 kept the dolly too far right/back
+      // (table top filled the frame, postman half
+      // out). RONDE 3: camera closer + lower,
+      // look x 60.6 sits BETWEEN stamp (60.4)
+      // and postman (60.9) so both stay in frame
+      // — stamp left third, face right of centre.
       return full({
-        pos: mix3([61.0, 1.65, -4.35], [60.95, 1.05, -4.5], seg(u, 0, 1)),
-        look: mix3([60.9, 1.45, -5.9], [60.9, 0.85, -5.9], seg(u, 0, 1)),
-        fov: 38,
+        pos: mix3([61.6, 2.0, -2.4], [61.0, 1.7, -3.2], seg(u, 0, 1)),
+        look: [60.6, 1.25, -5.4],
+        fov: 46,
       });
     case 9: // SEASON'S END — PUSH: a steady strong
       // push on the hut door as it is shut and
