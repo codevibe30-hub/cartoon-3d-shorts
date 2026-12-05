@@ -331,10 +331,10 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     bubble(-2.9, -4.5, "Ambo sayang adiak", 0.14);
     stand(BATAK, 2.9, -4.5, cyc(tt, 77, ["dazed", "neutral"]), 0.4, 0.85, 1.4);
     bubble(2.9, -4.5, "Au holong tu ho", 0.21);
-    stand(BUGIS, -3.8, -2.5, cyc(tt, 79, ["shock", "grin"]), 0.5, 0.9, 1.8);
-    bubble(-3.8, -2.5, "Upoji'ki", 0.28);
-    stand(BALI, 3.8, -2.5, cyc(tt, 83, ["grin", "dazed"]), 0.5, 0.9, 1.6);
-    bubble(3.8, -2.5, "Tiang demen jerone", 0.35);
+    stand(BUGIS, -3.3, -2.5, cyc(tt, 79, ["shock", "grin"]), 0.5, 0.9, 1.8);
+    bubble(-3.3, -2.5, "Upoji'ki", 0.28);
+    stand(BALI, 3.3, -2.5, cyc(tt, 83, ["grin", "dazed"]), 0.5, 0.9, 1.6);
+    bubble(3.3, -2.5, "Tiang demen jerone", 0.35);
     stand(HERO, -1.8, -1.7, cyc(tt, 41, ["shock", "grin"]), 0.6, 0.99, 1.7);
     stand(FRIEND, 1.8, -1.7, cyc(tt, 63, ["shock", "laugh"]), 0.6, 0.99, 1.9);
   }
@@ -364,7 +364,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // "??" behind them.
     const flap: Expr = u < 0.5 ? (Math.floor(f / 3) % 2 === 0 ? "laugh" : "grin") : "grin";
     stand(FRIEND, 1.5, -2.9, flap, 0.6, 0.99, 2.2, 0.95);
-    stand(HERO, -1.6, -3.1, u < 0.5 ? cyc(tt, 41, ["laugh", "grin"]) : cyc(tt, 41, ["nervous", "relief"], 0.5), 0.35, 0.8, 1.6);
+    stand(HERO, -1.35, -3.1, u < 0.5 ? cyc(tt, 41, ["laugh", "grin"]) : cyc(tt, 41, ["nervous", "relief"], 0.5), 0.35, 0.8, 1.6);
     stand(JAWA, -3.3, -4.4, cyc(tt, 71, ["dazed", "neutral"]), 0.3, 0.7, 1.3);
     bubble(-3.3, -4.4, "??", 0.4);
     stand(SUNDA, 3.3, -4.4, cyc(tt, 73, ["dazed", "shock"]), 0.3, 0.7, 1.2);
@@ -484,12 +484,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     walk(FRIEND, -3.0, 3.4, -3.6, -5.4, u, cyc(tt, 63, ["grin", "laugh"]), "stroll", 0.95);
     stand(JAWA, 1.8, -4.4, cyc(tt, 71, ["grin", "laugh"]), 0.5, 0.9, 1.3);
     bubble(1.8, -4.4, "Aku tresna kowe", 0.1);
-    stand(SUNDA, 3.6, -5.2, cyc(tt, 73, ["grin", "laugh"]), 0.5, 0.9, 1.3, 0.95);
-    bubble(3.6, -5.2, "Abdi bogoh ka anjeun", 0.3);
-    stand(MINANG, -4.6, -6.4, cyc(tt, 75, ["grin", "neutral"]), 0.5, 0.9, 1.2, 0.9);
-    bubble(-4.6, -6.4, "Ambo sayang adiak", 0.5, 0.9);
-    stand(BUGIS, 5.2, -3.4, cyc(tt, 79, ["grin", "neutral"]), 0.5, 0.9, 1.2, 0.9);
-    bubble(5.2, -3.4, "Upoji'ki", 0.65, 0.9);
+    stand(SUNDA, 3.3, -5.2, cyc(tt, 73, ["grin", "laugh"]), 0.5, 0.9, 1.3, 0.95);
+    bubble(3.3, -5.2, "Abdi bogoh ka anjeun", 0.3);
+    stand(MINANG, -4.1, -6.4, cyc(tt, 75, ["grin", "neutral"]), 0.5, 0.9, 1.2, 0.9);
+    bubble(-4.1, -6.4, "Ambo sayang adiak", 0.5, 0.9);
+    stand(BUGIS, 4.6, -3.4, cyc(tt, 79, ["grin", "neutral"]), 0.5, 0.9, 1.2, 0.9);
+    bubble(4.6, -3.4, "Upoji'ki", 0.65, 0.9);
     stand(KID, 0.6, -2.2, cyc(tt, 93, ["grin", "laugh"]), 0.6, 0.99, 2.2, KID_SCALE);
   }
 

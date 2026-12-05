@@ -482,7 +482,7 @@ export class World {
     // disc inlaid in the plaza with green island
     // shapes — a floor mosaic, NOT a sign board
     const stoneMap = (parent: THREE.Object3D, x: number, z: number) => {
-      const g = new T.Group(); g.position.set(x, 0.02, z); parent.add(g);
+      const g = new T.Group(); g.position.set(x, 0.02, z); g.scale.setScalar(0.8); parent.add(g);
       const disc = new T.Mesh(new T.CylinderGeometry(4.6, 4.6, 0.06, 28), lam2(rep(seaTex(), 3, 3), "#ffffff", { rough: 0.8 }));
       disc.position.y = 0.03; disc.receiveShadow = true; g.add(disc);
       const rim = new T.Mesh(new T.TorusGeometry(4.6, 0.14, 8, 32), stoneM);
@@ -520,12 +520,13 @@ export class World {
       apron.position.set(0, -0.25, 30); apron.receiveShadow = true; g.add(apron);
       return g;
     };
+    const forestM = lam2(rep(leafTex(), 5, 5), "#ffffff", { rough: 1 });
     const hillRing = (g: THREE.Object3D, seedBase: number) => {
       const hill = (x: number, z: number, rad: number, h: number) => {
-        const m = new T.Mesh(craggyCone(rad, h, r() * 10 + seedBase), grassM);
+        const m = new T.Mesh(craggyCone(rad, h, r() * 10 + seedBase), forestM);
         m.position.set(x, h / 2 - 0.4, z); m.castShadow = true; m.receiveShadow = true; g.add(m);
       };
-      hill(-30, -70, 10, 6); hill(32, -76, 11, 6.5); hill(0, -88, 16, 8);
+      hill(-34, -95, 13, 6.5); hill(36, -100, 14, 7); hill(0, -112, 20, 8.5);
     };
 
     // SET A — the festival plaza
@@ -533,7 +534,7 @@ export class World {
       const g = baseSet(SET_CXS[0], yardM);
       const plaza = new T.Mesh(new T.CylinderGeometry(11, 11, 0.14, 26), stoneM);
       plaza.position.set(PLAZA_A[0], 0.07, PLAZA_A[1]); plaza.receiveShadow = true; g.add(plaza);
-      stoneMap(g, PLAZA_A[0], PLAZA_A[1] - 9);
+      stoneMap(g, 7.5, PLAZA_A[1] - 9);
       stall(g, -7.6, -6.5, "#e0483e", "#ffd23e", 0.35);
       stall(g, 7.6, -6.5, "#2a7a5c", "#f2ede2", -0.35);
       stall(g, -8.4, 1.5, "#2a5a9a", "#ffd23e", 0.9);
@@ -542,6 +543,10 @@ export class World {
       tree(g, -6.2, -12.5, 1.25); tree(g, 6.4, -13, 1.1); tree(g, -10.5, -3, 0.95); tree(g, 10.6, -4, 1.0);
       joglo(g, -9.5, -19, 1.15); house(g, 9.5, -19.5, 1.1, "#f7e8c9");
       lantern(g, -3.4, -0.5); lantern(g, 3.4, -0.5);
+      stall(g, -8.5, 6.5, "#5ea8d9", "#ffd23e", 0.5);
+      stall(g, 8.5, 7.0, "#e0483e", "#f2ede2", -0.5);
+      crate(g, -5.5, 8.5); crate(g, 5.5, 8.8);
+      tree(g, -11, 8, 1.0); tree(g, 11, 8.5, 1.05);
       rock(g, -9.8, 6.5, 1.1); rock(g, 9.6, 7, 0.9); rock(g, -4.5, 9, 0.7);
       hillRing(g, 3);
     }
@@ -597,13 +602,13 @@ export class World {
       const g = baseSet(SET_CXS[4], yardM);
       const square = new T.Mesh(new T.CylinderGeometry(8.5, 8.5, 0.13, 24), stoneM);
       square.position.set(0, 0.06, -4.5); square.receiveShadow = true; g.add(square);
-      banyan(g, TREE_D[0], TREE_D[1], 1.1);
+      banyan(g, TREE_D[0], TREE_D[1], 1.0);
       house(g, -8.6, -11, 1.05, "#f7e8c9");
       joglo(g, 8.8, -11.5, 1.0);
       // stone seating circle under the banyan
       for (let i = 0; i < 6; i++) {
         const a = (i / 6) * Math.PI * 2 + 0.4;
-        rock(g, Math.cos(a) * 3.4, -5.5 + Math.sin(a) * 2.6, 0.75);
+        rock(g, -5.2 + Math.cos(a) * 3.4, -10.0 + Math.sin(a) * 2.6, 0.75);
       }
       lantern(g, -3.2, -1.2); lantern(g, 3.2, -1.2);
       crate(g, -4.6, -2.6); crate(g, 4.8, -3.0);
@@ -634,8 +639,8 @@ export class World {
       islet(-34, -52, 11, 6, true);
       islet(6, -64, 14, 7.5, true);
       islet(42, -50, 10, 5.5, true);
-      islet(-8, -42, 7, 4, false);
-      islet(24, -38, 6, 3.4, false);
+      islet(-14, -48, 7, 4, false);
+      islet(28, -44, 6, 3.4, false);
       islet(-52, -78, 15, 8, true);
       islet(58, -82, 16, 8.5, false);
       // a small perahu boat bobbing off the point

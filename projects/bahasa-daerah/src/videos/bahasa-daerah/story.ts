@@ -86,7 +86,7 @@ export const TABLE_B: [number, number] = [0, -4.5];
 // set C's main honai (local x,z)
 export const HONAI_C: [number, number] = [0, -6];
 // set D's banyan tree (local x,z)
-export const TREE_D: [number, number] = [0, -5.5];
+export const TREE_D: [number, number] = [-5.2, -10.0];
 // set E's lookout point (local x,z)
 export const LOOK_E: [number, number] = [0, -3];
 
@@ -145,17 +145,17 @@ export const camAt = (id: number, f: number): Cam => {
       // reacting at the sides; the camera then
       // pulls back fast to reveal the whole plaza.
       return full({
-        pos: mix3([0, 2.2, 6.0], [0, 3.6, 17], easeOut(seg(u, 0.30, 1))),
-        look: mix3([0, 1.6, -5], [0, 2.2, -14], seg(u, 0.30, 1)),
-        fov: 40 + 16 * seg(u, 0.30, 1),
+        pos: mix3([0, 2.2, 6.0], [0, 3.4, 18.5], easeOut(seg(u, 0.30, 1))),
+        look: mix3([0, 1.6, -5], [0, 1.6, -4.5], seg(u, 0.30, 1)),
+        fov: 40 + 18 * seg(u, 0.30, 1),
       });
     case 2: // CONTEXT — TRACKING: the camera
       // travels sideways WITH hero + friend down
       // the village street of mixed regional
       // houses, locals waving greeting bubbles.
       return full({
-        pos: mix3([23.5, 2.0, 5.5], [32.5, 1.9, 3.5], seg(u, 0, 1)),
-        look: mix3([27.5, 1.3, -6], [30.5, 1.3, -8], seg(u, 0, 1)),
+        pos: mix3([23.8, 2.2, 4.6], [33.5, 2.0, 3.0], seg(u, 0, 1)),
+        look: mix3([26.5, 1.25, -1.8], [31.5, 1.25, -2.4], seg(u, 0, 1)),
         fov: 47,
       });
     case 3: // MOCKERY — ARC: the camera swings in
@@ -163,7 +163,7 @@ export const camAt = (id: number, f: number): Cam => {
       // friend delivers the quoted joke with a
       // flapping mouth; the plaza behind.
       return full({
-        pos: mix3([-4.6, 2.2, 6.8], [4.4, 2.0, 6.2], seg(u, 0, 1)),
+        pos: mix3([-3.2, 2.2, 6.8], [3.0, 2.0, 6.2], seg(u, 0, 1)),
         look: [0.4, 1.15, -3.2],
         fov: 46,
       });
@@ -186,11 +186,11 @@ export const camAt = (id: number, f: number): Cam => {
       // bare wall.
       return full({
         pos: u < 0.2
-          ? mix3([57.4, 1.7, -2.2], [60.9, 1.9, -3.0], easeIn(seg(u, 0.02, 0.2)))
-          : mix3([60.9, 1.9, -3.0], [60.6, 1.75, -3.5], seg(u, 0.2, 1)),
+          ? mix3([57.4, 1.7, -2.2], [60.8, 1.95, -2.6], easeIn(seg(u, 0.02, 0.2)))
+          : mix3([60.8, 1.95, -2.6], [60.5, 1.9, -2.4], seg(u, 0.2, 1)),
         look: u < 0.2
-          ? mix3([58.2, 1.35, -5.5], [60.55, 1.3, -5.5], easeIn(seg(u, 0.02, 0.2)))
-          : [60.55, 1.3, -5.5],
+          ? mix3([58.2, 1.35, -5.5], [60.4, 1.3, -4.6], easeIn(seg(u, 0.02, 0.2)))
+          : [60.4, 1.3, -4.6],
         fov: 48,
       });
     case 6: // THE TWIST — PUSH-IN: a strong push
@@ -198,8 +198,8 @@ export const camAt = (id: number, f: number): Cam => {
       // bubble pops, the Sundanese bubble answers,
       // both citizens dazed, then laughing.
       return full({
-        pos: mix3([60, 2.0, 3.2], [60, 1.8, -0.6], seg(u, 0, 1)),
-        look: [60, 1.25, -4.6],
+        pos: mix3([60, 2.0, 3.2], [60, 1.9, 0.2], seg(u, 0, 1)),
+        look: [60, 1.25, -4.4],
         fov: 46 - 6 * seg(u, 0, 1),
       });
     case 7: // EXPLANATION — ORBIT: the camera
@@ -208,18 +208,18 @@ export const camAt = (id: number, f: number): Cam => {
       // serumah" lands; islands with their own
       // mini villages scattered over the sea.
       return full({
-        pos: mix3([97.5, 3.0, 6.0], [82.5, 4.2, 4.2], seg(u, 0, 1)),
-        look: mix3([90, 1.8, -12], [90, 2.4, -16], seg(u, 0, 1)),
-        fov: 50,
+        pos: mix3([97.5, 3.6, 7.0], [82.5, 5.2, 5.5], seg(u, 0, 1)),
+        look: mix3([90, 1.8, -24], [90, 2.2, -30], seg(u, 0, 1)),
+        fov: 52,
       });
     case 8: // THE UNITY TABLE — TRACKING: the
       // camera tracks along the long table as
       // everyone gathers; the separate bubbles
       // give way to ONE shared bubble.
       return full({
-        pos: mix3([24.0, 2.6, 1.0], [33.0, 2.2, -1.5], seg(u, 0, 1)),
-        look: mix3([28.0, 1.2, -5], [30.5, 1.2, -5.5], seg(u, 0, 1)),
-        fov: 48,
+        pos: mix3([22.5, 3.2, 5.0], [34.5, 2.8, 2.5], seg(u, 0, 1)),
+        look: mix3([28.0, 1.35, -5.0], [30.5, 1.35, -5.3], seg(u, 0, 1)),
+        fov: 50,
       });
     case 9: // PAPUA RE-HOOK — FAST PUSH-IN
       // WIDE → MEDIUM: the honai village square
@@ -236,8 +236,8 @@ export const camAt = (id: number, f: number): Cam => {
       // and pulls away; everyone laughing and
       // exchanging bubbles, hero + friend waving.
       return full({
-        pos: mix3([0, 6.5, 9], [1.5, 1.9, 17.5], seg(u, 0, 1)),
-        look: mix3([0, 2.5, -14], [0.3, 1.6, -12], seg(u, 0, 1)),
+        pos: mix3([0, 6.0, 8], [1.0, 2.4, 13.5], seg(u, 0, 1)),
+        look: mix3([0, 2.0, -8], [0.3, 1.5, -4.5], seg(u, 0, 1)),
         fov: 50,
       });
     default:
