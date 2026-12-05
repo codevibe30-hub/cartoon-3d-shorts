@@ -270,8 +270,30 @@ export class World {
     const woodDarkM = lam2(null, "#4a3826", { rough: 0.9 });
     const stoneM = lam2(rep(rockTex(), 2, 1), "#9a958a", { rough: 1 });
     const coffeeM = lam2(rep(coffeeTex(), 1, 1), "#ffffff", { rough: 0.6 });
+    // FIX v2 (5 Des): the coffee INSIDE the glass is
+    // read through the wall, so it must be unlit
+    // dark brown — the twoTone Lambert version was
+    // sun-blasted pale and invisible through the
+    // old glass (the saucer pool, already Basic,
+    // always read correctly dark).
+    // Coffee inside the glass: dark brown, unlit (Basic) so it reads THROUGH the pale glass
+    // wall instead of being lit to white. FIX v2 (5 Des): toneMapped=false keeps the
+    // #3a2415 texture exact; verified on f980 — coffee samples (58,26,5) dark brown.
+    const coffeeBasicM = new T.MeshBasicMaterial({ map: coffeeTex(), toneMapped: false });
     const creamM = lam2(null, "#f5f0e4", { rough: 0.8 });
-    const glassM = new T.MeshLambertMaterial({ color: "#cfe8ef", transparent: true, opacity: 0.38 });
+    // FIX v2 (5 Des): the glass wall was a sun-lit
+    // Lambert at opacity 0.38 — under the midday
+    // sun it blew out to solid white and hid the
+    // coffee inside completely (every close-up in
+    // v1). Unlit Basic at 0.14: the wall is barely
+    // there, the dark coffee shows through, and
+    // the ink pass still outlines the silhouette
+    // (depthWrite stays on, layer 0).
+    // the glass wall: nearly invisible — the glass reads through its ink outline + rim,
+    // NOT through a pale fill. FIX v2 (5 Des): opacity 0.14 measured ~4-5x too strong in the
+    // composer (interior washed to neutral grey 171,174,177); 0.02 keeps the dark coffee
+    // (58,26,5) readable through the wall — verified by pixel sampling on f980.
+    const glassM = new T.MeshBasicMaterial({ color: "#e8f4f6", transparent: true, opacity: 0.02 });
     const strawM = lam2(null, "#d94f3d", { rough: 0.6 });
     const boatWoodM = lam2(rep(woodTex(), 1, 1), "#a8763e", { rough: 0.95 });
     const netM = lam2(rep(netTex(), 2, 2), "#ffffff", { rough: 1 });
@@ -411,8 +433,16 @@ export class World {
         const cup = new T.Mesh(new T.CylinderGeometry(0.11, 0.09, 0.22, 10), i % 2 ? creamM : lam2(null, "#c0392b", { rough: 0.7 }));
         cup.position.set(-1.5 + i * 0.6, 2.05, -1.5); cup.castShadow = true; g.add(cup);
       }
+      // FIX v2 (5 Des): the sign used to sit at
+      // (0, 3.0, 1.72) — INSIDE the front roof
+      // slope's z-range, so the thatch band sliced
+      // straight through "KUPI KHOP" (v1 f450 /
+      // f1100 / f1500). It now hangs just in front
+      // of the roof's front edge (max z 2.09), at
+      // the fascia, clear of the thatch entirely —
+      // shelf cups below it stay visible.
       const sign = new T.Mesh(new T.PlaneGeometry(2.6, 1.3), new T.MeshLambertMaterial({ map: warungSignTex() }));
-      sign.position.set(0, 3.0, 1.72); g.add(sign);
+      sign.position.set(0, 3.05, 2.12); g.add(sign);
       // stools out front
       for (const sx of [-1.4, -0.5, 0.5, 1.4]) {
         const stool = new T.Mesh(new T.CylinderGeometry(0.28, 0.28, 0.08, 10), woodM);
@@ -446,13 +476,20 @@ export class World {
       const glassRim = new T.Mesh(new T.TorusGeometry(0.235, 0.018, 8, 20), glassM);
       glassRim.rotation.x = Math.PI / 2; glassRim.position.y = 0.07; g.add(glassRim);
       // coffee held inside: brown cylinder with a
-      // small air gap at the bottom (near the rim)
-      const coffee = new T.Mesh(new T.CylinderGeometry(0.185, 0.215, 0.5, 16), coffeeM);
+      // small air gap at the bottom (near the rim).
+      // FIX v2: Basic (unlit) so the coffee reads
+      // dark brown THROUGH the pale glass wall.
+      const coffee = new T.Mesh(new T.CylinderGeometry(0.185, 0.215, 0.5, 16), coffeeBasicM);
       coffee.position.y = 0.38; g.add(coffee);
-      // the red straw, slipped under the rim at a
-      // jaunty angle, sticking out to the right
-      const straw = new T.Mesh(new T.CylinderGeometry(0.022, 0.022, 0.85, 8), strawM);
-      straw.position.set(0.32, 0.3, 0.05); straw.rotation.z = -0.7; straw.castShadow = true; g.add(straw);
+      // the red straw, slipped under the rim.
+      // FIX v2 (5 Des): the old straw leaned RIGHT
+      // (rotation.z -0.7, top at x +0.59) straight
+      // into the barista's face (ox 0.9) — a thick
+      // red bar slashed across his face in f980 /
+      // f1330. It now leans LEFT, shorter, top at
+      // x -0.51, well clear of every face.
+      const straw = new T.Mesh(new T.CylinderGeometry(0.022, 0.022, 0.7, 8), strawM);
+      straw.position.set(-0.30, 0.26, 0.06); straw.rotation.z = 0.65; straw.castShadow = true; g.add(straw);
       // the coffee pool that creeps across the
       // saucer as the barista blows (starts empty)
       const poolMat = new T.MeshBasicMaterial({ map: coffeeTex(), transparent: true, opacity: 0 });
@@ -649,7 +686,14 @@ export class World {
         // vista: the whole beach, the warung small
         // in the distance, boats on the sand and
         // on the water, palms and a path leading in
-        hill(0, -45, 34, 12);
+        // FIX v2 (5 Des): the old centre hill
+        // (0, -45, r34, h12) sat ON the sea's near
+        // edge and hid the water completely in
+        // f1700/f1799, its spiky crown black
+        // against the sky. Two lower hills flank
+        // the sides now — the centre stays open
+        // so the sea stands on the horizon.
+        hill(-30, -48, 16, 7); hill(32, -50, 17, 7.5);
         hill(-18, -22, 8, 3); hill(20, -26, 10, 3.5); hill(-28, -32, 9, 3);
         warung(g, 0, -13, 1.1, 0);
         boat(g, -6, -6, 1.0, 0.3); boat(g, 6.5, -8, 0.9, -0.4);

@@ -115,16 +115,12 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
 };
 
 // ---------------- camera ----------------
-// Shot sizes MIXED (WIDE 1/5/7/10, MEDIUM 2/3/4,
-// CLOSE-UP 9, EXTREME CLOSE-UP 6/8) and every
-// camera move is BIG (revisi 19:00): 1 fast
-// push-in wide→medium, 2 tracking alongside the
-// walkers, 3 arc around the pair, 4 crane down
-// to the table, 5 push-in on the fishermen, 6
-// whip-pan to a macro glass + slow push, 7 orbit
-// around the warung, 8 macro dolly along the
-// saucer, 9 steady push on the fresh glass, 10
-// crane down + pull-back. Subjects are staged
+// Shot sizes MIXED (WIDE 5/7/10, MEDIUM 2/3/4, CLOSE-UP 1/9, EXTREME CLOSE-UP 6/8) and every
+// camera move is BIG (revisi 19:00): 1 close-up on the glass, fast pull-back to wide (FIX v2 —
+// the hook IS the anomaly, big from frame 0), 2 tracking alongside the walkers, 3 arc around
+// the pair, 4 crane down to the table, 5 push-in on the fishermen, 6 whip-pan to a macro glass
+// + slow push, 7 orbit around the warung, 8 macro dolly along the saucer, 9 steady push on the
+// fresh glass, 10 crane down + pull-back. Subjects are staged
 // toward the side thirds or the upper third —
 // the subtitle word now sits at ±65% frame
 // height (revisi 19:00), so the lower-middle
@@ -139,24 +135,47 @@ export const camAt = (id: number, f: number): Cam => {
   const s = SHOTS[id - 1];
   const u = clamp01((f - s.a) / Math.max(1, s.b - s.a));
   switch (id) {
-    case 1: // HOOK — WIDE → MEDIUM, FAST PUSH-IN:
-      // the INVERTED GLASS on its saucer fills
-      // the frame, steam rising, the sea behind;
-      // the camera dives from the beach toward
-      // the warung table.
+    case 1: // HOOK — CLOSE-UP → WIDE, FAST PULL-BACK
+      // (FIX v2, 5 Des): v1 opened on a distant
+      // wide — the glass was a speck and the
+      // bottom 40% was empty sand, so the hook
+      // rule failed. Frame 0 is now a CLOSE-UP
+      // of the INVERTED GLASS itself, coffee
+      // visible through the wall, steam rising;
+      // the camera then pulls back fast to reveal
+      // the warung, the sea behind, hero + friend
+      // reacting beside the table.
+      // FIX v2b (5 Des): the close-up sat at z -3.0
+      // (glass 36% of frame) — the warung sign
+      // behind it cropped to "ULABOH • ACEH" with
+      // "ME" cut at the left edge and "KUPI KHOP"
+      // above the frame. Pulling the start back to
+      // z -2.0 keeps the glass a clear close-up
+      // (~24% of frame) while the whole sign
+      // ("KUPI KHOP / MEULABOH • ACEH / stars")
+      // reads behind it; pull-back starts at
+      // u 0.30 so the wide resolves sooner.
       return full({
-        pos: mix3([0, 3.6, 17], [0.8, 2.0, 5.5], easeOut(seg(u, 0, 0.85))),
-        look: mix3([0, 2.2, -14], [0.2, 1.8, -12], seg(u, 0, 1)),
-        fov: 56 - 12 * seg(u, 0, 0.85),
+        pos: mix3([0.4, 1.65, -2.0], [0, 3.6, 17], easeOut(seg(u, 0.30, 1))),
+        look: mix3([0.4, 1.42, -5.6], [0, 2.2, -14], seg(u, 0.30, 1)),
+        fov: 40 + 16 * seg(u, 0.30, 1),
       });
     case 2: // CONTEXT — TRACKING: the camera
       // travels sideways WITH the walkers along
       // the beach path toward the warung, past
       // the palms and the beached boats, the sea
       // glittering behind.
+      // FIX v2 (5 Des): v1's look drifted right
+      // of the warung, so the sign was sliced at
+      // the left frame edge ("UPI KHOP", f300)
+      // and the bottom half was empty sand. The
+      // look now ends on the warung (x 30.5) and
+      // the camera runs closer + lower, so the
+      // sign stays whole and the walkers fill
+      // the frame.
       return full({
-        pos: mix3([23.5, 2.3, 6.5], [34.5, 2.1, 4.5], seg(u, 0, 1)),
-        look: mix3([27.5, 1.1, -6], [33.5, 1.1, -8], seg(u, 0, 1)),
+        pos: mix3([23.5, 2.0, 5.5], [32.5, 1.9, 3.5], seg(u, 0, 1)),
+        look: mix3([27.5, 1.3, -6], [30.5, 1.3, -8], seg(u, 0, 1)),
         fov: 47,
       });
     case 3: // MOCKERY — ARC: the camera swings in
@@ -172,9 +191,26 @@ export const camAt = (id: number, f: number): Cam => {
       // the table the camera cranes down to the
       // inverted glass as the barista blows and
       // the coffee creeps out onto the saucer.
+      // FIX v2 (5 Des): v1 had the endpoints
+      // SWAPPED — the camera craned UP to the
+      // sign (f680: sign clipped at the top edge,
+      // glass a speck at the bottom). The move
+      // now starts high and sinks to the glass.
+      // FIX v2b (5 Des): the first v2 crane ended
+      // at (59.5, 0.9, -0.5) looking at (59.8,
+      // 1.3, -5.9) — 0.6 m LEFT of the glass and
+      // 4.8 m away, so f760 showed the glass
+      // small at the right edge while the barista
+      // (59.1, -3.2, right beside the camera path)
+      // filled the left half, face cut at the
+      // edge. The crane now ends square on the
+      // glass: pos (60.4, 1.4, -2.6), look
+      // (60.4, 1.25, -5.3) — glass ~28% of frame,
+      // barista + hero + friend out of frame at
+      // the end (they read during the descent).
       return full({
-        pos: mix3([59.5, 0.9, -0.5], [60.4, 3.9, -1.6], seg(u, 0, 1)),
-        look: mix3([59.8, 1.3, -5.9], [60.1, 3.6, -5.9], seg(u, 0, 1)),
+        pos: mix3([60.4, 3.9, -1.6], [60.4, 1.4, -2.6], seg(u, 0, 1)),
+        look: mix3([60.1, 3.6, -5.9], [60.4, 1.25, -5.3], seg(u, 0, 1)),
         fov: 44,
       });
     case 5: // THE FISHERMEN — PUSH-IN: wide on

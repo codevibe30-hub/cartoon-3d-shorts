@@ -13,6 +13,11 @@ words = json.load(open(os.path.join(ROOT, "voice/words.json")))
 starts = json.load(open(os.path.join(ROOT, "voice/line_starts.json")))
 TOTAL_F = round(starts["total"] * FPS)
 
+# FIX v2 (5 Des): Whisper emits bare "—" tokens for pauses; rendered as a floating
+# dash at 65% height (v1 f1100/f1330) — not a spoken word, drop them before timing
+# so the previous word simply holds until the next real word.
+words = [w for w in words if w["w"].strip() not in ("—", "-", "–")]
+
 caps = []
 for i, w in enumerate(words):
     frm = max(0, round(w["s"] * FPS))
