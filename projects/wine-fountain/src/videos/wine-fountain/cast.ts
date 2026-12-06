@@ -501,7 +501,14 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // the camera's end look point, and the bubble
     // shrinks to sc 0.8 so it reads whole.
     stand(TOURIST, 6.3, -1.6, cyc(tt, 79, ["grin", "laugh"]), 0.6, 0.99, 1.8);
-    bubble(6.3, -1.6, "Bawa galon!", 0.55, 0.8);
+    // V5 FIX (6 Des): NO "Bawa galon!" bubble —
+    // the tree at (5.8,-2.8) stands between the
+    // end camera and the tourist, and its canopy
+    // ate the bubble's "Ba" in v4 (v3 clipped it
+    // at the frame edge instead). The tourist's
+    // laugh + the gallon + the VO line carry the
+    // joke; the keeper's "Bukan buat mabuk!"
+    // bubble stays — it reads whole (f1310).
     stand(HERO, 5.5, -1.5, cyc(tt, 11, ["grin", "neutral"]), 0.5, 0.9, 1.5);
     bounce(KID, 5.2, -1.2, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
   }
