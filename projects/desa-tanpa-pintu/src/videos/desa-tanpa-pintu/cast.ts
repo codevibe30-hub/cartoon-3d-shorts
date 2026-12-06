@@ -471,7 +471,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     stand(WARGA1, 0.2, -4.8, cyc(tt, 71, ["grin", "laugh"]), 0.5, 0.9, 1.3);
     bubble(0.2, -4.8, "Masuk aja!", 0.1);
     stand(WARGA2, 3.4, -5.4, cyc(tt, 73, ["grin", "laugh"]), 0.5, 0.9, 1.3, 0.95);
-    bubble(3.4, -5.4, "Nggak ada pintu!", 0.3, 0.85);
+    bubble(3.4, -5.4, "Nggak ada pintu!", 0.6, 0.85);
     stand(WARGA3, -4.0, -6.0, cyc(tt, 75, ["grin", "neutral"]), 0.5, 0.9, 1.2, 0.9);
     bubble(-4.0, -6.0, "Silakan!", 0.5, 0.9);
     stand(WARGA4, 3.6, -3.2, cyc(tt, 79, ["grin", "neutral"]), 0.5, 0.9, 1.2, 0.9);
