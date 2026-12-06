@@ -109,3 +109,5 @@ Yang ditiru dari Fafnir HANYA GAYA/format (ritme, struktur, formula judul). **IS
 - DILARANG: hapus + upload ulang video (dianggap spam, views YPP hilang), beli views/subscriber, sub4sub. Mengganti judul/metadata SETELAH tayang itu AMAN (tidak mereset distribusi).
 - RISIKO KEBIJAKAN "inauthentic content": konten massal bertemplat dengan variasi minimal tidak bisa dimonetisasi — mitigasi kita: naskah 100% orisinal per episode, dunia visual + struktur shot BERBEDA nyata antar episode (bukan ganti kata benda doang).
 - Triase mingguan dari YouTube Studio: topik dengan VVSA <60% tiga kali berturut = ganti pendekatan; VVSA >75% = gandakan polanya.
+
+- **SEMUA ASPEK BRUTAL-TENGIL-AMBIGU-ANEH (perintah Baginda Raja 2026-12-06 ~21:10 WIB "semua aspek harus brutal tengil ambigu aneh bikin atensi orang"):** arah total berlaku ke SEMUA aspek, bukan cuma topik/judul/narator — frame 0 & visual WAJIB aneh/mengganggu rasa penasaran sampai orang berhenti scroll, ekspresi & staging provokatif-jenaka, komentar debat memancing emosi. Satu tujuan di atas segalanya: ATENSI. Batas tetap: visual aman platform (tanpa gore) + klaim judul jujur.
