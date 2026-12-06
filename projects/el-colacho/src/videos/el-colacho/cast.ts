@@ -438,13 +438,13 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // babies at frame 0; parents crouch at the
     // sides gasping, villagers cheer, the kid
     // bounces with excitement.
-    leap(COLACHO, -1.8, 3.5, ROW_Z, -0.15, 0.55, 1.05, "grin");
-    crouch(MOTHER, -4.2, -3.4, cyc(tt, 71, ["shock", "nervous"]));
-    bubble(-4.2, -3.4, "Aduh!", 0.05, 0.85);
-    crouch(FATHER, 4.2, -3.4, cyc(tt, 73, ["shock", "grin"]));
-    stand(VILLAGER1, -3.0, -6.8, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.7);
-    stand(VILLAGER2, 3.0, -6.8, cyc(tt, 77, ["laugh", "grin"]), 0.6, 0.99, 1.8);
-    bounce(KID, 5.2, -1.8, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
+    leap(COLACHO, -0.6, 2.8, ROW_Z, -0.15, 0.55, 1.05, "grin");
+    crouch(MOTHER, -1.5, -4.0, cyc(tt, 71, ["shock", "nervous"]));
+    bubble(-1.5, -4.0, "Aduh!", 0.05, 0.85);
+    crouch(FATHER, 1.5, -4.0, cyc(tt, 73, ["shock", "grin"]));
+    stand(VILLAGER1, -1.9, -6.5, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.7);
+    stand(VILLAGER2, 1.9, -6.5, cyc(tt, 77, ["laugh", "grin"]), 0.6, 0.99, 1.8);
+    bounce(KID, 1.0, -2.8, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
   }
 
   if (id === 2) {
@@ -457,8 +457,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     walk(COLACHO2, -3.5, 5.0, -4.0, -4.5, u, cyc(tt, 43, ["grin", "laugh"]), "march", 0.97, 0, true);
     stand(VILLAGER1, -4.3, -5.9, cyc(tt, 75, ["grin", "neutral"]), 0.6, 0.99, 1.8);
     bubble(-4.3, -5.9, "¡Vamos!", 0.05);
-    stand(VILLAGER2, 4.3, -6.2, cyc(tt, 77, ["grin", "laugh"]), 0.6, 0.99, 1.7);
-    bubble(4.3, -6.2, "¡Colacho!", 0.3);
+    stand(VILLAGER2, -5.5, -4.5, cyc(tt, 77, ["grin", "laugh"]), 0.6, 0.99, 1.7);
+    bubble(-5.5, -4.5, "¡Colacho!", 0.3);
     stand(MOTHER, -4.5, -2.5, cyc(tt, 71, ["grin", "neutral"]), 0.5, 0.9, 1.5);
     walk(KID, -4.0, 6.0, -3.2, -3.5, u, "grin", "march", KID_SCALE);
   }
@@ -485,14 +485,14 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // behind, parents cradling babies, the
     // Colacho sprinting across the plaza toward
     // his run-up while the priest raises a hand.
-    walk(COLACHO, -5.0, -2.5, 5.0, -2.5, u, cyc(tt, 41, ["grin", "neutral"]), "march", 1, 0, true);
+    walk(COLACHO, -3.5, -2.5, 5.0, -2.5, u, cyc(tt, 41, ["grin", "neutral"]), "march", 1, 0, true);
     stand(PRIEST, 1.5, -7.0, cyc(tt, 91, ["neutral", "grin"]), 0.8, 1.0, 1.3);
     bubble(1.5, -7.0, "Diberkati!", 0.15);
     crouch(MOTHER, -2.5, -3.5, cyc(tt, 71, ["nervous", "grin"]));
     crouch(FATHER, 2.5, -3.5, cyc(tt, 73, ["grin", "neutral"]));
     stand(VILLAGER1, -4.5, -6.5, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.7);
     stand(VILLAGER2, 4.5, -6.5, cyc(tt, 77, ["grin", "laugh"]), 0.6, 0.99, 1.6);
-    bounce(KID, 5.0, -1.5, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
+    bounce(KID, 3.5, -1.5, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
   }
 
   if (id === 5) {
@@ -504,8 +504,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // LESSON: the whip lands on the mattress +
     // the baby + the runner — never a bare wall).
     stand(KID, -2.1, -2.5, cyc(tt, 93, ["shock", "nervous", "dazed"], 0.45), 0.3, 0.7, 1.5, KID_SCALE);
-    crouch(MOTHER, -1.8, -3.8, cyc(tt, 71, ["nervous", "shock"]));
-    crouch(FATHER, 1.8, -3.8, cyc(tt, 73, ["nervous", "grin"]));
+    crouch(MOTHER, -1.0, -4.2, cyc(tt, 71, ["nervous", "shock"]));
+    crouch(FATHER, 1.0, -4.2, cyc(tt, 73, ["nervous", "grin"]));
     stand(PRIEST, 0, -7.5, cyc(tt, 91, ["neutral", "grin"]), 0.8, 1.0, 1.2);
     walk(COLACHO, 0, -12.0, 0, -8.5, u, cyc(tt, 41, ["grin", "neutral"]), "march", 0.9, 0, true);
   }
@@ -516,11 +516,11 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // babies, the crowd roaring, rose petals in
     // the air; parents dazed, then laughing.
     leap(COLACHO, -3.5, 4.0, ROW_Z, 0.35, 0.8, 1.0, "grin");
-    crouch(MOTHER, -3.8, -3.2, u < 0.5 ? cyc(tt, 71, ["shock", "dazed"]) : cyc(tt, 71, ["laugh", "grin"], 0.5));
-    crouch(FATHER, 3.8, -3.2, u < 0.5 ? cyc(tt, 73, ["shock", "dazed"]) : cyc(tt, 73, ["laugh", "grin"], 0.5));
-    stand(VILLAGER1, -4.5, -7.0, cyc(tt, 75, ["laugh", "grin"]), 0.6, 0.99, 1.9);
-    stand(VILLAGER2, 4.5, -7.0, cyc(tt, 77, ["laugh", "grin"]), 0.6, 0.99, 1.8);
-    bounce(KID, 5.2, -1.5, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE, 3.6);
+    crouch(MOTHER, -3.2, -3.2, u < 0.5 ? cyc(tt, 71, ["shock", "dazed"]) : cyc(tt, 71, ["laugh", "grin"], 0.5));
+    crouch(FATHER, 3.2, -3.2, u < 0.5 ? cyc(tt, 73, ["shock", "dazed"]) : cyc(tt, 73, ["laugh", "grin"], 0.5));
+    stand(VILLAGER1, -4.0, -7.0, cyc(tt, 75, ["laugh", "grin"]), 0.6, 0.99, 1.9);
+    stand(VILLAGER2, 4.0, -7.0, cyc(tt, 77, ["laugh", "grin"]), 0.6, 0.99, 1.8);
+    bounce(KID, 2.5, -1.5, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE, 3.6);
   }
 
   if (id === 7) {
@@ -539,9 +539,9 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     }
     stand(MOTHER, -2.0, -3.5, cyc(tt, 71, ["relief", "grin"]), 0.3, 0.7, 1.3);
     stand(FATHER, 2.0, -3.5, cyc(tt, 73, ["relief", "grin"]), 0.3, 0.7, 1.2);
-    crouch(COLACHO, 2.5, -3.0, cyc(tt, 41, ["relief", "grin"]), 0.9, true);
-    bounce(KID, 4.5, -2.5, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
-    bubble(4.5, -2.5, "Lagi!", 0.35, 0.8);
+    crouch(COLACHO, 1.2, -4.5, cyc(tt, 41, ["relief", "grin"]), 0.9, true);
+    bounce(KID, 2.8, -2.0, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
+    bubble(2.8, -2.0, "Lagi!", 0.35, 0.8);
   }
 
   if (id === 8) {
@@ -551,12 +551,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // village celebrates anyway — then to the
     // garage doorway where a Colacho practices
     // his jump over pillows.
-    stand(PRIEST, -1.0, -4.0, cyc(tt, 91, ["dazed", "neutral"]), 0.3, 0.7, 1.3);
-    bubble(-1.0, -4.0, "Gereja sih nggak dukung…", 0.05, 0.9, 3.0);
+    stand(PRIEST, 0.5, -4.5, cyc(tt, 91, ["dazed", "neutral"]), 0.3, 0.7, 1.3);
+    bubble(0.5, -4.5, "Gereja sih nggak dukung…", 0.05, 0.65, 3.0);
     stand(VILLAGER1, -3.5, -5.5, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.6);
     leap(COLACHO2, 4.5, 8.0, -1.5, 0.55, 0.85, 0.5, "grin");
-    stand(COLACHO, 4.5, -0.5, cyc(tt, 41, ["grin", "neutral"]), 0.5, 0.9, 1.5, 1, 0, true);
-    bounce(KID, 3.5, -0.5, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
+    stand(COLACHO, 5.5, -1.5, cyc(tt, 41, ["grin", "neutral"]), 0.5, 0.9, 1.5, 1, 0, true);
+    bounce(KID, 5.2, -2.8, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
   }
 
   if (id === 9) {
@@ -565,13 +565,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // church, hills — the two devils strolling
     // together, the priest waving, the kid
     // running ahead: four hundred years.
-    walk(COLACHO, -2.0, -2.0, 2.0, -2.0, u, cyc(tt, 41, ["grin", "neutral"]), "stroll", 1, 0, true);
-    walk(COLACHO2, 2.0, -2.0, 5.5, -2.0, u, cyc(tt, 43, ["grin", "laugh"]), "stroll", 0.97, 0, true);
-    stand(PRIEST, 0, -6.0, cyc(tt, 91, ["grin", "neutral"]), 0.6, 0.99, 1.6);
-    bubble(0, -6.0, "400 tahun!", 0.08);
-    stand(VILLAGER1, -3.5, -4.5, cyc(tt, 75, ["grin", "neutral"]), 0.6, 0.99, 1.7);
-    walk(KID, 4.0, 1.0, 6.5, -1.0, u, "grin", "march", KID_SCALE);
-    walk(VILLAGER2, -6.0, 2.0, 6.0, 2.0, u, "grin", "stroll", 0.95);
+    walk(COLACHO, -1.5, -6.0, -1.0, -2.0, u, cyc(tt, 41, ["grin", "neutral"]), "stroll", 1, 0, true);
+    walk(COLACHO2, 1.5, -6.0, 1.0, -2.0, u, cyc(tt, 43, ["grin", "laugh"]), "stroll", 0.97, 0, true);
+    stand(PRIEST, 0, -8.0, cyc(tt, 91, ["grin", "neutral"]), 0.6, 0.99, 1.6);
+    bubble(0, -8.0, "400 tahun!", 0.08);
+    walk(VILLAGER1, -3.0, -4.5, -1.5, -3.0, u, "grin", "stroll", 0.95);
+    walk(KID, 3.0, 1.0, 1.2, -1.0, u, "grin", "march", KID_SCALE);
   }
 
   if (id === 10) {

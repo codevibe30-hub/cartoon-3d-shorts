@@ -342,8 +342,8 @@ export class World {
         const slab = new T.Mesh(new T.BoxGeometry(3.7, 0.12, 1.75), tileM);
         slab.position.set(0, 2.95, sz * 0.72); slab.rotation.x = sz * 0.5; slab.castShadow = true; g.add(slab);
       }
-      const gable = new T.Mesh(new T.CylinderGeometry(0.01, 1.35, 0.9, 4), lam2(rep(plasterTex(), 1, 1), wallCol, { rough: 0.95 }));
-      gable.position.set(0, 2.85, -1.38); gable.rotation.y = Math.PI / 4; gable.scale.set(1, 1, 0.12); g.add(gable);
+      const gable = new T.Mesh(new T.CylinderGeometry(0.01, 1.7, 0.97, 4), lam2(rep(plasterTex(), 1, 1), wallCol, { rough: 0.95 }));
+      gable.position.set(0, 2.885, -1.38); gable.rotation.y = Math.PI / 4; gable.scale.set(1, 1, 0.12); g.add(gable);
       const gable2 = gable.clone(); gable2.position.z = 1.38; g.add(gable2);
       // wooden door with iron handle
       const door = new T.Mesh(new T.BoxGeometry(0.85, 1.6, 0.08), woodM);
@@ -530,7 +530,7 @@ export class World {
       const slab = new T.Mesh(new T.BoxGeometry(46, 0.5, depth), groundM);
       slab.position.set(0, -0.25, zc); slab.receiveShadow = true; g.add(slab);
       const apron = new T.Mesh(new T.BoxGeometry(80, 0.5, 80), grassM);
-      apron.position.set(0, -0.25, 30); apron.receiveShadow = true; g.add(apron);
+      apron.position.set(0, -0.28, 30); apron.receiveShadow = true; g.add(apron);
       return g;
     };
     const forestM = lam2(rep(leafTex(), 5, 5), "#ffffff", { rough: 1 });
@@ -659,8 +659,8 @@ export class World {
         mm.position.set(x, h / 2 - 0.5, z); mm.castShadow = true; mm.receiveShadow = true; g.add(mm);
       };
       const stoneMixM = lam2(rep(stoneTex(), 3, 3), "#a89880", { rough: 1 });
-      peak(-26, -52, 20, 15, grassM); peak(4, -58, 24, 18, grassM); peak(-38, -58, 19, 13, stoneMixM);
-      peak(-12, -44, 13, 9, grassM); peak(18, -42, 12, 8.5, grassM);
+      peak(-44, -68, 20, 12, grassM); peak(16, -72, 24, 14, grassM); peak(-52, -70, 19, 11, stoneMixM);
+      peak(-20, -60, 13, 8, grassM); peak(30, -58, 12, 8, grassM);
     }
     // drifting rose petals through every set
     for (const cx of SET_CXS) for (let i = 0; i < 5; i++) petal(this.group, 0, cx + rr2(-10, 10), rr2(1, 7), rr2(-12, 8), rr2(0.14, 0.3), petalCols[i % petalCols.length]);
