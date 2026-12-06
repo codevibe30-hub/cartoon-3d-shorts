@@ -395,8 +395,13 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   // a speech bubble above a speaker at (ox, oz):
   // pops in at shot-progress `at` (0..1), then
   // wobbles gently; width scales with the text.
-  const bubble = (ox: number, oz: number, text: string, at = 0, sc = 1, wide = 0) => {
-    const pop = easeOut(clamp01((u - at) / 0.12));
+  // `until` (0..1) pops it OUT again — dialogue
+  // bubbles must NEVER overlap: two bubbles on
+  // screen at once collide and clip at the
+  // frame edge (Pantai Pink v1 shots 2/3/6).
+  const bubble = (ox: number, oz: number, text: string, at = 0, sc = 1, wide = 0, until = 1) => {
+    let pop = easeOut(clamp01((u - at) / 0.12));
+    if (u > until) pop *= Math.max(0, 1 - (u - until) / 0.08);
     if (pop <= 0.01) return;
     const wBase = wide > 0 ? wide : Math.min(3.1, 0.95 + text.length * 0.115);
     const w = wBase * (0.35 + 0.65 * pop) * sc;
@@ -431,9 +436,9 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     walk(HERO, -1.5, 4.5, -2.5, -5.0, u, cyc(tt, 11, ["grin", "neutral"]), "march", 1);
     walk(FRIEND, -3.5, 5.0, -4.0, -4.5, u, cyc(tt, 13, ["grin", "laugh"]), "march", 0.97);
     stand(GUIDE, -4.3, -5.9, cyc(tt, 31, ["grin", "neutral"]), 0.6, 0.99, 1.8);
-    bubble(-4.3, -5.9, "Ini dia, Pantai Pink!", 0.05);
+    bubble(-3.9, -5.9, "Ini dia, Pantai Pink!", 0.05, 0.8, 0, 0.45);
     stand(TOURIST1, -5.5, -4.5, cyc(tt, 51, ["grin", "laugh"]), 0.6, 0.99, 1.7);
-    bubble(-5.5, -4.5, "Pink beneran!", 0.3);
+    bubble(-4.8, -4.5, "Pink beneran!", 0.5, 0.7, 0, 1);
     stand(TOURIST2, -4.5, -2.5, cyc(tt, 53, ["grin", "neutral"]), 0.5, 0.9, 1.5);
     walk(KID, -4.0, 6.0, -3.2, -3.5, u, "grin", "march", KID_SCALE);
   }
@@ -445,12 +450,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // his head, the kid splashes at the edge.
     const flap: Expr = u < 0.5 ? (Math.floor(f / 3) % 2 === 0 ? "laugh" : "grin") : "grin";
     stand(FRIEND, 1.5, -2.9, flap, 0.6, 0.99, 2.2, 0.95);
-    bubble(1.5, -2.9, "Kena filter Instagram!", 0.1, 0.9, 3.1);
+    bubble(1.5, -2.9, "Kena filter Instagram!", 0.1, 0.8, 2.6, 0.4);
     stand(HERO, -1.35, -3.1, cyc(tt, 11, ["laugh", "grin"]), 0.35, 0.8, 1.6, 1);
     crouch(GUIDE, -1.9, -4.0, cyc(tt, 31, ["dazed", "neutral"]));
-    bubble(-1.9, -4.0, "Bukan filter!", 0.4, 0.8);
+    bubble(-1.6, -4.0, "Bukan filter!", 0.45, 0.7, 0, 0.7);
     crouch(TOURIST2, 1.9, -4.0, cyc(tt, 53, ["dazed", "shock"]));
-    bubble(1.9, -4.0, "Hah?!", 0.5, 0.8);
+    bubble(1.9, -4.0, "Hah?!", 0.75, 0.8, 0, 1);
     walk(TOURIST1, -5.5, -6.5, 5.5, -6.5, u, "neutral", "stroll", 0.95);
   }
 
@@ -491,9 +496,9 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // grains, a small wave washing over the hand
     // so the pink deepens; hero + guide amazed.
     crouch(HERO, -0.6, -3.6, cyc(tt, 11, ["shock", "grin"]), 1);
-    bubble(-0.6, -3.6, "Merah-merah ini apaan?", 0.1, 0.9);
+    bubble(-0.4, -3.6, "Merah-merah ini apaan?", 0.1, 0.45, 0, 0.5);
     crouch(GUIDE, 0.9, -3.8, cyc(tt, 31, ["grin", "neutral"]), 0.95);
-    bubble(0.9, -3.8, "Foraminifera!", 0.35, 0.9);
+    bubble(0.5, -3.8, "Foraminifera!", 0.55, 0.45, 0, 1);
     if (u > 0.3) {
       out.fx.push({
         key: "coralburst", cw: 256, ch: 256, draw: drawCoralBurst,
