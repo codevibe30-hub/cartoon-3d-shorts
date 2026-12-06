@@ -440,7 +440,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // bounces with excitement.
     leap(COLACHO, -0.6, 2.8, ROW_Z, -0.15, 0.55, 1.05, "grin");
     crouch(MOTHER, -1.5, -4.0, cyc(tt, 71, ["shock", "nervous"]));
-    bubble(-1.5, -4.0, "Aduh!", 0.05, 0.85);
+    bubble(-1.5, -4.0, "Aduh!", 0.45, 0.9);
     crouch(FATHER, 1.5, -4.0, cyc(tt, 73, ["shock", "grin"]));
     stand(VILLAGER1, -1.9, -6.5, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.7);
     stand(VILLAGER2, 1.9, -6.5, cyc(tt, 77, ["laugh", "grin"]), 0.6, 0.99, 1.8);
@@ -552,7 +552,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // garage doorway where a Colacho practices
     // his jump over pillows.
     stand(PRIEST, 0.5, -4.5, cyc(tt, 91, ["dazed", "neutral"]), 0.3, 0.7, 1.3);
-    bubble(0.5, -4.5, "Gereja sih nggak dukung…", 0.05, 0.65, 3.0);
+    bubble(0.5, -4.5, "Gereja sih nggak dukung…", 0.05, 0.5, 2.4);
     stand(VILLAGER1, -3.5, -5.5, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.6);
     leap(COLACHO2, 4.5, 8.0, -1.5, 0.55, 0.85, 0.5, "grin");
     stand(COLACHO, 5.5, -1.5, cyc(tt, 41, ["grin", "neutral"]), 0.5, 0.9, 1.5, 1, 0, true);
