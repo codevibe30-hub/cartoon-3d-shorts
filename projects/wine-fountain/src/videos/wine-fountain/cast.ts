@@ -438,12 +438,15 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // the frame; hero + friend dazed, then
     // laughing; the keeper and a pilgrim
     // cheering behind.
-    crouch(HERO, -3.2, -3.2, u < 0.5 ? cyc(tt, 11, ["shock", "dazed"]) : cyc(tt, 11, ["laugh", "grin"], 0.5));
-    bubble(-3.2, -3.2, "Beneran wine!", 0.3, 0.9);
-    crouch(FRIEND, 3.2, -3.2, u < 0.5 ? cyc(tt, 13, ["shock", "dazed"]) : cyc(tt, 13, ["laugh", "grin"], 0.5));
-    stand(KEEPER, -4.0, -7.0, cyc(tt, 91, ["laugh", "grin"]), 0.6, 0.99, 1.9);
-    stand(PILGRIM1, 4.0, -7.0, cyc(tt, 77, ["laugh", "grin"]), 0.6, 0.99, 1.8);
-    bounce(KID, 2.5, -1.5, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE, 3.6);
+    // V2 FIX (6 Des): the cast stands CLOSE IN
+    // now (±1.7/±2.4, not ±3.2/±4.0) so the
+    // push-in keeps everyone beside the glass.
+    crouch(HERO, -1.7, -3.0, u < 0.5 ? cyc(tt, 11, ["shock", "dazed"]) : cyc(tt, 11, ["laugh", "grin"], 0.5));
+    bubble(-1.7, -3.0, "Beneran wine!", 0.3, 0.9);
+    crouch(FRIEND, 1.7, -3.0, u < 0.5 ? cyc(tt, 13, ["shock", "dazed"]) : cyc(tt, 13, ["laugh", "grin"], 0.5));
+    stand(KEEPER, -2.4, -6.8, cyc(tt, 91, ["laugh", "grin"]), 0.6, 0.99, 1.9);
+    stand(PILGRIM1, 2.4, -6.8, cyc(tt, 77, ["laugh", "grin"]), 0.6, 0.99, 1.8);
+    bounce(KID, 1.3, -1.6, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE, 3.6);
   }
 
   if (id === 7) {

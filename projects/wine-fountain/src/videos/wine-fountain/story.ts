@@ -203,10 +203,18 @@ export const camAt = (id: number, f: number): Cam => {
       // stream, the rising liquid, bubbles + shine
       // filling the frame; hero + friend dazed,
       // then laughing.
+      // V2 FIX (6 Des): the v1 push-in ended too
+      // tight (z 4.0, fov 44) and pushed ALL
+      // characters out of the portrait frame for
+      // the whole twist shot — FUJI LESSON. The
+      // push now ends wider (z 5.2, fov 46) and the
+      // cast stands closer in (cast.ts shot 6),
+      // so hero + friend + keeper + pilgrim + kid
+      // stay in frame beside the filling glass.
       return full({
-        pos: mix3([-30, 2.4, 7.5], [-30, 2.2, 4.0], seg(u, 0, 1)),
-        look: [-30, 1.5, -4.5],
-        fov: 50 - 6 * seg(u, 0, 1),
+        pos: mix3([-30, 2.4, 7.5], [-30, 2.3, 5.2], seg(u, 0, 1)),
+        look: [-30, 1.4, -4.5],
+        fov: 50 - 4 * seg(u, 0, 1),
       });
     case 7: // EXPLANATION — ORBIT: the camera
       // orbits the vineyard ~55° as "oasis di
