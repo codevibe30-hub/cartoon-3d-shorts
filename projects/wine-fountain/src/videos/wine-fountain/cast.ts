@@ -360,7 +360,13 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // fountain, pointing in shock; a pilgrim
     // cheering behind, the kid bouncing.
     stand(HERO, -2.2, ROW_Z + 0.8, cyc(tt, 11, ["shock", "grin"]), 0.6, 0.99, 1.7);
-    bubble(-2.2, ROW_Z + 0.8, "Wine?!", 0.1, 0.9);
+    // V3 FIX (6 Des): the "Wine?!" bubble popped at
+    // u=0.1 while the camera was still in its
+    // tight close-up — it was clipped off-frame
+    // left (el-colacho v3 lesson: "Aduh!" pops at
+    // 0.45, after the pull-back starts). Pop it at
+    // 0.45, when the widened frame holds it whole.
+    bubble(-2.2, ROW_Z + 0.8, "Wine?!", 0.45, 0.9);
     stand(FRIEND, 2.2, ROW_Z + 0.8, cyc(tt, 13, ["shock", "laugh"]), 0.6, 0.99, 1.8);
     stand(PILGRIM1, -1.9, -6.5, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.7);
     stand(PILGRIM2, 1.9, -6.5, cyc(tt, 77, ["laugh", "grin"]), 0.6, 0.99, 1.8);
@@ -442,7 +448,13 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // now (±1.7/±2.4, not ±3.2/±4.0) so the
     // push-in keeps everyone beside the glass.
     crouch(HERO, -1.7, -3.0, u < 0.5 ? cyc(tt, 11, ["shock", "dazed"]) : cyc(tt, 11, ["laugh", "grin"], 0.5));
-    bubble(-1.7, -3.0, "Beneran wine!", 0.3, 0.9);
+    // V3 FIX (6 Des): NO bubble here — the
+    // "Beneran wine!" bubble sat at the frame's
+    // left edge and the push-in clipped it to
+    // "eran wine!" by the shot's end. The hero's
+    // dazed→laughing face + the filling glass
+    // carry the twist alone (el-colacho shot 6
+    // had no bubble either).
     crouch(FRIEND, 1.7, -3.0, u < 0.5 ? cyc(tt, 13, ["shock", "dazed"]) : cyc(tt, 13, ["laugh", "grin"], 0.5));
     stand(KEEPER, -2.4, -6.8, cyc(tt, 91, ["laugh", "grin"]), 0.6, 0.99, 1.9);
     stand(PILGRIM1, 2.4, -6.8, cyc(tt, 77, ["laugh", "grin"]), 0.6, 0.99, 1.8);
@@ -480,10 +492,17 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     stand(KEEPER, 0.5, -4.5, cyc(tt, 91, ["dazed", "neutral"]), 0.3, 0.7, 1.3);
     bubble(0.5, -4.5, "Bukan buat mabuk!", 0.05, 0.5, 2.4);
     stand(PILGRIM1, -3.5, -5.5, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.6);
-    stand(TOURIST, 6.5, -2.5, cyc(tt, 79, ["grin", "laugh"]), 0.6, 0.99, 1.8);
-    bubble(6.5, -2.5, "Bawa galon!", 0.55, 0.9);
+    // V3 FIX (6 Des): the tourist + kid stood at
+    // z -2.5/-2.8 — INSIDE the cantina's footprint
+    // at (6.8,-3.0), hidden behind its left wall
+    // from the tracking camera; the "Bawa galon!"
+    // bubble was clipped behind a tree. Both now
+    // stand IN FRONT of the cantina (z -1.0/-1.2),
+    // where the camera's end look lands on them.
+    stand(TOURIST, 6.5, -1.0, cyc(tt, 79, ["grin", "laugh"]), 0.6, 0.99, 1.8);
+    bubble(6.5, -1.0, "Bawa galon!", 0.55, 0.9);
     stand(HERO, 5.5, -1.5, cyc(tt, 11, ["grin", "neutral"]), 0.5, 0.9, 1.5);
-    bounce(KID, 5.2, -2.8, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
+    bounce(KID, 5.2, -1.2, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
   }
 
   if (id === 9) {
