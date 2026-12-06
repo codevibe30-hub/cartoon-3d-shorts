@@ -492,15 +492,16 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     stand(KEEPER, 0.5, -4.5, cyc(tt, 91, ["dazed", "neutral"]), 0.3, 0.7, 1.3);
     bubble(0.5, -4.5, "Bukan buat mabuk!", 0.05, 0.5, 2.4);
     stand(PILGRIM1, -3.5, -5.5, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.6);
-    // V3 FIX (6 Des): the tourist + kid stood at
-    // z -2.5/-2.8 — INSIDE the cantina's footprint
-    // at (6.8,-3.0), hidden behind its left wall
-    // from the tracking camera; the "Bawa galon!"
-    // bubble was clipped behind a tree. Both now
-    // stand IN FRONT of the cantina (z -1.0/-1.2),
-    // where the camera's end look lands on them.
-    stand(TOURIST, 6.5, -1.0, cyc(tt, 79, ["grin", "laugh"]), 0.6, 0.99, 1.8);
-    bubble(6.5, -1.0, "Bawa galon!", 0.55, 0.9);
+    // V4 FIX (6 Des): v3 moved the tourist out
+    // of the cantina, but at (6.5,-1.0) he stood
+    // only ~3.5 m from the end camera — the
+    // "Bawa galon!" bubble (sc 0.9) spilled past
+    // the right frame edge ("Bawa galo…"). He now
+    // stands a step back-left at (6.3,-1.6), near
+    // the camera's end look point, and the bubble
+    // shrinks to sc 0.8 so it reads whole.
+    stand(TOURIST, 6.3, -1.6, cyc(tt, 79, ["grin", "laugh"]), 0.6, 0.99, 1.8);
+    bubble(6.3, -1.6, "Bawa galon!", 0.55, 0.8);
     stand(HERO, 5.5, -1.5, cyc(tt, 11, ["grin", "neutral"]), 0.5, 0.9, 1.5);
     bounce(KID, 5.2, -1.2, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
   }
