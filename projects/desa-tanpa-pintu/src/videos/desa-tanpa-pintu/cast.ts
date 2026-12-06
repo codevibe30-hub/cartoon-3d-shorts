@@ -321,14 +321,14 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // ROW — villagers wave from OPEN DOORWAYS,
     // no doors anywhere; hero + friend point in
     // shock at the sides. Everyone moving.
-    stand(WARGA1, -0.95, -3.4, cyc(tt, 71, ["grin", "neutral"]), 0.6, 0.99, 1.6);
-    bubble(-0.95, -3.4, "Masuk aja!", 0.0);
-    stand(WARGA2, 0.95, -3.4, cyc(tt, 73, ["grin", "laugh"]), 0.6, 0.99, 1.7);
-    bubble(0.95, -3.4, "Nggak ada pintu!", 0.07);
-    stand(WARGA3, -2.9, -4.5, cyc(tt, 75, ["shock", "grin"]), 0.4, 0.85, 1.5);
-    stand(WARGA4, 2.9, -4.5, cyc(tt, 77, ["grin", "dazed"]), 0.4, 0.85, 1.4);
-    stand(HERO, -1.8, -1.7, cyc(tt, 41, ["shock", "grin"]), 0.6, 0.99, 1.7);
-    stand(FRIEND, 1.8, -1.7, cyc(tt, 63, ["shock", "laugh"]), 0.6, 0.99, 1.9);
+    stand(WARGA1, -1.3, -4.2, cyc(tt, 71, ["grin", "neutral"]), 0.6, 0.99, 1.6);
+    bubble(-1.3, -4.2, "Masuk aja!", 0.0);
+    stand(WARGA2, 1.3, -4.2, cyc(tt, 73, ["grin", "laugh"]), 0.6, 0.99, 1.7);
+    bubble(1.3, -4.2, "Nggak ada pintu!", 0.07, 0.9);
+    stand(WARGA3, -3.1, -5.4, cyc(tt, 75, ["shock", "grin"]), 0.4, 0.85, 1.5);
+    stand(WARGA4, 3.1, -5.4, cyc(tt, 77, ["grin", "dazed"]), 0.4, 0.85, 1.4);
+    stand(HERO, -2.3, -2.6, cyc(tt, 41, ["shock", "grin"]), 0.6, 0.99, 1.7);
+    stand(FRIEND, 2.3, -2.6, cyc(tt, 63, ["shock", "laugh"]), 0.6, 0.99, 1.9);
   }
 
   if (id === 2) {
@@ -338,12 +338,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // open doorways as the pair passes.
     walk(HERO, -1.3, 4.6, -1.9, -5.4, u, cyc(tt, 41, ["grin", "neutral"]), "march");
     walk(FRIEND, -3.4, 5.2, -3.9, -5.0, u, cyc(tt, 63, ["grin", "laugh"]), "march", 0.95);
-    stand(WARGA1, -3.6, -3.2, cyc(tt, 71, ["grin", "neutral"]), 0.6, 0.99, 1.8);
-    bubble(-3.6, -3.2, "Namaste!", 0.05);
-    stand(WARGA2, 0.4, -7.6, cyc(tt, 73, ["grin", "laugh"]), 0.6, 0.99, 1.7);
-    bubble(0.4, -7.6, "Masuk, masuk!", 0.3);
-    stand(WARGA3, -3.8, -7.2, cyc(tt, 75, ["grin", "neutral"]), 0.6, 0.99, 1.6);
-    bubble(-3.8, -7.2, "Silakan!", 0.55);
+    stand(WARGA1, -4.0, -3.0, cyc(tt, 71, ["grin", "neutral"]), 0.6, 0.99, 1.8);
+    bubble(-4.0, -3.0, "Namaste!", 0.05);
+    stand(WARGA2, -1.5, -7.6, cyc(tt, 73, ["grin", "laugh"]), 0.6, 0.99, 1.7);
+    bubble(-1.5, -7.6, "Masuk, masuk!", 0.3);
+    stand(WARGA3, -4.2, -7.2, cyc(tt, 75, ["grin", "neutral"]), 0.6, 0.99, 1.6);
+    bubble(-4.2, -7.2, "Silakan!", 0.55);
     walk(TETUA, -4.6, 5.0, -4.2, -5.2, u, "neutral", "stroll", 0.97);
     walk(KID, -4.2, 6.0, -3.4, -4.0, u, "grin", "march", KID_SCALE);
   }
@@ -357,10 +357,10 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     const flap: Expr = u < 0.5 ? (Math.floor(f / 3) % 2 === 0 ? "laugh" : "grin") : "grin";
     stand(FRIEND, 1.5, -2.9, flap, 0.6, 0.99, 2.2, 0.95);
     stand(HERO, -1.35, -3.1, u < 0.5 ? cyc(tt, 41, ["laugh", "grin"]) : cyc(tt, 41, ["nervous", "relief"], 0.5), 0.35, 0.8, 1.6);
-    stand(WARGA1, -3.3, -4.4, cyc(tt, 71, ["dazed", "neutral"]), 0.3, 0.7, 1.3);
-    bubble(-3.3, -4.4, "??", 0.4);
-    stand(WARGA2, 3.3, -4.4, cyc(tt, 73, ["dazed", "shock"]), 0.3, 0.7, 1.2);
-    bubble(3.3, -4.4, "??", 0.5);
+    stand(WARGA1, -1.9, -4.0, cyc(tt, 71, ["dazed", "neutral"]), 0.3, 0.7, 1.3);
+    bubble(-1.9, -4.0, "??", 0.4);
+    stand(WARGA2, 1.9, -4.0, cyc(tt, 73, ["dazed", "shock"]), 0.3, 0.7, 1.2);
+    bubble(1.9, -4.0, "??", 0.5);
     walk(WARGA3, -5.5, -6.5, 5.5, -6.5, u, "neutral", "stroll", 0.95);
   }
 
@@ -370,18 +370,18 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // while pilgrims circle the open-air black
     // stone; the elder raises a hand: three
     // hundred years of protection.
-    walk(HERO, -0.8, 3.4, -1.2, -2.4, u, cyc(tt, 41, ["shock", "neutral"]), "march");
-    walk(FRIEND, 1.2, 4.2, 0.8, -1.8, u, cyc(tt, 63, ["shock", "dazed"]), "march", 0.95);
+    walk(HERO, -0.8, 4.5, -1.2, -1.0, u, cyc(tt, 41, ["shock", "neutral"]), "march");
+    walk(FRIEND, 1.2, 5.0, 0.8, -0.5, u, cyc(tt, 63, ["shock", "dazed"]), "march", 0.95);
     stand(PEZIARAH, -3.2, -4.6, cyc(tt, 87, ["grin", "neutral"]), 0.6, 0.99, 1.8);
     bubble(-3.2, -4.6, "Shani…", 0.1);
-    stand(PEZIARAH2, 3.1, -5.2, cyc(tt, 97, ["grin", "laugh"]), 0.6, 0.99, 1.7);
-    bubble(3.1, -5.2, "300 tahun!", 0.3);
-    stand(TETUA, 0.2, -6.4, cyc(tt, 91, ["neutral", "grin"]), 0.5, 0.9, 1.3, 0.97);
-    bubble(0.2, -6.4, "Dijaga Shani!", 0.5);
-    stand(PEZIARAH, -5.4, -8.6, "grin", 0.5, 0.9, 1.4, 0.9);
-    bubble(-5.4, -8.6, "Shani…", 0.65, 0.9);
-    stand(PEZIARAH2, 5.6, -9.2, "grin", 0.5, 0.9, 1.4, 0.9);
-    bubble(5.6, -9.2, "300 tahun!", 0.78, 0.9);
+    stand(PEZIARAH2, 3.1, -4.6, cyc(tt, 97, ["grin", "laugh"]), 0.6, 0.99, 1.7);
+    bubble(3.1, -4.6, "300 tahun!", 0.3);
+    stand(TETUA, 0.2, -4.4, cyc(tt, 91, ["neutral", "grin"]), 0.5, 0.9, 1.3, 0.97);
+    bubble(0.2, -4.4, "Dijaga Shani!", 0.5);
+    stand(PEZIARAH, -4.2, -3.4, "grin", 0.5, 0.9, 1.4, 0.9);
+    bubble(-4.2, -3.4, "Shani…", 0.65, 0.9);
+    stand(PEZIARAH2, 4.2, -3.6, "grin", 0.5, 0.9, 1.4, 0.9);
+    bubble(4.2, -3.6, "300 tahun!", 0.78, 0.9);
   }
 
   if (id === 5) {
@@ -392,12 +392,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // peeks in, then hesitates and backs off.
     // (FUJI LESSON: the whip lands on the doorway
     // + the thief, never a bare wall).
-    stand(HERO, -1.85, -5.2, cyc(tt, 41, ["shock", "nervous", "dazed"], 0.45), 0.3, 0.7, 1.5, 1.3);
-    stand(PENCURI, 0.4, -4.6, cyc(tt, 83, ["nervous", "dazed", "shock"], 0.5), 0.3, 0.7, 1.4);
-    bubble(0.4, -4.6, "Ehh…", 0.25);
-    stand(WARGA1, 1.6, -5.0, cyc(tt, 71, ["grin", "neutral"]), 0.5, 0.9, 1.6);
-    bubble(1.6, -5.0, "Masuk aja!", 0.45);
-    stand(FRIEND, 2.9, -5.4, cyc(tt, 63, ["nervous", "shock"], 0.5), 0.3, 0.7, 1.4, 0.95);
+    stand(HERO, -2.2, -2.4, cyc(tt, 41, ["shock", "nervous", "dazed"], 0.45), 0.3, 0.7, 1.5, 1.3);
+    stand(PENCURI, 0.3, -2.6, cyc(tt, 83, ["nervous", "dazed", "shock"], 0.5), 0.3, 0.7, 1.4);
+    bubble(0.3, -2.6, "Ehh…", 0.25);
+    stand(WARGA1, 1.8, -2.8, cyc(tt, 71, ["grin", "neutral"]), 0.5, 0.9, 1.6);
+    bubble(1.8, -2.8, "Masuk aja!", 0.45);
+    stand(FRIEND, 3.4, -2.4, cyc(tt, 63, ["nervous", "shock"], 0.5), 0.3, 0.7, 1.4, 0.95);
   }
 
   if (id === 6) {
@@ -406,13 +406,13 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // glass front with NO padlock, cash boxes
     // visible inside; hero + friend dazed, then
     // cracking up; the kid bouncing between them.
-    stand(TELLER, 0, -3.2, cyc(tt, 79, ["grin", "laugh"]), 0.6, 0.99, 1.8);
-    bubble(0, -3.2, "Silakan masuk!", 0.03);
-    stand(HERO, -2.7, -2.2, u < 0.5 ? cyc(tt, 41, ["shock", "dazed"]) : cyc(tt, 41, ["laugh", "grin"], 0.5), 0.5, 0.9, 1.5, 0.95);
-    stand(FRIEND, 2.7, -2.2, u < 0.55 ? cyc(tt, 63, ["shock", "dazed"]) : cyc(tt, 63, ["laugh", "grin"], 0.5), 0.5, 0.9, 1.5, 0.95);
-    stand(WARGA2, -4.2, -3.8, cyc(tt, 73, ["grin", "neutral"]), 0.5, 0.9, 1.4, 0.92);
-    stand(WARGA3, 4.2, -3.8, cyc(tt, 75, ["grin", "neutral"]), 0.5, 0.9, 1.4, 0.92);
-    stand(KID, 0, -1.4, cyc(tt, 93, ["grin", "laugh"]), 0.6, 0.99, 2.4, KID_SCALE);
+    stand(TELLER, 0, -3.0, cyc(tt, 79, ["grin", "laugh"]), 0.6, 0.99, 1.8);
+    bubble(0, -3.0, "Silakan masuk!", 0.03, 0.85);
+    stand(HERO, -1.9, -2.0, u < 0.5 ? cyc(tt, 41, ["shock", "dazed"]) : cyc(tt, 41, ["laugh", "grin"], 0.5), 0.5, 0.9, 1.5, 0.95);
+    stand(FRIEND, 1.9, -2.0, u < 0.55 ? cyc(tt, 63, ["shock", "dazed"]) : cyc(tt, 63, ["laugh", "grin"], 0.5), 0.5, 0.9, 1.5, 0.95);
+    stand(WARGA2, -3.2, -3.4, cyc(tt, 73, ["grin", "neutral"]), 0.5, 0.9, 1.4, 0.92);
+    stand(WARGA3, 3.2, -3.4, cyc(tt, 75, ["grin", "neutral"]), 0.5, 0.9, 1.4, 0.92);
+    stand(KID, 0.9, -1.2, cyc(tt, 93, ["grin", "laugh"]), 0.6, 0.99, 2.4, KID_SCALE);
   }
 
   if (id === 7) {
@@ -422,10 +422,10 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // pilgrims circle the black stone.
     stand(HERO, -0.9, -3.2, cyc(tt, 41, ["relief", "grin"]), 0.3, 0.7, 1.3, 0.95);
     stand(FRIEND, 1.3, -3.5, cyc(tt, 63, ["grin", "neutral"]), 0.3, 0.7, 1.2, 0.92);
-    stand(TETUA, 0.1, -5.4, cyc(tt, 91, ["neutral", "relief"]), 0.5, 0.9, 1.2, 0.98);
-    bubble(0.1, -5.4, "Shani menjaga!", 0.2);
+    stand(TETUA, 0.1, -4.6, cyc(tt, 91, ["neutral", "relief"]), 0.5, 0.9, 1.2, 0.98);
+    bubble(0.1, -4.6, "Shani menjaga!", 0.2);
     walk(KID, -4.5, 1.5, 4.0, -1.0, u, "grin", "march", KID_SCALE);
-    walk(PEZIARAH, -5.0, -7.0, 5.0, -7.0, u, "grin", "stroll", 0.9);
+    walk(PEZIARAH, -5.0, -4.0, 5.0, -4.0, u, "grin", "stroll", 0.9);
   }
 
   if (id === 8) {
@@ -434,12 +434,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // the village — hero + friend inspect it
     // while the villagers shrug: the houses stay
     // doorless anyway.
-    stand(HERO, -2.0, -3.3, cyc(tt, 41, ["grin", "relief"]), 0.5, 0.9, 1.5);
-    stand(FRIEND, 2.0, -3.3, cyc(tt, 63, ["grin", "laugh"]), 0.5, 0.9, 1.5);
-    stand(WARGA1, -2.9, -5.6, cyc(tt, 71, ["grin", "neutral"]), 0.5, 0.9, 1.4);
-    bubble(-2.9, -5.6, "Yang ini dikunci!", 0.02);
-    stand(WARGA2, 2.9, -5.6, cyc(tt, 73, ["grin", "neutral"]), 0.5, 0.9, 1.4);
-    stand(TETUA, 0, -5.0, cyc(tt, 91, ["neutral", "relief"]), 0.5, 0.9, 1.3, 0.98);
+    stand(HERO, -1.5, -3.3, cyc(tt, 41, ["grin", "relief"]), 0.5, 0.9, 1.5);
+    stand(FRIEND, 1.5, -3.3, cyc(tt, 63, ["grin", "laugh"]), 0.5, 0.9, 1.5);
+    stand(WARGA1, -2.2, -5.2, cyc(tt, 71, ["grin", "neutral"]), 0.5, 0.9, 1.4);
+    bubble(-2.2, -5.2, "Yang ini dikunci!", 0.02);
+    stand(WARGA2, 2.2, -5.2, cyc(tt, 73, ["grin", "neutral"]), 0.5, 0.9, 1.4);
+    stand(TETUA, 0, -4.8, cyc(tt, 91, ["neutral", "relief"]), 0.5, 0.9, 1.3, 0.98);
     walk(WARGA3, -5.5, -6.5, 5.5, -6.5, u, "neutral", "stroll", 0.95);
   }
 
@@ -456,9 +456,9 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     bubble(0.3, -5.4, "Nggak ada pintu!", 0.3);
     stand(TETUA, 3.2, -4.8, cyc(tt, 91, ["grin", "neutral"]), 0.5, 0.9, 1.3, 0.97);
     bubble(3.2, -4.8, "Dijaga Shani!", 0.52);
-    stand(WARGA4, -5.2, -7.6, "grin", 0.5, 0.9, 1.3, 0.9);
-    bubble(-5.2, -7.6, "Masuk aja!", 0.68, 0.9);
-    stand(KID, 5.0, -3.0, cyc(tt, 93, ["grin", "laugh"]), 0.6, 0.99, 2.2, KID_SCALE);
+    stand(WARGA4, -4.2, -7.0, "grin", 0.5, 0.9, 1.3, 0.9);
+    bubble(-4.2, -7.0, "Masuk aja!", 0.68, 0.9);
+    stand(KID, 4.0, -3.0, cyc(tt, 93, ["grin", "laugh"]), 0.6, 0.99, 2.2, KID_SCALE);
   }
 
   if (id === 10) {
@@ -470,12 +470,11 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     walk(FRIEND, -3.0, 3.4, -3.6, -5.4, u, cyc(tt, 63, ["grin", "laugh"]), "stroll", 0.95);
     stand(WARGA1, 1.8, -4.4, cyc(tt, 71, ["grin", "laugh"]), 0.5, 0.9, 1.3);
     bubble(1.8, -4.4, "Masuk aja!", 0.1);
-    stand(WARGA2, 3.3, -5.2, cyc(tt, 73, ["grin", "laugh"]), 0.5, 0.9, 1.3, 0.95);
-    bubble(3.3, -5.2, "Nggak ada pintu!", 0.3);
-    stand(WARGA3, -4.1, -6.4, cyc(tt, 75, ["grin", "neutral"]), 0.5, 0.9, 1.2, 0.9);
-    bubble(-4.1, -6.4, "Silakan!", 0.5, 0.9);
-    stand(WARGA4, 4.6, -3.4, cyc(tt, 79, ["grin", "neutral"]), 0.5, 0.9, 1.2, 0.9);
-    bubble(4.6, -3.4, "Namaste!", 0.65, 0.9);
+    stand(WARGA2, 4.0, -5.6, cyc(tt, 73, ["grin", "laugh"]), 0.5, 0.9, 1.3, 0.95);
+    bubble(4.0, -5.6, "Nggak ada pintu!", 0.3);
+    stand(WARGA3, -4.0, -6.0, cyc(tt, 75, ["grin", "neutral"]), 0.5, 0.9, 1.2, 0.9);
+    bubble(-4.0, -6.0, "Silakan!", 0.5, 0.9);
+    stand(WARGA4, 3.6, -3.2, cyc(tt, 79, ["grin", "neutral"]), 0.5, 0.9, 1.2, 0.9);
     stand(KID, 0.6, -2.2, cyc(tt, 93, ["grin", "laugh"]), 0.6, 0.99, 2.2, KID_SCALE);
   }
 

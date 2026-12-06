@@ -78,7 +78,7 @@ export const GROUND_Y = 0;
 // set A's street centre (local x,z)
 export const STREET_A: [number, number] = [0, -4];
 // set B's temple platform (local x,z)
-export const TEMPLE_B: [number, number] = [0, -6];
+export const TEMPLE_B: [number, number] = [0, -8];
 // set C's bank building (local x,z)
 export const BANK_C: [number, number] = [0, -5];
 // set D's doorway house (local x,z)
@@ -142,17 +142,17 @@ export const camAt = (id: number, f: number): Cam => {
       // shock at the sides; the camera then
       // pulls back fast to reveal the street.
       return full({
-        pos: mix3([0, 2.2, 6.0], [0, 3.4, 18.5], easeOut(seg(u, 0.30, 1))),
-        look: mix3([0, 1.6, -5], [0, 1.6, -4.5], seg(u, 0.30, 1)),
-        fov: 40 + 18 * seg(u, 0.30, 1),
+        pos: mix3([0, 2.8, 10.5], [0, 4.0, 19], easeOut(seg(u, 0.30, 1))),
+        look: mix3([0, 1.7, -8], [0, 1.7, -6], seg(u, 0.30, 1)),
+        fov: 54 + 4 * seg(u, 0.30, 1),
       });
     case 2: // CONTEXT — TRACKING: the camera
       // travels sideways WITH hero + friend down
       // the village street of doorless houses,
       // locals waving from their open doorways.
       return full({
-        pos: mix3([-2.6, 2.7, 14.6], [-2.6, 2.5, 4.6], seg(u, 0, 1)),
-        look: mix3([-2.4, 1.3, 3.4], [-2.4, 1.3, -4.4], seg(u, 0, 1)),
+        pos: mix3([0.5, 2.6, 12], [0.5, 2.4, 3], seg(u, 0, 1)),
+        look: mix3([-3.0, 1.4, -3], [-3.2, 1.4, -11], seg(u, 0, 1)),
         fov: 52,
       });
     case 3: // MOCKERY — ARC: the camera swings in
@@ -170,8 +170,8 @@ export const camAt = (id: number, f: number): Cam => {
       // stone idol, the carved temple, pilgrims
       // arriving — the legend's ground zero.
       return full({
-        pos: mix3([29.5, 2.4, 3.0], [30, 8.0, 11], seg(u, 0, 1)),
-        look: mix3([30, 1.2, -6], [30, 0.8, -18], seg(u, 0, 1)),
+        pos: mix3([30, 2.0, 8], [30, 7.5, 13], seg(u, 0, 1)),
+        look: mix3([30, 1.5, -8], [30, 1.0, -14], seg(u, 0, 1)),
         fov: 50,
       });
     case 5: // "WAIT…?" — WHIP-PAN + PUSH: a fast
@@ -183,11 +183,11 @@ export const camAt = (id: number, f: number): Cam => {
       // a bare wall.
       return full({
         pos: u < 0.2
-          ? mix3([57.4, 1.7, -2.2], [60.6, 2.05, -0.2], easeIn(seg(u, 0.02, 0.2)))
-          : mix3([60.6, 2.05, -0.2], [60.4, 2.1, 0.8], seg(u, 0.2, 1)),
+          ? mix3([56.2, 1.9, 0.8], [60.3, 2.05, 0.6], easeIn(seg(u, 0.02, 0.2)))
+          : mix3([60.3, 2.05, 0.6], [60.4, 2.1, 0.8], seg(u, 0.2, 1)),
         look: u < 0.2
-          ? mix3([58.2, 1.35, -5.5], [60.4, 1.35, -4.6], easeIn(seg(u, 0.02, 0.2)))
-          : [60.4, 1.35, -4.6],
+          ? mix3([57.9, 1.5, -2.5], [60.3, 1.4, -3.8], easeIn(seg(u, 0.02, 0.2)))
+          : [60.3, 1.4, -3.8],
         fov: 48,
       });
     case 6: // THE TWIST — PUSH-IN: a strong push
@@ -196,9 +196,9 @@ export const camAt = (id: number, f: number): Cam => {
       // boxes visible inside; hero + friend
       // dazed, then laughing.
       return full({
-        pos: mix3([-30, 2.1, 3.2], [-30, 2.05, 0.2], seg(u, 0, 1)),
-        look: [-30, 1.45, -4.4],
-        fov: 46 - 6 * seg(u, 0, 1),
+        pos: mix3([-30, 2.4, 7.5], [-30, 2.2, 4.0], seg(u, 0, 1)),
+        look: [-30, 1.5, -4.5],
+        fov: 50 - 6 * seg(u, 0, 1),
       });
     case 7: // EXPLANATION — ORBIT: the camera
       // orbits the temple ~55° as "kayak satpam
@@ -216,7 +216,7 @@ export const camAt = (id: number, f: number): Cam => {
       // that stay doorless anyway.
       return full({
         pos: mix3([-7.5, 3.2, 5.0], [4.5, 2.8, 2.5], seg(u, 0, 1)),
-        look: mix3([-2.0, 1.35, -5.0], [0.5, 1.35, -5.3], seg(u, 0, 1)),
+        look: mix3([-2.0, 1.6, -5.0], [0.5, 1.6, -5.3], seg(u, 0, 1)),
         fov: 50,
       });
     case 9: // VILLAGE RE-HOOK — FAST PUSH-IN
@@ -225,9 +225,9 @@ export const camAt = (id: number, f: number): Cam => {
       // the hero counting on his fingers, amazed:
       // three hundred years.
       return full({
-        pos: mix3([90, 3.2, 12], [90, 2.2, 2.5], seg(u, 0, 1)),
-        look: [90, 1.4, -6],
-        fov: 52 - 8 * seg(u, 0, 1),
+        pos: mix3([90, 4.5, 13], [90, 3.0, 4], seg(u, 0, 1)),
+        look: [90, 1.6, -8],
+        fov: 54,
       });
     case 10: // CALLBACK — CRANE DOWN + PULL-BACK:
       // from high over the street the camera sinks

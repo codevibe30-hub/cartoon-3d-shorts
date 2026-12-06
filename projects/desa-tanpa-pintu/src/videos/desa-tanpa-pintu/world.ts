@@ -443,11 +443,8 @@ export class World {
         const cap = new T.Mesh(new T.BoxGeometry(0.62, 0.18, 0.62), lam2(null, "#b5502a", { rough: 0.85 }));
         cap.position.set(px, 3.42, pz); cap.castShadow = true; g.add(cap);
       }
-      const beam = new T.Mesh(new T.BoxGeometry(5.6, 0.3, 0.5), lam2(rep(stoneTex(), 2, 1), "#d8c8a8", { rough: 0.95 }));
-      beam.position.set(0, 3.6, -1.7); beam.castShadow = true; g.add(beam);
-      const beam2 = beam.clone(); beam2.position.set(0, 3.6, 1.7); g.add(beam2);
-      const dome = new T.Mesh(new T.ConeGeometry(1.5, 1.6, 12), lam2(rep(tileTex(), 2, 1), "#c96a3a", { rough: 0.9 }));
-      dome.position.set(0, 4.5, -1.7); dome.castShadow = true; g.add(dome);
+      const dome = new T.Mesh(new T.ConeGeometry(1.3, 1.6, 12), lam2(rep(tileTex(), 2, 1), "#c96a3a", { rough: 0.9 }));
+      dome.position.set(0, 4.2, -1.7); dome.castShadow = true; g.add(dome);
       // THE BLACK STONE: a rough dark monolith,
       // slightly irregular, on its own low plinth
       const plinth = new T.Mesh(new T.CylinderGeometry(1.1, 1.3, 0.35, 12), stoneM);
@@ -497,12 +494,35 @@ export class World {
     // through the glass, steps up to the entrance.
     const bank = (parent: THREE.Object3D, x: number, z: number, s = 1) => {
       const g = new T.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); parent.add(g);
-      const body = new T.Mesh(new T.BoxGeometry(5.2, 2.6, 3.4), lam2(rep(plasterTex(), 2, 1), "#f7f5ef", { rough: 0.9 }));
-      body.position.y = 1.3; body.castShadow = true; body.receiveShadow = true; g.add(body);
+      // OPEN-FRONT bank: floor + back wall + side
+      // walls + roof, NO solid front — the glass
+      // front is the only thing between the street
+      // and the cash boxes inside, so the interior
+      // reads through the glass instead of a white wall.
+      const floorIn = new T.Mesh(new T.BoxGeometry(5.2, 0.1, 3.4), stoneM);
+      floorIn.position.y = 0.05; floorIn.receiveShadow = true; g.add(floorIn);
+      const backWall = new T.Mesh(new T.BoxGeometry(5.2, 2.6, 0.15), lam2(rep(plasterTex(), 2, 1), "#f7f5ef", { rough: 0.9 }));
+      backWall.position.set(0, 1.3, -1.62); backWall.castShadow = true; backWall.receiveShadow = true; g.add(backWall);
+      for (const sx of [-2.52, 2.52]) {
+        const sideWall = new T.Mesh(new T.BoxGeometry(0.15, 2.6, 3.4), lam2(rep(plasterTex(), 2, 1), "#f7f5ef", { rough: 0.9 }));
+        sideWall.position.set(sx, 1.3, 0); sideWall.castShadow = true; sideWall.receiveShadow = true; g.add(sideWall);
+      }
+      const roof = new T.Mesh(new T.BoxGeometry(5.2, 0.2, 3.4), lam2(rep(plasterTex(), 2, 1), "#f7f5ef", { rough: 0.9 }));
+      roof.position.y = 2.7; roof.castShadow = true; g.add(roof);
+      for (const fx of [-2.2, 2.2]) {
+        const frontPanel = new T.Mesh(new T.BoxGeometry(0.8, 2.6, 0.12), lam2(rep(plasterTex(), 2, 1), "#f7f5ef", { rough: 0.9 }));
+        frontPanel.position.set(fx, 1.3, 1.68); frontPanel.castShadow = true; g.add(frontPanel);
+      }
       const parapet = new T.Mesh(new T.BoxGeometry(5.4, 0.3, 3.6), lam2(null, "#2a3a7a", { rough: 0.85 }));
       parapet.position.y = 2.75; parapet.castShadow = true; g.add(parapet);
       const band = new T.Mesh(new T.BoxGeometry(4.6, 0.42, 0.08), lam2(null, "#2a3a7a", { rough: 0.85 }));
       band.position.set(0, 2.2, 1.73); g.add(band);
+      // warm glow panels on the back wall, so the
+      // interior reads as a lit room, not a void
+      for (const gx of [-1.4, 1.4]) {
+        const glowPanel = new T.Mesh(new T.BoxGeometry(1.0, 1.2, 0.04), glowWarm);
+        glowPanel.position.set(gx, 1.4, -1.5); g.add(glowPanel);
+      }
       // the glass front: transparent, NO lock
       const glassMat = new T.MeshBasicMaterial({ color: "#9cc8e8", transparent: true, opacity: 0.38 });
       const glass = new T.Mesh(new T.BoxGeometry(3.6, 1.9, 0.06), glassMat);
@@ -512,10 +532,15 @@ export class World {
         const bar = new T.Mesh(new T.BoxGeometry(0.06, 1.9, 0.04), lam2(null, "#2a3a7a", { rough: 0.8 }));
         bar.position.set(mx, 1.05, 1.76); g.add(bar);
       }
-      // cash boxes visible THROUGH the glass
+      // cash boxes visible THROUGH the glass:
+      // one row ON the counter, one row behind it
       for (let i = 0; i < 3; i++) {
         const cb = new T.Mesh(new T.BoxGeometry(0.55, 0.4, 0.4), lam2(null, i % 2 ? "#3a3a42" : "#5a5a62", { rough: 0.7 }));
-        cb.position.set(-0.9 + i * 0.9, 0.2, 1.2); cb.castShadow = true; g.add(cb);
+        cb.position.set(-0.9 + i * 0.9, 1.0, 1.2); cb.castShadow = true; g.add(cb);
+      }
+      for (let i = 0; i < 2; i++) {
+        const cb = new T.Mesh(new T.BoxGeometry(0.55, 0.4, 0.4), lam2(null, i % 2 ? "#5a5a62" : "#3a3a42", { rough: 0.7 }));
+        cb.position.set(-0.5 + i * 1.0, 0.3, 0.3); cb.castShadow = true; g.add(cb);
       }
       const counter = new T.Mesh(new T.BoxGeometry(3.2, 0.5, 0.5), woodM);
       counter.position.set(0, 0.55, 1.35); counter.castShadow = true; g.add(counter);
@@ -524,8 +549,8 @@ export class World {
         step.position.set(sx, 0.07, 1.95); step.receiveShadow = true; g.add(step);
       }
       const win = new T.Mesh(new T.BoxGeometry(0.7, 0.7, 0.06), glowWarm);
-      win.position.set(-2.2, 1.2, 1.72); g.add(win);
-      const win2 = win.clone(); win2.position.set(2.2, 1.2, 1.72); g.add(win2);
+      win.position.set(-2.2, 1.2, 1.76); g.add(win);
+      const win2 = win.clone(); win2.position.set(2.2, 1.2, 1.76); g.add(win2);
       return g;
     };
     // LANTERN POST with a warm lamp
@@ -588,20 +613,23 @@ export class World {
       const g = baseSet(SET_CXS[0], yardM);
       const path = new T.Mesh(new T.BoxGeometry(3.4, 0.09, 30), stoneM);
       path.position.set(0, 0.05, -3); path.receiveShadow = true; g.add(path);
-      doorlessHouse(g, -7.6, -6.5, 1.1, "#e8dcc4", "#e0483e");
-      doorlessHouse(g, 7.8, -7.0, 1.05, "#f7e8c9", "#2a7a5c");
-      doorlessHouse(g, -8.2, -13.5, 1.0, "#dcebf7", "#e07b2a");
-      doorlessHouse(g, 8.0, -14.0, 1.1, "#e8dcc4", "#a52a3a");
-      shop(g, -7.8, -1.5, "#e0483e", "#ffd23e", 0.3);
-      shop(g, 7.9, -1.0, "#2a5a9a", "#f2ede2", -0.3);
-      stall(g, -5.8, -9.5, "#e07b2a", "#f2ede2", 0.4);
-      stall(g, 5.9, -10.0, "#2a7a5c", "#ffd23e", -0.4);
+      doorlessHouse(g, -4.4, -8.0, 1.05, "#e8dcc4", "#e0483e");
+      doorlessHouse(g, 4.4, -8.5, 1.05, "#f7e8c9", "#2a7a5c");
+      doorlessHouse(g, -4.6, -12.5, 1.0, "#dcebf7", "#e07b2a");
+      doorlessHouse(g, 4.6, -13.0, 1.0, "#e8dcc4", "#a52a3a");
+      doorlessHouse(g, 0, -17.0, 1.3, "#f7e8c9", "#a52a3a");
+      doorlessHouse(g, -8.5, -18.0, 0.95, "#dcebf7", "#2a7a5c");
+      doorlessHouse(g, 8.5, -18.5, 0.95, "#e8dcc4", "#e0483e");
+      shop(g, -5.2, -2.5, "#e0483e", "#ffd23e", 0.3);
+      shop(g, 5.2, -2.0, "#2a5a9a", "#f2ede2", -0.3);
+      stall(g, -5.5, -9.5, "#e07b2a", "#f2ede2", 0.4);
+      stall(g, 5.6, -10.0, "#2a7a5c", "#ffd23e", -0.4);
       crate(g, -3.4, -1.2); crate(g, 3.6, -0.6); crate(g, -4.4, -8.2);
       tree(g, -5.6, -3.5, 1.1); tree(g, 5.8, -2.8, 1.0); tree(g, -6.4, -17, 1.2); tree(g, 6.6, -17.5, 0.95);
       lantern(g, -2.2, -6.8); lantern(g, 2.4, -6.8);
       fence(g, -5.2, 2.5, 6, 0.15); fence(g, 4.6, 3.5, 5, -0.12);
       rock(g, -9.6, 5, 1.0); rock(g, 9.8, 6, 1.2);
-      donationBox(g, 1.2, -5.5);
+      donationBox(g, 1.2, -4.6);
       hillRing(g, 3);
     }
     // SET B — the temple square
@@ -611,10 +639,10 @@ export class World {
       square.position.set(TEMPLE_B[0], 0.06, TEMPLE_B[1]); square.receiveShadow = true; g.add(square);
       temple(g, TEMPLE_B[0], TEMPLE_B[1], 1.0);
       donationBox(g, 4.6, -3.2);
-      stall(g, -8.2, -4.5, "#e07b2a", "#ffd23e", 0.5);
-      stall(g, 8.4, -5.0, "#a52a3a", "#f2ede2", -0.5);
-      doorlessHouse(g, -9.5, -13, 1.0, "#f7e8c9", "#e0483e");
-      doorlessHouse(g, 9.6, -13.5, 1.0, "#dcebf7", "#2a7a5c");
+      stall(g, -5.8, -4.5, "#e07b2a", "#ffd23e", 0.5);
+      stall(g, 5.8, -5.0, "#a52a3a", "#f2ede2", -0.5);
+      doorlessHouse(g, -5.2, -13.0, 1.0, "#f7e8c9", "#e0483e");
+      doorlessHouse(g, 5.2, -13.5, 1.0, "#dcebf7", "#2a7a5c");
       tree(g, -7.6, -10.5, 1.15); tree(g, 7.8, -11, 1.05); tree(g, -10.5, -3, 0.95); tree(g, 10.6, -4, 1.0);
       lantern(g, -3.4, -0.5); lantern(g, 3.4, -0.5);
       crate(g, -5.6, -3.4); crate(g, 5.7, -3.2);
@@ -627,10 +655,10 @@ export class World {
       const path = new T.Mesh(new T.BoxGeometry(3.4, 0.09, 26), stoneM);
       path.position.set(0, 0.05, -3); path.receiveShadow = true; g.add(path);
       bank(g, BANK_C[0], BANK_C[1], 1.0);
-      doorlessHouse(g, -8.4, -8.5, 1.0, "#e8dcc4", "#e07b2a");
-      doorlessHouse(g, 8.6, -9.0, 1.05, "#f7e8c9", "#a52a3a");
-      shop(g, -7.9, -13.5, "#2a7a5c", "#ffd23e", 0.35);
-      shop(g, 8.0, -14.0, "#e0483e", "#f2ede2", -0.35);
+      doorlessHouse(g, -4.8, -9.0, 1.0, "#e8dcc4", "#e07b2a");
+      doorlessHouse(g, 4.8, -9.5, 1.05, "#f7e8c9", "#a52a3a");
+      shop(g, -5.2, -13.5, "#2a7a5c", "#ffd23e", 0.35);
+      shop(g, 5.2, -14.0, "#e0483e", "#f2ede2", -0.35);
       tree(g, -6.2, -3.5, 1.1); tree(g, 6.4, -4.0, 1.0); tree(g, -10.5, -5, 0.95); tree(g, 10.6, -6, 1.05);
       lantern(g, -3.2, -1.2); lantern(g, 3.2, -1.2);
       crate(g, -4.6, -2.6); crate(g, 4.8, -3.0);
@@ -653,9 +681,9 @@ export class World {
     // temple mini, crop fields, hills ringing back
     {
       const g = baseSet(90, grassM, 44, 3);
-      doorlessHouse(g, -7.5, -8.0, 0.9, "#e8dcc4", "#e0483e");
-      doorlessHouse(g, 7.5, -8.5, 0.85, "#f7e8c9", "#2a7a5c");
-      doorlessHouse(g, -3.5, -13.0, 0.8, "#dcebf7", "#e07b2a");
+      doorlessHouse(g, -4.5, -8.5, 0.9, "#e8dcc4", "#e0483e");
+      doorlessHouse(g, 4.5, -8.5, 0.85, "#f7e8c9", "#2a7a5c");
+      doorlessHouse(g, -4.0, -13.5, 0.8, "#dcebf7", "#e07b2a");
       doorlessHouse(g, 4.0, -13.5, 0.8, "#e8dcc4", "#a52a3a");
       temple(g, 0, -18, 0.62);
       // crop rows in front of the houses
