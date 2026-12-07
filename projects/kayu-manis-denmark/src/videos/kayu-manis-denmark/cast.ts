@@ -297,6 +297,57 @@ const drawCinnamonBurst = (p: Pen) => {
   g.globalAlpha = 1;
 };
 
+// CINNAMON RAIN SHEET (shot 1 hook fix, 7 Des):
+// a vertically TILEABLE canvas of falling powder
+// grains — brown + gold streaks on transparency.
+// stage() stacks two sheets per depth layer and
+// scrolls them downward; because the pattern
+// tiles, the rain falls forever with no pop.
+// (v1's only rain was three hair-thin world
+// cylinders at the pole — invisible at shot 1's
+// camera range, so frame 0 showed NO rain.)
+const drawCinnamonRain = (p: Pen) => {
+  const g = p.g;
+  const cols = ["#8a5a2a", "#a06828", "#c98a3a", "#e0b060", "#7a4a20", "#d99a44"];
+  for (let i = 0; i < 340; i++) {
+    const x = hh(i, 41) * 512;
+    const y = hh(i, 42) * 512;
+    const len = 5 + hh(i, 43) * 8;
+    const wdt = 1.6 + hh(i, 44) * 1.8;
+    g.fillStyle = cols[i % cols.length];
+    g.globalAlpha = 0.5 + hh(i, 45) * 0.45;
+    for (const dy of [-512, 0, 512]) {
+      g.beginPath();
+      g.ellipse(x, y + dy, wdt, len, 0, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  g.globalAlpha = 1;
+};
+// ROPE BAND (shot 1 hook fix): one hemp rope
+// band as the hero wears it tied to the pole —
+// tan base, diagonal darker strands, a knot at
+// the centre. Drawn on a 512×96 canvas, placed
+// across the hero's torso (v1's pole torus rings
+// sat hidden behind his body — he read as
+// standing free, waving and smiling).
+const drawRopeBand = (p: Pen) => {
+  const g = p.g;
+  g.fillStyle = "#d9c9a0";
+  g.fillRect(0, 0, 512, 96);
+  g.strokeStyle = "#a68d55";
+  g.lineWidth = 9;
+  for (let x = -96; x < 560; x += 34) {
+    g.beginPath(); g.moveTo(x, 100); g.lineTo(x + 52, -4); g.stroke();
+  }
+  g.strokeStyle = "#8a6f3c"; g.lineWidth = 5;
+  g.beginPath(); g.moveTo(0, 6); g.lineTo(512, 6); g.stroke();
+  g.beginPath(); g.moveTo(0, 90); g.lineTo(512, 90); g.stroke();
+  g.fillStyle = "#c9b183";
+  g.beginPath(); g.ellipse(256, 48, 34, 26, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#8a6f3c"; g.lineWidth = 6; g.stroke();
+};
+
 // ---------------- the stage ----------------
 export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   const out: Stage = { places: [], fx: [] };
@@ -365,14 +416,57 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // at frame 0; friend + sister scattering it
     // from the sides; neighbours cheering behind,
     // the kid bouncing.
-    stand(HERO, 0, ROW_Z + 0.8, cyc(tt, 11, ["shock", "grin"]), 0.6, 0.99, 1.7);
+    // HOOK FIX (7 Des, v1 rejected): the hero now
+    // stands FLUSH against the pole (z +0.45, not
+    // +0.8) with his arms DOWN (wave 0.04–0.18 —
+    // a tied man does not wave) and two ROPE
+    // BANDS across his torso; the CINNAMON RAIN
+    // is real falling powder sheets around him
+    // from frame 0; friend + sister move IN to
+    // ±1.5 (at ±2.2 they fell outside the close-up
+    // frame entirely) with scatter bursts at
+    // their hands.
+    stand(HERO, 0, ROW_Z + 0.45, cyc(tt, 11, ["shock", "grin"]), 0.04, 0.18, 1.1);
+    // the rope bands across the tied hero's torso
+    for (const ry of [1.04, 1.3]) {
+      out.fx.push({
+        key: "kmropeband", cw: 512, ch: 96, draw: drawRopeBand,
+        x: cx, y: ry, z: ROW_Z + 0.58, w: 1.04, h: 0.195,
+      });
+    }
+    // CINNAMON RAIN — two depth layers (front of
+    // the hero, behind the pole) of scrolling
+    // tileable powder sheets, falling from frame 0.
+    const RAIN_H = 3.4;
+    const rainLayer = (z: number, speed: number, wdt: number, keyP: string) => {
+      const off = ((tt * speed) % 1) * RAIN_H;
+      for (const k of [0, 1]) {
+        out.fx.push({
+          key: `${keyP}${k}`, cw: 512, ch: 512, draw: drawCinnamonRain,
+          x: cx, y: 1.7 + k * RAIN_H - off, z, w: wdt, h: RAIN_H, soft: true,
+        });
+      }
+    };
+    rainLayer(ROW_Z + 0.75, 0.5, 4.4, "kmrainF");
+    rainLayer(ROW_Z - 0.25, 0.38, 5.6, "kmrainB");
     // The "Kayu manis?!" bubble pops at u=0.45,
     // after the pull-back starts — popping it
     // early clips it off-frame left (el-colacho
     // v3 lesson).
-    bubble(0, ROW_Z + 0.8, "Kayu manis?!", 0.45, 0.9);
-    stand(FRIEND, -2.2, ROW_Z + 0.8, cyc(tt, 13, ["shock", "laugh"]), 0.6, 0.99, 1.8);
-    stand(SISTER, 2.2, ROW_Z + 0.8, cyc(tt, 13, ["laugh", "grin"]), 0.6, 0.99, 1.8);
+    bubble(0, ROW_Z + 0.45, "Kayu manis?!", 0.45, 0.9);
+    stand(FRIEND, -1.5, ROW_Z + 0.8, cyc(tt, 13, ["shock", "laugh"]), 0.6, 0.99, 1.8);
+    stand(SISTER, 1.5, ROW_Z + 0.8, cyc(tt, 13, ["laugh", "grin"]), 0.6, 0.99, 1.8);
+    // scatter bursts pulsing at their hands —
+    // they are THROWING the cinnamon, visibly.
+    const scatter = (sx: number, ph: number) => {
+      const sc5 = 0.75 + 0.25 * Math.sin(tt * 3.2 + ph);
+      out.fx.push({
+        key: "cinnamonburst", cw: 256, ch: 256, draw: drawCinnamonBurst,
+        x: cx + sx, y: 2.0, z: ROW_Z + 0.95, w: 1.5 * sc5, h: 1.1 * sc5, soft: true,
+      });
+    };
+    scatter(-1.3, 0);
+    scatter(1.3, 2.1);
     stand(NEIGHBOUR1, -1.9, -6.5, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.7);
     stand(NEIGHBOUR2, 1.9, -6.5, cyc(tt, 77, ["laugh", "grin"]), 0.6, 0.99, 1.8);
     bounce(KID, 1.0, -2.8, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
