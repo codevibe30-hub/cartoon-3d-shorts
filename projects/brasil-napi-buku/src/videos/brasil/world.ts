@@ -1085,7 +1085,7 @@ export class World {
     // toward the yard, spinning slowly, sparkle
     // columns rising around it.
     const giantBook = (parent: THREE.Object3D, x: number, y: number, z: number) => {
-      const g = new T.Group(); g.position.set(x, y, z); g.scale.setScalar(0.6); parent.add(g);
+      const g = new T.Group(); g.position.set(x, y, z); g.scale.setScalar(0.8); parent.add(g);
       const tilt = new T.Group(); tilt.rotation.x = 0.5; g.add(tilt);
       for (const sgn of [-1, 1]) {
         const cover = new T.Mesh(new T.BoxGeometry(1.9, 0.08, 2.6), goldGlowM);

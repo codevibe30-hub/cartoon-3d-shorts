@@ -173,8 +173,8 @@ export const camAt = (id: number, f: number): Cam => {
       // on it — never under it where the building
       // hides it for the first 1.5 s.)
       return full({
-        pos: mix3([2.2, 5.6, 0.5], [0, 3.6, 9.0], easeOut(seg(u, 0.30, 1))),
-        look: mix3([-0.5, 5.0, -8], [0, 4.0, -8], seg(u, 0.30, 1)),
+        pos: mix3([3.0, 3.4, 4.0], [0, 3.6, 9.0], easeOut(seg(u, 0.30, 1))),
+        look: mix3([0, 3.6, -8], [0, 4.0, -8], seg(u, 0.30, 1)),
         fov: 54 + 4 * seg(u, 0.30, 1),
       });
     case 2: // CONTEXT — TRACKING: the camera
@@ -204,8 +204,8 @@ export const camAt = (id: number, f: number): Cam => {
       // reading tables, prisoners marching with
       // books, the librarian stamping.
       return full({
-        pos: mix3([30, 2.0, 6], [30, 6.5, 9.5], seg(u, 0, 1)),
-        look: mix3([30, 1.8, -8], [30, 1.5, -9], seg(u, 0, 1)),
+        pos: mix3([30, 2.2, 5.0], [30, 3.4, 7.5], seg(u, 0, 1)),
+        look: mix3([30, 1.8, -8], [30, 1.8, -9], seg(u, 0, 1)),
         fov: 50,
       });
     case 5: // "WAIT…?" — WHIP-PAN + PUSH: a fast
@@ -231,7 +231,7 @@ export const camAt = (id: number, f: number): Cam => {
       // behind. The cast stands CLOSE IN so the
       // push-in keeps everyone beside the reader.
       return full({
-        pos: mix3([-29.0, 2.2, 4.5], [-29.0, 2.1, 1.8], seg(u, 0, 1)),
+        pos: mix3([-29.0, 2.2, 4.5], [-29.0, 2.0, 0.8], seg(u, 0, 1)),
         look: [-29.3, 1.9, -5.5],
         fov: 54 - 4 * seg(u, 0, 1),
       });

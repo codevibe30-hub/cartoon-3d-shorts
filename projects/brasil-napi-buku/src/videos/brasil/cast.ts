@@ -546,7 +546,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // the frame edge gets clipped by the push-in
     // (wine-fountain v3).
     crows(4, 0, 5, -4.5, 2.5);
-    bounce(READER, 0.5, -5.5, u < 0.5 ? cyc(tt, 95, ["shock", "dazed"]) : cyc(tt, 95, ["laugh", "grin"], 0.5), 1, 3.6);
+    bounce(READER, 0.3, -4.8, u < 0.5 ? cyc(tt, 95, ["shock", "dazed"]) : cyc(tt, 95, ["laugh", "grin"], 0.5), 1, 3.6);
     stand(HERO, -0.6, -3.2, u < 0.5 ? cyc(tt, 11, ["shock", "dazed"]) : cyc(tt, 11, ["laugh", "grin"], 0.5));
     crouch(WARDEN, 1.7, -3.0, u < 0.5 ? cyc(tt, 87, ["shock", "dazed"]) : cyc(tt, 87, ["laugh", "grin"], 0.5));
     stand(LIBRARIAN, -1.6, -6.5, cyc(tt, 13, ["laugh", "grin"]), 0.6, 0.99, 1.9);
