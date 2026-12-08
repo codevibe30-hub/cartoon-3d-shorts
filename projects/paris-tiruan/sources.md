@@ -1,0 +1,7 @@
+# Sources — PARIS TIRUAN (ide v1 #28, diverifikasi 8 Des 2026)
+
+- Tianducheng — Wikipedia: perumahan Guangsha Tianducheng di Linping, Hangzhou, Zhejiang, dimodelkan dari Paris; konstruksi mulai ±2007, dibuka 2007; fitur utama replika Menara Eiffel 108 meter, jalanan radial ala Prancis, bangunan neoklasik, air mancur dan patung gaya Barok; direncanakan 10.000 penghuni, ±2.000 orang tahun 2013 → dijuluki "ghost city"; populasi ±30.000 tahun 2017; stasiun Huangheshan (Metro Jalur 3) dibuka 22 Februari 2022. https://en.wikipedia.org/wiki/Tianducheng
+- Eiffel Tower replicas — Wikipedia: Menara Eiffel Tianducheng 108 m (354 ft), skala 1:3. https://en.wikipedia.org/wiki/Eiffel_Tower_replicas_and_derivatives
+- Fast Company / Reuters (2013) — "Paris in China": foto Aly Song — menara replika 108 meter di atas plaza kosong, fasad Haussmann, air mancur kering, toko tutup; cuma ±2.000 penghuni; fotografer pernikahan memakai plaza sepi sebagai lokasi foto. https://www.fastcompany.com/1673192/see-what-paris-looks-like-as-a-dark-empty-chinese-city
+- Landlord Ledger — Tianducheng: investasi >$1 miliar, dibuka 2007, populasi 2013 ±2.000, 2017 ±30.000 (3x kapasitas awal 10.000), metro 2022. https://landlordledger.frondex.co/analysis/tianducheng-the-replica-paris-where-property-prices-now-mirror-the-real-thing
+- Angka naskah: menara 108 m; 2.000 (2013); 30.000 (2017); metro 2022; "15 tahun telat" (2007→2022).
