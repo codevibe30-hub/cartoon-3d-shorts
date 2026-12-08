@@ -546,10 +546,10 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // gets clipped by the push-in (wine-fountain v3).
     crows(4, 0, 5, -4.5, 2.5);
     bounce(WINNER, 0.5, -5.5, u < 0.5 ? cyc(tt, 95, ["shock", "dazed"]) : cyc(tt, 95, ["laugh", "grin"], 0.5), 1, 3.6);
-    stand(HERO, -1.7, -3.0, u < 0.5 ? cyc(tt, 11, ["shock", "dazed"]) : cyc(tt, 11, ["laugh", "grin"], 0.5));
+    stand(HERO, -0.6, -3.2, u < 0.5 ? cyc(tt, 11, ["shock", "dazed"]) : cyc(tt, 11, ["laugh", "grin"], 0.5));
     crouch(PRIEST, 1.7, -3.0, u < 0.5 ? cyc(tt, 87, ["shock", "dazed"]) : cyc(tt, 87, ["laugh", "grin"], 0.5));
-    stand(GUIDE, -2.4, -6.8, cyc(tt, 13, ["laugh", "grin"]), 0.6, 0.99, 1.9);
-    stand(PARTICIPANT, 2.4, -6.8, cyc(tt, 91, ["laugh", "grin"]), 0.6, 0.99, 1.8);
+    stand(GUIDE, -1.6, -6.5, cyc(tt, 13, ["laugh", "grin"]), 0.6, 0.99, 1.9);
+    stand(PARTICIPANT, 1.8, -6.5, cyc(tt, 91, ["laugh", "grin"]), 0.6, 0.99, 1.8);
     bounce(KID, 1.3, -1.6, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE, 3.6);
   }
 
@@ -615,6 +615,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // front of the torii — never AT the temple
     // centre, or only his arm shows.)
     bounce(WINNER, 0, -1.8, cyc(tt, 95, ["laugh", "grin"]), 1, 3.0);
+    bounce(HERO, -2.2, -2.2, cyc(tt, 11, ["laugh", "grin"]), 1, 3.0);
     stand(GUIDE, 2.0, -3.5, cyc(tt, 13, ["laugh", "grin"]), 0.6, 0.99, 1.8, 0.95);
     stand(PARTICIPANT, -2.5, -4.0, cyc(tt, 91, ["grin", "laugh"]), 0.6, 0.99, 1.6);
     stand(TOURIST2, -1.5, -2.8, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.7);

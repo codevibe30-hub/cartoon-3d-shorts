@@ -205,8 +205,8 @@ export const camAt = (id: number, f: number): Cam => {
       // fence, participants being splashed with
       // cold water, the temple behind.
       return full({
-        pos: mix3([30, 2.0, 6], [30, 7.0, 10], seg(u, 0, 1)),
-        look: mix3([30, 1.8, -8], [30, 1.2, -12], seg(u, 0, 1)),
+        pos: mix3([30, 2.0, 6], [30, 6.5, 9.5], seg(u, 0, 1)),
+        look: mix3([30, 1.8, -8], [30, 1.5, -9], seg(u, 0, 1)),
         fov: 50,
       });
     case 5: // "WAIT…?" — WHIP-PAN + PUSH: a fast
@@ -234,7 +234,7 @@ export const camAt = (id: number, f: number): Cam => {
       return full({
         pos: mix3([-29.0, 2.2, 4.5], [-29.0, 2.1, 1.8], seg(u, 0, 1)),
         look: [-29.3, 1.9, -5.5],
-        fov: 50 - 4 * seg(u, 0, 1),
+        fov: 54 - 4 * seg(u, 0, 1),
       });
     case 7: // EXPLANATION — ORBIT: the camera
       // orbits the courtyard ~55° as "kayak
