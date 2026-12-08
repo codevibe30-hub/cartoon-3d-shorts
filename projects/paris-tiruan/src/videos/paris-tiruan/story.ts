@@ -178,13 +178,14 @@ export const camAt = (id: number, f: number): Cam => {
       // a flapping mouth; the fountain + facades
       // behind.
       return full({
-        // v2 (8 Des 2026): arc pulled BACK (z 3->6,
-        // 2.5->5.5) — v1 framed the joking pair at
-        // the frame EDGES and clipped the mockery
-        // bubble off-frame right.
-        pos: mix3([-3.2, 2.2, 6], [3.0, 2.0, 5.5], seg(u, 0, 1)),
-        look: [0.4, 1.4, -4.5],
-        fov: 46,
+        // v3 (8 Des 2026): v2 arc STILL pushed the hero (x -1.35) out the
+        // LEFT edge for the back half of the shot (f400-470) and clipped the
+        // mockery bubble at the start (f360). Narrow the sweep + pull back
+        // + widen FOV so the joking pair AND the bubble stay inside the
+        // whole shot.
+        pos: mix3([-2.2, 2.2, 6.5], [1.2, 2.0, 6.0], seg(u, 0, 1)),
+        look: [0.0, 1.4, -4.5],
+        fov: 50,
       });
     case 4: // ESCALATION — CRANE UP (GOLDEN): from
       // the empty boulevard the camera cranes UP
