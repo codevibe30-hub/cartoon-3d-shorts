@@ -795,7 +795,7 @@ export class World {
         this.waters.push(w2);
       }
       const finial = new T.Mesh(new T.SphereGeometry(0.22, 10, 8), goldGlowM);
-      finial.position.y = 2.85; g.add(finial);
+      finial.position.y = 2.62; g.add(finial);
       return g;
     };
     // FLAG POLE: the giant red-white flag of Lapangan Merdeka — tall pole, two
@@ -1014,25 +1014,28 @@ export class World {
       const g = baseSet(SET_CXS[3], lam2(rep(cobbleTex(), 4, 4), "#ffffff", { rough: 1 }));
       monasTower(g, 0, -8, 7);
       scaffold(g, 0, -8, 7);
-      crane(g, 6.5, -6.5, 11);
+      crane(g, 2.5, -7.0, 11);
       crate(g, -7.5, -1.5); crate(g, 7.8, -1.0);
       tree(g, -11, -4, 1.0); tree(g, 11, -5, 1.1);
       lantern(g, -6, -2); lantern(g, 6, -2);
-      bench(g, -2.5, -1.0, 0.2);
+      bench(g, -5.5, -0.5, 0.2);
       rock(g, -9.6, 1.5, 1.0); rock(g, 9.8, 2, 1.2);
     }
-    // SET C — the Hall of Independence pavilion: pendopo hall + golden gate + Garuda + map + glass case
+    // SET C — the Hall of Independence pavilion: pendopo hall (set BACK at z -10 so its
+    // front pillars + gamelan rack never block the gate/Garuda/case sightlines — v2 lesson:
+    // at z -5 the pillars sat exactly on the shot 5/6 camera axes and the gamelan hid the
+    // Garuda) + golden gate + Garuda + map + glass case
     // Layout (set-local): gate at (-2.5,-6.8) for shot 5's whip landing; Garuda at
     // (0.5,-6.8) + map behind it at (0.5,-7.6) for shot 6's push-in; glass case at
     // (3.0,-5.0) for shot 8's tracking group.
     {
       const g = baseSet(SET_CXS[5], lam2(rep(stoneTex(), 2, 2), "#ffffff", { rough: 0.95 }));
-      pendopo(g, 0, -5, 1.15);
+      pendopo(g, 0, -10, 1.15);
       goldenGate(g, -2.5, -6.8);
       garudaStatue(g, 0.5, -6.8, 0.9);
       mapRelief(g, 0.5, -7.6, 4.5);
       glassCase(g, 3.0, -5.0);
-      bench(g, -4.5, -2.0, 0.5); bench(g, 4.8, -2.2, -0.3);
+      bench(g, -4.5, -2.0, 0.5); bench(g, 6.2, -0.8, -0.3);
       tree(g, -11, -4, 1.05); tree(g, 11, -5, 1.0);
       lantern(g, -5.5, -2.5); lantern(g, 5.5, -2.5);
     }

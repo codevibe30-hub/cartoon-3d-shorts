@@ -465,13 +465,13 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // guide; tourists take photos of the flame,
     // pigeons drift above the fountain.
     pigeons(3, 0, 7, -6, 4);
-    walk(HERO, -2.0, 4.0, -2.8, -5.0, u, cyc(tt, 11, ["grin", "neutral"]), "march");
-    walk(GUIDE, -4.0, 4.5, -4.5, -4.0, u, cyc(tt, 13, ["grin", "laugh"]), "march", 0.97);
-    stand(TOURIST1, -5.5, -5.5, cyc(tt, 91, ["grin", "neutral"]), 0.6, 0.99, 1.8);
-    bubble(-5.5, -5.5, "Cheese!", 0.05);
-    stand(TOURIST2, -5.0, -3.5, cyc(tt, 77, ["grin", "laugh"]), 0.6, 0.99, 1.7);
-    bubble(-5.0, -3.5, "Foto!", 0.3);
-    walk(KID, -4.0, 6.0, -3.2, -3.5, u, "grin", "march", KID_SCALE);
+    walk(HERO, -2.0, 2.0, -2.8, -5.0, u, cyc(tt, 11, ["grin", "neutral"]), "march");
+    walk(GUIDE, -3.2, 2.5, -3.6, -4.0, u, cyc(tt, 13, ["grin", "laugh"]), "march", 0.97);
+    stand(TOURIST1, -4.0, -5.0, cyc(tt, 91, ["grin", "neutral"]), 0.6, 0.99, 1.8);
+    bubble(-4.0, -5.0, "Cheese!", 0.35);
+    stand(TOURIST2, -3.4, -3.0, cyc(tt, 77, ["grin", "laugh"]), 0.6, 0.99, 1.7);
+    bubble(-3.4, -3.0, "Foto!", 0.45, 0.8);
+    walk(KID, -3.4, 2.0, -3.0, -3.0, u, "grin", "march", KID_SCALE);
   }
 
   if (id === 3) {
@@ -499,12 +499,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // marching with beams, the hero staring up,
     // the guide nervous beside him.
     pigeons(4, 0, 6, -6, 4.5, 1.2);
-    walk(WORKER, -4.5, -9.0, 3.0, -9.0, u, cyc(tt, 83, ["grin", "laugh"]), "march");
-    walk(WORKER2, -4.5, -10.0, 3.0, -10.0, u, cyc(tt, 84, ["grin", "laugh"]), "march", 0.97);
-    stand(HERO, 1.5, -6.0, cyc(tt, 11, ["shock", "grin"]), 0.8, 1.0, 1.3);
-    bubble(1.5, -6.0, "Tinggi amat!", 0.15);
-    stand(GUIDE, -2.5, -6.5, cyc(tt, 13, ["nervous", "grin"]), 0.6, 0.99, 1.7);
-    bounce(KID, 3.5, -5.0, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
+    walk(WORKER, -4.5, -5.5, 3.0, -5.5, u, cyc(tt, 83, ["grin", "laugh"]), "march");
+    walk(WORKER2, -4.5, -6.5, 3.0, -6.5, u, cyc(tt, 84, ["grin", "laugh"]), "march", 0.97);
+    stand(HERO, 0.8, -4.0, cyc(tt, 11, ["shock", "grin"]), 0.8, 1.0, 1.3);
+    bubble(0.8, -4.0, "Tinggi amat!", 0.15, 0.8);
+    stand(GUIDE, -2.5, -4.5, cyc(tt, 13, ["nervous", "grin"]), 0.6, 0.99, 1.7);
+    bounce(KID, 2.8, -4.5, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
   }
 
   if (id === 5) {
@@ -515,12 +515,12 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // guard standing beside it. (FUJI LESSON:
     // the whip lands on the gate + a character —
     // never a bare wall).
-    stand(HERO, -3.8, -2.5, cyc(tt, 11, ["shock", "nervous", "dazed"], 0.45), 0.3, 0.7, 1.5);
-    crouch(GUARD, -2.2, -4.2, cyc(tt, 87, ["nervous", "shock"]));
-    stand(GUIDE, -2.5, -7.2, cyc(tt, 13, ["neutral", "grin"]), 0.8, 1.0, 1.2);
-    walk(TOURIST1, -2.5, -12.0, -2.5, -8.5, u, cyc(tt, 91, ["grin", "neutral"]), "march", 0.9);
-    stand(GUARD, -3.5, -3.2, cyc(tt, 87, ["grin", "neutral"]), 0.6, 0.99, 1.6);
-    bubble(-3.5, -3.2, "Di dalam!", 0.55, 0.8);
+    stand(HERO, -3.4, -4.0, cyc(tt, 11, ["shock", "nervous", "dazed"], 0.45), 0.3, 0.7, 1.5);
+    crouch(GUARD, -1.6, -4.6, cyc(tt, 87, ["nervous", "shock"]));
+    stand(GUIDE, -1.6, -6.2, cyc(tt, 13, ["neutral", "grin"]), 0.8, 1.0, 1.2);
+    walk(TOURIST1, -1.2, -11.0, -1.2, -7.5, u, cyc(tt, 91, ["grin", "neutral"]), "march", 0.9);
+    stand(GUARD, -2.3, -3.2, cyc(tt, 87, ["grin", "neutral"]), 0.6, 0.99, 1.6);
+    bubble(-2.3, -3.2, "Di dalam!", 0.55, 0.7);
     pigeons(2, 0, 5.5, -5, 2.5);
   }
 
@@ -549,13 +549,13 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // up "Etalase doang!"; the kid bouncing
     // "Di bawah tanah!".
     pigeons(3, 0, 6, -6, 3.5);
-    stand(TOURIST1, 0.5, -8.0, cyc(tt, 91, ["neutral", "relief"]), 0.8, 1.0, 1.2);
-    bubble(0.5, -8.0, "Etalase doang!", 0.1);
+    stand(TOURIST1, -1.5, -2.0, cyc(tt, 91, ["neutral", "relief"]), 0.8, 1.0, 1.2);
+    bubble(-1.5, -2.0, "Etalase doang!", 0.45, 0.7);
     crouch(WORKER, -2.0, -3.5, cyc(tt, 83, ["relief", "grin"]));
-    stand(TOURIST2, 2.0, -3.5, cyc(tt, 75, ["relief", "grin"]), 0.3, 0.7, 1.3);
-    walk(GUIDE, -5.5, -6.0, 5.5, -6.0, u, cyc(tt, 13, ["neutral", "grin"]), "stroll", 0.95);
-    bounce(KID, 2.8, -2.0, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
-    bubble(2.8, -2.0, "Di bawah tanah!", 0.35, 0.8);
+    stand(TOURIST2, 1.5, -2.5, cyc(tt, 75, ["relief", "grin"]), 0.3, 0.7, 1.3);
+    walk(GUIDE, -5.5, -1.5, 5.5, -1.5, u, cyc(tt, 13, ["neutral", "grin"]), "stroll", 0.95);
+    bounce(KID, 1.0, -1.5, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
+    bubble(1.0, -1.5, "Di bawah tanah!", 0.35, 0.6);
   }
 
   if (id === 8) {
@@ -569,13 +569,13 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // (Paris v2 lesson: the group clusters by the
     // thing he points at; bubbles pop when the
     // track arrives, at 0.55/0.65, not 0.05.)
-    stand(TOURIST1, 3.0, -4.8, cyc(tt, 91, ["dazed", "neutral"]), 0.3, 0.7, 1.3);
-    bubble(3.0, -4.8, "Proklamasi!", 0.55, 0.5, 2.4);
+    stand(TOURIST1, 2.0, -4.0, cyc(tt, 91, ["dazed", "neutral"]), 0.3, 0.7, 1.3);
+    bubble(2.0, -4.0, "Proklamasi!", 0.55, 0.5, 2.4);
     stand(HERO, 4.2, -3.8, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.6);
-    stand(TOURIST2, 5.0, -2.2, cyc(tt, 77, ["grin", "laugh"]), 0.6, 0.99, 1.8);
-    bubble(5.0, -2.2, "Wijaya Kusuma!", 0.65, 0.7);
-    stand(GUIDE, 4.6, -2.4, cyc(tt, 11, ["grin", "neutral"]), 0.5, 0.9, 1.5);
-    bounce(KID, 4.9, -1.7, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
+    stand(TOURIST2, 4.0, -2.8, cyc(tt, 77, ["grin", "laugh"]), 0.6, 0.99, 1.8);
+    bubble(4.0, -2.8, "Wijaya Kusuma!", 0.65, 0.6);
+    stand(GUIDE, 3.8, -2.8, cyc(tt, 11, ["grin", "neutral"]), 0.5, 0.9, 1.5);
+    bounce(KID, 4.3, -2.2, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
     pigeons(3, 0, 6.5, -5, 3.5);
   }
 

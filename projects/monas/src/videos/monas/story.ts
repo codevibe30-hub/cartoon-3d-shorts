@@ -156,10 +156,13 @@ export const camAt = (id: number, f: number): Cam => {
       // GOLDEN FLAME already blazing over the
       // plaza, the hero staring up, the guide
       // pointing; the camera then pulls back fast
-      // to reveal the whole plaza.
+      // to reveal the whole plaza. (v2: the camera
+      // starts BESIDE the flame, close on it —
+      // v1 started UNDER the cup and the cup hid
+      // the flame for the first 1.5 s.)
       return full({
-        pos: mix3([0, 4.0, -1.5], [0, 3.6, 9.0], easeOut(seg(u, 0.30, 1))),
-        look: mix3([0, 13.0, -8], [0, 4.0, -8], seg(u, 0.30, 1)),
+        pos: mix3([3.5, 12.5, -1.0], [0, 3.6, 9.0], easeOut(seg(u, 0.30, 1))),
+        look: mix3([0, 16.0, -8], [0, 4.0, -8], seg(u, 0.30, 1)),
         fov: 54 + 4 * seg(u, 0.30, 1),
       });
     case 2: // CONTEXT — TRACKING: the camera
@@ -167,8 +170,8 @@ export const camAt = (id: number, f: number): Cam => {
       // down the plaza between the trees, tourists
       // taking photos, the fountain sparkling.
       return full({
-        pos: mix3([-3.5, 2.4, 5], [3.5, 2.2, 3], seg(u, 0, 1)),
-        look: mix3([-1.0, 2.5, -8], [1.0, 2.2, -8], seg(u, 0, 1)),
+        pos: mix3([-4.0, 2.4, 7.5], [2.0, 2.2, 6.5], seg(u, 0, 1)),
+        look: mix3([-2.0, 1.6, -3.0], [-2.0, 1.6, -5.0], seg(u, 0, 1)),
         fov: 52,
       });
     case 3: // MOCKERY — ARC: the camera swings in
@@ -204,7 +207,7 @@ export const camAt = (id: number, f: number): Cam => {
           ? mix3([-33.8, 1.9, 0.5], [-32.2, 2.0, 0.4], easeIn(seg(u, 0.02, 0.2)))
           : mix3([-32.2, 2.0, 0.4], [-32.1, 2.05, 0.6], seg(u, 0.2, 1)),
         look: u < 0.2
-          ? mix3([-32.1, 1.5, -2.5], [-32.5, 1.3, -5.5], easeIn(seg(u, 0.02, 0.2)))
+          ? mix3([-33.4, 1.5, -4.0], [-32.5, 1.3, -5.5], easeIn(seg(u, 0.02, 0.2)))
           : [-32.5, 1.3, -5.5],
         fov: 48,
       });
@@ -225,8 +228,8 @@ export const camAt = (id: number, f: number): Cam => {
       // tanah" lands; the guide explains while
       // walking, visitors strolling past.
       return full({
-        pos: mix3([4, 3.0, 5.5], [-4, 3.8, 4.5], seg(u, 0, 1)),
-        look: mix3([0, 1.6, -10], [0, 1.9, -13], seg(u, 0, 1)),
+        pos: mix3([5.0, 3.5, 8.0], [-5.0, 4.2, 7.0], seg(u, 0, 1)),
+        look: mix3([0, 1.6, -8], [0, 1.9, -10], seg(u, 0, 1)),
         fov: 52,
       });
     case 8: // THE HONEST NUANCE — TRACKING: the
@@ -247,8 +250,8 @@ export const camAt = (id: number, f: number): Cam => {
       // Jakarta skyline — the hero counting on
       // his fingers, amazed: only 50 kg visible.
       return full({
-        pos: mix3([90, 4.5, 13], [90, 3.0, 4], seg(u, 0, 1)),
-        look: [90, 1.6, -8],
+        pos: mix3([90, 5.0, 14], [90, 4.0, 10], seg(u, 0, 1)),
+        look: [90, 9.0, -14],
         fov: 54,
       });
     case 10: // CALLBACK — CRANE DOWN + PULL-BACK:
