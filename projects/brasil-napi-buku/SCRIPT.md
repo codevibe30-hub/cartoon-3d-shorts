@@ -45,3 +45,6 @@ In Brazil, prisoners can cut their sentence just by reading books. The program i
 
 ## Komentar debat
 Kalau kamu dipenjara dan baca buku bisa motong hukuman, buku apa yang kamu baca duluan? Tulis jawabanmu!
+
+## v2 (8 Des 2026, koordinator lanjutan)
+- Shot 6 cacat di v1: (1) tiang lampu meja menutupi wajah PRISONER di depan rak (bola lampu tepat di muka, frame 900-1020); (2) READER tidak memegang buku bercahaya sama sekali — payoff visual twist hilang. Perbaikan di src/videos/brasil/world.ts: lampu meja dihapus dari reviewCorner; buku kecil bercahaya ditambahkan, hanya muncul di shot 6 dan naik ke tangan READER yang terangkat. Re-render window 825-900, 900-975, 975-1050 (ref c33fc43f). v1 diarsip sebagai brasil-napi-buku-60s-v1.mp4, JANGAN di-upload.
