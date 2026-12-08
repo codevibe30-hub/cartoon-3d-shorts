@@ -571,7 +571,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // track arrives, at 0.55/0.65, not 0.05.)
     stand(TOURIST1, 2.0, -4.0, cyc(tt, 91, ["dazed", "neutral"]), 0.3, 0.7, 1.3);
     bubble(2.0, -4.0, "Proklamasi!", 0.55, 0.5, 2.4);
-    stand(HERO, 4.2, -3.8, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.6);
+    stand(HERO, 4.5, -3.4, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.6);
     stand(TOURIST2, 4.0, -2.8, cyc(tt, 77, ["grin", "laugh"]), 0.6, 0.99, 1.8);
     bubble(4.0, -2.8, "Wijaya Kusuma!", 0.65, 0.6);
     stand(GUIDE, 3.8, -2.8, cyc(tt, 11, ["grin", "neutral"]), 0.5, 0.9, 1.5);

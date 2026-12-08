@@ -161,8 +161,8 @@ export const camAt = (id: number, f: number): Cam => {
       // v1 started UNDER the cup and the cup hid
       // the flame for the first 1.5 s.)
       return full({
-        pos: mix3([3.5, 12.5, -1.0], [0, 3.6, 9.0], easeOut(seg(u, 0.30, 1))),
-        look: mix3([0, 16.0, -8], [0, 4.0, -8], seg(u, 0.30, 1)),
+        pos: mix3([2.0, 11.5, -3.5], [0, 3.6, 9.0], easeOut(seg(u, 0.30, 1))),
+        look: mix3([0, 12.3, -8], [0, 4.0, -8], seg(u, 0.30, 1)),
         fov: 54 + 4 * seg(u, 0.30, 1),
       });
     case 2: // CONTEXT — TRACKING: the camera
@@ -218,8 +218,8 @@ export const camAt = (id: number, f: number): Cam => {
       // IN so the push-in keeps everyone beside
       // the Garuda.
       return full({
-        pos: mix3([-30, 2.2, 4.5], [-30, 2.1, 1.5], seg(u, 0, 1)),
-        look: [-30, 1.6, -4.5],
+        pos: mix3([-29.0, 2.2, 4.5], [-29.0, 2.1, 1.5], seg(u, 0, 1)),
+        look: [-29.0, 1.6, -4.5],
         fov: 50 - 4 * seg(u, 0, 1),
       });
     case 7: // EXPLANATION — ORBIT: the camera
