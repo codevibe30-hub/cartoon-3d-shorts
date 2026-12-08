@@ -178,7 +178,11 @@ export const camAt = (id: number, f: number): Cam => {
       // a flapping mouth; the fountain + facades
       // behind.
       return full({
-        pos: mix3([-3.2, 2.2, 3], [3.0, 2.0, 2.5], seg(u, 0, 1)),
+        // v2 (8 Des 2026): arc pulled BACK (z 3->6,
+        // 2.5->5.5) — v1 framed the joking pair at
+        // the frame EDGES and clipped the mockery
+        // bubble off-frame right.
+        pos: mix3([-3.2, 2.2, 6], [3.0, 2.0, 5.5], seg(u, 0, 1)),
         look: [0.4, 1.4, -4.5],
         fov: 46,
       });
@@ -235,8 +239,13 @@ export const camAt = (id: number, f: number): Cam => {
       // waving from the balconies; ends on them,
       // never on a bare facade.
       return full({
-        pos: mix3([-7.5, 3.0, 4.5], [4.5, 2.6, 2.5], seg(u, 0, 1)),
-        look: mix3([-2.0, 1.6, -6], [6.5, 1.4, -3.5], seg(u, 0, 1)),
+        // v2 (8 Des 2026): track end pulled back +
+        // re-aimed onto the group by the metro sign
+        // (was [4.5,2.6,2.5]/look [6.5,...]) — v1
+        // ended on an empty plaza + bench with the
+        // hero + sign out of frame.
+        pos: mix3([-7.5, 3.0, 4.5], [3.5, 2.8, 4.5], seg(u, 0, 1)),
+        look: mix3([-2.0, 1.6, -6], [5.5, 1.5, -3.5], seg(u, 0, 1)),
         fov: 50,
       });
     case 9: // VISTA RE-HOOK — FAST PUSH-IN

@@ -485,7 +485,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // "??" behind the fountain.
     const flap: Expr = u < 0.5 ? (Math.floor(f / 3) % 2 === 0 ? "laugh" : "grin") : "grin";
     stand(AGENT, 1.5, -2.9, flap, 0.6, 0.99, 2.2, 0.95);
-    bubble(1.5, -2.9, "Mau tinggal di Paris? Di sini aja!", 0.1, 0.9, 3.1);
+    bubble(1.5, -2.9, "Mau tinggal di Paris? Di sini aja!", 0.1, 0.9, 2.4); // v2: 3.1 clipped off-frame right
     stand(HERO, -1.35, -3.1, cyc(tt, 11, ["laugh", "grin"]), 0.35, 0.8, 1.6);
     crouch(TOURIST1, -1.9, -4.0, cyc(tt, 75, ["dazed", "neutral"]));
     bubble(-1.9, -4.0, "??", 0.4, 0.8);
@@ -568,13 +568,19 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // 2022 — the agent laughing, the tourists
     // waving, one tourist raising "Huangheshan!"
     // then laughing along anyway.
-    stand(TOURIST1, 0.5, -4.5, cyc(tt, 91, ["dazed", "neutral"]), 0.3, 0.7, 1.3);
-    bubble(0.5, -4.5, "Metro 2022!", 0.05, 0.5, 2.4);
-    stand(HERO, -3.5, -5.5, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.6);
-    stand(TOURIST2, 6.3, -1.6, cyc(tt, 77, ["grin", "laugh"]), 0.6, 0.99, 1.8);
-    bubble(6.3, -1.6, "Huangheshan!", 0.3, 0.7);
-    stand(AGENT, 5.5, -1.5, cyc(tt, 11, ["grin", "neutral"]), 0.5, 0.9, 1.5);
-    bounce(KID, 5.2, -1.2, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
+    // v2 (8 Des 2026): v1 staged the hero 10 units
+    // from the sign he points at — he + the sign
+    // were never in frame together, and the track
+    // ended on an empty plaza + bench. The group
+    // now clusters by the sign; bubbles pop when
+    // the track arrives (at 0.55/0.65, not 0.05).
+    stand(TOURIST1, 3.0, -4.8, cyc(tt, 91, ["dazed", "neutral"]), 0.3, 0.7, 1.3);
+    bubble(3.0, -4.8, "Metro 2022!", 0.55, 0.5, 2.4);
+    stand(HERO, 4.2, -3.8, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.6);
+    stand(TOURIST2, 6.2, -2.2, cyc(tt, 77, ["grin", "laugh"]), 0.6, 0.99, 1.8);
+    bubble(6.2, -2.2, "Huangheshan!", 0.65, 0.7);
+    stand(AGENT, 5.4, -2.4, cyc(tt, 11, ["grin", "neutral"]), 0.5, 0.9, 1.5);
+    bounce(KID, 4.9, -1.7, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
     pigeons(3, 0, 6.5, -5, 3.5);
   }
 
@@ -602,13 +608,17 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // couple posing under the tower, the kid
     // bouncing between them, pigeons circling.
     pigeons(6, 0, 6.5, -5, 3.5);
-    bounce(HERO, 0, -4.0, cyc(tt, 11, ["laugh", "grin"]), 1, 3.0);
+    // v2 (8 Des 2026): hero was AT (0,-4.0) = the
+    // fountain centre — hidden behind it, only his
+    // arm showed. Now front-centre, in front of
+    // the basin.
+    bounce(HERO, 0, -1.8, cyc(tt, 11, ["laugh", "grin"]), 1, 3.0);
     stand(AGENT, 2.0, -3.5, cyc(tt, 13, ["laugh", "grin"]), 0.6, 0.99, 1.8, 0.95);
     stand(TOURIST1, -2.5, -4.0, cyc(tt, 91, ["grin", "laugh"]), 0.6, 0.99, 1.6);
     stand(TOURIST2, -1.5, -2.8, cyc(tt, 75, ["grin", "laugh"]), 0.6, 0.99, 1.7);
     stand(BRIDE, 1.5, -2.8, cyc(tt, 79, ["grin", "laugh"]), 0.6, 0.99, 1.7);
-    bounce(KID, 0.6, -2.2, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
-    stand(GROOM, -4.0, -5.5, cyc(tt, 95, ["grin", "laugh"]), 0.6, 0.99, 1.5);
+    bounce(KID, 1.8, -1.6, cyc(tt, 93, ["grin", "laugh"]), KID_SCALE);
+    stand(GROOM, -3.4, -4.8, cyc(tt, 95, ["grin", "laugh"]), 0.6, 0.99, 1.5); // v2: was -4.0,-5.5, cut off at left edge
   }
 
   return out;
