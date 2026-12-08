@@ -485,7 +485,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // "??" behind the fountain.
     const flap: Expr = u < 0.5 ? (Math.floor(f / 3) % 2 === 0 ? "laugh" : "grin") : "grin";
     stand(AGENT, 1.5, -2.9, flap, 0.6, 0.99, 2.2, 0.95);
-    bubble(1.5, -2.9, "Mau tinggal di Paris? Di sini aja!", 0.1, 0.9, 2.4); // v2: 3.1 clipped off-frame right
+    bubble(1.35, -2.9, "Mau tinggal di Paris? Di sini aja!", 0.1, 0.9, 2.0); // v4: wide 2.4->2.0 + anchor 1.5->1.35 — v3 STILL clipped "!" off-frame right at shot start (f360-400); right edge 2.58->2.25 vs visible ~2.46
     stand(HERO, -1.35, -3.1, cyc(tt, 11, ["laugh", "grin"]), 0.35, 0.8, 1.6);
     crouch(TOURIST1, -1.9, -4.0, cyc(tt, 75, ["dazed", "neutral"]));
     bubble(-1.9, -4.0, "??", 0.4, 0.8);
