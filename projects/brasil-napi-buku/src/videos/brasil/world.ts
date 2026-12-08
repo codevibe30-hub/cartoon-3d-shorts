@@ -239,6 +239,7 @@ export class World {
   private streams: SparkleStream[] = [];
   private fills: PetalFill[] = [];
   private spinners: { m: T.Object3D; speed: number }[] = [];
+  private twistBook: T.Group | null = null;
   private waters: T.Mesh[] = [];
   private sunCache = new Map<number, T.Vector3>();
   private glowMats: T.MeshBasicMaterial[] = [];
@@ -1074,10 +1075,10 @@ export class World {
       stackTop.scale.set(1, 0.3, 1); stackTop.position.set(-0.35, 1.05, 0.35); g.add(stackTop);
       this.fills.push({ m: stack, baseH: 0.3, baseY: 0.8, shot: 6 });
       this.fills.push({ m: stackTop, baseH: 0.3, baseY: 0.9, shot: 6 });
-      const lampPole = new T.Mesh(new T.CylinderGeometry(0.04, 0.05, 1.6, 6), steelM);
-      lampPole.position.set(1.3, 0.8, 0.5); g.add(lampPole);
-      const lampBall = new T.Mesh(new T.SphereGeometry(0.14, 10, 8), glowWarm);
-      lampBall.position.set(1.3, 1.65, 0.5); g.add(lampBall);
+      // (v2, 8 Des 2026: the desk lamp pole + ball used to stand at
+      // (1.3, *, 0.5) — exactly in front of the PRISONER at (1.8, -6.5),
+      // its glowing ball dead-centre on his face through shots 5-6.
+      // REMOVED: the desk already has stamp + papers + the growing stack.)
       return g;
     };
     // GIANT BOOK: the anomaly — a huge open book
@@ -1177,6 +1178,24 @@ export class World {
       const g = baseSet(SET_CXS[5], lam2(rep(stoneTex(), 2, 2), "#ffffff", { rough: 0.95 }));
       prisonBlock(g, 0, -10, 8);
       reviewCorner(g, 0.5, -6.8);
+      // TWIST BOOK (v2, 8 Des 2026): the READER raises a small glowing book
+      // high in shot 6 — visible only then, rising from the desk to his
+      // raised hand. (v1 had no book in his hand at all: the twist's
+      // payoff visual was missing.) Animated in update().
+      const tb = new T.Group();
+      for (const sgn of [-1, 1]) {
+        const cover = new T.Mesh(new T.BoxGeometry(0.62, 0.03, 0.85), goldGlowM);
+        cover.position.set(sgn * 0.31, -0.04, 0); cover.rotation.z = sgn * 0.22; tb.add(cover);
+        const page = new T.Mesh(new T.BoxGeometry(0.57, 0.02, 0.8), lam2(null, "#f7f5ef", { rough: 0.9 }));
+        page.position.set(sgn * 0.3, 0.01, 0); page.rotation.z = sgn * 0.22; tb.add(page);
+      }
+      const tspine = new T.Mesh(new T.BoxGeometry(0.05, 0.03, 0.85), goldGlowM);
+      tspine.position.set(0, -0.02, 0); tb.add(tspine);
+      tb.position.set(0.8, 1.35, -4.3);
+      tb.rotation.set(0.15, 0.5, 0);
+      tb.visible = false;
+      g.add(tb);
+      this.twistBook = tb;
       bench(g, -4.5, -2.0, 0.5); bench(g, 6.2, -0.8, -0.3);
       tree(g, -11, -4, 1.05); tree(g, 11, -5, 1.0);
       rock(g, -9.6, 1.5, 1.0); rock(g, 9.8, 2, 1.2);
@@ -1311,6 +1330,17 @@ export class World {
       const h = wf.baseH * (0.25 + 0.75 * fillU);
       wf.m.scale.y = h / wf.baseH;
       wf.m.position.y = wf.baseY + h / 2;
+    }
+    // the twist book: visible only in shot 6, rising into the reader's
+    // raised hand (v2 fix — v1 had no book in his hand at all)
+    if (this.twistBook) {
+      const inSix = id === 6;
+      this.twistBook.visible = inSix;
+      if (inSix) {
+        const u6 = clamp01((f - SHOTS[5].a) / Math.max(1, SHOTS[5].b - SHOTS[5].a));
+        this.twistBook.position.y = 1.35 + 0.95 * smooth(clamp01(u6 / 0.45)) + 0.05 * Math.sin(tt * 2.2);
+        this.twistBook.rotation.y = 0.5 + 0.25 * Math.sin(tt * 1.3);
+      }
     }
     // the giant book spins slowly, alive from frame 0
     for (const sp of this.spinners) sp.m.rotation.y += sp.speed;
