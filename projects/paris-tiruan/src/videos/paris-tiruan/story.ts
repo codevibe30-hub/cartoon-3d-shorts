@@ -45,12 +45,16 @@
 import type { LightName } from "./lights";
 
 export const FPS = 30;
-// Timing — PLACEHOLDER from the previous episode;
-// REGENERATE from voice/line_starts.json after
-// the VO is assembled (VO ±59–60 s, 8 Des 2026).
-// line starts × 30 fps, rounded, first = 1, last = TOTAL. Word timings in
+// Timing — REGENERATED from voice/line_starts.json
+// after the VO was assembled (VO 59.49 s, 8 Des 2026).
+// L has EXACTLY 11 entries: [1, line2..line10 starts
+// x 30 fps rounded, 1800]. TOTAL = L[10] MUST be
+// 1800 — the 12-entry shape (including line 1's
+// start) breaks TOTAL and shifts every shot span
+// by one line (caught 8 Des 2026: 3 windows failed
+// with durationInFrames 1603). Word timings in
 // voice/words.json.
-export const L: number[] = [1, 2, 137, 332, 479, 680, 880, 1078, 1253, 1456, 1603, 1800];
+export const L: number[] = [1, 136, 331, 478, 679, 879, 1077, 1252, 1455, 1602, 1800];
 export const TOTAL = L[10];
 export type V3 = [number, number, number];
 
