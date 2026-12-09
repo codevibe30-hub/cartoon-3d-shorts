@@ -182,10 +182,15 @@ export const camAt = (id: number, f: number): Cam => {
       // the whole village + valley. (Monas v2 lesson:
       // the camera starts BESIDE the anomaly, close
       // on it — never under it where the building
-      // hides it for the first 1.5 s.)
+      // hides it for the first 1.5 s.) (v2: the
+      // v1 start was 7.7 m out — the elder filled
+      // only ~13% of frame height, the hand unreadable.
+      // Start now ~4.3 m from the elder: he fills
+      // ~half the frame, hand + face big, hero still
+      // inside the 16 deg portrait half-FOV at -8 deg.)
       return full({
-        pos: mix3([3.0, 3.4, 4.0], [0, 3.6, 9.0], easeOut(seg(u, 0.30, 1))),
-        look: mix3([0, 3.6, -8], [0, 4.0, -8], seg(u, 0.30, 1)),
+        pos: mix3([2.2, 3.2, 1.0], [0, 3.6, 9.0], easeOut(seg(u, 0.30, 1))),
+        look: mix3([0.2, 2.8, -3.2], [0, 4.0, -8], seg(u, 0.30, 1)),
         fov: 54 + 4 * seg(u, 0.30, 1),
       });
     case 2: // CONTEXT — TRACKING: the camera

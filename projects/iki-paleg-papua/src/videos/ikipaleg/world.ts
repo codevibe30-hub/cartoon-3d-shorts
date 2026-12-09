@@ -42,6 +42,23 @@ const skyTexDay = () => ctex("sky_day", 256, 512, (g, r) => {
   sg.addColorStop(0, "rgba(255,242,176,0.95)"); sg.addColorStop(0.35, "rgba(255,240,190,0.4)"); sg.addColorStop(1, "rgba(255,240,190,0)");
   g.fillStyle = sg; g.fillRect(0, 0, 256, 512);
 });
+// golden-hour sky: warm rose-mauve up top, peach-orange at the horizon —
+// the LOOK.golden sky stops (#eaa26e horizon -> #86708c zenith).
+// (v2: the dome was day-blue in EVERY shot, so the golden-hour vista
+// in shots 9-10 read as bright noon. update() now swaps the dome map
+// per shot light.)
+const skyTexGolden = () => ctex("sky_golden", 256, 512, (g, r) => {
+  const gr = g.createLinearGradient(0, 0, 0, 512);
+  gr.addColorStop(0, "#86708c");
+  gr.addColorStop(0.35, "#b57d88");
+  gr.addColorStop(0.6, "#d3866e");
+  gr.addColorStop(0.8, "#e29468");
+  gr.addColorStop(1, "#eaa26e");
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 512);
+  const sg = g.createRadialGradient(200, 150, 4, 200, 150, 130);
+  sg.addColorStop(0, "rgba(255,207,158,0.95)"); sg.addColorStop(0.35, "rgba(255,200,140,0.45)"); sg.addColorStop(1, "rgba(255,200,140,0)");
+  g.fillStyle = sg; g.fillRect(0, 0, 256, 512);
+});
 // cobbled street: warm stone blocks + speckle
 const cobbleTex = () => ctex("cobbleHD", 512, 512, (g, r) => {
   g.fillStyle = "#a89880"; g.fillRect(0, 0, 512, 512);
@@ -1033,7 +1050,11 @@ export class World {
       honai(g, -3.2, -2.6, 1.05);
       honai(g, 3.4, -2.8, 0.95);
       firePit(g, 0, -1.2);
-      gardenRow(g, -4.5, 2.2, 5);
+      // v2: garden row was at local z 2.2 (abs -2.8),
+      // between the shot-4/8 cameras and the cast —
+      // the cast hid behind the vines (shot 8: only
+      // two faces visible). Now a hedge BEHIND the cast.
+      gardenRow(g, -4.5, -1.0, 5);
       logSeat(g, -3.8, 1.2, 0.2); logSeat(g, 3.8, 1.0, -0.2);
       return g;
     };
@@ -1081,7 +1102,11 @@ export class World {
       fence(g, -10.5, -6, 5, Math.PI / 2); fence(g, 10.5, -6, 5, Math.PI / 2);
       logSeat(g, -3.2, -1.5, 0.3); logSeat(g, 3.4, -1.2, -0.4);
       tree(g, -11, -4, 1.1); tree(g, 11.5, -5, 1.0);
-      gardenRow(g, -6, 2.5, 6);
+      // v2: garden row was at z 2.5, between the
+      // cameras and the cast — its vines swallowed
+      // the cast in shots 2/3 (heads peeking over
+      // the crowns). Now a hedge BEHIND the cast.
+      gardenRow(g, -6, -7, 6);
       rock(g, -9.6, 1.5, 1.0); rock(g, 9.8, 2, 1.2);
     }
     // SET B — the gathering ground: honai + fire pit
@@ -1110,6 +1135,12 @@ export class World {
       // then, rising from the mat to her raised
       // hand. Animated in update(). Stone + cord
       // as OBJECTS only — no cutting action.
+      // (v2: was at (0.8, 1.35, -4.3) — half a metre
+      // from her hand, floating against the honai
+      // roof, reading as an object ON the roof.
+      // Now glued to her raised hand: IBU stands at
+      // local (0.3, -4.8), hand up-right at ~(0.75,
+      // 2.1, -4.8) — stone rides 1.6 -> 2.15 there.)
       const tb = new T.Group();
       const tstone = new T.Mesh(new T.DodecahedronGeometry(0.22, 0), lam2(null, "#3a3a40", { rough: 0.6 }));
       tstone.scale.set(1.5, 0.45, 0.8); tb.add(tstone);
@@ -1117,7 +1148,7 @@ export class World {
       tcord.rotation.x = Math.PI / 2; tcord.position.y = -0.1; tb.add(tcord);
       const tglow = new T.Mesh(new T.SphereGeometry(0.1, 8, 6), glowWarm);
       tglow.position.set(0.2, 0.15, 0); tb.add(tglow);
-      tb.position.set(0.8, 1.35, -4.3);
+      tb.position.set(0.75, 1.6, -4.75);
       tb.rotation.set(0.15, 0.5, 0);
       tb.visible = false;
       g.add(tb);
@@ -1141,8 +1172,12 @@ export class World {
         mm.position.set(x, h / 2 - 0.5, z); mm.castShadow = true; mm.receiveShadow = true; g.add(mm);
       };
       const stoneMixM = lam2(rep(stoneTex(), 3, 3), "#a89880", { rough: 1 });
-      peak(-44, -78, 16, 9, grassM); peak(16, -82, 18, 10, grassM); peak(-52, -80, 15, 8, stoneMixM);
-      peak(-20, -68, 11, 7, grassM); peak(30, -66, 10, 7, grassM);
+      // v2: the two peaks the shot-9 camera actually
+      // sees (local -20,-68 and 16,-82) were green
+      // grass cones — flat hills, not jagged peaks.
+      // Rocky faces now; the rest stay green.
+      peak(-44, -78, 16, 9, grassM); peak(16, -82, 18, 10, stoneMixM); peak(-52, -80, 15, 8, stoneMixM);
+      peak(-20, -68, 11, 7, stoneMixM); peak(30, -66, 10, 7, grassM);
     }
     // drifting golden sun motes through every set (valley sunlight, alive from frame 0)
     for (const cx of SET_CXS) for (let i = 0; i < 5; i++) leaf(this.group, 0, cx + rr2(-10, 10), rr2(1, 7), rr2(-12, 8), rr2(0.07, 0.16), leafCols[i % leafCols.length]);
@@ -1210,6 +1245,11 @@ export class World {
     scene.fog = this.fog; scene.background = null;
     this.sky.visible = true;
     this.sky.position.copy(cam.position);
+    // golden-hour shots get the golden dome, day shots the day dome
+    // (v2: the dome never changed before, so shots 9-10 looked like noon)
+    const skyMat = this.sky.material as T.MeshBasicMaterial;
+    const wantSky = s.light === "golden" ? skyTexGolden() : skyTexDay();
+    if (skyMat.map !== wantSky) { skyMat.map = wantSky; skyMat.needsUpdate = true; }
     const discMat = this.sunDisc.material as T.SpriteMaterial;
     discMat.color.set(s.light === "golden" ? "#ffcf9e" : "#fff2b0");
     discMat.opacity = 0.95;
@@ -1264,7 +1304,7 @@ export class World {
       this.twistStone.visible = inSix;
       if (inSix) {
         const u6 = clamp01((f - SHOTS[5].a) / Math.max(1, SHOTS[5].b - SHOTS[5].a));
-        this.twistStone.position.y = 1.35 + 0.95 * smooth(clamp01(u6 / 0.45)) + 0.05 * Math.sin(tt * 2.2);
+        this.twistStone.position.y = 1.6 + 0.55 * smooth(clamp01(u6 / 0.45)) + 0.05 * Math.sin(tt * 2.2);
         this.twistStone.rotation.y = 0.5 + 0.25 * Math.sin(tt * 1.3);
       }
     }
