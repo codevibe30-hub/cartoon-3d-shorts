@@ -1148,7 +1148,7 @@ export class World {
       tcord.rotation.x = Math.PI / 2; tcord.position.y = -0.1; tb.add(tcord);
       const tglow = new T.Mesh(new T.SphereGeometry(0.1, 8, 6), glowWarm);
       tglow.position.set(0.2, 0.15, 0); tb.add(tglow);
-      tb.position.set(0.75, 1.6, -4.75);
+      tb.position.set(0.75, 1.05, -4.75);
       tb.rotation.set(0.15, 0.5, 0);
       tb.visible = false;
       g.add(tb);
@@ -1304,7 +1304,7 @@ export class World {
       this.twistStone.visible = inSix;
       if (inSix) {
         const u6 = clamp01((f - SHOTS[5].a) / Math.max(1, SHOTS[5].b - SHOTS[5].a));
-        this.twistStone.position.y = 1.6 + 0.55 * smooth(clamp01(u6 / 0.45)) + 0.05 * Math.sin(tt * 2.2);
+        this.twistStone.position.y = 1.05 + 0.5 * smooth(clamp01(u6 / 0.45)) + 0.05 * Math.sin(tt * 2.2);
         this.twistStone.rotation.y = 0.5 + 0.25 * Math.sin(tt * 1.3);
       }
     }
