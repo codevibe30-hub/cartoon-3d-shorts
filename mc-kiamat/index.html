@@ -27,8 +27,8 @@ scene.background = new THREE.Color(0x87c7ee);
 scene.fog = new THREE.Fog(0xa8d4f0, 30, 78);
 
 const camera = new THREE.PerspectiveCamera(50, W/H, 0.1, 300);
-camera.position.set(13.5, 8.5, 21.5);
-camera.lookAt(-0.6, 1.2, -0.5);
+camera.position.set(10.5, 5.0, 16.0);
+camera.lookAt(-1.0, 1.5, 0.6);
 
 const sunLight = new THREE.DirectionalLight(0xfff2d4, 2.7);
 sunLight.position.set(-7, 14, 8);
@@ -229,6 +229,7 @@ tree(-8, 3, 3); tree(4, -6, 4); tree(-2, -6, 2);
   fill(-2, 3, 3, 2, 3, 7, 'terra', g);
   B(0, 1, 5, 'cobble', g); B(0, 2, 5, 'sand', g);
   const mesh = new THREE.Mesh(mergeGeometries(g), blockMat);
+  mesh.position.set(6, 0, -9);
   mesh.castShadow = true; scene.add(mesh);
 }
 // the tilted house on the sinking edge
@@ -340,21 +341,21 @@ function makeCharacter({shirt, pants, face, robe = false}){
 }
 // hero pointing at the crater, friend villager panicking beside him
 const hero = makeCharacter({shirt: '#1f8a8a', pants: '#3b4a8c', face: 'surprise'});
-hero.position.set(-1.9, 1, 2.1);
+hero.position.set(-1.1, 1, 2.3);
 hero.userData.armL.rotation.x = 0.5;
 hero.userData.armR.rotation.z = 0; hero.userData.armR.rotation.x = -1.25; // arm swung toward +x? arms pivot on z sides; use x-rot for raise
 hero.userData.armR.rotation.set(-0.4, 0, -1.5);
 hero.userData.legL.rotation.x = 0.35; hero.userData.legR.rotation.x = -0.3;
 scene.add(hero);
 const friend = makeCharacter({shirt: '#7a5230', pants: '#5d4729', face: 'worried', robe: true});
-friend.position.set(-3.1, 1, 0.6);
+friend.position.set(-2.5, 1, 1.0);
 friend.userData.armL.rotation.z = 2.6; friend.userData.armR.rotation.z = -2.6; // both arms up
 friend.userData.armL.rotation.x = 0.3; friend.userData.armR.rotation.x = -0.3;
 scene.add(friend);
 // a kid villager running toward the tower
 const kid = makeCharacter({shirt: '#b4463a', pants: '#4a4a4a', face: 'normal'});
 kid.scale.setScalar(0.72);
-kid.position.set(0.8, 1, -1.2);
+kid.position.set(1.2, 1, -0.6);
 kid.userData.legL.rotation.x = 0.6; kid.userData.legR.rotation.x = -0.55;
 kid.userData.armL.rotation.x = -0.7; kid.userData.armR.rotation.x = 0.7;
 scene.add(kid);
