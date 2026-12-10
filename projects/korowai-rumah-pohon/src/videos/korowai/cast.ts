@@ -408,7 +408,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // the ladder, HERO shrugs between them.
     const flap: Expr = u < 0.5 ? (Math.floor(f / 3) % 2 === 0 ? "laugh" : "grin") : "grin";
     stand(TEMAN, -1.4, -4.2, flap, 0.35, 0.8, 1.8);
-    bubble(-1.4, -4.2, "Gubuk di dahan?!", 0.12, 0.75, 1.9);
+    bubble(-0.5, -4.2, "Gubuk di dahan?!", 0.12, 0.75, 1.5);
     stand(ELDER, 1.6, -4.4, cyc(tt, 88, ["laugh", "grin"]), 0.8, 1.0, 2.0);
     bubble(1.6, -4.4, "Naik dulu!", 0.5, 0.75, 1.4);
     stand(HERO, 0.1, -3.4, cyc(tt, 11, ["nervous", "grin"]), 0.3, 0.5, 1.5);
@@ -449,7 +449,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     birds(3, 0, 10, -8, 3);
     bounce(HERO, 0.7, -4.6, u < 0.5 ? cyc(tt, 11, ["shock", "dazed"]) : cyc(tt, 11, ["nervous", "grin"], 0.5), 1, 3.8);
     stand(TEMAN, -0.7, -4.9, cyc(tt, 16, ["shock", "nervous"]), 0.7, 1.0, 3.0);
-    bubble(-0.7, -4.9, "Nyamuk semua!", 0.35, 0.7);
+    bubble(0.0, -4.9, "Nyamuk semua!", 0.35, 0.7);
     standY(LOKAL, 1.45, 3.7, -5.37, cyc(tt, 91, ["grin", "laugh"]), 0.6, 0.95, 1.5);
     bubbleY(1.45, 3.7, -5.37, "Di atas aman!", 0.6, 0.7);
     for (let i = 0; i < 5; i++) {
@@ -470,7 +470,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // walls, hero climbs the notched pole midway.
     birds(4, 0, 12, -8, 4);
     standY(LOKAL, -2.0, PLAT_A, -7.0, cyc(tt, 91, ["laugh", "grin"]), 0.8, 1.0, 1.4);
-    bubbleY(-2.0, PLAT_A, -7.0, "Kulit sagu!", 0.35, 0.7);
+    bubbleY(-1.2, PLAT_A, -7.0, "Kulit sagu!", 0.35, 0.7);
     standY(LOKAL2, 2.1, PLAT_A, -7.0, cyc(tt, 92, ["laugh", "grin"]), 0.8, 1.0, 1.5);
     standY(ELDER, 0.2, PLAT_A, -7.1, cyc(tt, 88, ["grin", "laugh"]), 0.6, 0.95, 1.6);
     const p = 0.35 + 0.4 * u;

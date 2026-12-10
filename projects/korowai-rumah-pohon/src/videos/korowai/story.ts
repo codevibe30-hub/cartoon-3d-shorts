@@ -207,8 +207,8 @@ export const camAt = (id: number, f: number): Cam => {
       // + kid under a 4-storey building, looking
       // up — "8 metres is THIS, no stairs".
       return full({
-        pos: mix3([-30, 2.7, 4.5], [-30, 2.3, -0.8], seg(u, 0, 1)),
-        look: [-30, 3.6, -11],
+        pos: mix3([-30, 2.4, 6.5], [-30, 3.2, 3.8], seg(u, 0, 1)),
+        look: [-30, 4.0, -11],
         fov: 54,
       });
     case 10: // CALLBACK — CRANE DOWN + PULL-BACK
