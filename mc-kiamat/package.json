@@ -1,0 +1,1 @@
+{"dependencies":{"puppeteer":"^24.0.0"},"description":"Minecraft-style voxel apocalypse story (original, procedural code-drawn textures) — three.js, rendered on GitHub Actions.","name":"mc-kiamat","private":true,"scripts":{"capture":"node capture.cjs"},"version":"1.0.0"}

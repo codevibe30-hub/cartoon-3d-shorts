@@ -1,0 +1,39 @@
+name: mc-kiamat-still
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout pipeline repo
+        uses: actions/checkout@v4
+
+      - name: Checkout mrdoob/three.js (dev, shallow)
+        uses: actions/checkout@v4
+        with:
+          repository: mrdoob/three.js
+          ref: dev
+          path: threejs-src
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install capture deps (puppeteer + Chrome)
+        working-directory: mc-kiamat
+        run: npm install --no-audit --no-fund
+
+      - name: Capture still frame (three.js voxel)
+        working-directory: mc-kiamat
+        run: node capture.cjs
+
+      - name: Upload frame artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mc-kiamat-frame
+          path: mc-kiamat/out/frame.png
+          if-no-files-found: error

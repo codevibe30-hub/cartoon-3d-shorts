@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#87c7ee;overflow:hidden}</style>
+<script type="importmap">
+{"imports":{"three":"/three/three.module.js","three/addons/":"/three/addons/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const W = 720, H = 1280;
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setSize(W, H);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x87c7ee);
+scene.fog = new THREE.Fog(0xa8d4f0, 30, 78);
+
+const camera = new THREE.PerspectiveCamera(50, W/H, 0.1, 300);
+camera.position.set(8.6, 4.4, 12.4);
+camera.lookAt(-0.4, 1.4, 0);
+
+const sunLight = new THREE.DirectionalLight(0xfff2d4, 2.7);
+sunLight.position.set(-7, 14, 8);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(2048, 2048);
+sunLight.shadow.camera.left = -16; sunLight.shadow.camera.right = 16;
+sunLight.shadow.camera.top = 18; sunLight.shadow.camera.bottom = -8;
+scene.add(sunLight);
+scene.add(new THREE.HemisphereLight(0xd6ecff, 0x51683f, 0.95));
+
+// ---------------- procedural 16x16 pixel textures (drawn in code, no Mojang assets) ----------------
+const TILE = 32, COLS = 8, ROWS = 8;
+const atlas = document.createElement('canvas');
+atlas.width = COLS * TILE; atlas.height = ROWS * TILE;
+const actx = atlas.getContext('2d');
+let seed = 7;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+function tileAt(idx, painter){
+  const x0 = (idx % COLS) * TILE, y0 = Math.floor(idx / COLS) * TILE;
+  painter(x0, y0);
+}
+function noiseTile(idx, base, shades){
+  tileAt(idx, (x0, y0) => {
+    actx.fillStyle = base; actx.fillRect(x0, y0, TILE, TILE);
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++){
+      if (rnd() < 0.42){
+        actx.fillStyle = shades[Math.floor(rnd() * shades.length)];
+        actx.fillRect(x0 + x * 2, y0 + y * 2, 2, 2);
+      }
+    }
+  });
+}
+noiseTile(0, '#6abe30', ['#5da82a', '#79cc3e', '#64b233']);            // grass top
+tileAt(1, (x0, y0) => {                                              // grass side
+  actx.fillStyle = '#8a5f36'; actx.fillRect(x0, y0, TILE, TILE);
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++)
+    if (rnd() < 0.4){ actx.fillStyle = ['#7a5230', '#9a6c40'][Math.floor(rnd()*2)]; actx.fillRect(x0 + x*2, y0 + y*2, 2, 2); }
+  actx.fillStyle = '#6abe30'; actx.fillRect(x0, y0, TILE, 8);
+  for (let x = 0; x < 16; x++){ const d = 6 + Math.floor(rnd() * 5); actx.fillStyle = '#5da82a'; actx.fillRect(x0 + x*2, y0 + 6, 2, d); }
+});
+noiseTile(2, '#8a5f36', ['#7a5230', '#9a6c40', '#835a34']);           // dirt
+noiseTile(3, '#8d8d8d', ['#7c7c7c', '#9b9b9b', '#838383']);           // stone
+tileAt(4, (x0, y0) => {                                              // cobble
+  noiseTile(4, '#7d7d7d', ['#6e6e6e', '#8c8c8c']);
+  actx.strokeStyle = '#5a5a5a'; actx.lineWidth = 2;
+  actx.strokeRect(x0 + 1, y0 + 1, 14, 14); actx.strokeRect(x0 + 16, y0 + 1, 14, 14);
+  actx.strokeRect(x0 + 1, y0 + 16, 14, 14); actx.strokeRect(x0 + 16, y0 + 16, 14, 14);
+});
+tileAt(5, (x0, y0) => {                                              // planks
+  actx.fillStyle = '#a0824f'; actx.fillRect(x0, y0, TILE, TILE);
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++)
+    if (rnd() < 0.3){ actx.fillStyle = '#93743f'; actx.fillRect(x0 + x*2, y0 + y*2, 2, 2); }
+  actx.fillStyle = '#6e5830';
+  [0, 8, 16, 24].forEach(dy => actx.fillRect(x0, y0 + dy, TILE, 2));
+  actx.fillRect(x0 + 14, y0, 2, 8); actx.fillRect(x0 + 30, y0 + 8, 2, 8); actx.fillRect(x0 + 6, y0 + 16, 2, 8); actx.fillRect(x0 + 22, y0 + 24, 2, 8);
+});
+tileAt(6, (x0, y0) => {                                              // log side
+  actx.fillStyle = '#6b5334'; actx.fillRect(x0, y0, TILE, TILE);
+  for (let x = 0; x < 8; x++){ actx.fillStyle = x % 2 ? '#5d4729' : '#77603c'; actx.fillRect(x0 + x * 4, y0, 3, TILE); }
+});
+tileAt(7, (x0, y0) => {                                              // log top (rings)
+  actx.fillStyle = '#b09a67'; actx.fillRect(x0, y0, TILE, TILE);
+  actx.strokeStyle = '#8a744a'; actx.lineWidth = 2;
+  [13, 9, 5].forEach(r => { actx.beginPath(); actx.arc(x0 + 16, y0 + 16, r, 0, Math.PI * 2); actx.stroke(); });
+  actx.strokeStyle = '#6b5334'; actx.strokeRect(x0 + 1, y0 + 1, 30, 30);
+});
+noiseTile(8, '#3e7d27', ['#356b21', '#4a8f31', '#2f611d']);           // leaves (row 1 col 0)
+tileAt(9, (x0, y0) => {                                              // glass
+  actx.fillStyle = 'rgba(190,230,245,0.55)'; actx.fillRect(x0, y0, TILE, TILE);
+  actx.strokeStyle = '#e8f6fb'; actx.lineWidth = 3; actx.strokeRect(x0 + 1, y0 + 1, 30, 30);
+  actx.strokeStyle = 'rgba(255,255,255,0.8)'; actx.lineWidth = 2;
+  actx.beginPath(); actx.moveTo(x0 + 8, y0 + 24); actx.lineTo(x0 + 20, y0 + 8); actx.stroke();
+});
+noiseTile(10, '#dcd29b', ['#cfc088', '#e8ddab']);                     // sand
+noiseTile(11, '#9c7748', ['#8a6538', '#ac8452', '#93703f']);          // path
+noiseTile(12, '#2e2a33', ['#241f29', '#3a3542']);                     // dark crack / bedrock
+tileAt(13, (x0, y0) => {                                             // dark wood door
+  actx.fillStyle = '#54401f'; actx.fillRect(x0, y0, TILE, TILE);
+  actx.fillStyle = '#453517'; [6, 15, 24].forEach(dx => actx.fillRect(x0 + dx, y0, 2, TILE));
+  actx.fillStyle = '#c9a227'; actx.fillRect(x0 + 24, y0 + 16, 4, 3);
+});
+noiseTile(14, '#a33b2e', ['#93332a', '#b4463a']);                     // terracotta roof
+noiseTile(16, '#7a7a7a', ['#6d6d6d', '#878787']);                     // stone slab (row 2 col 0)
+
+const atlasTex = new THREE.CanvasTexture(atlas);
+atlasTex.magFilter = THREE.NearestFilter;
+atlasTex.minFilter = THREE.NearestFilter;
+atlasTex.colorSpace = THREE.SRGBColorSpace;
+const blockMat = new THREE.MeshStandardMaterial({map: atlasTex, roughness: 0.95});
+
+const T = { // tile indices
+  grassTop: 0, grassSide: 1, dirt: 2, stone: 3, cobble: 4, planks: 5,
+  logSide: 6, logTop: 7, leaves: 8, glass: 9, sand: 10, path: 11,
+  dark: 12, door: 13, terra: 14, slab: 16,
+};
+const BLOCKS = {
+  grass:  {top: T.grassTop, bottom: T.dirt, side: T.grassSide},
+  dirt:   {top: T.dirt, bottom: T.dirt, side: T.dirt},
+  stone:  {top: T.stone, bottom: T.stone, side: T.stone},
+  cobble: {top: T.cobble, bottom: T.cobble, side: T.cobble},
+  planks: {top: T.planks, bottom: T.planks, side: T.planks},
+  log:    {top: T.logTop, bottom: T.logTop, side: T.logSide},
+  leaves: {top: T.leaves, bottom: T.leaves, side: T.leaves},
+  glass:  {top: T.glass, bottom: T.glass, side: T.glass},
+  sand:   {top: T.sand, bottom: T.sand, side: T.sand},
+  path:   {top: T.path, bottom: T.dirt, side: T.dirt},
+  dark:   {top: T.dark, bottom: T.dark, side: T.dark},
+  door:   {top: T.planks, bottom: T.planks, side: T.door},
+  terra:  {top: T.terra, bottom: T.terra, side: T.terra},
+  slab:   {top: T.slab, bottom: T.slab, side: T.slab},
+};
+function remapUV(geo, tileIdx){
+  const col = tileIdx % COLS, row = Math.floor(tileIdx / COLS);
+  const u0 = col / COLS, vTop = 1 - row / ROWS, vBot = 1 - (row + 1) / ROWS;
+  const uv = geo.attributes.uv;
+  for (let i = 0; i < uv.count; i++){
+    uv.setXY(i, u0 + uv.getX(i) / COLS, vBot + uv.getY(i) * (vTop - vBot));
+  }
+  return geo;
+}
+function blockGeo(x, y, z, type){
+  const b = BLOCKS[type];
+  const faces = [b.side, b.side, b.top, b.bottom, b.side, b.side]; // +x,-x,+y,-y,+z,-z
+  const parts = [];
+  // build per-face planes via 6 thin boxes is wasteful; instead clone box and remap per face-group:
+  const geo = new THREE.BoxGeometry(1, 1, 1);
+  const uv = geo.attributes.uv;
+  // BoxGeometry uv order: each face 4 verts, faces in order px,nx,py,ny,pz,nz
+  for (let f = 0; f < 6; f++){
+    const col = faces[f] % COLS, row = Math.floor(faces[f] / COLS);
+    const u0 = col / COLS, vTop = 1 - row / ROWS, vBot = 1 - (row + 1) / ROWS;
+    for (let v = 0; v < 4; v++){
+      const i = f * 4 + v;
+      uv.setXY(i, u0 + uv.getX(i) / COLS, vBot + uv.getY(i) * (vTop - vBot));
+    }
+  }
+  geo.translate(x, y, z);
+  return geo;
+}
+const worldGeos = [];
+function B(x, y, z, type, list = worldGeos){ list.push(blockGeo(x, y, z, type)); }
+function fill(x0, y0, z0, x1, y1, z1, type, list){
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) B(x, y, z, type, list);
+}
+
+// ---------------- world ----------------
+// plateau with a collapsed front-right corner (the sinking edge)
+const crater = (x, z) => (x >= 5 && z >= 4 && (x - 5) + (z - 4) >= 2 + ((x * 7 + z * 3) % 3));
+for (let x = -9; x <= 9; x++) for (let z = -7; z <= 7; z++){
+  if (crater(x, z)) continue;
+  B(x, 0, z, (x >= -7 && x <= 3 && z === 1) ? 'path' : 'grass');
+  B(x, -1, z, 'dirt');
+  if (x === -9 || x === 9 || z === -7 || z === 7 || crater(x + 1, z) || crater(x, z + 1)) B(x, -2, z, 'stone');
+}
+// crack line running from the crater toward the village
+[[4,3],[3,3],[3,2],[2,2],[1,3],[0,3],[-1,2]].forEach(([x, z]) => B(x, 0.001, z, 'dark'));
+
+// cottage (left)
+{
+  const g = [];
+  fill(-7, 1, -4, -3, 1, -1, 'cobble', g);
+  fill(-7, 2, -4, -7, 3, -1, 'planks', g); fill(-3, 2, -4, -3, 3, -1, 'planks', g);
+  fill(-6, 2, -4, -4, 3, -4, 'planks', g); fill(-6, 2, -1, -4, 3, -1, 'planks', g);
+  [[-7,-4],[-3,-4],[-7,-1],[-3,-1]].forEach(([x, z]) => { B(x, 2, z, 'log', g); B(x, 3, z, 'log', g); });
+  B(-5, 2, -1, 'door', g); B(-6, 3, -1, 'glass', g); B(-4, 3, -4, 'glass', g);
+  // stepped roof
+  fill(-8, 4, -5, -2, 4, 0, 'terra', g);
+  fill(-7, 5, -4, -3, 5, -1, 'terra', g);
+  fill(-6, 6, -3, -4, 6, -2, 'slab', g);
+  const mesh = new THREE.Mesh(mergeGeometries(g), blockMat);
+  mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
+}
+// watch tower (back center) — the hero's tower, still growing
+{
+  const g = [];
+  fill(0, 1, -5, 2, 6, -3, 'cobble', g);
+  fill(-1, 7, -6, 3, 7, -2, 'planks', g);
+  [[-1,-6],[3,-6],[-1,-2],[3,-2]].forEach(([x, z]) => B(x, 8, z, 'log', g));
+  fill(-1, 9, -6, 3, 9, -2, 'terra', g);
+  B(1, 3, -2, 'dark', g); B(1, 5, -2, 'dark', g); // ladder shadow marks
+  const mesh = new THREE.Mesh(mergeGeometries(g), blockMat);
+  mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
+}
+// trees
+function tree(x, z, h){
+  const g = [];
+  for (let i = 1; i <= h; i++) B(x, i, z, 'log', g);
+  fill(x - 1, h + 1, z - 1, x + 1, h + 2, z + 1, 'leaves', g);
+  B(x, h + 3, z, 'leaves', g);
+  const mesh = new THREE.Mesh(mergeGeometries(g), blockMat);
+  mesh.castShadow = true; scene.add(mesh);
+}
+tree(-8, 3, 3); tree(4, -6, 4); tree(-2, -6, 2);
+// market stall
+{
+  const g = [];
+  [[-1,4],[1,4],[-1,6],[1,6]].forEach(([x, z]) => { B(x, 1, z, 'log', g); B(x, 2, z, 'log', g); });
+  fill(-2, 3, 3, 2, 3, 7, 'terra', g);
+  B(0, 1, 5, 'cobble', g); B(0, 2, 5, 'sand', g);
+  const mesh = new THREE.Mesh(mergeGeometries(g), blockMat);
+  mesh.castShadow = true; scene.add(mesh);
+}
+// the tilted house on the sinking edge
+{
+  const g = [];
+  fill(0, 0, 0, 3, 0, 2, 'cobble', g);
+  fill(0, 1, 0, 0, 2, 2, 'planks', g); fill(3, 1, 0, 3, 2, 2, 'planks', g);
+  fill(1, 1, 0, 2, 2, 0, 'planks', g); fill(1, 1, 2, 2, 2, 2, 'planks', g);
+  B(1, 1, 2, 'door', g); B(2, 2, 0, 'glass', g);
+  fill(-1, 3, -1, 4, 3, 3, 'terra', g);
+  fill(0, 4, 0, 3, 4, 2, 'slab', g);
+  const mesh = new THREE.Mesh(mergeGeometries(g), blockMat);
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  const pivot = new THREE.Group();
+  pivot.position.set(6.2, 0.4, 5.2);
+  mesh.position.set(-1.5, 0, -1);
+  pivot.add(mesh);
+  pivot.rotation.z = -0.16; pivot.rotation.x = 0.1;
+  scene.add(pivot);
+}
+// falling blocks under the edge + dust
+for (let i = 0; i < 9; i++){
+  const types = ['grass', 'dirt', 'stone', 'planks', 'cobble'];
+  const m = new THREE.Mesh(blockGeo(0, 0, 0, types[i % 5]), blockMat);
+  m.position.set(5.5 + (i % 3) * 1.7 + rnd() * 0.5, -1.8 - i * 0.85, 5 + (i % 4));
+  m.rotation.set(rnd() * 0.7, rnd() * 0.7, rnd() * 0.7);
+  m.castShadow = true; scene.add(m);
+  const dust = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.32),
+    new THREE.MeshStandardMaterial({color: 0xcbb59a, roughness: 1}));
+  dust.position.set(m.position.x + 0.8, m.position.y + 0.7, m.position.z - 0.4);
+  scene.add(dust);
+}
+// sky island (the twist, faint above)
+{
+  const g = [];
+  fill(3, 0, -2, 7, 0, 1, 'grass', g);
+  fill(4, -1, -1, 6, -1, 0, 'dirt', g);
+  B(5, -2, 0, 'stone', g);
+  for (let i = 1; i <= 2; i++) B(6, i, 0, 'log', g);
+  fill(5, 3, -1, 7, 4, 1, 'leaves', g);
+  const mesh = new THREE.Mesh(mergeGeometries(g), blockMat);
+  mesh.position.set(4.5, 10.5, -6);
+  mesh.castShadow = true; scene.add(mesh);
+}
+// blocky clouds + sun
+const cloudMat = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 1});
+[[-9, 12.5, -9, 5], [2, 13.5, -12, 7], [10, 12, -6, 4], [-4, 14, -4, 3]].forEach(([x, y, z, s]) => {
+  const c = new THREE.Mesh(new THREE.BoxGeometry(s, 0.7, s * 0.45), cloudMat);
+  c.position.set(x, y, z); scene.add(c);
+});
+const sunMesh = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.2, 0.2),
+  new THREE.MeshBasicMaterial({color: 0xffdf4d}));
+sunMesh.position.set(-13, 13.5, -18); scene.add(sunMesh);
+
+// main plateau mesh
+{
+  const mesh = new THREE.Mesh(mergeGeometries(worldGeos), blockMat);
+  mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
+}
+
+// ---------------- blocky characters ----------------
+function faceTexture(kind){
+  const c = document.createElement('canvas'); c.width = 32; c.height = 32;
+  const x = c.getContext('2d');
+  x.fillStyle = '#c89666'; x.fillRect(0, 0, 32, 32);
+  x.fillStyle = '#4a2f16'; x.fillRect(0, 0, 32, 7); x.fillRect(0, 0, 4, 12); x.fillRect(28, 0, 4, 12); // hair
+  x.fillStyle = '#ffffff'; x.fillRect(7, 13, 5, 6); x.fillRect(20, 13, 5, 6);
+  x.fillStyle = '#20242c'; 
+  if (kind === 'surprise'){ x.fillRect(8, 14, 3, 5); x.fillRect(21, 14, 3, 5); }
+  else { x.fillRect(9, 14, 3, 4); x.fillRect(20, 14, 3, 4); }
+  x.fillStyle = '#20242c';
+  if (kind === 'surprise'){ x.beginPath(); x.arc(16, 26, 3.4, 0, Math.PI * 2); x.fill(); }
+  else if (kind === 'worried'){ x.fillRect(12, 26, 8, 2); x.fillRect(6, 10, 6, 2); x.fillRect(20, 10, 6, 2); }
+  else x.fillRect(12, 24, 8, 2);
+  const t = new THREE.CanvasTexture(c);
+  t.magFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function plainTex(color){
+  const c = document.createElement('canvas'); c.width = 8; c.height = 8;
+  const x = c.getContext('2d'); x.fillStyle = color; x.fillRect(0, 0, 8, 8);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function makeCharacter({shirt, pants, face, robe = false}){
+  const g = new THREE.Group();
+  const skin = new THREE.MeshStandardMaterial({map: plainTex('#c89666'), roughness: 0.9});
+  const shirtM = new THREE.MeshStandardMaterial({map: plainTex(shirt), roughness: 0.9});
+  const pantsM = new THREE.MeshStandardMaterial({map: plainTex(pants), roughness: 0.9});
+  const legGeo = new THREE.BoxGeometry(0.26, 0.78, 0.3);
+  const legL = new THREE.Group(); legL.position.set(0, 0.78, -0.15);
+  const legLm = new THREE.Mesh(legGeo, pantsM); legLm.position.y = -0.39; legLm.castShadow = true; legL.add(legLm);
+  const legR = legL.clone(); legR.position.z = 0.15;
+  g.add(legL); g.add(legR);
+  const bodyH = robe ? 1.15 : 0.82;
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.36, bodyH, 0.66), shirtM);
+  body.position.y = 0.78 + bodyH / 2; body.castShadow = true; g.add(body);
+  const armGeo = new THREE.BoxGeometry(0.22, 0.78, 0.26);
+  const armL = new THREE.Group(); armL.position.set(0, 0.78 + bodyH - 0.06, -0.45);
+  const armLm = new THREE.Mesh(armGeo, shirtM); armLm.position.y = -0.36; armLm.castShadow = true; armL.add(armLm);
+  const armR = armL.clone(); armR.position.z = 0.45;
+  g.add(armL); g.add(armR);
+  const faceM = new THREE.MeshStandardMaterial({map: faceTexture(face), roughness: 0.9});
+  const hairM = new THREE.MeshStandardMaterial({map: plainTex('#4a2f16'), roughness: 0.9});
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.56, 0.58),
+    [faceM, skin, hairM, skin, skin, skin]); // +x face front
+  head.position.y = 0.78 + bodyH + 0.3; head.castShadow = true; g.add(head);
+  g.userData = {legL, legR, armL, armR, head};
+  return g;
+}
+// hero pointing at the crater, friend villager panicking beside him
+const hero = makeCharacter({shirt: '#1f8a8a', pants: '#3b4a8c', face: 'surprise'});
+hero.position.set(-1.9, 1, 2.1);
+hero.userData.armL.rotation.x = 0.5;
+hero.userData.armR.rotation.z = 0; hero.userData.armR.rotation.x = -1.25; // arm swung toward +x? arms pivot on z sides; use x-rot for raise
+hero.userData.armR.rotation.set(-0.4, 0, -1.5);
+hero.userData.legL.rotation.x = 0.35; hero.userData.legR.rotation.x = -0.3;
+scene.add(hero);
+const friend = makeCharacter({shirt: '#7a5230', pants: '#5d4729', face: 'worried', robe: true});
+friend.position.set(-3.1, 1, 0.6);
+friend.userData.armL.rotation.z = 2.6; friend.userData.armR.rotation.z = -2.6; // both arms up
+friend.userData.armL.rotation.x = 0.3; friend.userData.armR.rotation.x = -0.3;
+scene.add(friend);
+// a kid villager running toward the tower
+const kid = makeCharacter({shirt: '#b4463a', pants: '#4a4a4a', face: 'normal'});
+kid.scale.setScalar(0.72);
+kid.position.set(0.8, 1, -1.2);
+kid.userData.legL.rotation.x = 0.6; kid.userData.legR.rotation.x = -0.55;
+kid.userData.armL.rotation.x = -0.7; kid.userData.armR.rotation.x = 0.7;
+scene.add(kid);
+
+window.__setTime = () => { renderer.render(scene, camera); };
+window.__setTime(0);
+window.__ready = true;
+</script>
+</body>
+</html>
