@@ -1,0 +1,1 @@
+{"dependencies":{"puppeteer":"^24.0.0"},"description":"Standalone three.js (mrdoob, branch dev) demo rendered on GitHub Actions — frame-stepped puppeteer capture, encoded to MP4.","name":"threejs-demo","private":true,"scripts":{"capture":"node capture.cjs"},"version":"1.0.0"}

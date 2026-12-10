@@ -1,0 +1,49 @@
+name: threejs-demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout pipeline repo
+        uses: actions/checkout@v4
+
+      - name: Checkout mrdoob/three.js (dev, shallow)
+        uses: actions/checkout@v4
+        with:
+          repository: mrdoob/three.js
+          ref: dev
+          path: threejs-src
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install capture deps (puppeteer + Chrome)
+        working-directory: threejs-demo
+        run: npm install --no-audit --no-fund
+
+      - name: Capture frames (three.js r187, frame-stepped)
+        working-directory: threejs-demo
+        run: node capture.cjs
+
+      - name: Encode MP4
+        run: |
+          mkdir -p threejs-demo/out
+          ffmpeg -y -framerate 30 -i threejs-demo/frames/frame-%04d.png \
+            -c:v libx264 -pix_fmt yuv420p -crf 18 -preset medium \
+            -movflags +faststart threejs-demo/out/threejs-demo.mp4
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=width,height,r_frame_rate,codec_name \
+            threejs-demo/out/threejs-demo.mp4
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: threejs-demo-video
+          path: threejs-demo/out/threejs-demo.mp4
+          if-no-files-found: error

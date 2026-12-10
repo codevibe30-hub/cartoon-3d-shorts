@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#05070f;overflow:hidden}
+  #label{position:fixed;left:36px;bottom:30px;font-family:Arial,sans-serif;color:#fff;
+    font-size:30px;font-weight:700;letter-spacing:1px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+  #label small{display:block;font-size:16px;font-weight:400;color:#9fd8ff;margin-top:4px;letter-spacing:3px}
+</style>
+<script type="importmap">
+{"imports":{"three":"/three/three.module.js"}}
+</script>
+</head>
+<body>
+<div id="label">THREE.js r187<small>CLONE LOKAL &bull; REALTIME 3D</small></div>
+<script type="module">
+import * as THREE from 'three';
+
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setSize(1280,720);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05070f);
+scene.fog = new THREE.FogExp2(0x05070f, 0.028);
+
+const camera = new THREE.PerspectiveCamera(45, 1280/720, 0.1, 200);
+
+// lights
+const key = new THREE.DirectionalLight(0xffffff, 2.2);
+key.position.set(5,9,4);
+key.castShadow = true;
+scene.add(key);
+const lightA = new THREE.PointLight(0x3388ff, 220, 60); scene.add(lightA);
+const lightB = new THREE.PointLight(0xff3388, 220, 60); scene.add(lightB);
+const lightC = new THREE.PointLight(0x33ffbb, 120, 60); scene.add(lightC);
+
+// ground
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(16, 64),
+  new THREE.MeshStandardMaterial({color:0x0b1020, roughness:0.35, metalness:0.75})
+);
+ground.rotation.x = -Math.PI/2; ground.position.y = -2.4; ground.receiveShadow = true;
+scene.add(ground);
+const grid = new THREE.PolarGridHelper(16, 12, 8, 64, 0x2a4a7f, 0x14263f);
+grid.position.y = -2.38; scene.add(grid);
+
+// main knot
+const knotMat = new THREE.MeshPhysicalMaterial({
+  color:0x66aaff, metalness:0.85, roughness:0.16,
+  clearcoat:1, clearcoatRoughness:0.12, iridescence:0.65, iridescenceIOR:1.3
+});
+const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.55, 0.48, 260, 36), knotMat);
+knot.castShadow = true;
+scene.add(knot);
+
+// inner wire core
+const core = new THREE.Mesh(
+  new THREE.IcosahedronGeometry(0.85, 1),
+  new THREE.MeshBasicMaterial({color:0xbfe3ff, wireframe:true, transparent:true, opacity:0.85})
+);
+scene.add(core);
+
+// orbiting spheres
+const spheres = [];
+const cols = [0xffcc33, 0xff5577, 0x33ffcc, 0x8899ff, 0xff8833];
+for (let i=0;i<5;i++){
+  const s = new THREE.Mesh(
+    new THREE.SphereGeometry(0.22, 32, 32),
+    new THREE.MeshPhysicalMaterial({color:cols[i], metalness:0.4, roughness:0.15, clearcoat:1,
+      emissive:cols[i], emissiveIntensity:0.55})
+  );
+  s.castShadow = true;
+  scene.add(s); spheres.push(s);
+}
+
+// particle field
+const N = 900;
+const pos = new Float32Array(N*3);
+for (let i=0;i<N;i++){
+  const r = 6 + Math.random()*16, th = Math.random()*Math.PI*2, ph = Math.acos(2*Math.random()-1);
+  pos[i*3]   = r*Math.sin(ph)*Math.cos(th);
+  pos[i*3+1] = Math.abs(r*Math.cos(ph))*0.7 - 2;
+  pos[i*3+2] = r*Math.sin(ph)*Math.sin(th);
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+const points = new THREE.Points(pGeo, new THREE.PointsMaterial({
+  color:0x8fc6ff, size:0.055, transparent:true, opacity:0.85, sizeAttenuation:true
+}));
+scene.add(points);
+
+window.__setTime = (t) => {
+  const a = t * 0.45;
+  knot.rotation.x = t * 0.55;
+  knot.rotation.y = t * 0.75;
+  knotMat.color.setHSL((0.58 + t*0.03) % 1, 0.75, 0.6);
+  const pulse = 1 + Math.sin(t*2.2)*0.06;
+  knot.scale.setScalar(pulse);
+  core.rotation.y = -t*1.1; core.rotation.z = t*0.6;
+  core.scale.setScalar(1 + Math.sin(t*3)*0.12);
+  spheres.forEach((s,i)=>{
+    const ang = a*1.6 + i*(Math.PI*2/5);
+    const rad = 3.1 + Math.sin(t*1.3 + i)*0.35;
+    s.position.set(Math.cos(ang)*rad, Math.sin(t*1.8 + i*1.7)*0.95, Math.sin(ang)*rad);
+  });
+  lightA.position.set(Math.cos(a*2)*6, 3.5, Math.sin(a*2)*6);
+  lightB.position.set(Math.cos(a*2+2.1)*6, -0.5, Math.sin(a*2+2.1)*6);
+  lightC.position.set(Math.cos(a*2+4.2)*5, 1.5, Math.sin(a*2+4.2)*5);
+  points.rotation.y = t*0.03;
+  camera.position.set(Math.cos(a)*6.4, 1.6 + Math.sin(t*0.5)*1.1, Math.sin(a)*6.4);
+  camera.lookAt(0, 0.1, 0);
+  renderer.render(scene, camera);
+};
+window.__setTime(0);
+window.__ready = true;
+</script>
+</body>
+</html>
