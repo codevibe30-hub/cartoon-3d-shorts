@@ -11,6 +11,10 @@
 <script type="module">
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const W = 720, H = 1280;
 const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
@@ -23,21 +27,39 @@ renderer.toneMappingExposure = 1.12;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x87c7ee);
-scene.fog = new THREE.Fog(0xa8d4f0, 30, 78);
+{
+  // gradient sky (shader look): deep blue top -> pale horizon -> warm band
+  const c = document.createElement('canvas'); c.width = 4; c.height = 512;
+  const x = c.getContext('2d');
+  const grad = x.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0, '#2f6fd0');
+  grad.addColorStop(0.45, '#6fb2ec');
+  grad.addColorStop(0.72, '#bfe0f7');
+  grad.addColorStop(0.85, '#ffe9bd');
+  grad.addColorStop(1, '#ffd9a0');
+  x.fillStyle = grad; x.fillRect(0, 0, 4, 512);
+  const skyTex = new THREE.CanvasTexture(c);
+  skyTex.colorSpace = THREE.SRGBColorSpace;
+  scene.background = skyTex;
+}
+scene.fog = new THREE.Fog(0xcfe4f5, 34, 85);
 
 const camera = new THREE.PerspectiveCamera(50, W/H, 0.1, 300);
 camera.position.set(11.5, 5.4, 17.5);
 camera.lookAt(-0.8, 1.3, 0.8);
 
-const sunLight = new THREE.DirectionalLight(0xfff2d4, 2.7);
-sunLight.position.set(-7, 14, 8);
+const sunLight = new THREE.DirectionalLight(0xffd9a3, 3.4);
+sunLight.position.set(-9, 13, 7);
 sunLight.castShadow = true;
 sunLight.shadow.mapSize.set(2048, 2048);
 sunLight.shadow.camera.left = -16; sunLight.shadow.camera.right = 16;
 sunLight.shadow.camera.top = 18; sunLight.shadow.camera.bottom = -8;
+sunLight.shadow.bias = -0.0004;
 scene.add(sunLight);
-scene.add(new THREE.HemisphereLight(0xd6ecff, 0x51683f, 0.95));
+scene.add(new THREE.HemisphereLight(0xbfdcff, 0x51683f, 0.55));
+const bounce = new THREE.DirectionalLight(0xffe2b0, 0.5);
+bounce.position.set(8, 4, -6);
+scene.add(bounce);
 
 // ---------------- procedural 16x16 pixel textures (drawn in code, no Mojang assets) ----------------
 const TILE = 32, COLS = 8, ROWS = 8;
@@ -281,8 +303,23 @@ const cloudMat = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 1})
   c.position.set(x, y, z); scene.add(c);
 });
 const sunMesh = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.2, 0.2),
-  new THREE.MeshBasicMaterial({color: 0xffdf4d}));
+  new THREE.MeshBasicMaterial({color: 0xfff3b0}));
 sunMesh.position.set(-13, 13.5, -18); scene.add(sunMesh);
+{
+  // sun glow sprite (additive) for the shader feel
+  const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+  const x = c.getContext('2d');
+  const g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
+  g.addColorStop(0, 'rgba(255,244,190,0.95)');
+  g.addColorStop(0.35, 'rgba(255,220,130,0.45)');
+  g.addColorStop(1, 'rgba(255,210,110,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  const glowTex = new THREE.CanvasTexture(c);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true}));
+  glow.scale.setScalar(13);
+  glow.position.copy(sunMesh.position);
+  scene.add(glow);
+}
 
 // main plateau mesh
 {
@@ -360,7 +397,13 @@ kid.userData.legL.rotation.x = 0.6; kid.userData.legR.rotation.x = -0.55;
 kid.userData.armL.rotation.x = -0.7; kid.userData.armR.rotation.x = 0.7;
 scene.add(kid);
 
-window.__setTime = () => { renderer.render(scene, camera); };
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.38, 0.65, 0.82);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+window.__setTime = () => { composer.render(); };
 window.__setTime(0);
 window.__ready = true;
 </script>
