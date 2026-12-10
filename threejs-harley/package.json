@@ -1,0 +1,1 @@
+{"dependencies":{"puppeteer":"^24.0.0"},"description":"Harley (Fafnir-ID character) three.js trial animation, rendered on GitHub Actions — frame-stepped puppeteer capture, encoded to MP4.","name":"threejs-harley","private":true,"scripts":{"capture":"node capture.cjs"},"version":"1.0.0"}

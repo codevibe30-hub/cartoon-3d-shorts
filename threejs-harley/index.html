@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#79bfe8;overflow:hidden}
+  #cap{position:fixed;left:0;right:0;top:60%;text-align:center;font-family:Arial,sans-serif;
+    font-size:44px;font-weight:700;color:#fff;letter-spacing:.5px;
+    text-shadow:3px 3px 0 #000,-3px 3px 0 #000,3px -3px 0 #000,-3px -3px 0 #000,0 6px 0 #000}
+  #tag{position:fixed;left:26px;top:22px;font-family:Arial,sans-serif;color:#fff;
+    font-size:19px;font-weight:700;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+</style>
+<script type="importmap">
+{"imports":{"three":"/three/three.module.js"}}
+</script>
+</head>
+<body>
+<div id="tag">TES THREE.js &bull; HARLEY</div>
+<div id="cap"></div>
+<script type="module">
+import * as THREE from 'three';
+
+const W = 720, H = 1280;
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setSize(W, H);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x79bfe8);
+scene.fog = new THREE.Fog(0x9fd0ee, 18, 46);
+
+const camera = new THREE.PerspectiveCamera(46, W/H, 0.1, 200);
+
+const sunLight = new THREE.DirectionalLight(0xfff3d6, 2.6);
+sunLight.position.set(-6, 12, 7);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(2048, 2048);
+sunLight.shadow.camera.left = -12; sunLight.shadow.camera.right = 12;
+sunLight.shadow.camera.top = 14; sunLight.shadow.camera.bottom = -4;
+scene.add(sunLight);
+scene.add(new THREE.HemisphereLight(0xcfe8ff, 0x4a7c43, 0.95));
+const rim = new THREE.DirectionalLight(0xbfd9ff, 0.8);
+rim.position.set(6, 4, -6); scene.add(rim);
+
+// ---------- sky deco ----------
+const sun = new THREE.Mesh(new THREE.CircleGeometry(1.05, 40),
+  new THREE.MeshBasicMaterial({color:0xffdf4d}));
+sun.position.set(5.4, 10.6, -14); scene.add(sun);
+const sunGlow = new THREE.Mesh(new THREE.CircleGeometry(1.5, 40),
+  new THREE.MeshBasicMaterial({color:0xfff3a0, transparent:true, opacity:0.45}));
+sunGlow.position.set(5.4, 10.6, -14.2); scene.add(sunGlow);
+
+function makeCloud(s){
+  const g = new THREE.Group();
+  const m = new THREE.MeshStandardMaterial({color:0xffffff, roughness:1, flatShading:true});
+  [[0,0,0,1.15],[1.0,-0.12,0,0.85],[-1.0,-0.1,0,0.8],[0.4,0.34,0,0.75],[-0.45,0.28,0,0.7]]
+  .forEach(([x,y,z,r])=>{ const b=new THREE.Mesh(new THREE.SphereGeometry(r,14,12), m);
+    b.position.set(x,y,z); b.scale.y = 0.62; g.add(b); });
+  g.scale.setScalar(s);
+  return g;
+}
+const clouds = [];
+[[-7,9.5,-12,1.2],[3,11,-13,1.5],[8.5,8.6,-11,0.95],[-2,10.4,-14,1.35]].forEach(([x,y,z,s],i)=>{
+  const c = makeCloud(s); c.position.set(x,y,z); scene.add(c); clouds.push({g:c, baseX:x, sp:0.12+i*0.04});
+});
+
+// jagged mountain ridge (multi-peak silhouette, extruded)
+function makeRidge(color, peaks, depth, y){
+  const shape = new THREE.Shape();
+  shape.moveTo(peaks[0][0], 0);
+  peaks.forEach(([x,h])=> shape.lineTo(x, h));
+  shape.lineTo(peaks[peaks.length-1][0], 0);
+  shape.lineTo(peaks[0][0], 0);
+  const geo = new THREE.ExtrudeGeometry(shape, {depth, bevelEnabled:false});
+  const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color, roughness:1, flatShading:true}));
+  mesh.position.y = y;
+  return mesh;
+}
+const ridgeFar = makeRidge(0x7fa6c9, [[-26,0],[-21,4.6],[-17,2.2],[-12,5.8],[-7,2.8],[-2,4.4],[3,2.0],[8,5.2],[13,2.6],[18,4.8],[24,0]], 1.2, 0);
+ridgeFar.position.z = -15; scene.add(ridgeFar);
+const ridgeNear = makeRidge(0x5d8a68, [[-26,0],[-20,2.6],[-15,1.2],[-9,3.4],[-4,1.4],[2,2.9],[7,1.1],[13,3.1],[19,1.5],[25,0]], 1.0, 0);
+ridgeNear.position.z = -10.5; scene.add(ridgeNear);
+
+// ---------- ground & path ----------
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 40),
+  new THREE.MeshStandardMaterial({color:0x69b455, roughness:1}));
+ground.rotation.x = -Math.PI/2; ground.position.set(0, 0, 4);
+ground.receiveShadow = true; scene.add(ground);
+const path = new THREE.Mesh(new THREE.BoxGeometry(90, 0.06, 2.6),
+  new THREE.MeshStandardMaterial({color:0xe3c493, roughness:1}));
+path.position.set(0, 0.03, 0.6); path.receiveShadow = true; scene.add(path);
+
+// ---------- scrolling world props ----------
+const worldProps = [];
+function makeTree(s, tone){
+  const g = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 1.15, 8),
+    new THREE.MeshStandardMaterial({color:0x8a5a33, roughness:1}));
+  trunk.position.y = 0.57; trunk.castShadow = true; g.add(trunk);
+  const greens = [0x2e7d32, 0x43a047, 0x66bb6a];
+  const fol = new THREE.Group();
+  [[0,1.75,0,0.95],[0.55,1.35,0.1,0.66],[-0.55,1.42,-0.08,0.7],[0.1,1.3,0.45,0.55],[-0.12,1.32,-0.45,0.58]]
+  .forEach(([x,y,z,r],i)=>{
+    const b = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10),
+      new THREE.MeshStandardMaterial({color:greens[(tone+i)%3], roughness:1, flatShading:true}));
+    b.position.set(x,y,z); b.castShadow = true; fol.add(b);
+  });
+  g.add(fol); g.userData.fol = fol;
+  g.scale.setScalar(s);
+  return g;
+}
+function makeHouse(wallColor, roofColor){
+  const g = new THREE.Group();
+  const walls = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.7, 1.9),
+    new THREE.MeshStandardMaterial({color:wallColor, roughness:0.9}));
+  walls.position.y = 0.85; walls.castShadow = true; g.add(walls);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(1.95, 1.05, 4),
+    new THREE.MeshStandardMaterial({color:roofColor, roughness:0.85, flatShading:true}));
+  roof.position.y = 2.22; roof.rotation.y = Math.PI/4; roof.castShadow = true; g.add(roof);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.95, 0.06),
+    new THREE.MeshStandardMaterial({color:0x6d4c2f, roughness:1}));
+  door.position.set(-0.45, 0.48, 0.98); g.add(door);
+  [[0.5,1.15],[0.5,0.55]].forEach(([x,y])=>{
+    const win = new THREE.Mesh(new THREE.BoxGeometry(0.46,0.42,0.06),
+      new THREE.MeshStandardMaterial({color:0xbfe6ff, roughness:0.2, metalness:0.4}));
+    win.position.set(x, y, 0.98); g.add(win);
+  });
+  return g;
+}
+for (let i=0;i<9;i++){
+  const tr = makeTree(0.85 + (i%3)*0.22, i);
+  tr.position.set(-16 + i*4.3, 0, -2.6 - (i%2)*1.3);
+  scene.add(tr); worldProps.push(tr);
+}
+[[-11,0xf3e3c2,0xc0452f],[7.5,0xfdf6e3,0x3366aa],[16,0xffe9d6,0x3f9142]].forEach(([x,wc,rc])=>{
+  const h = makeHouse(wc, rc); h.position.set(x, 0, -4.6); scene.add(h); worldProps.push(h);
+});
+// flowers dots on grass
+const flowerMat = [0xff6b9d, 0xffd93d, 0xffffff].map(c =>
+  new THREE.MeshBasicMaterial({color:c}));
+for (let i=0;i<26;i++){
+  const f = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), flowerMat[i%3]);
+  f.position.set(-18 + i*1.45, 0.09, 2.3 + (i%3)*0.5);
+  scene.add(f); worldProps.push(f);
+}
+
+// ---------- birds ----------
+const birds = [];
+for (let i=0;i<3;i++){
+  const b = new THREE.Group();
+  const mat = new THREE.MeshBasicMaterial({color:0x243447});
+  const wgeo = new THREE.BoxGeometry(0.55, 0.07, 0.16);
+  const wl = new THREE.Mesh(wgeo, mat); wl.position.x = -0.28;
+  const wr = new THREE.Mesh(wgeo, mat); wr.position.x = 0.28;
+  const pivotL = new THREE.Group(); pivotL.add(wl);
+  const pivotR = new THREE.Group(); pivotR.add(wr);
+  b.add(pivotL); b.add(pivotR);
+  b.userData = {pivotL, pivotR};
+  b.position.set(-10 + i*3.2, 8.3 + i*0.7, -7);
+  scene.add(b); birds.push(b);
+}
+
+// ---------- characters (desain tetap: kepala bulat besar outline hitam tebal,
+// badan kapsul berkancing, tangan-kaki stick, wajah putih unlit) ----------
+function limb(r, len, color){
+  const pivot = new THREE.Group();
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 8),
+    new THREE.MeshStandardMaterial({color, roughness:0.8}));
+  m.position.y = -len/2; m.castShadow = true;
+  pivot.add(m);
+  const hand = new THREE.Mesh(new THREE.SphereGeometry(r*1.7, 10, 8),
+    new THREE.MeshStandardMaterial({color, roughness:0.8}));
+  hand.position.y = -len; pivot.add(hand);
+  return pivot;
+}
+function makeCharacter(bodyColor, opts={}){
+  const g = new THREE.Group();
+  const black = 0x14181d;
+  // legs
+  const legL = limb(0.055, 0.92, black); legL.position.set(-0.17, 0.98, 0);
+  const legR = limb(0.055, 0.92, black); legR.position.set(0.17, 0.98, 0);
+  g.add(legL); g.add(legR);
+  // body capsule with buttons
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.36, 0.52, 6, 14),
+    new THREE.MeshStandardMaterial({color:bodyColor, roughness:0.55}));
+  body.position.y = 1.42; body.castShadow = true; g.add(body);
+  [-0.12, 0.14].forEach(dy=>{
+    const btn = new THREE.Mesh(new THREE.CircleGeometry(0.045, 12),
+      new THREE.MeshBasicMaterial({color:0xffffff}));
+    btn.position.set(0, 1.42+dy, 0.365); g.add(btn);
+  });
+  // arms
+  const armL = limb(0.05, 0.78, black); armL.position.set(-0.4, 1.78, 0);
+  const armR = limb(0.05, 0.78, black); armR.position.set(0.4, 1.78, 0);
+  g.add(armL); g.add(armR);
+  // head: black outline sphere + white unlit face sphere
+  const headG = new THREE.Group(); headG.position.y = 2.32;
+  const outline = new THREE.Mesh(new THREE.SphereGeometry(0.47, 24, 18),
+    new THREE.MeshBasicMaterial({color:0x0d0d0d}));
+  outline.position.z = -0.035; headG.add(outline);
+  const face = new THREE.Mesh(new THREE.SphereGeometry(0.435, 24, 18),
+    new THREE.MeshBasicMaterial({color:0xffffff}));
+  face.castShadow = true; headG.add(face);
+  // eyes
+  const eyeMat = new THREE.MeshBasicMaterial({color:0x111111});
+  const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 8), eyeMat);
+  eyeL.position.set(-0.155, 0.06, 0.4); eyeL.scale.z = 0.45; headG.add(eyeL);
+  const eyeR = eyeL.clone(); eyeR.position.x = 0.155; headG.add(eyeR);
+  // brows
+  const browGeo = new THREE.BoxGeometry(0.17, 0.035, 0.02);
+  const browL = new THREE.Mesh(browGeo, eyeMat); browL.position.set(-0.155, 0.21, 0.41);
+  const browR = new THREE.Mesh(browGeo, eyeMat); browR.position.set(0.155, 0.21, 0.41);
+  headG.add(browL); headG.add(browR);
+  // blush
+  const blushMat = new THREE.MeshBasicMaterial({color:0xffaebc, transparent:true, opacity:0.75});
+  [-0.27, 0.27].forEach(x=>{
+    const b = new THREE.Mesh(new THREE.CircleGeometry(0.06, 12), blushMat);
+    b.position.set(x, -0.08, 0.4); headG.add(b);
+  });
+  // mouths
+  const mouthSmile = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.02, 8, 24, Math.PI), eyeMat);
+  mouthSmile.position.set(0, -0.1, 0.41); mouthSmile.rotation.z = Math.PI; headG.add(mouthSmile);
+  const mouthO = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.022, 8, 24), eyeMat);
+  mouthO.position.set(0, -0.14, 0.41); mouthO.visible = false; headG.add(mouthO);
+  g.add(headG);
+  // headwear
+  if (opts.cap){
+    const capMat = new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.5});
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.46, 20, 12, 0, Math.PI*2, 0, Math.PI/2.4), capMat);
+    dome.position.y = 2.42; dome.rotation.x = -0.18; g.add(dome);
+    const brim = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.3), capMat);
+    brim.position.set(0, 2.52, 0.48); g.add(brim);
+  } else {
+    const hairMat = new THREE.MeshBasicMaterial({color:0x14181d});
+    [-0.14, 0, 0.14].forEach((x,i)=>{
+      const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), hairMat);
+      tuft.position.set(x, 2.74 + (i===1?0.05:0), 0); tuft.scale.y = 1.5; g.add(tuft);
+    });
+  }
+  g.userData = {legL, legR, armL, armR, eyeL, eyeR, browL, browR, mouthSmile, mouthO, headG};
+  return g;
+}
+function setExpr(ch, name){
+  const u = ch.userData;
+  u.mouthSmile.visible = (name !== 'surprise');
+  u.mouthO.visible = (name === 'surprise');
+  if (name === 'surprise'){
+    u.eyeL.scale.set(1.5, 1.6, 0.45); u.eyeR.scale.set(1.5, 1.6, 0.45);
+    u.browL.position.y = 0.27; u.browR.position.y = 0.27;
+    u.browL.rotation.z = 0.25; u.browR.rotation.z = -0.25;
+  } else if (name === 'happy'){
+    u.eyeL.scale.set(1.15, 0.3, 0.45); u.eyeR.scale.set(1.15, 0.3, 0.45);
+    u.browL.position.y = 0.23; u.browR.position.y = 0.23;
+    u.browL.rotation.z = 0; u.browR.rotation.z = 0;
+    u.mouthSmile.scale.setScalar(1.3);
+  } else {
+    u.eyeL.scale.set(1, 1, 0.45); u.eyeR.scale.set(1, 1, 0.45);
+    u.browL.position.y = 0.21; u.browR.position.y = 0.21;
+    u.browL.rotation.z = 0; u.browR.rotation.z = 0;
+    u.mouthSmile.scale.setScalar(1);
+  }
+}
+
+const hero = makeCharacter(0x0f766e, {cap:true});
+hero.position.set(-0.85, 0, 0.35); scene.add(hero);
+const friend = makeCharacter(0xd9a514, {cap:false});
+friend.scale.setScalar(0.88); friend.position.set(1.0, 0, -0.25); scene.add(friend);
+
+// ---------- giant strawberry ----------
+const berry = new THREE.Group();
+{
+  const bodyMat = new THREE.MeshStandardMaterial({color:0xe8344a, roughness:0.32});
+  const body = new THREE.Mesh(new THREE.SphereGeometry(1.0, 28, 22), bodyMat);
+  body.scale.set(1, 1.18, 1); body.castShadow = true; berry.add(body);
+  const seedMat = new THREE.MeshBasicMaterial({color:0xffe9a8});
+  for (let i=0;i<26;i++){
+    const th = (i/26)*Math.PI*2, ph = 0.5 + (i%5)*0.42;
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), seedMat);
+    s.position.set(Math.sin(ph)*Math.cos(th)*0.97, Math.cos(ph)*1.15, Math.sin(ph)*Math.sin(th)*0.97);
+    berry.add(s);
+  }
+  const leafMat = new THREE.MeshStandardMaterial({color:0x2f9e44, roughness:0.7, flatShading:true});
+  for (let i=0;i<6;i++){
+    const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.62, 6), leafMat);
+    const a = i/6*Math.PI*2;
+    leaf.position.set(Math.cos(a)*0.4, 1.22, Math.sin(a)*0.4);
+    leaf.rotation.set(Math.sin(a)*0.7, 0, -Math.cos(a)*0.7);
+    berry.add(leaf);
+  }
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.5, 8), leafMat);
+  stem.position.y = 1.42; stem.rotation.z = 0.25; berry.add(stem);
+}
+berry.position.set(3.1, 10.5, 0.5);
+scene.add(berry);
+const sparkles = [];
+{
+  const sm = new THREE.MeshBasicMaterial({color:0xffd93d});
+  for (let i=0;i<7;i++){
+    const sp = new THREE.Mesh(new THREE.OctahedronGeometry(0.11), sm);
+    sp.visible = false; scene.add(sp); sparkles.push(sp);
+  }
+}
+
+// ---------- captions ----------
+const capEl = document.getElementById('cap');
+function captionFor(t){
+  if (t < 3) return 'Jalan-jalan dulu kita…';
+  if (t < 6) return 'Hari ini cerah banget!';
+  if (t < 8.5) return 'EH?! APA ITU?!';
+  if (t < 10) return 'Stroberi RAKSASA?!';
+  return 'AUTO PANEN NIH!';
+}
+
+// ---------- animation ----------
+function walkDist(t){
+  if (t <= 6.4) return 2.2 * t;
+  if (t >= 7.0) return 2.2 * 6.4 + 0.66;
+  const u = (t - 6.4) / 0.6;
+  return 2.2 * 6.4 + 2.2 * (0.6*u - 0.3*u*u);
+}
+function smooth(a, b, x){
+  const u = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return u * u * (3 - 2*u);
+}
+const camKeys = [
+  {t:0,  pos:[0.1, 2.0, 7.4],  look:[0.1, 1.35, 0]},
+  {t:6,  pos:[0.3, 1.9, 7.0],  look:[0.3, 1.35, 0]},
+  {t:8.5,pos:[1.35, 1.8, 5.1], look:[1.5, 1.3, 0]},
+  {t:10, pos:[1.2, 1.9, 5.6],  look:[1.3, 1.3, 0]},
+  {t:12, pos:[0.2, 2.8, 8.8],  look:[0.5, 1.3, 0]},
+];
+function camPose(t){
+  let i = 0;
+  while (i < camKeys.length - 2 && t > camKeys[i+1].t) i++;
+  const A = camKeys[i], B = camKeys[i+1];
+  const u = smooth(A.t, B.t, t);
+  const lerp = (a, b) => a + (b - a) * u;
+  return {
+    pos: A.pos.map((v, k) => lerp(v, B.pos[k])),
+    look: A.look.map((v, k) => lerp(v, B.look[k])),
+  };
+}
+
+window.__setTime = (t) => {
+  const dist = walkDist(t);
+  const walkAmt = t < 6.4 ? 1 : Math.max(0, 1 - (t - 6.4) / 0.6);
+  const swing = Math.sin(t * 7.2) * 0.55 * walkAmt;
+  const bob = Math.abs(Math.sin(t * 7.2)) * 0.07 * walkAmt;
+
+  worldProps.forEach((p, i) => {
+    const span = 38;
+    let x = (p.userData.baseX === undefined) ? (p.userData.baseX = p.position.x) : p.userData.baseX;
+    x = x - dist;
+    x = ((x + 19) % span + span) % span - 19;
+    p.position.x = x;
+    if (p.userData.fol) p.userData.fol.rotation.z = Math.sin(t * 1.6 + i) * 0.035;
+  });
+  clouds.forEach((c, i) => {
+    c.g.position.x = c.baseX - ((t * c.sp + i * 3) % 24) + 6 * Math.min(1, t / 8);
+    c.g.position.x = c.baseX - (t * c.sp % 6);
+  });
+  birds.forEach((b, i) => {
+    b.position.x = -11 + ((t * (0.9 + i * 0.23) + i * 4) % 24);
+    b.position.y = 8.3 + i * 0.7 + Math.sin(t * 2 + i) * 0.25;
+    const flap = Math.sin(t * 9 + i * 2) * 0.55;
+    b.userData.pivotL.rotation.z = flap;
+    b.userData.pivotR.rotation.z = -flap;
+  });
+
+  // berry fall + bounce
+  let berryY = 10.5, squash = 0;
+  if (t >= 6){
+    const u = Math.min(1, (t - 6) / 0.9);
+    berryY = 10.5 + (1.18 - 10.5) * (u * u);
+    if (t > 6.9 && t < 7.9){
+      const v = (t - 6.9) / 1.0;
+      squash = Math.sin(v * Math.PI) * 0.22 * (1 - v * 0.5);
+      berryY = 1.18 - squash * 0.6;
+    } else if (t >= 7.9) berryY = 1.18;
+  }
+  berry.position.y = berryY;
+  berry.scale.set(1 + squash, 1 - squash, 1 + squash);
+  berry.rotation.z = t >= 7.9 ? Math.sin((t - 7.9) * 2.2) * 0.05 * Math.max(0, 1 - (t - 7.9) / 2.5) : 0;
+  sparkles.forEach((sp, i) => {
+    const on = t > 7.2;
+    sp.visible = on;
+    if (on){
+      const a = (t * 1.4) + i * (Math.PI * 2 / 7);
+      sp.position.set(3.1 + Math.cos(a) * 1.65, berryY + 0.4 + Math.sin(t * 2 + i) * 0.5, 0.5 + Math.sin(a) * 0.7);
+      sp.rotation.y = t * 3 + i;
+    }
+  });
+
+  // characters
+  const jump = t >= 10 ? Math.abs(Math.sin((t - 10) * 3.4)) * 0.32 : 0;
+  [hero, friend].forEach((ch, ci) => {
+    const u = ch.userData;
+    const ph = ci * 2.4;
+    u.legL.rotation.z = swing * (ci ? -1 : 1);
+    u.legR.rotation.z = -swing * (ci ? -1 : 1);
+    u.armL.rotation.z = -swing * 0.8;
+    if (t >= 10.2 && ci === 0){
+      u.armR.rotation.z = 2.5 + Math.sin(t * 10) * 0.35; // wave
+    } else {
+      u.armR.rotation.z = swing * 0.8;
+    }
+    ch.position.y = bob + (ci === 0 ? jump : jump * 0.8);
+    u.headG.rotation.z = Math.sin(t * 1.8 + ph) * 0.045;
+    u.headG.position.y = 2.32 + Math.sin(t * 3.6 + ph) * 0.02;
+  });
+  // expressions per beat
+  let expr = 'normal';
+  if (t >= 6.7 && t < 9.8) expr = 'surprise';
+  else if ((t >= 3 && t < 6) || t >= 9.8) expr = 'happy';
+  setExpr(hero, expr);
+  setExpr(friend, expr === 'normal' ? 'happy' : expr);
+  // blink
+  const blink = (t % 2.7) < 0.11 && expr !== 'happy';
+  if (blink){
+    hero.userData.eyeL.scale.y = 0.12; hero.userData.eyeR.scale.y = 0.12;
+    friend.userData.eyeL.scale.y = 0.12; friend.userData.eyeR.scale.y = 0.12;
+  }
+
+  const pose = camPose(t);
+  camera.position.set(pose.pos[0], pose.pos[1], pose.pos[2]);
+  camera.lookAt(pose.look[0], pose.look[1], pose.look[2]);
+
+  capEl.textContent = captionFor(t);
+  renderer.render(scene, camera);
+};
+window.__setTime(0);
+window.__ready = true;
+</script>
+</body>
+</html>
