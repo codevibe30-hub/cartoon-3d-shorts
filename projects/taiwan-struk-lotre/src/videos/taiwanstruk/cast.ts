@@ -491,26 +491,26 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   }
 
   if (id === 3) {
-    // MOCKERY (SMALL ARC, set A — v2 fix): the
-    // KASIR delivers the quoted joke from
-    // BEHIND the counter's right end, the hero
-    // in front of the counter to her left — the
-    // pair + the bubble sit in the RIGHT glass
-    // window's sightline, clear of the solid
-    // door panel (x -0.73..0.73) and of the
-    // giant receipt (hidden this shot). The
-    // friend crouches at the counter's right
-    // end; the kakak strolls the back of the
-    // store behind the counter. (v1: the wide
-    // arc swept straight through the receipt +
-    // the door panel, and both "??" crouchers
-    // stood outside the portrait FOV.)
+    // MOCKERY (INTERIOR ARC + PUSH-IN, set A — v3 fix):
+    // the camera is inside the store now (story.ts), so the
+    // pair is re-staged for it: the KASIR stays behind the
+    // counter's right end (1.7,-7.8), the HERO moves to the
+    // counter's LEFT end (0.2,-6.5) — in front of the counter,
+    // clear of the coffee brewer, 2.5-3.4 m from the camera
+    // (his v2 spot (1.1,-6.2) was 0.5 m from the glass and
+    // unframeable from inside). The "Buang aja kali!" bubble
+    // is narrowed to wide 1.3 so it fits whole at 4.8-5.2 m.
+    // The TEMAN is dropped this shot (his "??" bubble
+    // overlapped the main bubble in v2, and from this angle
+    // the hero stands exactly on his sightline); the kakak
+    // strolls the back of the store behind the counter and
+    // walks into the left edge late in the shot. (v2: the
+    // sidewalk camera shot through the glass — ghosted
+    // characters, door panel, centre mullion, clipped bubble.)
     const flap: Expr = u < 0.5 ? (Math.floor(f / 3) % 2 === 0 ? "laugh" : "grin") : "grin";
     stand(KASIR, 1.7, -7.8, flap, 0.6, 0.99, 2.2, 0.95);
-    bubble(1.7, -7.8, "Buang aja kali!", 0.1, 0.8, 2.0);
-    stand(HERO, 1.1, -6.2, cyc(tt, 11, ["laugh", "grin"]), 0.35, 0.8, 1.6);
-    crouch(TEMAN, 2.6, -7.0, cyc(tt, 16, ["dazed", "neutral"]));
-    bubble(2.6, -7.0, "??", 0.4, 0.8);
+    bubble(1.7, -7.8, "Buang aja kali!", 0.1, 0.8, 1.3);
+    stand(HERO, 0.2, -6.5, cyc(tt, 11, ["laugh", "grin"]), 0.35, 0.8, 1.6);
     walk(KAKAK, -3.0, -9.0, 3.0, -9.0, u, "grin", "stroll");
     birds(2, 0, 6.5, -6, 3.5);
   }

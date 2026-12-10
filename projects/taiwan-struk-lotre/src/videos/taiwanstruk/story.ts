@@ -211,24 +211,35 @@ export const camAt = (id: number, f: number): Cam => {
         look: mix3([-1.5, 1.5, -6.5], [0.5, 1.5, -6.5], seg(u, 0, 1)),
         fov: 52,
       });
-    case 3: // MOCKERY — SMALL ARC (v2 fix): the
-      // camera stays on the sidewalk in front of
-      // the store and looks through the RIGHT
-      // glass window at the kasir (behind the
-      // counter) + the hero (in front of it) —
-      // the sightline NEVER crosses the solid
-      // door panel (x -0.73..0.73, z -5.5) or
-      // the giant receipt (hidden in shot 3,
-      // world.ts). A camera literally INSIDE the
-      // store cannot fit a two-shot + bubble in
-      // portrait (it needs ~7 m of distance);
-      // the proven shot-2 sidewalk geometry is
-      // reused instead. (v1: the wide arc swept
-      // straight through the receipt + the door
-      // panel, and the bubble clipped at the top.)
+    case 3: // MOCKERY — INTERIOR ARC + PUSH-IN (v3 fix):
+      // the camera is INSIDE the store now (front-left
+      // corner, z -5.75..-6.0, under the roof at y 3.3) and
+      // looks diagonally across the counter at the kasir
+      // (behind it, right end) + the hero (in front of it,
+      // left end) — NO glass, NO door panel, NO mullion
+      // between the camera and the pair, so neither reads
+      // ghosted and no pole splits the frame. The hero was
+      // re-staged to (0.2,-6.5) in cast.ts: at his v2 spot
+      // (1.1,-6.2) he stood 0.5 m from the glass and ~0.6 m
+      // from any interior camera — unframeable; at the
+      // counter's left end he is 2.5-3.4 m from the camera,
+      // clear of the coffee brewer (which hid his whole body
+      // from the west at his old x). The kasir keeps
+      // (1.7,-7.8); the teman + his "??" bubble are dropped
+      // this shot (the "??" overlapped the main bubble in
+      // v2, and from this angle the hero stands exactly on
+      // his sightline). The bubble is narrowed (wide 1.3 in
+      // cast.ts) so it fits whole at 4.8-5.2 m. The camera
+      // drifts + pushes in only ~0.45 m: the room is 7 m
+      // wide and the pair sits 2-5 m away, so a bigger arc
+      // would push the hero off the right edge. (v2: the
+      // sidewalk camera shot through the glass — ghosted
+      // characters, the door panel ate ~30% of the left
+      // frame, a mullion split the hero, the bubble clipped
+      // at the left edge and collided with "??".)
       return full({
-        pos: mix3([0.8, 2.3, 1.3], [2.1, 2.05, 0.7], seg(u, 0, 1)),
-        look: mix3([1.2, 1.5, -6.8], [1.5, 1.45, -6.8], seg(u, 0, 1)),
+        pos: mix3([-3.1, 2.2, -5.75], [-2.75, 2.1, -6.0], seg(u, 0, 1)),
+        look: mix3([1.25, 1.35, -7.3], [1.4, 1.3, -7.3], seg(u, 0, 1)),
         fov: 52,
       });
     case 4: // ESCALATION — CRANE UP (DAY): from
