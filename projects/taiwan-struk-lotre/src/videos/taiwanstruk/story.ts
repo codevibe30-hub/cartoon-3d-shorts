@@ -163,7 +163,7 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
 };
 
 // ---------------- camera ----------------
-// Shot sizes MIXED (WIDE 4/7/10, MEDIUM 2/3/8/9, CLOSE-UP 1/5, EXTREME CLOSE-UP 6) and every
+// Shot sizes MIXED (WIDE 4/7/10, MEDIUM 2/3/5/8/9, CLOSE-UP 1, MEDIUM CLOSE-UP 6) and every
 // camera move is BIG (revisi 19:00): 1 extreme close-up on the giant golden receipt, fast pull-back to wide,
 // 2 tracking alongside the hero inside the store, 3 arc around the teasing cashier,
 // 4 crane UP over the lottery hall, 5 whip-pan from the puzzled hero to the ball machine,
@@ -211,17 +211,25 @@ export const camAt = (id: number, f: number): Cam => {
         look: mix3([-1.5, 1.5, -6.5], [0.5, 1.5, -6.5], seg(u, 0, 1)),
         fov: 52,
       });
-    case 3: // MOCKERY — ARC: the camera swings in
-      // a wide arc around the hero + the cashier
-      // as she delivers the quoted joke with a
-      // flapping mouth; the shelves + glass front
-      // behind. (Paris v3 lesson: narrow sweep +
-      // pull back + wide FOV so the joking pair
-      // stays inside the whole shot.)
+    case 3: // MOCKERY — SMALL ARC (v2 fix): the
+      // camera stays on the sidewalk in front of
+      // the store and looks through the RIGHT
+      // glass window at the kasir (behind the
+      // counter) + the hero (in front of it) —
+      // the sightline NEVER crosses the solid
+      // door panel (x -0.73..0.73, z -5.5) or
+      // the giant receipt (hidden in shot 3,
+      // world.ts). A camera literally INSIDE the
+      // store cannot fit a two-shot + bubble in
+      // portrait (it needs ~7 m of distance);
+      // the proven shot-2 sidewalk geometry is
+      // reused instead. (v1: the wide arc swept
+      // straight through the receipt + the door
+      // panel, and the bubble clipped at the top.)
       return full({
-        pos: mix3([-2.6, 2.2, -2.0], [2.2, 2.0, -2.6], seg(u, 0, 1)),
-        look: [0.0, 1.5, -6.5],
-        fov: 50,
+        pos: mix3([0.8, 2.3, 1.3], [2.1, 2.05, 0.7], seg(u, 0, 1)),
+        look: mix3([1.2, 1.5, -6.8], [1.5, 1.45, -6.8], seg(u, 0, 1)),
+        fov: 52,
       });
     case 4: // ESCALATION — CRANE UP (DAY): from
       // the lottery hall floor the camera cranes
@@ -233,36 +241,45 @@ export const camAt = (id: number, f: number): Cam => {
         look: mix3([30, 1.8, -8], [30, 1.8, -9], seg(u, 0, 1)),
         fov: 50,
       });
-    case 5: // "WAIT…?" — WHIP-PAN + PUSH: a fast
-      // whip from the puzzled hero's face (left)
-      // to the BALL MACHINE close-up (set B) —
-      // the machine's digit balls as PHYSICAL
-      // PROPS showing the prize number, the
-      // cashier pointing at them.
+    case 5: // "WAIT…?" — WHIP-PAN + PULL-BACK
+      // (v2 fix): the whip starts on the puzzled
+      // hero's face (left) then lands on a
+      // READABLE two-element composition — the
+      // hero's confused face at the left third,
+      // the ball machine at the right, the camera
+      // pulled back + raised so it looks DOWN
+      // OVER the ball rack (never into it).
       // FUJI LESSON: the whip MUST land on the
-      // machine + a character — never a bare wall.
+      // machine + a character — never a bare wall,
+      // never inside the machine. (v1: the whip
+      // landed buried in the drum — the balls
+      // filled the frame, the hero a fragment at
+      // the edge, the bubble clipped.)
       return full({
         pos: u < 0.2
-          ? mix3([26.2, 1.9, 0.5], [29.0, 2.0, 1.0], easeIn(seg(u, 0.02, 0.2)))
-          : mix3([29.0, 2.0, 1.0], [29.2, 2.05, 1.2], seg(u, 0.2, 1)),
+          ? mix3([27.4, 2.0, -0.8], [29.0, 2.9, 3.0], easeIn(seg(u, 0.02, 0.2)))
+          : mix3([29.0, 2.9, 3.0], [29.2, 3.2, 3.5], seg(u, 0.2, 1)),
         look: u < 0.2
-          ? mix3([26.6, 1.5, -4.0], [30.0, 1.8, -6.5], easeIn(seg(u, 0.02, 0.2)))
-          : [30.0, 1.8, -6.5],
-        fov: 48,
+          ? mix3([28.4, 1.7, -4.2], [29.5, 1.7, -5.2], easeIn(seg(u, 0.02, 0.2)))
+          : [29.5, 1.7, -5.2],
+        fov: 54,
       });
-    case 6: // THE TWIST — PUSH-IN: a strong push
-      // onto the HERO raising the small PHOTOCOPY
-      // RECEIPT high — golden light bursting from
-      // it, the hero filling the frame, the ball
-      // machine + hall glowing behind. The cast
-      // stands CLOSE IN so the push-in keeps
-      // everyone beside the hero. The receipt is
-      // a physical prop (twistReceipt in world.ts),
-      // never a text card.
+    case 6: // THE TWIST — PUSH-IN (v2 fix): the
+      // hero stands IN FRONT of the machine
+      // (z -3.2, well clear of the ball rack at
+      // z -4.6) and raises the small PHOTOCOPY
+      // RECEIPT high toward the camera — the
+      // receipt is the centre subject with its
+      // gold frame, the hero's face beside it,
+      // the ball machine + hall glowing BEHIND.
+      // The cast clusters tight (±1.6) so the
+      // push-in keeps everyone in frame. (v1:
+      // the hero stood at z -4.8 BEHIND the rack,
+      // so the rack hid him and the receipt.)
       return full({
-        pos: mix3([29.0, 2.2, 2.5], [29.6, 2.0, 0.2], seg(u, 0, 1)),
-        look: [30.3, 2.0, -4.8],
-        fov: 54 - 4 * seg(u, 0, 1),
+        pos: mix3([28.6, 2.8, 2.2], [29.3, 2.2, 1.0], seg(u, 0, 1)),
+        look: [30.2, 2.0, -3.3],
+        fov: 56,
       });
     case 7: // EXPLANATION — ORBIT: the camera
       // orbits the store ~55° as the 7-Eleven
@@ -288,15 +305,22 @@ export const camAt = (id: number, f: number): Cam => {
         look: mix3([-3.0, 1.6, -6], [4.0, 1.6, -6], seg(u, 0, 1)),
         fov: 50,
       });
-    case 9: // RE-HOOK — FAST PUSH-IN
-      // WIDE → MEDIUM: the hero at home stacking
-      // receipts on the table, checking the
-      // numbers one by one with a magnifier;
-      // golden hour light through the window.
+    case 9: // RE-HOOK — FAST PUSH-IN (v2 fix):
+      // the camera pushes in ON THE TABLE — the
+      // hero stands BESIDE it (not metres in
+      // front of it), the receipt stack +
+      // magnifier centre-frame, the kid + the
+      // kakak + the resident around the table,
+      // all whole in frame; the empty floor
+      // shrinks to a foreground strip. (v1: the
+      // hero stood at z -5.2, 7 m in front of the
+      // table at z -12, so the table read tiny,
+      // the floor filled 40% of the frame, and
+      // the kakak walked off the right edge.)
       return full({
-        pos: mix3([-30, 3.2, 4.0], [-30, 2.4, 0.5], seg(u, 0, 1)),
-        look: [-30, 1.4, -6],
-        fov: 52,
+        pos: mix3([-30, 3.4, 3.0], [-30, 2.4, -4.0], seg(u, 0, 1)),
+        look: [-30, 1.3, -12],
+        fov: 56,
       });
     case 10: // CALLBACK — CRANE DOWN + PULL-BACK:
       // from high over the golden plaza the camera

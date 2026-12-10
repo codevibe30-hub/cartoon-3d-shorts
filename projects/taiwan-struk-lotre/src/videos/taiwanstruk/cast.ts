@@ -491,20 +491,27 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   }
 
   if (id === 3) {
-    // MOCKERY (ARC, set A): the KASIR
-    // delivers the quoted joke — smug on her face
-    // while her body cracks up; the hero shrugs
-    // beside her; the friend + a resident
-    // exchange a baffled "??" behind.
+    // MOCKERY (SMALL ARC, set A — v2 fix): the
+    // KASIR delivers the quoted joke from
+    // BEHIND the counter's right end, the hero
+    // in front of the counter to her left — the
+    // pair + the bubble sit in the RIGHT glass
+    // window's sightline, clear of the solid
+    // door panel (x -0.73..0.73) and of the
+    // giant receipt (hidden this shot). The
+    // friend crouches at the counter's right
+    // end; the kakak strolls the back of the
+    // store behind the counter. (v1: the wide
+    // arc swept straight through the receipt +
+    // the door panel, and both "??" crouchers
+    // stood outside the portrait FOV.)
     const flap: Expr = u < 0.5 ? (Math.floor(f / 3) % 2 === 0 ? "laugh" : "grin") : "grin";
-    stand(KASIR, 1.2, -6.2, flap, 0.6, 0.99, 2.2, 0.95);
-    bubble(1.2, -6.2, "Buang aja kali!", 0.1, 0.9, 2.4); // wide 2.4 + anchor 1.2 keeps the "!" inside (right edge 2.4 vs visible ~2.46)
-    stand(HERO, -1.2, -6.4, cyc(tt, 11, ["laugh", "grin"]), 0.35, 0.8, 1.6);
-    crouch(TEMAN, -2.2, -7.2, cyc(tt, 16, ["dazed", "neutral"]));
-    bubble(-2.2, -7.2, "??", 0.4, 0.8);
-    crouch(WARGA, 2.2, -7.0, cyc(tt, 91, ["dazed", "shock"]));
-    bubble(2.2, -7.0, "??", 0.5, 0.8);
-    walk(KAKAK, -5.5, -3.5, 5.5, -3.5, u, "grin", "stroll");
+    stand(KASIR, 1.7, -7.8, flap, 0.6, 0.99, 2.2, 0.95);
+    bubble(1.7, -7.8, "Buang aja kali!", 0.1, 0.8, 2.0);
+    stand(HERO, 1.1, -6.2, cyc(tt, 11, ["laugh", "grin"]), 0.35, 0.8, 1.6);
+    crouch(TEMAN, 2.6, -7.0, cyc(tt, 16, ["dazed", "neutral"]));
+    bubble(2.6, -7.0, "??", 0.4, 0.8);
+    walk(KAKAK, -3.0, -9.0, 3.0, -9.0, u, "grin", "stroll");
     birds(2, 0, 6.5, -6, 3.5);
   }
 
@@ -525,42 +532,53 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   }
 
   if (id === 5) {
-    // "WAIT…?" (WHIP-PAN + PUSH, set B): the
-    // whip starts on the puzzled hero's face
-    // (left) then lands on the BALL MACHINE
-    // close-up — the digit balls as PHYSICAL
-    // PROPS showing the prize number, the
-    // cashier pointing at them. (FUJI LESSON:
-    // the whip lands on the machine + a
-    // character — never a bare wall).
-    stand(HERO, -3.4, -4.0, cyc(tt, 11, ["shock", "nervous", "dazed"], 0.45), 0.3, 0.7, 1.5);
-    crouch(WARGA, -1.6, -4.6, cyc(tt, 91, ["nervous", "shock"]));
-    stand(KASIR, -0.8, -6.0, cyc(tt, 14, ["neutral", "grin"]), 0.8, 1.0, 1.2);
-    walk(ANAK, -1.2, -11.0, -1.2, -7.5, u, cyc(tt, 71, ["grin", "neutral"]), "march", 0.7);
-    stand(TEMAN, -2.3, -3.2, cyc(tt, 16, ["grin", "neutral"]), 0.6, 0.99, 1.6);
-    bubble(-0.8, -6.0, "Sepuluh juta!", 0.55, 0.7);
+    // "WAIT…?" (WHIP-PAN + PULL-BACK, set B —
+    // v2 fix): the whip starts on the puzzled
+    // hero's face (left) then lands on a
+    // readable composition — the hero's confused
+    // face at the left third, the ball machine
+    // at the right, the camera pulled back +
+    // raised so it looks DOWN OVER the ball rack
+    // (v1: the whip landed INSIDE the machine —
+    // the drum balls filled the frame and the
+    // hero was a fragment at the edge). The
+    // kasir points at the machine from its right;
+    // the kid walks the machine's right side;
+    // the "Sepuluh juta!" bubble rides above the
+    // hero, whole in frame. (The resident was
+    // dropped from this shot: she crouched
+    // directly behind the friend's back and
+    // crowded the left edge.)
+    stand(HERO, -1.6, -4.2, cyc(tt, 11, ["shock", "nervous", "dazed"], 0.45), 0.3, 0.7, 1.5);
+    stand(KASIR, 0.9, -4.4, cyc(tt, 14, ["neutral", "grin"]), 0.8, 1.0, 1.2);
+    walk(ANAK, 1.8, -6.0, 1.5, -4.8, u, cyc(tt, 71, ["grin", "neutral"]), "march", 0.7);
+    stand(TEMAN, -2.15, -4.6, cyc(tt, 16, ["grin", "neutral"]), 0.6, 0.99, 1.6);
+    bubble(-1.5, -4.2, "Sepuluh juta!", 0.55, 0.65);
     birds(2, 0, 5.5, -5, 2.5);
   }
 
   if (id === 6) {
-    // THE TWIST (PUSH-IN, set B): the HERO
-    // raises the small PHOTOCOPY RECEIPT high —
-    // golden light bursting from it, the hero
-    // filling the frame, the ball machine + hall
-    // glowing behind; the cashier + friend
-    // dazed, then laughing. The cast stands
-    // CLOSE IN (±1.7/±2.4) so the push-in keeps
-    // everyone beside the hero (wine-fountain
-    // v2 lesson). NO bubble here — a bubble at
-    // the frame edge gets clipped by the push-in
+    // THE TWIST (PUSH-IN, set B — v2 fix): the
+    // HERO stands IN FRONT of the machine
+    // (z -3.2) and raises the small PHOTOCOPY
+    // RECEIPT high toward the camera — the
+    // receipt is the centre subject with its
+    // gold frame, the hero's face beside it,
+    // the ball machine + hall glowing BEHIND
+    // (v1: the hero stood at z -4.8 BEHIND the
+    // ball rack, so the rack hid him and the
+    // receipt). The cast clusters tight (±1.7)
+    // so the push-in keeps everyone in frame.
+    // NO bubble here — a bubble at the frame
+    // edge gets clipped by the push-in
     // (wine-fountain v3). The receipt is a
     // physical prop (twistReceipt in world.ts).
     birds(4, 0, 5, -4.5, 2.5);
-    bounce(HERO, 0.3, -4.8, u < 0.5 ? cyc(tt, 11, ["shock", "dazed"]) : cyc(tt, 11, ["laugh", "grin"], 0.5), 1, 3.6);
-    stand(KASIR, -0.6, -3.2, u < 0.5 ? cyc(tt, 14, ["shock", "dazed"]) : cyc(tt, 14, ["laugh", "grin"], 0.5));
-    crouch(WARGA, 1.7, -3.0, u < 0.5 ? cyc(tt, 91, ["shock", "dazed"]) : cyc(tt, 91, ["laugh", "grin"], 0.5));
-    stand(TEMAN, -1.6, -6.5, cyc(tt, 16, ["laugh", "grin"]), 0.6, 0.99, 1.9);
-    stand(WARGA2, 1.8, -6.5, cyc(tt, 92, ["laugh", "grin"]), 0.6, 0.99, 1.8);
+    bounce(HERO, 0.3, -3.2, u < 0.5 ? cyc(tt, 11, ["shock", "dazed"]) : cyc(tt, 11, ["laugh", "grin"], 0.5), 1, 3.6);
+    stand(KASIR, -0.2, -3.8, u < 0.5 ? cyc(tt, 14, ["shock", "dazed"]) : cyc(tt, 14, ["laugh", "grin"], 0.5));
+    crouch(WARGA, 1.3, -4.0, u < 0.5 ? cyc(tt, 91, ["shock", "dazed"]) : cyc(tt, 91, ["laugh", "grin"], 0.5));
+    stand(TEMAN, -0.6, -4.1, cyc(tt, 16, ["laugh", "grin"]), 0.6, 0.99, 1.9);
+    stand(WARGA2, 1.6, -4.6, cyc(tt, 92, ["laugh", "grin"]), 0.6, 0.99, 1.8);
   }
 
   if (id === 7) {
@@ -601,18 +619,25 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   }
 
   if (id === 9) {
-    // RE-HOOK (FAST PUSH-IN, set C): the hero at
-    // home stacking receipts on the table,
-    // checking the numbers one by one with the
-    // magnifier; golden hour light through the
-    // window; the kid + the kakak moving around
-    // him, a resident resting on the rug.
-    stand(HERO, 0.3, -5.2, cyc(tt, 11, ["nervous", "grin"]), 0.3, 0.7, 1.5);
-    bubble(0.3, -5.2, "Yang ini?", 0.4, 0.7);
-    stand(ANAK, -1.5, -5.0, cyc(tt, 71, ["grin", "laugh"]), 0.6, 0.99, 1.6, 0.7);
-    bubble(-1.5, -5.0, "Cek lagi!", 0.55, 0.6);
-    walk(KAKAK, 3.0, -8.0, 2.0, -5.0, u, cyc(tt, 17, ["grin", "laugh"]), "stroll");
-    sit(WARGA, -3.5, -4.0, cyc(tt, 91, ["grin", "neutral"]));
+    // RE-HOOK (FAST PUSH-IN, set C — v2 fix):
+    // the hero stands BESIDE the table (not
+    // metres in front of it), checking the
+    // receipt stack with the magnifier; the kid
+    // on the table's other side, the kakak
+    // strolling behind the table, a resident
+    // resting beside it — the table + stack +
+    // magnifier centre-frame, the empty floor
+    // shrunk to a foreground strip (v1: the
+    // hero stood at z -5.2, 7 m in front of the
+    // table at z -12, so the table read tiny,
+    // the floor filled 40% of the frame, and
+    // the kakak walked off the right edge).
+    stand(HERO, -1.3, -11.2, cyc(tt, 11, ["nervous", "grin"]), 0.3, 0.7, 1.5);
+    bubble(-1.2, -11.2, "Yang ini?", 0.4, 0.6);
+    stand(ANAK, 1.3, -11.0, cyc(tt, 71, ["grin", "laugh"]), 0.6, 0.99, 1.6, 0.7);
+    bubble(1.2, -11.0, "Cek lagi!", 0.55, 0.55);
+    walk(KAKAK, 1.9, -13.2, 0.8, -13.2, u, cyc(tt, 17, ["grin", "laugh"]), "stroll");
+    sit(WARGA, -2.0, -12.6, cyc(tt, 91, ["grin", "neutral"]));
   }
 
   if (id === 10) {

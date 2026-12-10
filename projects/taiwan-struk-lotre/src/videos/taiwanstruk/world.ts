@@ -345,6 +345,7 @@ export class World {
   private fills: PetalFill[] = [];
   private spinners: { m: T.Object3D; speed: number }[] = [];
   private twistReceipt: T.Group | null = null;
+  private giantReceipt: T.Group | null = null;
   private flagReceipt: T.Group | null = null;
   private coins: Coin[] = [];
   private waters: T.Mesh[] = [];
@@ -946,7 +947,10 @@ export class World {
       bunting(g, 0, -1, 11);
       // the GIANT RECEIPT spins slowly in front
       // of the store — the anomaly, alive from frame 0
-      giantReceipt(g, 0, 2.6, -4.0, 1.7, 2.7, 0.012);
+      // (hidden ONLY in shot 3 — see update():
+      // the v1 arc swept straight through it and
+      // it filled 70-90% of the frame there)
+      this.giantReceipt = giantReceipt(g, 0, 2.6, -4.0, 1.7, 2.7, 0.012);
       const sparkleMat = new T.MeshBasicMaterial({ color: "#ffdf8a", transparent: true, opacity: 0.32, toneMapped: false });
       for (const [sx, sz, sr] of [[-1.2, -3.4, 0.05], [1.2, -3.4, 0.045], [0.0, -4.8, 0.055]] as [number, number, number][]) {
         const stream = new T.Mesh(new T.CylinderGeometry(sr, sr * 1.25, 2.6, 8), sparkleMat);
@@ -965,9 +969,10 @@ export class World {
     // the giant ball machine, benches, plants.
     // Layout (set-local): machine at (0,-6.5);
     // calendar at (-3.8, 2.2, -11.8); the TWIST
-    // RECEIPT rises at the hero's hand (0.75,
-    // 1.4, -4.75) in shot 6 — cast.ts MUST match
-    // (hero stands at local (0.3,-4.8)).
+    // RECEIPT rises at the hero's raised hand
+    // (0.95, 1.95, -3.3) in shot 6 — cast.ts MUST
+    // match (hero stands at local (0.3,-3.2),
+    // well in front of the ball rack at z -4.6).
     {
       const g = baseSet(SET_CXS[3], lam2(rep(stoneTex(), 2, 2), "#e8e2d2", { rough: 0.8 }), 60, -8);
       const hallFloor = new T.Mesh(new T.BoxGeometry(14, 0.2, 10), lam2(rep(stoneTex(), 2, 2), "#e8e2d2", { rough: 0.8 }));
@@ -989,6 +994,11 @@ export class World {
       // only then, rising into his raised hand.
       // Animated in update(). A physical prop:
       // paper + gold glow, never a text card.
+      // (v2 fix: it used to sit at (0.75, 1.4,
+      // -4.75), right behind the ball rack — the
+      // rack hid it and the hero. Now it floats
+      // at the hero's raised hand in front of
+      // the machine, centre-frame.)
       const tb = new T.Group();
       const tpaper = new T.Mesh(new T.BoxGeometry(0.5, 0.8, 0.03), lam2(rep(receiptTex(), 1, 1), "#ffffff", { rough: 0.9 }));
       tpaper.castShadow = true; tb.add(tpaper);
@@ -996,7 +1006,7 @@ export class World {
       tframe.position.z = -0.01; tb.add(tframe);
       const tglow = new T.Mesh(new T.SphereGeometry(0.12, 8, 6), glowWarm);
       tglow.position.set(0.25, 0.3, 0); tb.add(tglow);
-      tb.position.set(0.75, 1.4, -4.75);
+      tb.position.set(0.95, 1.95, -3.3);
       tb.rotation.set(0.15, 0.5, 0);
       tb.visible = false;
       g.add(tb);
@@ -1170,10 +1180,16 @@ export class World {
       this.twistReceipt.visible = inSix;
       if (inSix) {
         const u6 = clamp01((f - SHOTS[5].a) / Math.max(1, SHOTS[5].b - SHOTS[5].a));
-        this.twistReceipt.position.y = 1.4 + 0.55 * smooth(clamp01(u6 / 0.45)) + 0.05 * Math.sin(tt * 2.2);
+        this.twistReceipt.position.y = 1.95 + 0.5 * smooth(clamp01(u6 / 0.45)) + 0.05 * Math.sin(tt * 2.2);
         this.twistReceipt.rotation.y = 0.5 + 0.25 * Math.sin(tt * 1.3);
       }
     }
+    // the giant receipt: hidden ONLY in shot 3,
+    // where the v1 camera arc swept straight
+    // through it (it filled 70-90% of the frame
+    // there); it stays the spinning motif in
+    // shots 1, 2, 7 and 8.
+    if (this.giantReceipt) this.giantReceipt.visible = id !== 3;
     // the flag receipt: visible only in shot 10, waving on its pole
     // as the hero cheers beside it.
     if (this.flagReceipt) {
