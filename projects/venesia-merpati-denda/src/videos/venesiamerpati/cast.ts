@@ -458,12 +458,17 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // the flock in shock, the officer grinning
     // beside the ban sign.
     pigeons(9, 0, 5.5, -4, 4.0);
-    // HERO at ox -1.7 (left-of-centre): face
-    // clears the centred subtitle words yet
-    // stays inside the 16° half-FOV at frame 0.
+    // HERO at ox -0.9 (left-of-centre): face
+    // clears the centred subtitle words. v1
+    // had him at -1.7 and the render proved his
+    // body half-cut at frame 0 — his centre sat
+    // ~15 deg left of the look dir, so his body
+    // crossed the 16 deg portrait half-FOV edge.
+    // At -0.9 his centre is ~8 deg left, body
+    // fully inside from frame 0.
     // wave 0.7-1.0 = arm RAISED high, pointing
     // at the flock.
-    stand(HERO, -1.7, -3.4, cyc(tt, 11, ["shock", "grin"]), 0.7, 1.0, 1.1);
+    stand(HERO, -0.9, -3.4, cyc(tt, 11, ["shock", "grin"]), 0.7, 1.0, 1.1);
     // PETUGAS grinning beside the ban sign,
     // right-of-centre.
     stand(PETUGAS, 1.9, -3.6, cyc(tt, 14, ["grin", "laugh"]), 0.3, 0.8, 1.6);
