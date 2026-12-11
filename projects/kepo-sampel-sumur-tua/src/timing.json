@@ -1,0 +1,54 @@
+{
+ "fps": 30,
+ "totalFrames": 2700,
+ "scenes": [
+  {
+   "start": 0,
+   "end": 385,
+   "voStart": 0.3,
+   "voDur": 12.09
+  },
+  {
+   "start": 385,
+   "end": 708,
+   "voStart": 12.84,
+   "voDur": 10.326
+  },
+  {
+   "start": 708,
+   "end": 954,
+   "voStart": 23.617,
+   "voDur": 7.74
+  },
+  {
+   "start": 954,
+   "end": 1268,
+   "voStart": 31.806,
+   "voDur": 9.998
+  },
+  {
+   "start": 1268,
+   "end": 1565,
+   "voStart": 42.254,
+   "voDur": 9.45
+  },
+  {
+   "start": 1565,
+   "end": 1904,
+   "voStart": 52.154,
+   "voDur": 10.851
+  },
+  {
+   "start": 1904,
+   "end": 2292,
+   "voStart": 63.455,
+   "voDur": 12.487
+  },
+  {
+   "start": 2292,
+   "end": 2700,
+   "voStart": 76.392,
+   "voDur": 11.976
+  }
+ ]
+}
