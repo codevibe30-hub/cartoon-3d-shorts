@@ -455,11 +455,11 @@ export class World {
       const gemM = new T.MeshBasicMaterial({ color: "#7ae8ff", toneMapped: false });
       this.opalMats.push(gemM);
       const gem = new T.Mesh(new T.IcosahedronGeometry(0.62, 1), gemM);
-      gem.scale.set(1, 1.25, 0.8); g.add(gem);
+      gem.scale.set(0.8, 1.0, 0.64); g.add(gem);
       const coreM = new T.MeshBasicMaterial({ color: "#ffffff", toneMapped: false, transparent: true, opacity: 0.85 });
       this.opalMats.push(coreM);
       const core = new T.Mesh(new T.IcosahedronGeometry(0.34, 1), coreM);
-      core.scale.set(1, 1.3, 0.8); core.position.z = 0.18; g.add(core);
+      core.scale.set(0.8, 1.04, 0.64); core.position.z = 0.18; g.add(core);
       const haloMat = new T.SpriteMaterial({ map: puffTex(), color: "#9ae8ff", transparent: true, depthWrite: false, opacity: 0.55 });
       const halo = new T.Sprite(haloMat);
       halo.scale.set(2.6, 2.6, 1); halo.renderOrder = 3; g.add(halo);

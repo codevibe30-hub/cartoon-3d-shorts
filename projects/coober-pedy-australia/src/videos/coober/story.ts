@@ -136,8 +136,8 @@ export const camAt = (id: number, f: number): Cam => {
       // MOCKERY MEDIUM ARC mengelilingi trio di depan
       // pintu utama; warga terus keluar-masuk di latar.
       return full({
-        pos: mix3([4.0, 2.5, 1.6], [-4.0, 2.8, 1.0], seg(u, 0, 1)),
-        look: [0, 2.0, -3.2],
+        pos: mix3([4.2, 2.6, 4.6], [-4.2, 2.9, 4.0], seg(u, 0, 1)),
+        look: [0, 2.0, -2.6],
         fov: 52,
       });
     case 4:
@@ -163,7 +163,7 @@ export const camAt = (id: number, f: number): Cam => {
       // batu: kilau warna memenuhi frame, hero + teman
       // mengintip dari sisi, kamera tracking nempel.
       return full({
-        pos: mix3([cx + 1.1, 2.1, -0.4], [cx - 1.0, 1.8, -1.2], seg(u, 0, 1)),
+        pos: mix3([cx + 1.3, 2.2, 0.7], [cx - 1.2, 1.9, -0.1], seg(u, 0, 1)),
         look: [cx, 1.55, -3.4],
         fov: 50,
       });
