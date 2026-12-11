@@ -481,7 +481,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // ASAL-USUL orbit kantor: kotak parcel barang meja,
     // bos menata parcel, amplop melayang.
     bounce(HERO, -1.2, -3.8, cyc(tt, 11, ["grin", "laugh", "shock"], 0.5), 1.08, 3.2);
-    bubble(-0.35, -3.8, "Sejak 2022!", 0.3, 0.75, 1.9);
+    bubble(-0.35, -3.8, "100+ jasa sejenis!", 0.3, 0.75, 1.9);
     bounce(TEMAN, 1.3, -4.2, cyc(tt, 16, ["laugh", "grin"], 0.55), 1, 3.0);
     stand(GUIDE, 3.0, -3.4, cyc(tt, 88, ["grin", "laugh"], 0.55), 0.8, 1.0, 1.8);
     bounce(ANAK, -3.1, -4.8, cyc(tt, 71, ["grin", "laugh"], 0.45), 0.72, 3.8);
@@ -494,7 +494,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     walk(HERO, -2.8, -2.2, 2.2, -2.6, u, cyc(tt, 11, ["shock", "grin"], 0.55), "stroll", 1.05);
     walk(TEMAN, -3.6, -3.4, 1.4, -3.7, u, cyc(tt, 16, ["grin", "laugh"], 0.55), "stroll");
     stand(GUIDE, 3.1, -3.0, cyc(tt, 88, ["grin", "laugh"], 0.55), 0.8, 1.0, 1.8);
-    bubble(1.35, -3.0, "1 dari 5 anak muda!", 0.35, 0.75, 2.2);
+    bubble(1.35, -3.0, "Ditolak, bukan urusan kami!", 0.35, 0.75, 2.2);
     bounce(ANAK, -1.6, -4.8, cyc(tt, 71, ["grin", "laugh"], 0.5), 0.72);
     walk(WARGA, 3.4, -5.2, -3.2, -5.5, u, cyc(tt, 41, ["neutral", "grin"], 0.65), "stroll", 0.95);
     motes(-4.0, 6.0, "resignmote8");
