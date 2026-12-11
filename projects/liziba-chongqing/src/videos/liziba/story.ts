@@ -47,7 +47,7 @@ export const lin = (pts: [number, number][], x: number) => {
 export const SET_CXS = [0, 0, 0, 0, -40, 40, 40, 40, 80, 0];
 export const GROUND_Y = 0;
 export const TRAIN_Y = 6.2;
-export const TRAIN_Z = -6.5;
+export const TRAIN_Z = -4.55;
 export const BUILDING = { w: 11, h: 13.5, frontZ: -5.5 };
 
 // ---------------- shots ----------------
@@ -92,7 +92,7 @@ export const camAt = (id: number, f: number): Cam => {
       // HOOK WIDE TRACKING: monorel sudah masuk gedung
       // sejak frame 0, hero + warga menunjuk ke atas.
       return full({
-        pos: mix3([-6.5, 4.2, 8.5], [6.0, 3.4, 7.5], seg(u, 0, 1)),
+        pos: mix3([-6.0, 3.6, 7.2], [5.6, 3.0, 6.6], seg(u, 0, 1)),
         look: mix3([-1.0, 5.6, -6], [1.0, 5.2, -6], seg(u, 0, 1)),
         fov: 58,
       });
@@ -132,7 +132,7 @@ export const camAt = (id: number, f: number): Cam => {
       // TWIST EXTREME CLOSE-UP muka monorel di peron:
       // kereta memenuhi frame, hero mengintip dari sisi.
       return full({
-        pos: mix3([cx + 1.6, 2.2, 0.8], [cx - 1.4, 1.9, -0.2], seg(u, 0, 1)),
+        pos: mix3([cx + 2.2, 2.4, 2.6], [cx - 2.0, 2.1, 1.8], seg(u, 0, 1)),
         look: [cx, 1.8, -4.2],
         fov: 50,
       });

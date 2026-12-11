@@ -33,25 +33,25 @@ const skyTexDay = () => ctex("sky_day", 256, 512, (g) => {
 });
 // Black volcanic gravel: dense multi-tone speckle +
 // downhill streaks so the cone never reads flat.
-const gravelTex = () => ctex("cpSandstone", 512, 512, (g, r) => {
-  g.fillStyle = "#9c4a28"; g.fillRect(0, 0, 512, 512);
+const gravelTex = () => ctex("lzConcrete", 512, 512, (g, r) => {
+  g.fillStyle = "#d8cfc0"; g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 9000; i++) {
     const v = r();
-    g.fillStyle = v < 0.42 ? `rgba(${58 + r() * 42 | 0},${52 + r() * 36 | 0},${46 + r() * 30 | 0},${0.35 + r() * 0.4})`
-      : v < 0.72 ? `rgba(${18 + r() * 22 | 0},${16 + r() * 18 | 0},${15 + r() * 16 | 0},${0.4 + r() * 0.4})`
-      : v < 0.9 ? `rgba(${104 + r() * 44 | 0},${88 + r() * 34 | 0},${70 + r() * 26 | 0},${0.25 + r() * 0.35})`
-      : `rgba(${140 + r() * 50 | 0},${84 + r() * 30 | 0},${52 + r() * 22 | 0},${0.2 + r() * 0.3})`;
+    g.fillStyle = v < 0.42 ? `rgba(${196 + r() * 30 | 0},${188 + r() * 26 | 0},${170 + r() * 22 | 0},${0.3 + r() * 0.35})`
+      : v < 0.72 ? `rgba(${150 + r() * 30 | 0},${142 + r() * 26 | 0},${126 + r() * 20 | 0},${0.25 + r() * 0.3})`
+      : v < 0.9 ? `rgba(${226 + r() * 24 | 0},${218 + r() * 20 | 0},${198 + r() * 18 | 0},${0.25 + r() * 0.3})`
+      : `rgba(${170 + r() * 30 | 0},${160 + r() * 24 | 0},${140 + r() * 20 | 0},${0.2 + r() * 0.25})`;
     g.beginPath(); g.ellipse(r() * 512, r() * 512, 1.5 + r() * 5, 1 + r() * 3.5, r() * 3, 0, Math.PI * 2); g.fill();
   }
   for (let i = 0; i < 90; i++) {
     const x = r() * 512;
-    g.fillStyle = r() < 0.5 ? "rgba(12,10,10,0.35)" : "rgba(150,132,112,0.22)";
+    g.fillStyle = r() < 0.5 ? "rgba(120,112,98,0.28)" : "rgba(240,234,220,0.3)";
     g.fillRect(x, r() * 300, 2 + r() * 5, 90 + r() * 260);
   }
 });
 // Dry savanna foot: tan earth + olive grass speckle.
-const dryTex = () => ctex("cpRedSand", 512, 512, (g, r) => {
-  g.fillStyle = "#c47a44"; g.fillRect(0, 0, 512, 512);
+const dryTex = () => ctex("lzCityGround", 512, 512, (g, r) => {
+  g.fillStyle = "#9aa88e"; g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 5200; i++) {
     const v = r();
     g.fillStyle = v < 0.45 ? `rgba(${150 + r() * 50 | 0},${132 + r() * 40 | 0},${74 + r() * 30 | 0},${0.25 + r() * 0.35})`
@@ -89,12 +89,12 @@ const woodTex = () => ctex("cpWood", 256, 256, (g, r) => {
     }
   }
 });
-const rockTex = () => ctex("cpRock", 256, 256, (g, r) => {
-  g.fillStyle = "#8a5a3c"; g.fillRect(0, 0, 256, 256);
+const rockTex = () => ctex("lzPlaster", 256, 256, (g, r) => {
+  g.fillStyle = "#e6dcc8"; g.fillRect(0, 0, 256, 256);
   for (let i = 0; i < 2400; i++) {
     const v = r();
-    g.fillStyle = v < 0.5 ? `rgba(${86 + r() * 40 | 0},${76 + r() * 34 | 0},${64 + r() * 28 | 0},${0.25 + r() * 0.35})`
-      : `rgba(${22 + r() * 24 | 0},${20 + r() * 20 | 0},${18 + r() * 16 | 0},${0.3 + r() * 0.35})`;
+    g.fillStyle = v < 0.5 ? `rgba(${214 + r() * 28 | 0},${202 + r() * 24 | 0},${180 + r() * 20 | 0},${0.25 + r() * 0.3})`
+      : `rgba(${188 + r() * 26 | 0},${176 + r() * 22 | 0},${154 + r() * 18 | 0},${0.22 + r() * 0.28})`;
     g.fillRect(r() * 256, r() * 256, 2 + r() * 7, 2 + r() * 5);
   }
 });
@@ -468,14 +468,14 @@ export class World {
     // walls, beamed ceiling, warm floor. Front open
     // toward the camera, which stays INSIDE (z <= 3).
     const roomShell = (g: THREE.Object3D, wallH: number, floorCol: string) => {
-      const wallM = lam2(rep(gravelTex(), 5, 2), "#e8c4a0");
+      const wallM = lam2(rep(gravelTex(), 5, 2), "#f4ead8");
       const back = new T.Mesh(new T.BoxGeometry(17, wallH, 0.7), wallM);
       back.position.set(0, wallH / 2, -7.6); back.receiveShadow = true; g.add(back);
       for (const sx of [-1, 1]) {
         const side = new T.Mesh(new T.BoxGeometry(0.7, wallH, 13), wallM);
         side.position.set(sx * 8.2, wallH / 2, -1.6); side.receiveShadow = true; g.add(side);
       }
-      const ceil = new T.Mesh(new T.BoxGeometry(17, 0.6, 13.5), lam2(rep(rockTex(), 5, 3), "#c89878"));
+      const ceil = new T.Mesh(new T.BoxGeometry(17, 0.6, 13.5), lam2(rep(rockTex(), 5, 3), "#e8dcc4"));
       ceil.position.set(0, wallH + 0.25, -1.6); g.add(ceil);
       for (let i = 0; i < 5; i++) {
         const beamM = new T.Mesh(new T.BoxGeometry(16.4, 0.24, 0.3), woodM);
@@ -485,9 +485,9 @@ export class World {
       floor.position.set(0, -0.14, -1.4); floor.receiveShadow = true; g.add(floor);
       // rock arch niches + warm wall lamps on the back wall
       for (const nx of [-5.6, 5.6]) {
-        const niche = new T.Mesh(new T.CircleGeometry(1.05, 20, 0, Math.PI), lam2(null, "#8a5a3c"));
+        const niche = new T.Mesh(new T.CircleGeometry(1.05, 20, 0, Math.PI), lam2(null, "#c8b898"));
         niche.position.set(nx, 2.5, -7.22); g.add(niche);
-        const nicheBox = new T.Mesh(new T.BoxGeometry(2.1, 2.5, 0.1), lam2(null, "#8a5a3c"));
+        const nicheBox = new T.Mesh(new T.BoxGeometry(2.1, 2.5, 0.1), lam2(null, "#c8b898"));
         nicheBox.position.set(nx, 1.25, -7.22); g.add(nicheBox);
       }
       const lampM = new T.MeshBasicMaterial({ color: "#ffd98a", toneMapped: false });

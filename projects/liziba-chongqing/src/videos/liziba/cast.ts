@@ -431,7 +431,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   }
   if (id === 5) {
     stand(HERO, -1.3, -3.4, cyc(tt, 11, ["shock", "nervous", "dazed"], 0.42), 0.3, 0.7, 1.7, 1.12);
-    bubble(-0.5, -3.4, "Nggak keganggu?!", 0.3, 0.85, 2.1);
+    bubble(0.35, -3.4, "Nggak keganggu?!", 0.3, 0.85, 2.1);
     bounce(TEMAN, 1.5, -4.4, cyc(tt, 16, ["laugh", "grin"], 0.5), 1, 3.0);
     stand(GUIDE, 2.9, -3.2, cyc(tt, 88, ["laugh", "grin"], 0.5), 0.8, 1.0, 1.9);
     bounce(ANAK, -3.0, -4.6, cyc(tt, 71, ["grin", "laugh"], 0.45), 0.72, 3.6);
@@ -469,7 +469,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   if (id === 10) {
     birds(7, 0, 15, -13, 5, 1.1);
     bounce(HERO, -1.2, -0.6, cyc(tt, 11, ["laugh", "grin"], 0.5), 1.1, 3.4);
-    bubble(-0.4, -0.6, "Lewat tengah gedung!", 0.35, 0.85, 2.3);
     bounce(TEMAN, 1.6, -1.2, cyc(tt, 16, ["laugh", "grin"], 0.5), 1, 3.4);
     bounce(ANAK, 3.3, -0.6, cyc(tt, 71, ["laugh", "grin"], 0.45), 0.72, 3.6);
     stand(GUIDE, -3.4, -1.4, cyc(tt, 88, ["grin", "laugh"], 0.55), 0.8, 1.0, 1.9);
