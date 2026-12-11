@@ -488,7 +488,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     stand(TEMAN, -1.5, -3.6, flap, 0.3, 0.75, 1.9);
     bubble(-0.6, -3.6, "Bukit pasir item?!", 0.1, 0.78, 1.9);
     stand(GUIDE, 1.6, -3.9, cyc(tt, 88, ["laugh", "grin"], 0.5), 0.8, 1.0, 2.0);
-    bubble(1.6, -3.9, "Meletus 23 kali!", 0.55, 0.78, 1.8);
+    bubble(0.6, -3.9, "Meletus 23 kali!", 0.55, 0.72, 1.6);
     stand(HERO, 0.1, -2.9, cyc(tt, 11, ["nervous", "grin", "shock"], 0.5), 0.3, 0.55, 1.6);
     rider(RIDER, riderAt(3, u, 0), cyc(tt, 41, ["grin", "laugh"], 0.55), 0.95, true, 1.0);
     queue(3, 0.04, 8.6);
@@ -552,7 +552,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     rider(DARRYN, gagAt(u, 0), cyc(tt, 51, ["shock", "laugh"], 0.45), 1.05, false, 1.2);
     rider(TEMAN, gagAt(u, 1), cyc(tt, 16, ["laugh", "shock"], 0.45), 1.05, false, 1.2);
     walk(HERO, -2.9, -0.7, 1.9, -1.1, u, cyc(tt, 11, ["laugh", "shock"], 0.5), "march");
-    bubble(0, -0.9, "Pintu kulkas?!", 0.35, 0.8);
+    bubble(1.1, -0.9, "Pintu kulkas?!", 0.35, 0.72);
     stand(GUIDE, 3.3, -1.9, cyc(tt, 88, ["laugh", "grin"], 0.5), 0.8, 1.0, 2.0);
     bounce(ANAK, -3.6, -1.6, cyc(tt, 71, ["laugh", "grin"], 0.45), 0.72);
     birds(2, 0, 12, -12, 3.5);
@@ -578,7 +578,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
         w, h: w * 0.56, soft: true, rot: ph - 0.5,
       });
     }
-    bubbleY(tx, ty + 0.6, tz, "Bakso kerikil!", 0.5, 0.75);
+    bubbleY(tx - 1.4, ty + 0.6, tz, "Bakso kerikil!", 0.5, 0.7);
     for (const [ox, oy, sc] of [[-2.6, 1.6, 3.4], [2.9, 2.4, 2.8]] as [number, number, number][]) {
       out.fx.push({
         key: "speed", cw: 512, ch: 256, draw: drawSpeed,
