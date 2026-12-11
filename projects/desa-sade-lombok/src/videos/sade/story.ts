@@ -54,8 +54,8 @@ export const lin = (pts: [number, number][], x: number) => {
 export const SET_CXS = [0, 0, 0, 0, 40, 40, 40, 40, 0, 0];
 export const GROUND_Y = 0;
 export const BALE_Z = -6.5;
-export const MOP_SPOT = { x: 0.2, z: -2.6 };
-export const BUFFALO_SPOT = { x: 3.6, z: -2.4 };
+export const MOP_SPOT = { x: 0.2, z: -2.25 };
+export const BUFFALO_SPOT = { x: 2.65, z: -1.35 };
 
 // ---------------- shots ----------------
 export type Light = LightName;

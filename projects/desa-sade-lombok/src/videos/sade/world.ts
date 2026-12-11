@@ -208,7 +208,8 @@ export class World {
     const rockM = lam2(rep(rockTex(), 1, 1), "#ffffff");
     const thatchM = lam2(rep(thatchTex(), 2, 2), "#ffffff");
     const thatchDarkM = lam2(rep(thatchTex(), 2, 2), "#c8a878");
-    const bedekM = lam2(rep(bedekTex(), 2, 1), "#ffffff");
+    const bedekM = lam2(rep(bedekTex(), 3, 2), "#ffffff");
+    const bedekWallM = lam2(rep(bedekTex(), 7, 3), "#e8d8c0");
     const clayM = lam2(rep(clayTex(), 3, 3), "#ffffff");
     const clothM = lam2(rep(clothTex(), 1, 1), "#ffffff");
     const darkM = lam2(null, "#2c2118");
@@ -527,7 +528,8 @@ export class World {
       const tailTuft = new T.Mesh(new T.ConeGeometry(0.14, 0.5, 8), darkM);
       tailTuft.position.set(-0.24, -1.35, 0); tailTuft.rotation.x = Math.PI; tail.add(tailTuft);
       g.position.set(BUFFALO_SPOT.x, 0, BUFFALO_SPOT.z);
-      g.rotation.y = -0.55;
+      g.rotation.y = -0.85;
+      g.scale.setScalar(0.92);
       this.group.add(g);
       this.buffalo = g;
       this.buffaloHead = head;
@@ -590,8 +592,8 @@ export class World {
         const m = new T.Mesh(craggyCone(rad, h, r() * 10), mat);
         m.position.set(x, h / 2 - 0.4, z); m.castShadow = true; m.receiveShadow = true; g.add(m);
       };
-      mesa(-40, -88, 17, 11, hillM); mesa(42, -95, 19, 12, hillM2); mesa(-6, -120, 23, 14, hillM);
-      mesa(26, -78, 12, 9, hillM2); mesa(-28, -72, 11, 8, hillM2);
+      mesa(-48, -112, 19, 11, hillM); mesa(50, -118, 21, 12, hillM2); mesa(-6, -138, 25, 14, hillM);
+      mesa(32, -102, 13, 9, hillM2); mesa(-34, -98, 12, 8, hillM2);
       const moteTex = moteSpriteTex();
       for (let i = 0; i < 7; i++) {
         const mat = new T.SpriteMaterial({ map: moteTex, color: "#fff2c8", transparent: true, depthWrite: false, opacity: 0.75 });
@@ -609,7 +611,7 @@ export class World {
       // packed-earth village lane
       const lane = new T.Mesh(new T.BoxGeometry(4.2, 0.07, 26), lam2(rep(clayTex(), 2, 8), "#d8b088"));
       lane.position.set(0, 0.04, -3); lane.receiveShadow = true; g.add(lane);
-      const yard = new T.Mesh(new T.CircleGeometry(8.5, 28), lam2(rep(clayTex(), 5, 5), "#c8a878"));
+      const yard = new T.Mesh(new T.CircleGeometry(8.5, 28), lam2(rep(clayTex(), 5, 5), "#e0c098"));
       yard.rotation.x = -Math.PI / 2; yard.position.set(0, 0.03, -3.5); yard.scale.y = 0.75;
       yard.receiveShadow = true; g.add(yard);
       // THE main bale (frame-0 anomaly) + rows of bale
@@ -645,10 +647,10 @@ export class World {
       const g = new T.Group(); g.position.set(40, 0, 0); this.group.add(g);
       const wallH = 5.2;
       // bedek back + side walls, thatch ceiling
-      const back = box(g, 0, wallH / 2, -7.6, 17, wallH, 0.7, bedekM);
+      const back = box(g, 0, wallH / 2, -7.6, 17, wallH, 0.7, bedekWallM);
       back.castShadow = false;
       for (const sx of [-1, 1]) {
-        const side = box(g, sx * 8.2, wallH / 2, -1.6, 0.7, wallH, 13, bedekM);
+        const side = box(g, sx * 8.2, wallH / 2, -1.6, 0.7, wallH, 13, bedekWallM);
         side.castShadow = false;
       }
       const ceil = box(g, 0, wallH + 0.25, -1.6, 17, 0.6, 13.5, thatchDarkM);
@@ -825,7 +827,7 @@ export class World {
     this.buffalo.visible = exterior;
     if (exterior) {
       this.buffalo.position.y = 0.03 * Math.sin(tt * 1.8);
-      this.buffalo.rotation.y = -0.55 + 0.08 * Math.sin(tt * 0.45);
+      this.buffalo.rotation.y = -0.85 + 0.08 * Math.sin(tt * 0.45);
       this.buffaloHead.rotation.z = 0.09 * Math.sin(tt * 1.1 + 0.6);
       this.buffaloHead.rotation.y = 0.16 * Math.sin(tt * 0.7);
       this.buffaloHead.position.y = 1.72 + 0.06 * Math.sin(tt * 2.0 + 1);

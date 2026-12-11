@@ -415,7 +415,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // HOOK: bale utama raksasa frame 0, ibu mengepel
     // teras + kerbau (world) bergerak, hero kaget kiri.
     birds(5, 0, 12.4, -12, 4.5);
-    mop(MOP_SPOT.x, 0.51, MOP_SPOT.z, 1.05);
+    mop(MOP_SPOT.x, 0.51, MOP_SPOT.z, 1.18);
     bounce(HERO, -2.9, -0.4, cyc(tt, 11, ["shock", "pained", "grin"], 0.45), 1.08, 3.8);
     bounce(TEMAN, 2.6, 0.6, cyc(tt, 16, ["shock", "laugh"], 0.5), 1, 3.4);
     laneFolks(3, 0.12);
@@ -439,9 +439,9 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // flap, GUIDE tertawa menunjuk lantai, ibu pel.
     const flap: Expr = u < 0.55 ? (Math.floor(f / 3) % 2 === 0 ? "laugh" : "grin") : "grin";
     stand(TEMAN, -1.6, -0.9, flap, 0.3, 0.75, 1.9);
-    bubble(-0.3, -0.9, "Rumahnya jorok?!", 0.1, 0.85, 2.2);
+    bubble(0.15, -0.9, "Rumahnya jorok?!", 0.1, 0.8, 1.9);
     stand(GUIDE, 1.7, -1.2, cyc(tt, 88, ["laugh", "grin"], 0.5), 0.8, 1.0, 2.0);
-    bubble(0.4, -1.2, "Lantai lu tuh!", 0.55, 0.8, 2.0);
+    bubble(0.15, -1.2, "Lantai lu tuh!", 0.55, 0.75, 1.8);
     stand(HERO, 0.1, -0.2, cyc(tt, 11, ["nervous", "grin", "shock"], 0.5), 0.3, 0.55, 1.6);
     mop(MOP_SPOT.x + 0.8, 0.51, MOP_SPOT.z - 0.4, 0.95);
     bounce(ANAK, 3.0, -0.2, cyc(tt, 71, ["laugh", "grin"], 0.5), 0.72);
@@ -463,7 +463,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // WAIT close-up interior bale: hero bingung besar,
     // teman santai di tikar, pemandu + anak bergerak.
     stand(HERO, -1.3, -3.4, cyc(tt, 11, ["shock", "nervous", "dazed"], 0.42), 0.3, 0.7, 1.7, 1.12);
-    bubble(-0.5, -3.4, "Nggak bau?!", 0.3, 0.85, 2.0);
+    bubble(0.1, -3.4, "Nggak bau?!", 0.3, 0.8, 1.9);
     bounce(TEMAN, 1.5, -4.4, cyc(tt, 16, ["laugh", "grin"], 0.5), 1, 3.0);
     stand(GUIDE, 2.9, -3.2, cyc(tt, 88, ["laugh", "grin"], 0.5), 0.8, 1.0, 1.9);
     bounce(ANAK, -3.0, -4.6, cyc(tt, 71, ["grin", "laugh"], 0.45), 0.72, 3.6);
@@ -473,16 +473,16 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
   if (id === 6) {
     // TWIST extreme close-up lantai mengkilap + batu
     // gosok (world) memenuhi frame, trio mengintip.
-    stand(HERO, -1.55, -3.3, cyc(tt, 11, ["shock", "grin", "laugh"], 0.45), 0.55, 1.0, 2.2, 1.15);
-    bounce(TEMAN, 1.6, -3.5, cyc(tt, 16, ["shock", "laugh"], 0.5), 1.05, 3.4);
-    stand(GUIDE, 2.9, -4.6, cyc(tt, 88, ["grin", "laugh"], 0.55), 0.8, 1.0, 1.8);
+    stand(HERO, -1.12, -3.3, cyc(tt, 11, ["shock", "grin", "laugh"], 0.45), 0.55, 1.0, 2.2, 1.15);
+    bounce(TEMAN, 1.12, -3.5, cyc(tt, 16, ["shock", "laugh"], 0.5), 1.05, 3.4);
+    stand(GUIDE, 2.15, -4.6, cyc(tt, 88, ["grin", "laugh"], 0.55), 0.8, 1.0, 1.8);
   }
 
   if (id === 7) {
     // FUNGSI orbit interior: tikar, tungku, tenun,
     // nyamuk kabur (world), trio santai hangat.
     bounce(HERO, -1.2, -3.8, cyc(tt, 11, ["grin", "laugh", "shock"], 0.5), 1.08, 3.2);
-    bubble(-1.1, -3.8, "Nyamuk kabur!", 0.3, 0.8, 2.1);
+    bubble(-0.35, -3.8, "Nyamuk kabur!", 0.3, 0.75, 1.9);
     bounce(TEMAN, 1.3, -4.2, cyc(tt, 16, ["laugh", "grin"], 0.55), 1, 3.0);
     stand(GUIDE, 3.0, -3.4, cyc(tt, 88, ["grin", "laugh"], 0.55), 0.8, 1.0, 1.8);
     bounce(ANAK, -3.1, -4.8, cyc(tt, 71, ["grin", "laugh"], 0.45), 0.72, 3.8);
@@ -495,7 +495,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     walk(HERO, -2.8, -2.2, 2.2, -2.6, u, cyc(tt, 11, ["shock", "grin"], 0.55), "stroll", 1.05);
     walk(TEMAN, -3.6, -3.4, 1.4, -3.7, u, cyc(tt, 16, ["grin", "laugh"], 0.55), "stroll");
     stand(GUIDE, 3.1, -3.0, cyc(tt, 88, ["grin", "laugh"], 0.55), 0.8, 1.0, 1.8);
-    bubble(2.2, -3.0, "Wajib nunduk!", 0.35, 0.8, 2.1);
+    bubble(1.35, -3.0, "Wajib nunduk!", 0.35, 0.75, 1.9);
     bounce(ANAK, -1.6, -4.8, cyc(tt, 71, ["grin", "laugh"], 0.5), 0.72);
     walk(WARGA, 3.4, -5.2, -3.2, -5.5, u, cyc(tt, 41, ["neutral", "grin"], 0.65), "stroll", 0.95);
     motes(-4.0, 6.0, "sademote8");
@@ -507,7 +507,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     bounce(HERO, -1.3, -2.4, cyc(tt, 11, ["shock", "laugh", "grin"], 0.45), 1.1, 3.6);
     bounce(TEMAN, 0.6, -3.2, cyc(tt, 16, ["laugh", "shock"], 0.5), 1, 3.4);
     stand(PENENUN, 2.7, -2.8, cyc(tt, 56, ["grin", "laugh"], 0.55), 0.8, 1.0, 1.9);
-    bubble(1.9, -2.8, "15 generasi!", 0.3, 0.8, 2.0);
+    bubble(1.15, -2.8, "15 generasi!", 0.3, 0.75, 1.8);
     mop(MOP_SPOT.x - 0.9, 0.51, MOP_SPOT.z - 0.3, 0.92);
     bounce(ANAK, -3.2, -3.4, cyc(tt, 71, ["grin", "laugh"], 0.45), 0.72, 3.8);
     birds(4, 0, 11.5, -12, 4.5, 1.2);
@@ -520,7 +520,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     birds(7, 0, 13, -13, 5, 1.1);
     laneFolks(4, 0.11);
     walk(HERO, 0, -1.6, 0.6, 1.8, u, cyc(tt, 11, ["laugh", "grin"], 0.5), "march", 1.1);
-    bubble(0.4, 0.6, "Nyamuk kabur duluan!", 0.4, 0.85, 2.6);
+    bubble(0.2, 0.6, "Nyamuk kabur duluan!", 0.4, 0.8, 2.3);
     mop(MOP_SPOT.x + 1.0, 0.51, MOP_SPOT.z, 0.95);
     bounce(TEMAN, -3.1, -0.6, cyc(tt, 16, ["laugh", "grin"], 0.5), 1, 3.4);
     bounce(ANAK, 3.3, -0.4, cyc(tt, 71, ["laugh", "grin"], 0.45), 0.72, 3.6);
