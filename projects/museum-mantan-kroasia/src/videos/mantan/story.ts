@@ -53,7 +53,7 @@ export const SET_CXS = [0, 0, 0, 0, 40, 40, 40, 40, 0, 0];
 export const GROUND_Y = 0;
 export const BALE_Z = -9.5;
 export const MOP_SPOT = { x: -0.6, z: -2.4 };
-export const BUFFALO_SPOT = { x: 2.65, z: -1.35 };
+export const BUFFALO_SPOT = { x: 2.15, z: -2.3 };
 
 // ---------------- shots ----------------
 export type Light = LightName;

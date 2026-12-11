@@ -688,11 +688,8 @@ export class World {
     const dressVillage = (g: THREE.Object3D, cx: number) => {
       const treeSpots: [number, number, number][] = [[-10.5, -5, 1.5], [10.8, -6, 1.6], [-13, -11, 1.9], [13.5, -12, 2.0], [-8.5, 2.5, 1.15], [9, 3, 1.2]];
       for (const [x, z, s] of treeSpots) tree(g, x, z, s);
-      palm(g, -7.8, -2.5, 1.25); palm(g, 8.4, -1.5, 1.1); palm(g, -12.5, -7, 1.5); palm(g, 12.8, -8, 1.4);
       for (const [x, z, s] of [[-5.6, 2.8, 1.4], [6.2, 3.1, 1.5], [-7.2, -3.5, 1.1], [7.6, -4, 1.15], [-4.6, 0.5, 0.95], [5.2, 0.2, 1.0]] as [number, number, number][]) bush(g, x, z, s);
-      for (let i = 0; i < 18; i++) tuft(g, rr2(-12, 12), rr2(-4.5, 5.5), rr2(0.8, 1.5));
-      for (let i = 0; i < 10; i++) rock(g, rr2(-12, 12), 0.18, rr2(-5, 4.5), rr2(0.3, 0.8));
-      fence(g, -8.2, 3.6, 6, 0.22); fence(g, 3.8, 4.0, 6, -0.18);
+      for (let i = 0; i < 10; i++) tuft(g, (i % 2 ? 1 : -1) * rr2(7.5, 12), rr2(-4.5, 5.5), rr2(0.8, 1.3));
       // distant jagged green hills
       const hillM = lam2(rep(leafTex(), 4, 2), "#7ab85e");
       const hillM2 = lam2(rep(leafTex(), 4, 2), "#5a9a4e");
