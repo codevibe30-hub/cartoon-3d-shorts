@@ -17,8 +17,8 @@ const SUBS = [
   "Logikanya sederhana. Orang tua dulu membuat larangan agar anak-anak menjauh dari sumur. Karena yang berbahaya bukan yang mengetuk, tapi yang membuatmu mendekat.",
 ];
 
-const INK = "#07090d";
-const INK2 = "#0d1117";
+const INK = "#0d1219";
+const INK2 = "#1a2230";
 
 const Trees: React.FC<{ y: number; color: string; seed: number }> = ({ y, color, seed }) => {
   const trees = Array.from({ length: 26 }, (_, i) => {
@@ -35,7 +35,7 @@ const Trees: React.FC<{ y: number; color: string; seed: number }> = ({ y, color,
 };
 
 const Well: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`} fill={INK}>
+  <g transform={`translate(${x} ${y}) scale(${s})`} fill={INK} stroke="#3d4c66" strokeWidth={2}>
     <rect x={-150} y={-330} width={26} height={330} />
     <rect x={124} y={-330} width={26} height={330} />
     <polygon points="-210,-320 0,-430 210,-320 170,-300 0,-392 -170,-300" />
@@ -51,7 +51,7 @@ const Well: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (
 
 const House: React.FC<{ x: number; y: number; s: number; lit: boolean }> = ({ x, y, s, lit }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <g fill={INK}>
+    <g fill={INK} stroke="#3d4c66" strokeWidth={2}>
       <polygon points="-330,-250 0,-420 330,-250 270,-228 0,-372 -270,-228" />
       <rect x={-260} y={-240} width={520} height={240} />
       <rect x={-300} y={-16} width={600} height={16} />
@@ -66,7 +66,7 @@ const House: React.FC<{ x: number; y: number; s: number; lit: boolean }> = ({ x,
 );
 
 const Figure: React.FC<{ x: number; y: number; s: number; flip?: boolean }> = ({ x, y, s, flip }) => (
-  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} fill={INK}>
+  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} fill={INK} stroke="#3d4c66" strokeWidth={2}>
     <circle cx={0} cy={-468} r={42} />
     <path d="M-34 -428 Q0 -446 34 -428 L46 -250 L30 -246 L26 -120 L40 0 L8 0 L0 -150 L-8 0 L-40 0 L-26 -120 L-30 -246 L-46 -250 Z" />
     <path d="M-40 -410 L-96 -250 L-72 -238 L-30 -330 Z" />
@@ -106,7 +106,7 @@ export const KepoFrame: React.FC = () => {
   const dawn = idx === 5 ? interpolate(p, [0.35, 1], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
 
   const skyTop = dawn > 0 ? "#2b3550" : "#0a0f1c";
-  const skyBot = dawn > 0 ? "#8a5a3a" : "#3a2c22";
+  const skyBot = dawn > 0 ? "#a06a42" : "#5c4230";
 
   return (
     <AbsoluteFill style={{ background: "#05070b", fontFamily: "Nunito, sans-serif" }}>
@@ -116,7 +116,7 @@ export const KepoFrame: React.FC = () => {
           <defs>
             <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={skyTop} />
-              <stop offset="62%" stopColor="#1b1e2a" />
+              <stop offset="62%" stopColor="#262b3d" />
               <stop offset="100%" stopColor={skyBot} />
             </linearGradient>
             <radialGradient id="vig" cx="50%" cy="46%" r="75%">
@@ -136,18 +136,18 @@ export const KepoFrame: React.FC = () => {
           ))}
           <circle cx={1610} cy={168} r={74} fill="#e9e4d2" opacity={0.92} />
           <circle cx={1578} cy={146} r={66} fill={skyTop} opacity={0.55} />
-          <path d="M0 640 Q420 540 900 612 T1920 590 L1920 1080 L0 1080 Z" fill="#11161f" />
-          <Trees y={700} color="#0c1017" seed={13} />
-          <path d="M0 800 Q560 730 1180 788 T1920 770 L1920 1080 L0 1080 Z" fill="#080b10" />
-          <Trees y={845} color="#05070a" seed={29} />
+          <path d="M0 640 Q420 540 900 612 T1920 590 L1920 1080 L0 1080 Z" fill="#1a2231" />
+          <Trees y={700} color="#141b28" seed={13} />
+          <path d="M0 800 Q560 730 1180 788 T1920 770 L1920 1080 L0 1080 Z" fill="#0b0f16" />
+          <Trees y={905} color="#070a0f" seed={29} />
 
-          {idx === 0 && (<><Well x={960} y={940} s={1.25} /><Figure x={560} y={945} s={0.92} /></>)}
+          {idx === 0 && (<><Well x={1030} y={960} s={1.5} /><Figure x={540} y={960} s={1.08} /></>)}
           {idx === 1 && (<><House x={640} y={920} s={1.05} lit /><Well x={1500} y={935} s={0.8} /><Figure x={1080} y={940} s={0.9} /></>)}
-          {idx === 2 && (<><House x={430} y={925} s={0.95} lit /><Well x={1330} y={945} s={1.05} /></>)}
-          {idx === 3 && (<><House x={400} y={925} s={0.9} lit /><Well x={1220} y={955} s={1.35} /><Figure x={760} y={950} s={0.95} /></>)}
+          {idx === 2 && (<><House x={430} y={925} s={0.95} lit /><Well x={1330} y={960} s={1.3} /></>)}
+          {idx === 3 && (<><House x={400} y={925} s={0.9} lit /><Well x={1260} y={970} s={1.6} /><Figure x={730} y={965} s={1.1} /></>)}
           {idx === 4 && (<><House x={900} y={960} s={1.5} lit /><HandShadow opacity={interpolate(p, [0.45, 0.8], [0, 0.85], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} /></>)}
           {idx === 5 && (<><House x={620} y={925} s={1.05} lit={false} /><Well x={1520} y={935} s={0.85} /><Footprints /></>)}
-          {idx >= 6 && (<><Well x={1450} y={940} s={0.95} /><Figure x={420} y={945} s={0.9} /></>)}
+          {idx >= 6 && (<><Well x={1480} y={960} s={1.25} /><Figure x={430} y={960} s={1.05} /></>)}
 
           {(idx === 2 || idx === 3) && (
             <circle cx={idx === 2 ? 560 : 800} cy={760} r={190} fill="url(#glow)" opacity={flicker} />
