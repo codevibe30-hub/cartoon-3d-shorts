@@ -494,7 +494,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     walk(HERO, -2.8, -2.2, 2.2, -2.6, u, cyc(tt, 11, ["shock", "grin"], 0.55), "stroll", 1.05);
     walk(TEMAN, -3.6, -3.4, 1.4, -3.7, u, cyc(tt, 16, ["grin", "laugh"], 0.55), "stroll");
     stand(GUIDE, 3.1, -3.0, cyc(tt, 88, ["grin", "laugh"], 0.55), 0.8, 1.0, 1.8);
-    bubble(1.35, -3.0, "Ditolak, bukan urusan kami!", 0.35, 0.75, 2.2);
+    bubble(1.35, -3.0, "Ditolak!", 0.35, 0.75, 2.2);
     bounce(ANAK, -1.6, -4.8, cyc(tt, 71, ["grin", "laugh"], 0.5), 0.72);
     walk(WARGA, 3.4, -5.2, -3.2, -5.5, u, cyc(tt, 41, ["neutral", "grin"], 0.65), "stroll", 0.95);
     motes(-4.0, 6.0, "resignmote8");
