@@ -422,7 +422,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     birds(5, 0, 12.4, -12, 4.5);
     doorQueue(5, 0.18);
     bounce(HERO, -2.9, -0.4, cyc(tt, 11, ["shock", "pained", "grin"], 0.45), 1.08, 3.8);
-    bubble(-2.1, -0.4, "48 derajat?!", 0.25, 1.0, 2.1);
     bounce(TEMAN, 3.0, -0.8, cyc(tt, 16, ["shock", "laugh"], 0.5), 1, 3.4);
     slopeFolks(3);
     motes(-2.5, 6.5, "cpmote1");
@@ -465,7 +464,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     slopeFolks(6);
     doorQueue(3, 0.12);
     bounce(HERO, -2.6, -0.3, cyc(tt, 11, ["shock", "grin"], 0.5), 1, 3.2);
-    bubble(-1.5, -0.3, "Setengah warga?!", 0.35, 0.85, 2.1);
     stand(GUIDE, 2.8, -0.7, cyc(tt, 88, ["grin", "laugh"], 0.55), 0.75, 1.0, 1.7);
     bounce(TEMAN, 1.2, 0.6, cyc(tt, 16, ["shock", "laugh"], 0.5), 1, 3.4);
   }
@@ -487,7 +485,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // table fills the frame (world.ts), hero + teman
     // peek from the sides, guide points at the glow.
     stand(HERO, -1.55, -3.3, cyc(tt, 11, ["shock", "grin", "laugh"], 0.45), 0.55, 1.0, 2.2, 1.15);
-    bubble(-0.9, -3.3, "23 derajat!", 0.4, 0.85, 1.9);
     bounce(TEMAN, 1.6, -3.5, cyc(tt, 16, ["shock", "laugh"], 0.5), 1.05, 3.4);
     stand(GUIDE, 2.9, -4.6, cyc(tt, 88, ["grin", "laugh"], 0.55), 0.8, 1.0, 1.8);
   }
@@ -511,7 +508,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     walk(HERO, -2.8, -2.2, 2.2, -2.6, u, cyc(tt, 11, ["shock", "grin"], 0.55), "stroll", 1.05);
     walk(TEMAN, -3.6, -3.4, 1.4, -3.7, u, cyc(tt, 16, ["grin", "laugh"], 0.55), "stroll");
     stand(GUIDE, 3.1, -3.0, cyc(tt, 88, ["grin", "laugh"], 0.55), 0.8, 1.0, 1.8);
-    bubble(1.7, -3.0, "Gereja bawah tanah!", 0.3, 0.82, 2.2);
     bounce(ANAK, -1.6, -4.8, cyc(tt, 71, ["grin", "laugh"], 0.5), 0.72);
     walk(WARGA, 3.4, -5.2, -3.2, -5.5, u, cyc(tt, 41, ["neutral", "grin"], 0.65), "stroll", 0.95);
     motes(-4.0, 6.0, "cpmote8");
@@ -522,7 +518,6 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // the carpet tee, teman + anak cheer, guide points
     // at the flag; the glowing ball rolls in world.ts.
     bounce(HERO, -1.3, -2.4, cyc(tt, 11, ["shock", "laugh", "grin"], 0.45), 1.1, 3.6);
-    bubble(-0.7, -2.4, "Golf tanpa rumput?!", 0.35, 0.85, 2.2);
     bounce(TEMAN, 0.6, -3.2, cyc(tt, 16, ["laugh", "shock"], 0.5), 1, 3.4);
     stand(GUIDE, 2.7, -2.8, cyc(tt, 88, ["grin", "laugh"], 0.55), 0.8, 1.0, 1.9);
     bounce(ANAK, -3.2, -3.4, cyc(tt, 71, ["grin", "laugh"], 0.45), 0.72, 3.8);
