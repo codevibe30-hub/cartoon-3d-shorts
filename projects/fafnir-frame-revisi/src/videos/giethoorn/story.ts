@@ -14,6 +14,9 @@
 // claim text GIANT. The approved cover design (round-3 anti-flat
 // pass) is shot 1 and returns as shot 10 for the punchline loop.
 import type { LightName } from "./lights";
+import { planCamAt, dollyKey, validateShotPlans, type ShotPlan, type CamKey } from "../../fx/camera";
+import { transitionLayersAt, type TransitionDef, type LayerStyle } from "../../fx/transition";
+import type { KineticCue } from "../../fx/kinetic";
 
 export const FPS = 30;
 // Timing derived from voice/line_starts.json (patched after voice assembly).
@@ -71,16 +74,23 @@ export const FLASH_AT = TOTAL + 100; // no white flash
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[0];
 
-// crossfades (frames) INTO each shot — the house pattern: picture
-// never hard-cuts except where a beat wants the snap
-const XFADE: Record<number, number> = { 2: 8, 3: 8, 4: 8, 5: 8, 6: 8, 7: 10, 8: 6, 9: 8, 10: 8 };
-export const layersAt = (f: number): { id: number; alpha: number }[] => {
-  for (const s of SHOTS) {
-    const x = XFADE[s.id];
-    if (x && f >= s.a - x / 2 && f < s.a + x / 2) return [{ id: s.id - 1, alpha: 1 }, { id: s.id, alpha: (f - (s.a - x / 2) + 1) / (x + 1) }];
-  }
-  return [{ id: shotAt(f).id, alpha: 1 }];
-};
+// Transisi bermotif (upgrade 12 Des 2026): whip/push-through/moving-dissolve
+// berpusat di onset kata baris berikutnya; hard cut hanya bila beat butuh snap.
+export const TRANSITIONS: TransitionDef[] = [
+  { intoShot: 2, kind: "moving-dissolve" }, { intoShot: 3, kind: "whip" },
+  { intoShot: 4, kind: "push-through" }, { intoShot: 5, kind: "whip" },
+  { intoShot: 6, kind: "push-through" }, { intoShot: 7, kind: "moving-dissolve" },
+  { intoShot: 8, kind: "whip" }, { intoShot: 9, kind: "moving-dissolve" },
+  { intoShot: 10, kind: "push-through" },
+];
+export const layersAt = (f: number): LayerStyle[] => transitionLayersAt(f, SHOTS, TRANSITIONS);
+
+// Teks kinetik angka/klaim ekstrem zona aman atas (upgrade 12 Des 2026):
+// isi maks ±4 cue sinkron kata VO, hilang sebelum beat berikutnya.
+// Contoh scaffold — proyek baru WAJIB mengganti dengan klaim episodenya.
+export const KINETIC_CUES: KineticCue[] = [
+  { text: "176 JEMBATAN", sub: "DESA TANPA JALAN", from: 90, to: 170 },
+];
 
 // ---------------- camera ----------------
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
@@ -94,36 +104,62 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 // card centred up-frame, bridge + thatched roofs stacked behind.
 const CAM_COVER: { pos: V3; look: V3 } = { pos: [0, 2.5, 17], look: [0, 2.0, -18] };
 
+// Rencana kamera per shot WAJIB tertulis (upgrade 12 Des 2026): ukuran +
+// gerakan + keyframe + travel 22f cubic inOut, pola hold->travel->hold.
+// Tidak ada dua medium berurutan: M W M CU CU W CU W ECU W M.
+// Proyek scaffold WAJIB mengganti keys dengan staging episodenya sendiri.
+const keys3 = (a: CamKey, b: CamKey, fovMid: number): CamKey[] => [a, {
+  pos: [(a.pos[0] + b.pos[0]) / 2, (a.pos[1] + b.pos[1]) / 2, (a.pos[2] + b.pos[2]) / 2],
+  look: [(a.look[0] + b.look[0]) / 2, (a.look[1] + b.look[1]) / 2, (a.look[2] + b.look[2]) / 2],
+  fov: fovMid,
+}, b];
+const travelsOf = (id: number) => {
+  const len = SHOTS[id - 1].b - SHOTS[id - 1].a;
+  return [{ at: Math.round(len * 0.18), dur: 22 }, { at: Math.round(len * 0.58), dur: 22 }];
+};
+const plan = (id: number, size: ShotPlan["size"], move: ShotPlan["move"], keys: CamKey[]): ShotPlan =>
+  ({ id, size, move, keys, travels: travelsOf(id) });
+const coverKey = (k: number, fov: number): CamKey => dollyKey({ pos: CAM_COVER.pos, look: CAM_COVER.look, fov }, k);
+
+export const SHOT_PLANS: ShotPlan[] = [
+  plan(1, "medium", "push-in", keys3(coverKey(1, 46), coverKey(0.94, 44), 45)),
+  plan(2, "wide", "crane", keys3(
+    { pos: [10, 10.5, 21], look: [0, 1, -38], fov: 46 },
+    dollyKey({ pos: [10, 10.5, 21], look: [0, 1, -38], fov: 42 }, 0.9), 44)),
+  // shot 3 tracking dinamis mengikuti perahu hero (lihat camAt) — keys
+  // deklaratif; gerakan aslinya tracking, bukan keyframe statis.
+  plan(3, "medium", "tracking", keys3(
+    { pos: [6.8, 2.3, 8.5], look: [0, 1.1, 0], fov: 42 },
+    { pos: [6.8, 2.3, -20], look: [0, 1.1, -28], fov: 40 }, 41)),
+  plan(4, "close-up", "pan-parallax", keys3(
+    dollyKey({ pos: [-8.6, 2.1, 3.5], look: [5.6, 1.5, -6.5], fov: 42 }, 0.8),
+    dollyKey({ pos: [-8.6, 2.1, 3.5], look: [5.6, 1.5, -6.5], fov: 40 }, 0.72), 41)),
+  plan(5, "close-up", "push-in", keys3(
+    { pos: [3.2, 2.3, -18.5], look: [-0.4, 3.1, BRIDGE_Z], fov: 44 },
+    { pos: [2.6, 2.7, -20.5], look: [-0.4, 3.1, BRIDGE_Z], fov: 42 }, 43)),
+  plan(6, "wide", "push-in", keys3(
+    dollyKey({ pos: [-4.6, 1.35, 15.5], look: [HERO_BOAT[0], 1.15, HERO_BOAT[2]], fov: 40 }, 1),
+    dollyKey({ pos: [-4.6, 1.35, 15.5], look: [HERO_BOAT[0], 1.15, HERO_BOAT[2]], fov: 38 }, 0.88), 39)),
+  plan(7, "wide", "pull-back", keys3(
+    { pos: [-6, 9, -92], look: [1.5, 1, -30], fov: 46 },
+    dollyKey({ pos: [-6, 9, -92], look: [1.5, 1, -30], fov: 44 }, 0.94), 45)),
+  plan(8, "ecu", "push-in", keys3(
+    dollyKey({ pos: [3.6, 2.0, 14.8], look: [HERO_BOAT[0], 1.9, HERO_BOAT[2]], fov: 38 }, 0.85),
+    dollyKey({ pos: [3.6, 2.0, 14.8], look: [HERO_BOAT[0], 1.9, HERO_BOAT[2]], fov: 36 }, 0.72), 37)),
+  plan(9, "wide", "push-in", keys3(
+    { pos: [6.0, 3.6, 8], look: [-1.5, 0.4, -22], fov: 44 },
+    dollyKey({ pos: [6.0, 3.6, 8], look: [-1.5, 0.4, -22], fov: 42 }, 0.9), 43)),
+  plan(10, "medium", "push-in", keys3(coverKey(1, 46), coverKey(0.92, 44), 45)),
+];
+const planErrs = validateShotPlans(SHOT_PLANS);
+if (planErrs.length) throw new Error("SHOT_PLANS invalid: " + planErrs.join("; "));
+
 export const camAt = (id: number, f: number): Cam => {
-  const s = SHOTS[id - 1];
-  const lf = Math.max(0, f - s.a); // shot-local frame
-  switch (id) {
-    case 1:
-    case 10:
-      // gentle push-in only (0.00025 decay): the approved frame-0
-      // composition (k = 1 at the shot's first frame) stays intact
-      return full(dolly(CAM_COVER.pos, CAM_COVER.look, Math.exp(-0.00025 * lf), { fov: 46 }));
-    case 2: // HIGH WIDE: the whole village in one sweep, church at the end
-      return full(dolly([10, 10.5, 21], [0, 1, -38], Math.exp(-0.0004 * lf), { fov: 46 }));
-    case 3: { // TRACKING: ride alongside the hero's boat from the towpath
-      const bp = heroBoatAt(3, f / FPS);
-      return full({ pos: [bp.x + 6.8, 2.3, bp.z + 8.5], look: [bp.x, 1.1, bp.z - 1], fov: 42 });
-    }
-    case 4: // MEDIUM across the canal at the no-cars sign
-      return full(dolly([-8.6, 2.1, 3.5], [5.6, 1.5, -6.5], Math.exp(-0.0004 * lf), { fov: 42 }));
-    case 5: // LOW ANGLE at water level, looking up at the bridge
-      return full({ pos: [3.2, 2.3 + lf * 0.004, -18.5], look: [-0.4, 3.1, BRIDGE_Z], fov: 44 });
-    case 6: // WATER-LEVEL CLOSE on the whisper boat, slow creep in
-      return full(dolly([-4.6, 1.35, 15.5], [HERO_BOAT[0], 1.15, HERO_BOAT[2]], Math.exp(-0.0006 * lf), { fov: 40 }));
-    case 7: // REVERSE WIDE from the far end of the village, looking back
-      return full(dolly([-6, 9, -92], [1.5, 1, -30], Math.exp(-0.0003 * lf), { fov: 46 }));
-    case 8: // CLOSE-UP: the twist lands on the hero's face
-      return full(dolly([3.6, 2.0, 14.8], [HERO_BOAT[0], 1.9, HERO_BOAT[2]], Math.exp(-0.0008 * lf), { fov: 38 }));
-    case 9: // WIDE on the water where the horns surfaced in 1170
-      return full(dolly([6.0, 3.6, 8], [-1.5, 0.4, -22], Math.exp(-0.0003 * lf), { fov: 44 }));
-    default:
-      return full(dolly(CAM_COVER.pos, CAM_COVER.look, 1, { fov: 46 }));
+  if (id === 3) { // TRACKING dinamis: ride alongside hero boat
+    const bp = heroBoatAt(3, f / FPS);
+    return full({ pos: [bp.x + 6.8, 2.3, bp.z + 8.5], look: [bp.x, 1.1, bp.z - 1], fov: 42 });
   }
+  return planCamAt(SHOT_PLANS[id - 1], SHOTS[id - 1].a, f, 42);
 };
 
 // ---------------- lens: depth of field ----------------

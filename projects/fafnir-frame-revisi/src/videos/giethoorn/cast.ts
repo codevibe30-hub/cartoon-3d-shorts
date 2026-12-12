@@ -17,6 +17,7 @@ import { FPS, SHOTS, clamp01, camAt, HERO_BOAT, BRIDGE_Z, heroBoatAt } from "./s
 import { rng } from "./paint";
 import type { LightName } from "./lights";
 import { NOINK } from "./ink";
+import { reactionPop, anticipation, squashStretch } from "../../fx/easing";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
 
 // ---------------- canvas pool ----------------
@@ -108,7 +109,7 @@ export class Fx {
 // ---------------- placements ----------------
 export type Place = {
   key: string; draw: (p: Pen) => void; x: number; y: number; z: number;
-  scale?: number; mirror?: boolean; yaw?: number; geo?: "body" | "swing"; roll?: number; pitch?: number; size?: [number, number, number];
+  scale?: number; mirror?: boolean; yaw?: number; geo?: "body" | "swing"; roll?: number; pitch?: number; size?: [number, number, number]; squash?: { sx: number; sy: number };
 };
 export type FxPlace = { key: string; cw: number; ch: number; draw: (p: Pen) => void; x: number; y: number; z: number; w: number; h: number; flat?: boolean; rot?: number; soft?: boolean };
 export type CamInfo = { pos: THREE.Vector3; right: THREE.Vector3; sun?: THREE.Vector3; dir?: THREE.Vector3 };
@@ -161,13 +162,13 @@ const lidAt = (t: number, i: number) => {
 const fkey = (o: object) => JSON.stringify(o, (_k, v) => (typeof v === "number" ? q(v) : v));
 
 type Who = { i: number; o: Outfit; okey: string };
-const person = (cam: CamInfo, who: Who, x: number, y: number, z: number, fo: FrontOpts, scale = 1, pitch = 0): Place => {
+const person = (cam: CamInfo, who: Who, x: number, y: number, z: number, fo: FrontOpts, scale = 1, pitch = 0, squash?: { sx: number; sy: number }): Place => {
   const d = cam.pos.distanceTo(tmp.set(x, y + 1.2, z)) / scale;
   const [w, h, k] = tier(d);
   const light = light2D(cam, false), seed = seedOf(who.i);
   const f2: FrontOpts = { ...fo, light, seed };
   const key = `F|${who.okey}|${fkey(f2)}|${q(pitch, 24)}`;
-  return { key, x, y, z, scale, pitch, draw: (p) => bodyFront(p, who.o, f2), size: [w, h, k] };
+  return { key, x, y, z, scale, pitch, squash, draw: (p) => bodyFront(p, who.o, f2), size: [w, h, k] };
 };
 
 // ---------------- contact blobs ----------------
@@ -315,8 +316,15 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   const s = SHOTS[id - 1], tt = s.tau(t);
   LNAME = s.light;
   findSun(cam, SUN);
-  const stand = (who: Who, x: number, y: number, z: number, expr: Expr, look = 0, extra: Partial<FrontOpts> = {}, scale = 1) =>
-    person(cam, who, x, y, z, { mode: "stand", expr, blink: lidAt(t, who.i), look, ...extra }, scale);
+  const stand = (who: Who, x: number, y: number, z: number, expr: Expr, look = 0, extra: Partial<FrontOpts> = {}, scale = 1) => {
+    // reaksi spring + anticipation + squash settle (upgrade 12 Des 2026);
+    // proporsi kembali persis di luar jendela reaksi
+    const f = Math.round(t * FPS);
+    const pop = reactionPop(f, s.a + 2, 14, 0.94, 0.08);
+    const anti = anticipation(f, s.a + Math.round((s.b - s.a) * 0.58), 7, 0.04);
+    return person(cam, who, x, y, z, { mode: "stand", expr, blink: lidAt(t, who.i), look, ...extra },
+      scale * pop * anti, 0, squashStretch(f, s.a + 16, 12, 0.05));
+  };
   const cardFx = (key: string, draw: (p: Pen) => void, t0: number, dur: number, x: number, y: number, z: number, w: number, h: number, soft = false) => {
     if (tt >= t0 && tt < t0 + dur) out.fx.push({ key, cw: 512, ch: 256, draw, x, y, z, w, h, soft });
   };

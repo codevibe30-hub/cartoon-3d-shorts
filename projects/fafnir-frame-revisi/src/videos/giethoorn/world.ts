@@ -968,7 +968,12 @@ export class World {
       a.mesh.visible = true;
       a.mesh.position.set(p.x, p.y, p.z);
       a.mesh.rotation.set(p.pitch ?? 0, p.yaw ?? Math.atan2(cam.position.x - p.x, cam.position.z - p.z), p.roll ?? 0);
-      a.mesh.scale.set(p.mirror ? -sc2 : sc2, sc2, sc2);
+      // CHARACTER SCALE INVARIANT (Bayi Bali lesson, 5 Des 2026):
+      // Place.scale MUST be applied to the mesh here — it does not
+      // only pick a canvas tier. Dropping this line renders every
+      // scaled character (babies, kids, animals) at FULL adult
+      // height. Never remove; every scaffold inherits this line.
+      a.mesh.scale.set((p.mirror ? -sc2 : sc2) * (p.squash?.sx ?? 1), sc2 * (p.squash?.sy ?? 1), sc2); // squash-stretch halus
       a.mesh.castShadow = true;
       used.push(a);
     }

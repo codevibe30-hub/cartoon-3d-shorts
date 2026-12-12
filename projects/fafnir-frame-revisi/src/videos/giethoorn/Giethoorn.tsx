@@ -20,7 +20,9 @@ import { InkPass, noInkFallback } from "./ink";
 import { LensBlur, GrainEffect } from "./lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
 import { Kit } from "./build";
-import { TOTAL, FLASH_AT, SHOTS, layersAt, dofAt } from "./story";
+import { TOTAL, FLASH_AT, SHOTS, layersAt, dofAt, KINETIC_CUES } from "./story";
+import { KineticOverlay } from "../../fx/kinetic";
+import type { LayerStyle } from "../../fx/transition";
 import { CAPTIONS } from "./captions";
 
 export const GIETHOORN_FRAMES = TOTAL;
@@ -124,11 +126,15 @@ const Inner: React.FC<{ id: number; kit: Kit }> = ({ id, kit }) => {
 };
 
 const dprOverride = () => (getInputProps() as { post?: { dpr?: number } }).post?.dpr;
-const ShotView: React.FC<{ id: number; kit: Kit; alpha: number }> = ({ id, kit, alpha }) => (
-  <AbsoluteFill style={{ opacity: alpha }}>
+const ShotView: React.FC<{ layer: LayerStyle; kit: Kit }> = ({ layer, kit }) => (
+  <AbsoluteFill style={{
+    opacity: layer.alpha,
+    transform: `translateX(${layer.translateX}px) scale(${layer.scale})`,
+    filter: layer.blur > 0.1 ? `blur(${layer.blur}px)` : undefined,
+  }}>
     <ThreeCanvas width={1080} height={1920} {...(dprOverride() ? { dpr: dprOverride() } : {})} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
       camera={{ fov: 40, near: 0.2, far: 1500 }}>
-      <Inner id={id} kit={kit} />
+      <Inner id={layer.id} kit={kit} />
     </ThreeCanvas>
   </AbsoluteFill>
 );
@@ -165,8 +171,9 @@ export const GiethoornShort: React.FC = () => {
   const flash = f >= FLASH_AT && f < FLASH_AT + 4 ? [1, 0.75, 0.45, 0.2][f - FLASH_AT] : 0;
   return (
     <AbsoluteFill style={{ background: "#9dc2ec" }}>
-      {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} kit={kit} alpha={l.alpha} />)}
+      {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} layer={l} kit={kit} />)}
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
+      <KineticOverlay cues={KINETIC_CUES} />
       <TextOverlay />
     </AbsoluteFill>
   );
