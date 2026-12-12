@@ -479,7 +479,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // WAIT close-up: hero bingung besar, agen ngakak
     // di samping papan iklan sel.
     stand(HERO, -1.25, -2.7, cyc(tt, 11, ["shock", "nervous", "dazed"], 0.42), 0.3, 0.7, 1.7, 1.12);
-    bubble(0.1, -2.9, "Dimakan hidup?!", 0.3, 0.8, 1.9);
+    bubble(-0.65, -2.9, "Dimakan hidup?!", 0.3, 0.8, 1.9);
     stand(GUIDE, 1.35, -3.1, cyc(tt, 88, ["laugh", "grin"], 0.5), 0.8, 1.0, 1.9, 1.05);
     bounce(TEMAN, 2.8, -3.9, cyc(tt, 16, ["laugh", "grin"], 0.5), 1, 3.0);
     bounce(ANAK, -2.9, -3.7, cyc(tt, 71, ["grin", "laugh"], 0.45), 0.72, 3.6);
@@ -536,8 +536,8 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     walk(WARGA, -3.1, -2.7, 2.7, -3.1, u, cyc(tt, 41, ["grin", "laugh"], 0.5), "march", 1.02);
     walk(TURIS, -4.0, -3.6, 1.8, -4.0, u, cyc(tt, 77, ["shock", "grin"], 0.5), "stroll");
     walk(TEMAN, -2.2, -4.3, 3.5, -4.5, u, cyc(tt, 16, ["laugh", "grin"], 0.55), "stroll", 0.95);
-    bubble(0.55, -3.2, "Dibikin diam-diam!", 0.12, 0.78, 2.1);
-    bubble(0.9, -3.4, "Di atas roti!", 0.62, 0.78, 2.1);
+    bubble(-0.9, -3.2, "Dibikin diam-diam!", 0.12, 0.78, 2.1);
+    bubble(-0.7, -3.4, "Di atas roti!", 0.62, 0.78, 2.1);
     bounce(HERO, -2.8, -0.6, cyc(tt, 11, ["shock", "laugh", "grin"], 0.45), 1.08, 3.6);
     bounce(ANAK, 3.2, -1.2, cyc(tt, 71, ["laugh", "grin"], 0.45), 0.72, 3.8);
     mop(MOP_SPOT.x, 0, MOP_SPOT.z, 0.95);

@@ -136,11 +136,12 @@ export const SHOT_PLANS: ShotPlan[] = [
   // 5 WAIT ecu push-in wajah bingung hero -> reveal hero+agen+bubble.
   // FIX uji 12 Des: key akhir lama ke sisi agen bikin papan iklan
   // (x0.95,z-3.55) mendominasi frame + bubble kepotong + hero hilang
-  // (frame 860/900). Key akhir sekarang frontal dari kiri, look tengah
-  // hero-agen, papan jadi latar kecil, bubble utuh di frame.
+  // (frame 860/900). Key akhir hero-centric dari kiri (papan x0.95 keluar frame),
+  // bubble digeser ke atas hero di cast.ts. Frontal tengah terbukti
+  // tetap papan-dominan di cek v2 frame 860/900.
   plan(5, "ecu", "push-in", keys3(
     dollyKey({ pos: [-2.7, 2.3, 3.4], look: [-1.1, 1.8, -3.2], fov: 50 }, 0.52),
-    { pos: [-0.2, 2.5, 2.4], look: [0.2, 2.0, -3.2], fov: 48 }, 44)),
+    { pos: [-1.6, 2.4, 1.8], look: [-1.0, 1.9, -3.0], fov: 48 }, 44)),
   // 6 LOMPATAN wide orbit halaman (belatung melompat ke muka)
   plan(6, "wide", "orbit", [
     orbitKey([0, 0, -3.6], 8.4, 0.72, 3.2, [0, 2.0, -4.4], 56),
@@ -159,11 +160,11 @@ export const SHOT_PLANS: ShotPlan[] = [
     dollyKey({ pos: [4.7, 2.9, 4.2], look: [1.2, 2.0, -3.6], fov: 50 }, 0.9), 48)),
   // 9 DIAM-DIAM close-up push-in+tracking lapak/roti.
   // FIX uji 12 Des: key akhir lama (frame 1550) papan iklan tengah
-  // frame + bubble kepotong kiri. Key akhir frontal, look ke bubble/
-  // pejalan tengah, papan mengecil jadi latar kanan.
+  // frame + bubble kepotong kiri. Key akhir hero-centric kiri (papan keluar frame), bubble
+  // digeser kiri di cast.ts. Frontal terbukti tetap papan-dominan v2.
   plan(9, "close-up", "push-in", keys3(
     { pos: [-4.8, 3.9, 8.2], look: [-1.2, 2.0, -4.4], fov: 56 },
-    { pos: [-0.6, 2.6, 3.6], look: [0.3, 2.0, -3.4], fov: 50 }, 50)),
+    { pos: [-2.2, 2.4, 3.2], look: [-1.6, 1.9, -2.6], fov: 50 }, 50)),
   // 10 CALLBACK wide crane down + pull-back gerbang utuh (loop).
   // FIX uji 12 Des: pull-back lama terlalu jauh (frame 1785 langit
   // kosong ~35% + karakter mungil) -> settle lebih dekat.
