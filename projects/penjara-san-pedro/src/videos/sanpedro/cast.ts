@@ -434,7 +434,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     walk(HERO, -3.2, -0.6, 2.4, -1.0, u, cyc(tt, 11, ["grin", "shock"], 0.55), "march");
     walk(TEMAN, -4.1, -1.6, 1.5, -1.9, u, cyc(tt, 16, ["grin", "laugh"], 0.55), "march");
     stand(GUIDE, 3.2, -2.2, cyc(tt, 88, ["grin", "laugh"], 0.6), 0.75, 1.0, 1.7);
-    bubble(1.8, -2.2, "San Pedro, La Paz!", 0.35, 0.85, 2.2);
+    bubble(0.85, -2.2, "San Pedro, La Paz!", 0.35, 0.85, 2.2);
     walk(IBU, 3.4, -4.4, -2.8, -3.8, u, cyc(tt, 51, ["grin", "neutral"], 0.6), "stroll", 0.95);
     bounce(ANAK, -1.4, 0.4, cyc(tt, 71, ["grin", "laugh"], 0.5), 0.72);
     laneFolks(4, 0.13);
@@ -502,7 +502,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     walk(HERO, -3.0, -1.4, 2.5, -1.8, u, cyc(tt, 11, ["grin", "laugh", "shock"], 0.5), "march", 1.05);
     walk(TEMAN, -3.9, -2.5, 1.6, -2.9, u, cyc(tt, 16, ["grin", "laugh"], 0.55), "march");
     stand(GUIDE, 3.3, -2.6, cyc(tt, 88, ["grin", "laugh"], 0.55), 0.8, 1.0, 1.8);
-    bubble(1.7, -2.6, "Kampung sendiri!", 0.35, 0.78, 2.1);
+    bubble(0.75, -2.6, "Kampung sendiri!", 0.35, 0.78, 2.1);
     mop(MOP_SPOT.x, 0, MOP_SPOT.z, 0.98);
     walk(IBU, 3.6, -4.6, -3.2, -4.0, u, cyc(tt, 51, ["grin", "laugh"], 0.6), "stroll", 0.95);
     bounce(ANAK, -2.7, -0.2, cyc(tt, 71, ["laugh", "grin"], 0.45), 0.72, 3.6);
@@ -529,7 +529,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     walk(WARGA, -3.1, -2.7, 2.7, -3.1, u, cyc(tt, 41, ["grin", "laugh"], 0.5), "march", 1.02);
     walk(TURIS, -4.0, -3.6, 1.8, -4.0, u, cyc(tt, 77, ["shock", "grin"], 0.5), "stroll");
     walk(TEMAN, -2.2, -4.3, 3.5, -4.5, u, cyc(tt, 16, ["laugh", "grin"], 0.55), "stroll", 0.95);
-    bubble(-0.4, -3.2, "Tur penjara, yuk!", 0.12, 0.78, 2.1);
+    bubble(0.55, -3.2, "Tur penjara, yuk!", 0.12, 0.78, 2.1);
     bubble(0.9, -3.4, "Sekarang dilarang!", 0.62, 0.78, 2.1);
     bounce(HERO, -2.8, -0.6, cyc(tt, 11, ["shock", "laugh", "grin"], 0.45), 1.08, 3.6);
     bounce(ANAK, 3.2, -1.2, cyc(tt, 71, ["laugh", "grin"], 0.45), 0.72, 3.8);
