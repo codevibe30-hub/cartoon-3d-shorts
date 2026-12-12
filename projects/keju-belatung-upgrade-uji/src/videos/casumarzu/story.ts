@@ -133,10 +133,14 @@ export const SHOT_PLANS: ShotPlan[] = [
   plan(4, "close-up", "tracking", keys3(
     dollyKey({ pos: [-4.8, 2.2, 5.4], look: [-0.8, 2.0, -4], fov: 54 }, 0.78),
     dollyKey({ pos: [3.9, 3.5, 3.2], look: [1.0, 2.1, -4], fov: 48 }, 0.78), 50)),
-  // 5 WAIT ecu push-in wajah bingung hero -> agen ngakak
+  // 5 WAIT ecu push-in wajah bingung hero -> reveal hero+agen+bubble.
+  // FIX uji 12 Des: key akhir lama ke sisi agen bikin papan iklan
+  // (x0.95,z-3.55) mendominasi frame + bubble kepotong + hero hilang
+  // (frame 860/900). Key akhir sekarang frontal dari kiri, look tengah
+  // hero-agen, papan jadi latar kecil, bubble utuh di frame.
   plan(5, "ecu", "push-in", keys3(
     dollyKey({ pos: [-2.7, 2.3, 3.4], look: [-1.1, 1.8, -3.2], fov: 50 }, 0.52),
-    dollyKey({ pos: [2.5, 2.6, 1.7], look: [1.1, 1.7, -3.4], fov: 46 }, 0.58), 44)),
+    { pos: [-0.2, 2.5, 2.4], look: [0.2, 2.0, -3.2], fov: 48 }, 44)),
   // 6 LOMPATAN wide orbit halaman (belatung melompat ke muka)
   plan(6, "wide", "orbit", [
     orbitKey([0, 0, -3.6], 8.4, 0.72, 3.2, [0, 2.0, -4.4], 56),
@@ -153,14 +157,19 @@ export const SHOT_PLANS: ShotPlan[] = [
   plan(8, "medium", "tracking", keys3(
     dollyKey({ pos: [-4.7, 2.4, 5.2], look: [-1.2, 1.9, -3.6], fov: 54 }, 0.9),
     dollyKey({ pos: [4.7, 2.9, 4.2], look: [1.2, 2.0, -3.6], fov: 50 }, 0.9), 48)),
-  // 9 DIAM-DIAM close-up push-in+tracking lapak/roti
+  // 9 DIAM-DIAM close-up push-in+tracking lapak/roti.
+  // FIX uji 12 Des: key akhir lama (frame 1550) papan iklan tengah
+  // frame + bubble kepotong kiri. Key akhir frontal, look ke bubble/
+  // pejalan tengah, papan mengecil jadi latar kanan.
   plan(9, "close-up", "push-in", keys3(
     { pos: [-4.8, 3.9, 8.2], look: [-1.2, 2.0, -4.4], fov: 56 },
-    dollyKey({ pos: [2.4, 2.2, 3.4], look: [1.2, 1.9, -4.6], fov: 48 }, 0.68), 50)),
-  // 10 CALLBACK wide crane down + pull-back gerbang utuh (loop)
+    { pos: [-0.6, 2.6, 3.6], look: [0.3, 2.0, -3.4], fov: 50 }, 50)),
+  // 10 CALLBACK wide crane down + pull-back gerbang utuh (loop).
+  // FIX uji 12 Des: pull-back lama terlalu jauh (frame 1785 langit
+  // kosong ~35% + karakter mungil) -> settle lebih dekat.
   plan(10, "wide", "crane", keys3(
     { pos: [1.7, 7.8, 4.6], look: [0, 3.0, -7], fov: 54 },
-    { pos: [0.4, 3.0, 13.8], look: [0, 2.8, -8], fov: 54 }, 48)),
+    { pos: [0.4, 3.4, 10.5], look: [0, 2.4, -6], fov: 54 }, 48)),
 ];
 const planErrs = validateShotPlans(SHOT_PLANS);
 if (planErrs.length) throw new Error("SHOT_PLANS invalid: " + planErrs.join("; "));
