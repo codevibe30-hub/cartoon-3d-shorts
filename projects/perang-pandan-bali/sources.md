@@ -1,0 +1,3 @@
+# Sources — Perang Pandan Mekare-kare Tenganan
+- Badan Bahasa Kemendikdasmen: Mekare-kare persembahan Dewa Indra + leluhur, tiap tahun Juni, Desa Tenganan Bali Aga Karangasem, bagian Sasih Sembah, panggung 5x5m, pandan berduri gada + perisai rotan, pria remaja wajib ikut, saling rangkul sabet punggung (megeret pandan), luka diobati ramuan kunyit, tanpa dendam senyum ceria. https://dapobas.kemendikdasmen.go.id/home?show=isidata&id=947
+- Indonesia Kaya: 2 hari, Juni-Juli, bertelanjang dada, duel ±1 menit, obat kunyit+lengkuas+cuka, gamelan selonding 3 jam. https://indonesiakaya.com/pustaka-indonesia/menelusuri-tradisi-bali-aga-di-desa-tenganan-pegringsingan/
