@@ -484,7 +484,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // KONTRAS interior: kiri sel mewah + bak air
     // panas, kanan lima orang berdesakan ranjang susun.
     stand(GUIDE, -3.3, -3.5, cyc(tt, 88, ["grin", "laugh"], 0.55), 0.8, 1.0, 1.9);
-    bubble(-2.2, -3.5, "Tahun 1945!", 0.25, 0.75, 1.9);
+    bubble(-0.7, -3.5, "Tahun 1945!", 0.25, 0.75, 1.9);
     bounce(TEMAN, -1.9, -4.7, cyc(tt, 16, ["laugh", "shock"], 0.5), 1, 3.2);
     bounce(HERO, -0.5, -2.3, cyc(tt, 11, ["shock", "grin", "laugh"], 0.45), 1.08, 3.5);
     bounce(WARGA, 1.7, -4.3, cyc(tt, 41, ["nervous", "grin"], 0.5), 0.95, 3.0);
