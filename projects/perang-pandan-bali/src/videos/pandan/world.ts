@@ -434,20 +434,17 @@ export class World {
     const keyMesh = (sc = 1, mat: THREE.Material = goldM) => {
       void mat;
       const g = new T.Group();
-      const body = new T.Mesh(new T.SphereGeometry(0.72 * sc, 20, 16), lam2(null, "#d62828"));
-      body.scale.y = 0.88; body.castShadow = true; g.add(body);
-      const shine2 = new T.Mesh(new T.SphereGeometry(0.2 * sc, 10, 9),
-        new T.MeshBasicMaterial({ color: "#ffb3a0", toneMapped: false }));
-      shine2.position.set(-0.3 * sc, 0.34 * sc, 0.55 * sc); shine2.scale.set(1, 0.6, 0.4); g.add(shine2);
-      for (let i = 0; i < 6; i++) {
-        const a = (i / 6) * Math.PI * 2;
-        const leaf = new T.Mesh(new T.ConeGeometry(0.16 * sc, 0.55 * sc, 5), lam2(null, "#2a7a4a"));
-        leaf.position.set(Math.sin(a) * 0.3 * sc, 0.66 * sc, Math.cos(a) * 0.3 * sc);
-        leaf.rotation.set(Math.cos(a) * 1.05, 0, -Math.sin(a) * 1.05);
-        leaf.scale.z = 0.4; g.add(leaf);
+      for (let i = 0; i < 11; i++) {
+        const a = (i / 11) * Math.PI * 2;
+        const leaf = new T.Mesh(new T.ConeGeometry(0.17 * sc, 1.7 * sc, 5),
+          lam2(rep(leafTex(), 1, 1), i % 2 ? "#2e7d46" : "#43a35c"));
+        leaf.position.set(Math.sin(a) * 0.34 * sc, 0.8 * sc, Math.cos(a) * 0.34 * sc);
+        leaf.rotation.set(Math.cos(a) * 0.42, 0, -Math.sin(a) * 0.42);
+        leaf.castShadow = true; g.add(leaf);
       }
-      const stem = new T.Mesh(new T.CylinderGeometry(0.06 * sc, 0.09 * sc, 0.4 * sc, 7), lam2(null, "#5b3a22"));
-      stem.position.y = 0.82 * sc; stem.rotation.z = 0.25; g.add(stem);
+      const tie = new T.Mesh(new T.CylinderGeometry(0.34 * sc, 0.4 * sc, 0.42 * sc, 10),
+        lam2(rep(woodTex(), 2, 1), "#a87a48"));
+      tie.position.y = 0.1 * sc; g.add(tie);
       return g;
     };
     // Objek penjara chunky + terbaca: papan iklan sel,
