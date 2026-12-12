@@ -1,0 +1,5 @@
+# Sumber fakta casu marzu (cek 2026-12-12)
+- National Geographic: casu marzu = "rotten cheese" Sardinia, lalat Piophila casei bertelur, larva makan+mengeluarkan keju jadi creamy; larva melompat dari keju; Guinness "world's most dangerous" cheese; dilarang di Eropa. https://www.nationalgeographic.com/culture/article/maggot-cheese-casu-marzu-sardinia-italy
+- Food Republic: pecorino sardo susu domba, larva hidup, Guinness 2009 most dangerous, larva melompat beberapa inci ke arah muka, penjualan komersial dilarang regulasi EU. https://www.foodrepublic.com/1969479/rare-cheese-most-dangerous-world/
+- Scholastic Science World: rind dibuka agar lalat masuk, dimakan di atas roti dengan belatung menggeliat, melompat ke muka, denda penjualan sampai $56.000. https://scienceworld.scholastic.com/issues/2026-27/120126/gross-out.html
+- The Outline: larva melompat sampai setengah kaki (±15 cm), belatung mati = keju rusak, ilegal sejak 1962 UU keamanan pangan Italia. https://theoutline.com/post/8843/casu-marzu-cheese-sardinia-illegal-dangerous
