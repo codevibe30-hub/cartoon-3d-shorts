@@ -164,7 +164,7 @@ export const SHOT_PLANS: ShotPlan[] = [
   // digeser kiri di cast.ts. Frontal terbukti tetap papan-dominan v2.
   plan(9, "close-up", "push-in", keys3(
     { pos: [-4.8, 3.9, 8.2], look: [-1.2, 2.0, -4.4], fov: 56 },
-    { pos: [-2.2, 2.4, 3.2], look: [-1.6, 1.9, -2.6], fov: 50 }, 50)),
+    { pos: [-1.0, 2.5, 4.0], look: [-1.7, 1.9, -2.8], fov: 50 }, 50)),
   // 10 CALLBACK wide crane down + pull-back gerbang utuh (loop).
   // FIX uji 12 Des: pull-back lama terlalu jauh (frame 1785 langit
   // kosong ~35% + karakter mungil) -> settle lebih dekat.

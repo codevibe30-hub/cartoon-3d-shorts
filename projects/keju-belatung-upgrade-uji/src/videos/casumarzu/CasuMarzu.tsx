@@ -39,19 +39,19 @@ const useKit = () => {
   return kit;
 };
 
-/** Subtitle font: Nunito (variable, wght 200-1000) at weight 500, 99px, loaded before
- *  the first frame renders. */
+/** Subtitle font: Luckiest Guy (Google Fonts, Apache-2.0; dipilih Baginda Raja
+ *  12 Des 2026 menggantikan Nunito), loaded before the first frame renders. */
 const useSubtitleFont = () => {
-  const [handle] = useState(() => delayRender("nunito font"));
+  const [handle] = useState(() => delayRender("luckiest guy font"));
   useEffect(() => {
     let done = false;
     const finish = () => { if (!done) { done = true; continueRender(handle); } };
     (async () => {
       try {
-        const face = new FontFace("Nunito", `url(${staticFile("fonts/Nunito.ttf")})`, { weight: "200 1000" });
+        const face = new FontFace("Luckiest Guy", `url(${staticFile("fonts/LuckiestGuy.ttf")})`);
         const loaded = await face.load();
         (document.fonts as FontFaceSet & { add: (f: FontFace) => void }).add(loaded);
-        await document.fonts.load('500 150px "Nunito"', "Ag");
+        await document.fonts.load('150px "Luckiest Guy"', "Ag");
         await document.fonts.ready;
       } catch { /* fall through: overlay falls back to sans-serif rather than hanging */ }
       finish();
@@ -138,14 +138,14 @@ const ShotView: React.FC<{ layer: LayerStyle; kit: Kit }> = ({ layer, kit }) => 
  *  (±80% and below is FORBIDDEN) and the word is
  *  width-capped at 880px so long words never reach
  *  the right-side action rail (like/comment/share).
- *  Nunito 500, ±150px, karaoke word-synced. Clean
+ *  Luckiest Guy, ±150px, karaoke word-synced. Clean
  *  5px ring textShadow outline, NO WebkitTextStroke. */
 const TextOverlay: React.FC = () => {
   const f = useCurrentFrame();
   const cap = CAPTIONS.find((c) => f >= c.from && f < c.to);
   if (!cap) return null;
   const popIn = interpolate(f, [cap.from, cap.from + 3], [0.9, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const fontSize = Math.min(150, Math.floor(880 / Math.max(1, cap.text.length) / 0.52));
+  const fontSize = Math.min(150, Math.floor(880 / Math.max(1, cap.text.length) / 0.62));
   // centre the word box on 65% of the 1920px height.
   // FIX (4 Des, verification round): explicit absolute
   // positioning — the old flex version silently kept
@@ -161,7 +161,7 @@ const TextOverlay: React.FC = () => {
       <div style={{ position: "absolute", top, left: 0, width: 1080, textAlign: "center", transform: `scale(${popIn})` }}>
         <span style={{
           whiteSpace: "nowrap", color: "#ffffff",
-          fontFamily: "'Nunito', sans-serif", fontWeight: 500,
+          fontFamily: "'Luckiest Guy', sans-serif",
           fontSize, lineHeight: 1.15, letterSpacing: 0.5,
           textShadow: "0 5px 0 #000, 5px 0 0 #000, -5px 0 0 #000, 0 -5px 0 #000, 3.5px 3.5px 0 #000, -3.5px 3.5px 0 #000, 3.5px -3.5px 0 #000, -3.5px -3.5px 0 #000, 0 19px 38px rgba(0,0,0,0.55)",
         }}>{cap.text}</span>

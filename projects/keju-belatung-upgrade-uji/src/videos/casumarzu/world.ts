@@ -796,15 +796,7 @@ export class World {
         box(g, bx, bh - 0.15, bz, 6.0, 0.45, 5.8, lam2(null, "#9a4a34"));
         if (i % 4 === 1) box(g, bx + 1.2, bh + 1.1, bz, 0.16, 2.6, 0.16, lam2(null, "#39434e"));
       }
-      const moteTex = moteSpriteTex();
-      for (let i = 0; i < 7; i++) {
-        const mat = new T.SpriteMaterial({ map: moteTex, color: "#fff2c8", transparent: true, depthWrite: false, opacity: 0.75 });
-        const sp = new T.Sprite(mat);
-        const bx = cx + rr2(-10, 10), by = rr2(0.8, 6.5), bz = rr2(-10, 4), size = rr2(0.1, 0.2);
-        sp.position.set(bx, by, bz); sp.scale.set(size, size, 1); sp.renderOrder = 3;
-        this.group.add(sp);
-        this.motes.push({ s: sp, mat, bx, by, bz, ph: r() * 6.28, size, speed: rr2(0.5, 1.0) });
-      }
+      // Partikel debu jatuh (motes) DIHAPUS 12 Des 2026 atas perintah Baginda Raja.
     };
 
     // SET A — halaman Casu Marzu Sardinia (shots 1-5,7-10)
@@ -1077,12 +1069,6 @@ export class World {
       );
       fl.m.rotation.z = tt * 6 + fl.ph * 9;
       fl.m.rotation.x = tt * 4.4 + fl.ph * 7;
-    }
-    for (const pt of this.motes) {
-      const fall = (tt * pt.speed * 0.06 + pt.ph * 0.37) % 1;
-      pt.s.position.set(pt.bx + Math.sin(tt * 1.1 + pt.ph) * 0.9 + fall * 2.4, pt.by - fall * 5.5, pt.bz);
-      pt.mat.rotation = tt * 0.9 * pt.speed + pt.ph;
-      pt.mat.opacity = 0.75 * (1 - fall * 0.3);
     }
     // gerbang peternakan: pintu berjeruji ayun pelan,
     // kunci raksasa melayang berputar — frame 0 hidup.

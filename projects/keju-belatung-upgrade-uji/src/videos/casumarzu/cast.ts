@@ -221,8 +221,8 @@ const drawBubble = (text: string) => (p: Pen) => {
   g.closePath();
   g.fillStyle = "#ffffff"; g.fill();
   g.lineWidth = 13; g.strokeStyle = INK; g.lineJoin = "round"; g.stroke();
-  const fs = Math.min(104, Math.floor(920 / Math.max(1, text.length) / 0.5));
-  g.font = `700 ${fs}px Nunito, Arial, sans-serif`;
+  const fs = Math.min(104, Math.floor(920 / Math.max(1, text.length) / 0.6));
+  g.font = `${fs}px 'Luckiest Guy', Arial, sans-serif`;
   g.textAlign = "center"; g.textBaseline = "middle";
   g.fillStyle = "#20242c";
   g.fillText(text, W / 2, (y0 + y1) / 2 + 4);
@@ -284,25 +284,7 @@ const drawDust = (phase: number) => (p: Pen) => {
     g.beginPath(); g.ellipse(x, y, 3 + hh(i, 76) * 7, 2 + hh(i, 77) * 5, hh(i, 78) * 3, 0, Math.PI * 2); g.fill();
   }
 };
-// DRY DUST MOTES drifting in the bright air.
-const drawMotes = (p: Pen) => {
-  const g = p.g;
-  const cols = ["#ffe9b0", "#fff6d8", "#f2d492", "#ffffff"];
-  for (let i = 0; i < 220; i++) {
-    const x = hh(i, 41) * 512;
-    const y = hh(i, 42) * 512;
-    const len = 3 + hh(i, 43) * 6;
-    const wdt = 1.4 + hh(i, 44) * 1.8;
-    g.fillStyle = cols[i % cols.length];
-    g.globalAlpha = 0.35 + hh(i, 45) * 0.45;
-    for (const dy of [-512, 0, 512]) {
-      g.beginPath();
-      g.ellipse(x, y + dy, wdt, len, 0, 0, Math.PI * 2);
-      g.fill();
-    }
-  }
-  g.globalAlpha = 1;
-};
+// Partikel debu jatuh (motes) DIHAPUS 12 Des 2026 atas perintah Baginda Raja.
 
 // ---------------- the stage ----------------
 export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
@@ -372,16 +354,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
       });
     }
   };
-  const motes = (z: number, wdt: number, keyP: string) => {
-    const DUST_H = 3.4;
-    const off = ((tt * 0.45) % 1) * DUST_H;
-    for (const k of [0, 1]) {
-      out.fx.push({
-        key: `${keyP}${k}`, cw: 512, ch: 512, draw: drawMotes,
-        x: cx, y: 1.7 + k * DUST_H - off, z, w: wdt, h: DUST_H, soft: true,
-      });
-    }
-  };
+  const motes = (_z: number, _wdt: number, _keyP: string) => { /* motes dihapus 12 Des 2026 */ };
   // Red dust puffs behind running feet on the sand.
   const dustAt = (ox: number, oy: number, oz: number, sc = 1) => {
     for (let i = 0; i < 3; i++) {
@@ -479,7 +452,7 @@ export const stage = (id: number, tt: number, cam: CamInfo): Stage => {
     // WAIT close-up: hero bingung besar, agen ngakak
     // di samping papan iklan sel.
     stand(HERO, -1.25, -2.7, cyc(tt, 11, ["shock", "nervous", "dazed"], 0.42), 0.3, 0.7, 1.7, 1.12);
-    bubble(-0.65, -2.9, "Dimakan hidup?!", 0.3, 0.8, 1.9);
+    bubble(-0.85, -2.9, "Dimakan hidup?!", 0.3, 0.8, 1.9);
     stand(GUIDE, 1.35, -3.1, cyc(tt, 88, ["laugh", "grin"], 0.5), 0.8, 1.0, 1.9, 1.05);
     bounce(TEMAN, 2.8, -3.9, cyc(tt, 16, ["laugh", "grin"], 0.5), 1, 3.0);
     bounce(ANAK, -2.9, -3.7, cyc(tt, 71, ["grin", "laugh"], 0.45), 0.72, 3.6);
