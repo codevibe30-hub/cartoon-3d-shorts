@@ -131,12 +131,12 @@ for (const side of [-1, 1]) {
 // ruang TV: sofa, TV besar, VCR berkaset berputar, truk es krim mini
 add(tbox(3.4, 1.0, 1.2, 1), cm('#c0392b'), -2.6, 0.5, 6.4);
 add(tbox(3.4, 1.1, 0.35, 1), cm('#922b21'), -2.6, 1.2, 6.95);
-add(tbox(2.6, 1.9, 0.5, 1), cm('#2c3e50'), 2.9, 1.65, 6.2);
-dyn.tvScreen = add(new THREE.PlaneGeometry(2.25, 1.55), new THREE.MeshBasicMaterial({ color: '#7cc4ff' }), 2.9, 1.7, 5.93);
+add(tbox(2.6, 1.9, 0.5, 1), cm('#2c3e50'), 4.4, 1.65, 6.2);
+dyn.tvScreen = add(new THREE.PlaneGeometry(2.25, 1.55), new THREE.MeshBasicMaterial({ color: '#7cc4ff' }), 4.4, 1.7, 5.93);
 dyn.tvScreen.rotation.y = Math.PI; dyn.tvScreen.userData.ndSkip = true;
-add(tbox(1.7, 0.42, 0.9, 1), cm('#22232b'), 2.9, 0.55, 6.0);
+add(tbox(1.7, 0.42, 0.9, 1), cm('#22232b'), 4.4, 0.55, 6.0);
 for (const dx of [-0.4, 0.4]) {
-  const reel = add(new THREE.CylinderGeometry(0.21, 0.21, 0.06, 14), cm('#f6f3ee'), 2.9 + dx, 0.62, 5.52);
+  const reel = add(new THREE.CylinderGeometry(0.21, 0.21, 0.06, 14), cm('#f6f3ee'), 4.4 + dx, 0.62, 5.52);
   reel.rotation.x = Math.PI / 2; dyn.reels.push(reel);
 }
 { // truk es krim
