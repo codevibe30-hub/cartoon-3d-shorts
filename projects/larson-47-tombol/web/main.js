@@ -440,7 +440,6 @@ window.renderFrame = (f) => {
   drawActors([...actorsAt(f, T), ...fxAt(f, T)], camera);
   helmetState(W_.helmet);
   sky.position.copy(camera.position);
-  for (const c of clouds) c.quaternion.copy(camera.quaternion);
   // pass A: colour
   renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
   // pass B: normal + depth
