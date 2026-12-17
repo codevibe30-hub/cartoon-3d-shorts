@@ -123,3 +123,35 @@ Berlaku untuk produksi berikutnya sesudah video uji dinilai Baginda Raja. Helper
 
 5. **PARTIKEL DEBU JATUH (MOTES) DIHAPUS PERMANEN (perintah Baginda Raja 12 Des 2026 ~14:41 WIB "Ilangin"):** tidak ada lagi partikel/debu kecil jatuh melayang di frame, di episode mana pun. Gerak suasana lain tetap wajib (awan drift, pohon/rumput goyang, air beriak, karakter idle) — yang dihapus hanya partikel jatuh. Scaffold dari proyek lama WAJIB menghapus `drawMotes`/`motes()` di cast.ts dan sprite motes di world.ts.
 6. **FONT SUBTITLE = LUCKIEST GUY (perintah Baginda Raja 12 Des 2026 ~14:42 WIB, sampel nomor 1):** menggantikan Nunito 500 untuk subtitle satu kata ±65% dan bubble dialog. File `public/fonts/LuckiestGuy.ttf` (Google Fonts Apache-2.0) WAJIB ikut scaffold dan di-load via FontFace + delayRender sebelum frame pertama. Luckiest Guy lebih lebar dari Nunito: faktor lebar kata subtitle 0,62 (bukan 0,52) agar kata panjang tidak menyentuh rel tombol kanan; ukuran maks ±150px dan posisi ±65% tidak berubah.
+
+## ADOPSI RICKSCLIPS-STYLE-KIT 17 DES 2026 (perintah Baginda Raja "Pakai yang bisa dipakai aja")
+
+Sumber: repo `Xbruza/ricksclips-style-kit` (lisensi MIT, © 2026 @caesarscales) — yang diambil HANYA dokumennya (triple hook `docs/03_HOOK_WRITING.md`, rulebook `RULEBOOK.md`, target QA motion), diadaptasi ke format kita. TIDAK diadopsi: render Blender/PC GPU, TTS ElevenLabs, desain karakter kit/Ricks, caption Lilita One, cast baru tiap video, QA stills pra-render. Desain Harley, subtitle Luckiest Guy satu kata ±65%, VO Speko, render GitHub Actions, dan semua aturan di atas TETAP menang bila bertentangan. Produksi tetap STOP sampai perintah lanjut Baginda Raja — bagian ini bekal format, bukan izin produksi/upload.
+
+### Triple hook (wajib lolos di 1–2 kalimat pertama, ±3 detik)
+1. **Context langsung:** kalimat pertama langsung menyebut topiknya di VO + visual frame 0 + judul, serempak. Konteks yang ditunda ke paruh belakang kalimat pertama menaikkan swipe. Di format kita: prolog tema + "Tau gak sih kalau …" WAJIB langsung memuat klaim ekstremnya, bukan pemanasan.
+2. **Lean:** bikin penonton condong penasaran — bukti/angka spesifik, rasa sakit/manfaat, atau hal mengejutkan. Uji: baca 1–2 kalimat pertama saja; konteks jelas? ada yang bikin ingin lanjut?
+3. **Contrarian snapback:** sesudah penonton condong satu arah, sentak ke arah berlawanan ("…tapi yang bayar justru dilarang masuk"). Loop penasaran tetap terbuka sampai payoff.
+- Formula hook (pilih satu): aksi + detail absurd / paradoks / tantangan "kamu" / aturan-legenda. Kalimat hook ±8–20 kata.
+- Visual hook: frame 0 sudah di tengah aksi yang menunjukkan kalimat hook secara literal, kamera sudah bergerak cepat, dan beat visual kedua (reveal/impact/glow/follow objek) muncul sebelum 2,5 detik. Dilarang buka dengan establishing shot, set kosong, atau push pelan — sejalan aturan anomali frame 0 yang sudah ada.
+
+### Rulebook yang diadaptasi
+- **Judul:** tulis 3 varian judul per ide memakai pola hit (objek/orang spesifik + perbuatan mustahil; "Kenapa [hal wajar] nggak bekerja"; pekerjaan/aturan yang nggak diduga), pilih yang paling mustahil terdengar, tetap pola "Di [negara], …" dan tetap jujur. Kalau judulnya bisa jadi judul pelajaran sekolah, tulis ulang.
+- **Setiap klausa wajib bisa diaktakan:** kata kerja yang bisa dilakukan karakter atau benda yang bisa ditunjukkan kamera. Kalimat abstrak ditulis ulang — kalimat abstrak = frame mati. Ide abstrak jadi props fisik berlabel di dalam adegan (bukan papan klaim).
+- **Timeline aksi kata-per-kata:** tiap klausa naskah punya (a) aksi cerita dan (b) gerakan kamera, tertulis sebelum render (nyambung `SHOT_PLANS`). Aksi cerita terjadi TEPAT di kata yang menyebutnya.
+- **Lapisan gerak per shot — minimal 4 dari 7, wajib termasuk A atau D, plus F dan G:** A aksi cerita, B wajah (ekspresi berubah 0,3–0,8 dtk, lirikan + kedip, mouth flap di dialog), C badan (sway, pindah berat, props di tangan bergerak), D reaktor (orang lain tertawa/mencondong/menunjuk/jatuh), E props/FX (percik, kilau, tuang, asap, kertas beterbangan, impact), F lingkungan hidup (air, cuaca, api, burung, kerumunan — selalu nyala), G parallax foreground dekat lensa saat kamera meluncur.
+- **Sesuatu yang baru mulai tiap ±1 detik** (gestur, tokoh masuk, FX pop, props bergerak). Dilarang wiggle prosedural sebagai pengganti akting dan anggukan/lompatan mengikuti suku kata.
+- **Extras:** 3+ karakter tampil di ≥25% frame (kerumunan/rival/saksi) — tiap shot ada yang bisa bereaksi. Semua karakter tetap wajib bergerak (aturan 29 Nov 2026).
+- **Warna:** ≥4 keluarga hue berbeda per frame, terang keseluruhan; malam biru jenuh yang tetap terbaca (nyambung suasana malam-hujan kita).
+- **Tanda di dalam dunia:** 3–6 papan/tanda in-world per video yang membawa lelucon atau fakta (papan toko, rambu, label props) — ini ornamen adegan, BUKAN papan klaim tengah yang sudah dihapus.
+- **Kamera tetap di dalam set:** keyframe kamera tidak boleh menembus dinding/langit-langit set; cek frame interior sebelum finalisasi (pelajaran Alaska 4 Des 2026).
+- **Musik:** trek baru tiap video, catat log musik (video → trek → lisensi), mood berubah di twist, ±20 dB di bawah VO.
+- **Ending = spektakel terbesar video**, lalu wajah reaksi/tanda ironis, potong ±0,3 dtk sesudah kata terakhir. Tanpa CTA/outro.
+
+### Target QA motion (cek file final, BUKAN QA stills pra-render)
+Diukur pada file final/preview utuh sesudah render, sebagai gerbang verifikasi teknis tambahan — tidak menghidupkan lagi QA stills pra-render yang sudah dihapus:
+- Frame bergerak ≥95%, frame mati ≤4,5%, rentang mati terpanjang ≤0,7 dtk.
+- Area frame yang bergerak ≥30%.
+- Komposisi baru tiap ≤2,2 dtk; hard cut ≤2 per video dan hanya di onset kata.
+- Kamera bergerak di ≥83% frame, tidak pernah parkir; transisi utamakan gerakan (moving dissolve 6–10 frame, pull-back/tilt-up reveal, follow objek, orbit, foreground wipe, push-through, speed whip) — rotasikan, jangan satu jenis terus.
+- Audio: SFX ±7–8 hit per 10 dtk (±12 dB di bawah VO, whoosh di gerakan kamera, chime di reveal, foley terkunci aksi), musik ±20 dB di bawah VO, master −14 LUFS / TP −2, tidak ada kata VO terpotong.
