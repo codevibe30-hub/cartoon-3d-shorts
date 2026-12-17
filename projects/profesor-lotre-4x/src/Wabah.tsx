@@ -63,14 +63,14 @@ const CROWD: Cast[] = Array.from({ length: 30 }, (_, i) => {
   return {
     outfit: { outfit: i % 3 === 0 ? "hoodie" : "tee", top: CROWD_COLORS[i % 10], pants: "#3b3f52", hairStyle: ["curly", "spiky", "long", "bun", "pigtails"][i % 5], hair: ["#222", "#6b3a1f", "#c9a227", "#888"][i % 4] },
     x: -3.4 + col * 1.35 + (row % 2) * 0.4, z: -2.5 - row * 1.7, s: 0.92,
-    appearAt: 20 + i * 0.55, danceFrom: 20.5 + i * 0.55, collapseAt: i % 7 === 3 ? 27 + (i % 5) : undefined,
+    appearAt: 11 + i * 0.45, danceFrom: 12 + i * 0.45, collapseAt: i % 9 === 4 ? 52 + (i % 5) : undefined,
     phase: i * 0.7, expr: "shock", expr2: "nervous",
   } as Cast;
 });
 const ALL: Cast[] = [FRAU, ...NEIGHBORS, ...DOCTORS, ...MUSICIANS, ...CROWD];
 
 // ---------- bahan 3D ----------
-const mat = (color: string) => new THREE.MeshLambertMaterial({ color });
+const mat = (color: string) => new THREE.MeshLambertMaterial({ color, emissive: new THREE.Color(color).multiplyScalar(0.38) });
 function box(w: number, h: number, d: number, color: string, x = 0, y = 0, z = 0, ink = true): THREE.Group {
   const grp = new THREE.Group();
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color));
@@ -188,7 +188,7 @@ function buildWorld(): { root: THREE.Group; dyn: { update: (t: number) => void }
       fruit.position.set(-0.8 + (fIdx % 3) * 0.8, 1.15, -0.35 + Math.floor(fIdx / 3) * 0.35);
       stall.add(fruit);
     }
-    stall.position.set(side * 4.6, 0, z);
+    stall.position.set(side * 5.5, 0, z);
     stall.rotation.y = -side * 0.25;
     root.add(stall);
   }
@@ -380,11 +380,11 @@ const Card: React.FC<{ c: Cast; t: number; camPos: THREE.Vector3 }> = ({ c, t, c
   const bob = dancing && !collapsed ? Math.abs(Math.sin(t * 5.2 + (c.phase ?? 0) * 2)) * 0.34 : Math.sin(t * 1.6 + (c.phase ?? 0)) * 0.03;
   const enter = smooth((t - appear) / 0.6);
   const x = c.x + (dancing && !collapsed ? Math.sin(t * 2.6 + (c.phase ?? 0)) * 0.22 : 0);
-  const y = (collapsed ? 0.55 : 0.86 * s) + bob;
+  const y = (collapsed ? 0.7 : 1.1 * s) + bob;
   const yaw = Math.atan2(camPos.x - x, camPos.z - c.z);
   return (
     <mesh position={[x, y - (1 - enter) * 0.4, c.z]} rotation={[0, yaw, collapsed ? Math.PI / 2.15 : dancing ? Math.sin(t * 5.2 + (c.phase ?? 0) * 2) * 0.09 : 0]}>
-      <planeGeometry args={[1.18 * s, 1.77 * s]} />
+      <planeGeometry args={[1.5 * s, 2.25 * s]} />
       <meshBasicMaterial map={tex} transparent alphaTest={0.08} side={THREE.DoubleSide} />
     </mesh>
   );
@@ -402,7 +402,7 @@ const Scene: React.FC = () => {
   world.dyn.update(t);
   return (
     <>
-      <ambientLight intensity={1.15} />
+      <ambientLight intensity={1.75} />
       <directionalLight position={[-8, 14, 6]} intensity={1.6} color="#fff2d8" />
       <primitive object={world.root} dispose={null} />
       {ALL.map((c, i) => <Card key={i} c={c} t={t} camPos={cam.pos} />)}
