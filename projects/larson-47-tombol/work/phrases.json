@@ -1,0 +1,484 @@
+{
+ "duration": 99.129542,
+ "frames30": 2974,
+ "source": "silence-align (cost 6.22)",
+ "segments": [
+  [
+   0.0,
+   2.193958
+  ],
+  [
+   2.425146,
+   4.673729
+  ],
+  [
+   4.857188,
+   7.413437
+  ],
+  [
+   7.735646,
+   8.730562
+  ],
+  [
+   8.904479,
+   9.905854
+  ],
+  [
+   10.071167,
+   11.787708
+  ],
+  [
+   12.108896,
+   13.307042
+  ],
+  [
+   13.536167,
+   15.962
+  ],
+  [
+   16.138521,
+   16.4755
+  ],
+  [
+   16.626917,
+   17.338021
+  ],
+  [
+   17.531708,
+   18.789021
+  ],
+  [
+   19.134438,
+   19.858333
+  ],
+  [
+   20.081583,
+   21.439854
+  ],
+  [
+   21.722333,
+   22.348937
+  ],
+  [
+   22.586375,
+   25.011854
+  ],
+  [
+   25.253354,
+   26.383937
+  ],
+  [
+   26.556333,
+   28.217312
+  ],
+  [
+   28.474062,
+   30.964562
+  ],
+  [
+   31.145396,
+   33.48925
+  ],
+  [
+   33.844083,
+   36.667354
+  ],
+  [
+   36.841833,
+   37.592312
+  ],
+  [
+   37.799271,
+   39.770063
+  ],
+  [
+   39.971354,
+   42.109313
+  ],
+  [
+   42.288604,
+   43.156542
+  ],
+  [
+   43.370896,
+   43.878208
+  ],
+  [
+   44.052937,
+   45.543667
+  ],
+  [
+   45.747979,
+   48.211583
+  ],
+  [
+   48.549875,
+   49.776042
+  ],
+  [
+   49.954896,
+   51.235271
+  ],
+  [
+   51.44825,
+   52.090542
+  ],
+  [
+   52.238917,
+   53.295625
+  ],
+  [
+   53.456792,
+   54.5155
+  ],
+  [
+   54.718542,
+   55.681708
+  ],
+  [
+   55.832812,
+   56.866771
+  ],
+  [
+   57.216042,
+   58.013
+  ],
+  [
+   58.199813,
+   58.940104
+  ],
+  [
+   59.115354,
+   62.281083
+  ],
+  [
+   62.623396,
+   63.331271
+  ],
+  [
+   63.492562,
+   66.160271
+  ],
+  [
+   66.380313,
+   67.271729
+  ],
+  [
+   67.434687,
+   69.680354
+  ],
+  [
+   69.960917,
+   70.309354
+  ],
+  [
+   70.454667,
+   71.193146
+  ],
+  [
+   71.356062,
+   74.139
+  ],
+  [
+   74.484062,
+   76.402208
+  ],
+  [
+   76.608562,
+   79.092458
+  ],
+  [
+   79.346208,
+   80.631125
+  ],
+  [
+   80.825708,
+   82.154979
+  ],
+  [
+   82.352375,
+   84.158021
+  ],
+  [
+   84.387604,
+   85.878687
+  ],
+  [
+   86.210313,
+   89.399375
+  ],
+  [
+   89.596667,
+   91.127896
+  ],
+  [
+   91.302083,
+   94.422917
+  ],
+  [
+   94.631667,
+   97.463313
+  ],
+  [
+   97.637187,
+   99.129542
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Stasiun TV menuduh pria ini curang karena dia menekan tombol kuis 47 kali dan menang 110.",
+   "s": 0.0,
+   "e": 7.413
+  },
+  {
+   "text": "237 dolar.",
+   "s": 7.736,
+   "e": 8.731
+  },
+  {
+   "text": "Namanya Michael Larson,",
+   "s": 8.904,
+   "e": 9.906
+  },
+  {
+   "text": "sopir truk es krim dan tukang servis AC dari Ohio.",
+   "s": 10.071,
+   "e": 11.788
+  },
+  {
+   "text": "Tahun 1984,",
+   "s": 12.109,
+   "e": 13.307
+  },
+  {
+   "text": "papan Press Your Luck punya 18 kotak berisi uang,",
+   "s": 13.536,
+   "e": 15.962
+  },
+  {
+   "text": "hadiah,",
+   "s": 16.139,
+   "e": 16.476
+  },
+  {
+   "text": "putaran gratis,",
+   "s": 16.627,
+   "e": 17.338
+  },
+  {
+   "text": "dan Whammy penghapus kemenangan.",
+   "s": 17.532,
+   "e": 18.789
+  },
+  {
+   "text": "Temannya tertawa,",
+   "s": 19.134,
+   "e": 19.858
+  },
+  {
+   "text": "\"Kamu menghafal lampu televisi?\"",
+   "s": 20.082,
+   "e": 21.44
+  },
+  {
+   "text": "Ternyata iya.",
+   "s": 21.722,
+   "e": 22.349
+  },
+  {
+   "text": "Berbulan-bulan Michael merekam acara itu dengan VCR,",
+   "s": 22.586,
+   "e": 25.012
+  },
+  {
+   "text": "memutar ulang kasetnya dan menekan tombol jeda berulang-ulang.",
+   "s": 25.253,
+   "e": 28.217
+  },
+  {
+   "text": "Lalu dia menemukan rahasia yang tidak disadari produser:",
+   "s": 28.474,
+   "e": 30.965
+  },
+  {
+   "text": "lampu yang katanya acak cuma berputar dalam lima pola.",
+   "s": 31.145,
+   "e": 33.489
+  },
+  {
+   "text": "Kotak 4 dan 8 selalu memberi uang plus putaran gratis,",
+   "s": 33.844,
+   "e": 36.667
+  },
+  {
+   "text": "tidak pernah Whammy.",
+   "s": 36.842,
+   "e": 37.592
+  },
+  {
+   "text": "Michael terbang ke Hollywood dengan sisa uangnya,",
+   "s": 37.799,
+   "e": 39.77
+  },
+  {
+   "text": "memakai kemeja bekas seharga 65 sen,",
+   "s": 39.971,
+   "e": 42.109
+  },
+  {
+   "text": "dan lolos audisi.",
+   "s": 42.289,
+   "e": 43.157
+  },
+  {
+   "text": "Di panggung,",
+   "s": 43.371,
+   "e": 43.878
+  },
+  {
+   "text": "putaran pertamanya justru kena Whammy.",
+   "s": 44.053,
+   "e": 45.544
+  },
+  {
+   "text": "Tapi dua putaran berikutnya berhenti tepat di kotak 4.",
+   "s": 45.748,
+   "e": 48.212
+  },
+  {
+   "text": "Lalu babak kedua dimulai,",
+   "s": 48.55,
+   "e": 49.776
+  },
+  {
+   "text": "dan Michael berubah jadi mesin.",
+   "s": 49.955,
+   "e": 51.235
+  },
+  {
+   "text": "Dia menunggu,",
+   "s": 51.448,
+   "e": 52.091
+  },
+  {
+   "text": "menekan tepat waktu,",
+   "s": 52.239,
+   "e": 53.296
+  },
+  {
+   "text": "berhenti di kotak aman,",
+   "s": 53.457,
+   "e": 54.516
+  },
+  {
+   "text": "dapat putaran gratis,",
+   "s": 54.719,
+   "e": 55.682
+  },
+  {
+   "text": "lalu mengulanginya lagi.",
+   "s": 55.833,
+   "e": 56.867
+  },
+  {
+   "text": "Lima belas kali.",
+   "s": 57.216,
+   "e": 58.013
+  },
+  {
+   "text": "Dua puluh kali.",
+   "s": 58.2,
+   "e": 58.94
+  },
+  {
+   "text": "Dua puluh sembilan putaran beruntun hanya mendarat di kotak 4 dan 8.",
+   "s": 59.115,
+   "e": 62.281
+  },
+  {
+   "text": "Produser panik,",
+   "s": 62.623,
+   "e": 63.331
+  },
+  {
+   "text": "dan Michael kelelahan sampai menyerahkan sisa putarannya ke lawan.",
+   "s": 63.493,
+   "e": 66.16
+  },
+  {
+   "text": "Lawannya kena Whammy,",
+   "s": 66.38,
+   "e": 67.272
+  },
+  {
+   "text": "lalu putaran itu kembali memaksa Michael bermain lagi.",
+   "s": 67.435,
+   "e": 69.68
+  },
+  {
+   "text": "Tunggu,",
+   "s": 69.961,
+   "e": 70.309
+  },
+  {
+   "text": "kalau dia curang,",
+   "s": 70.455,
+   "e": 71.193
+  },
+  {
+   "text": "kenapa tidak ada satu pun aturan yang bisa menghentikannya di panggung?",
+   "s": 71.356,
+   "e": 74.139
+  },
+  {
+   "text": "Kayak menghafal urutan lampu lalu lintas,",
+   "s": 74.484,
+   "e": 76.402
+  },
+  {
+   "text": "lalu menyeberang tepat sebelum semua mobil bergerak.",
+   "s": 76.609,
+   "e": 79.092
+  },
+  {
+   "text": "Setelah penyelidikan panjang,",
+   "s": 79.346,
+   "e": 80.631
+  },
+  {
+   "text": "CBS menemukan jawabannya:",
+   "s": 80.826,
+   "e": 82.155
+  },
+  {
+   "text": "Michael tidak melanggar aturan apa pun.",
+   "s": 82.352,
+   "e": 84.158
+  },
+  {
+   "text": "Dia cuma lebih pintar dari papannya.",
+   "s": 84.388,
+   "e": 85.879
+  },
+  {
+   "text": "CBS terpaksa mengirim cek 110. 237 dolar,",
+   "s": 86.21,
+   "e": 89.399
+  },
+  {
+   "text": "termasuk perahu layar dan liburan,",
+   "s": 89.597,
+   "e": 91.128
+  },
+  {
+   "text": "membatasi kemenangan berikutnya maksimal 75. 000 dolar,",
+   "s": 91.302,
+   "e": 94.423
+  },
+  {
+   "text": "lalu menambah 27 pola baru supaya tombol yang sama tidak pernah mengalahkan mereka lagi.",
+   "s": 94.632,
+   "e": 99.13
+  }
+ ]
+}

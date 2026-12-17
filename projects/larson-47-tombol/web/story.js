@@ -26,10 +26,11 @@ export const heroZ = (f) => {
 const KEYS = [];
 for (let i = 0; i <= 46; i++) {
   const f = Math.min(TOTAL - 1, i * SHOT_LEN), hz = heroZ(f);
-  const v = i % 4;
-  const pos = v === 0 ? [2.9, 2.1, hz + 5.6] : v === 1 ? [-2.9, 1.8, hz + 5.2] : v === 2 ? [0.7, 3.4, hz + 7.8] : [1.9, 1.7, hz + 4.8];
-  const look = v === 2 ? [0, 1.6, hz - 2.5] : [0, 1.45, hz];
-  KEYS.push({ f, pos, look, fov: v === 3 ? 42 : 45, roll: (i % 3 - 1) * 2 });
+  const ang = Math.sin(i * 0.55) * 0.62;              // orbit perlahan kiri-kanan, selalu menyambung
+  const rad = 6.1 + Math.sin(i * 0.37 + 1.2) * 1.15;  // dolly masuk-keluar halus
+  const pos = [Math.sin(ang) * rad, 2.15 + Math.sin(i * 0.43) * 0.75, hz + Math.cos(ang) * rad];
+  const look = [Math.sin(i * 0.3) * 0.5, 1.5, hz - 1.1 - Math.max(0, Math.sin(i * 0.5)) * 1.6];
+  KEYS.push({ f, pos, look, fov: 44 + Math.sin(i * 0.4) * 2, roll: Math.sin(i * 0.6) * 1.6 });
 }
 export const camAt = (f) => camFromKeys(KEYS, f, { kicks: [{ f: 1330, a: 0.05 }, { f: 1960, a: 0.05 }, { f: 2560, a: 0.06 }] });
 export const dofAt = (f) => ({ focus: 5.6, cinf: 4, near: 1 });
@@ -47,18 +48,29 @@ const CAST = {
 const EXPRS = ['grin', 'beam', 'shock', 'laugh', 'smirk', 'nervous', 'think', 'wink'];
 const ARMS = [['hold', 'hold'], ['up', 'wave'], ['point', 'hold'], ['wave', 'up'], ['hip', 'point'], ['holdUp', 'hold']];
 const actor = (T, who, f, pos, seed, extra = {}) => {
-  const beat = Math.floor(f / 16 + seed);
+  const beatF = f / 42 + seed;                       // ganti pose tiap ~1,4 dtk
+  const beat = Math.floor(beatF), bt = beatF - beat;
+  const t = M.anticip(Math.min(1, bt * 1.6));        // antisipasi lalu overshoot, kaya manusia
+  const A = ARMS[beat % ARMS.length], B = ARMS[(beat + 1) % ARMS.length];
+  const expr = extra.expr || EXPRS[Math.floor(f / 84 + seed) % EXPRS.length];
+  const walkPh = (f / 26 + seed * 0.37) % 1;         // siklus langkah
   const o = {
-    expr: extra.expr || EXPRS[beat % EXPRS.length],
-    L: ARMS[beat % ARMS.length][0], R: ARMS[beat % ARMS.length][1],
-    look: q(Math.sin(f * 0.04 + seed) * 0.7, 2), headTilt: beat % 2 ? 5 : -5,
-    blink: blinkAt(f, seed), weight: 1.7, ...(extra.opts || {}),
+    expr,
+    L: { a: A[0], b: B[0], t: Math.round(t * 24) / 24 },
+    R: { a: A[1], b: B[1], t: Math.round(t * 24) / 24 },
+    look: q(Math.sin(f * 0.021 + seed * 2.1) * 0.75, 2),
+    headTilt: q(Math.sin(f * 0.03 + seed) * 6 + Math.sin(f * 0.11 + seed) * 1.6, 1),
+    blink: blinkAt(f, seed), weight: 0.55,           // outline tipis
+    walk: Math.round(walkPh * 48) / 48,
+    squash: q(Math.sin(f * 0.24 + seed * 2) * 0.022, 3),
+    ...(extra.opts || {}),
   };
   return {
     key: who + JSON.stringify(o),
     draw: (p) => { p.g.translate(300, 975); p.g.scale(1.55, 1.08); T.rick(p.g, CAST[who], o); },
-    x: pos[0], y: pos[1] + Math.abs(Math.sin(f * 0.22 + seed * 2)) * 0.07, z: pos[2],
-    s: extra.s || 1, ground: 0, order: extra.order || 2,
+    x: pos[0] + Math.sin(f * 0.017 + seed * 3) * 0.14,
+    y: pos[1] + Math.abs(Math.sin(f * 0.24 + seed * 2)) * 0.045,
+    z: pos[2], s: extra.s || 1, ground: 0, order: extra.order || 2,
   };
 };
 export const actorsAt = (f, T) => {

@@ -5,7 +5,7 @@ import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt
 
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -83,7 +83,7 @@ sky.userData.sky = true; scene.add(sky);
 // ---------- lights ----------
 const hemi = new THREE.HemisphereLight('#ffffff', '#ffffff', 1); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#ffffff', 2); sun.castShadow = true;
-sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 2;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 2;
 scene.add(sun); scene.add(sun.target);
 scene.fog = new THREE.Fog('#ffffff', 40, 600);
 
@@ -112,7 +112,7 @@ const sign = (text, bg, w, x, y, z, ry = 0) => {
   post.position.y = -y / 2; grp.add(post);
   grp.position.set(x, y, z); grp.rotation.y = ry; scene.add(grp); return grp;
 };
-const cm = (color) => toon({ color });
+const cm = (color) => new THREE.MeshPhongMaterial({ color, shininess: 70, specular: new THREE.Color(0x888899) });
 // lantai studio + karpet rute
 add(new THREE.PlaneGeometry(70, 90), cm('#cfd8c2'), 0, -0.02, -8, scene, { cast: false }).rotation.x = -Math.PI / 2;
 add(new THREE.PlaneGeometry(10, 46), texM(P.plaster(21, 36), 3, 14), 0, 0, -8, scene, { cast: false }).rotation.x = -Math.PI / 2;
@@ -214,6 +214,49 @@ dyn.check = new THREE.Group(); dyn.check.position.set(0, 3.4, -26.8); scene.add(
   sail.rotation.y = Math.PI / 2;
 }
 for (let i = 0; i < 10; i++) add(tbox(0.95, 0.32, 0.55, 1), cm('#8fbf6a'), -3.6 + (i % 3) * 0.4, 0.18 + Math.floor(i / 3) * 0.34, -22.8);
+
+// ---- detail revisi: lantai ubin, panel dinding, truss + spotlight, kursi penonton, tirai, gedung ----
+for (let i = 0; i < 16; i++) { const tl = add(new THREE.PlaneGeometry(9.8, 0.07), cm('#9aa88e'), 0, 0.028, 9 - i * 2.4, scene, { cast: false }); tl.rotation.x = -Math.PI / 2; }
+for (let i = 0; i < 7; i++) { const tl = add(new THREE.PlaneGeometry(0.07, 38), cm('#9aa88e'), -4.5 + i * 1.5, 0.028, -8, scene, { cast: false }); tl.rotation.x = -Math.PI / 2; }
+for (const side of [-1, 1]) for (let i = 0; i < 9; i++) {
+  add(tbox(0.12, 5.4, 0.5, 1), cm('#f2c14e'), side * 6.15, 3.1, 5.2 - i * 4.8);
+  add(tbox(0.12, 0.5, 4.2, 1), cm('#ffffff'), side * 6.15, 5.9, 7 - i * 4.8);
+  const star = add(new THREE.OctahedronGeometry(0.34), new THREE.MeshBasicMaterial({ color: '#ffe27a' }), side * 6.05, 4.6, 7 - i * 4.8);
+  star.userData.ndSkip = true; dyn.flags.push(star);
+  // tirai samping berlipat
+  for (let k = 0; k < 5; k++) add(new THREE.CylinderGeometry(0.16, 0.16, 6.4, 7), cm(k % 2 ? '#922b21' : '#c0392b'), side * (5.55 + k * 0.17), 3.2, 8.6);
+}
+for (let i = 0; i < 6; i++) { // truss langit-langit + spotlight berkilau
+  add(tbox(11, 0.16, 0.16, 1), cm('#2c3e50'), 0, 7.6, 6 - i * 6);
+  for (const sx of [-3.4, 0, 3.4]) {
+    add(new THREE.CylinderGeometry(0.2, 0.3, 0.55, 10), cm('#22232b'), sx, 7.25, 6 - i * 6);
+    const cone = add(new THREE.ConeGeometry(1.5, 6.6, 18, 1, true),
+      new THREE.MeshBasicMaterial({ color: '#fff3b0', transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide }), sx, 3.9, 6 - i * 6, scene, { cast: false });
+    cone.userData.ndSkip = true;
+  }
+}
+for (const side of [-1, 1]) for (let r = 0; r < 3; r++) for (let i = 0; i < 8; i++) // kursi penonton bertingkat
+  add(tbox(0.72, 0.55 + r * 0.35, 0.7, 1), cm(['#c0392b', '#2471a3', '#7d3c98', '#16a085'][(i + r) % 4]), side * (4.35 + r * 0.55), 0.3 + r * 0.18, 4.5 - i * 3.1);
+for (let i = 0; i < 26; i++) { const bulb = add(new THREE.SphereGeometry(0.11, 8, 8), new THREE.MeshBasicMaterial({ color: i % 2 ? '#ffd76a' : '#ffffff' }), -4.15 + i * 0.333, 8.62, -7.55); bulb.userData.ndSkip = true; dyn.flags.push(bulb); }
+for (let i = 0; i < 26; i++) { const bulb = add(new THREE.SphereGeometry(0.11, 8, 8), new THREE.MeshBasicMaterial({ color: i % 2 ? '#ffffff' : '#ffd76a' }), -4.15 + i * 0.333, 3.18, -7.55); bulb.userData.ndSkip = true; dyn.flags.push(bulb); }
+for (const [x, z, col] of [[-2.7, -2.6, '#e84393'], [0, -3.4, '#2471a3'], [2.7, -4.6, '#1e8449']])
+  for (let i = 0; i < 5; i++) { const d = add(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: '#ffe27a' }), x - 0.55 + i * 0.28, 0.92, z + 0.48); d.userData.ndSkip = true; dyn.flags.push(d); }
+add(tbox(1.1, 0.55, 0.25, 1), cm('#e74c3c'), -3.4, 1.05, 6.05); add(tbox(1.1, 0.55, 0.25, 1), cm('#f39c12'), -1.8, 1.05, 6.05); // bantal sofa
+for (const s of [-1, 1]) { const ant = add(new THREE.CylinderGeometry(0.025, 0.025, 1.7, 5), cm('#b6bec7'), 4.4 + s * 0.3, 3.35, 6.2); ant.rotation.z = s * 0.55; }
+for (let i = 0; i < 4; i++) add(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 10), cm('#f2c14e'), 5.45, 1.15 + i * 0.34, 5.95).rotation.x = Math.PI / 2;
+for (let i = 0; i < 7; i++) { // gedung + jendela menyala di belakang jalan
+  const bh = 3.5 + (i % 3) * 1.6;
+  add(tbox(2.2, bh, 1.6, 1), cm(['#5d6d7e', '#7d6608', '#6c3483', '#1a5276'][i % 4]), -7.5 + i * 2.5, bh / 2, -21.5);
+  for (let wy = 0; wy < 4; wy++) for (let wx = 0; wx < 3; wx++) {
+    const win = add(new THREE.PlaneGeometry(0.34, 0.42), new THREE.MeshBasicMaterial({ color: (wx + wy + i) % 3 ? '#ffe9a8' : '#2c3e50' }), -8.15 + i * 2.5 + wx * 0.65, 0.9 + wy * 0.95, -20.68, scene, { cast: false });
+    win.userData.ndSkip = true;
+  }
+}
+for (let i = 0; i < 8; i++) { const tr = new THREE.Group(); tr.position.set(i % 2 ? 5.1 : -5.1, 0, -13.5 - i * 1.15); scene.add(tr);
+  add(new THREE.CylinderGeometry(0.13, 0.18, 1.3, 7), M.trunk, 0, 0.65, 0, tr);
+  add(new THREE.SphereGeometry(0.85, 10, 8), cm('#2e7d4f'), 0, 1.85, 0, tr);
+  add(new THREE.SphereGeometry(0.55, 10, 8), cm('#3f9e63'), 0.45, 2.35, 0.2, tr); }
+
 // papan in-world
 sign('CURANG?', '#f5b7b1', 3.2, -4.2, 3.8, 5.6, 0.4);
 sign('18 KOTAK', '#aed6f1', 3.2, 4.3, 3.9, 0.6, -0.4);
@@ -286,7 +329,7 @@ class Card {
 const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());
 
 // ---------- render targets & post ----------
-const rtColor = new THREE.WebGLRenderTarget(W, H, { samples: 0, type: THREE.HalfFloatType });
+const rtColor = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
 const rtNd = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
 const rtInk = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
 const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsGeo = new THREE.PlaneGeometry(2, 2);
@@ -450,7 +493,7 @@ window.renderFrame = (f) => {
   if (window.DEBUG_ND) { const dm = new THREE.MeshBasicMaterial({ map: rtNd.texture }); const ds = fs(dm); renderer.setRenderTarget(null); renderer.render(ds, fsCam); return true; }
   // ink + grade
   const D = dofAt(f);
-  inkU.px.value = 2.5; inkU.flash.value = window.DEBUG_E ? -1 : (C.flash || 0); inkU.vig.value = L.vig ?? 0.22;
+  inkU.px.value = 1.05; inkU.flash.value = window.DEBUG_E ? -1 : (C.flash || 0); inkU.vig.value = L.vig ?? 0.22;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
   // lens
   dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = D.near ?? 1;
