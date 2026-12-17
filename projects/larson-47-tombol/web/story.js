@@ -52,11 +52,11 @@ const actor = (T, who, f, pos, seed, extra = {}) => {
     expr: extra.expr || EXPRS[beat % EXPRS.length],
     L: ARMS[beat % ARMS.length][0], R: ARMS[beat % ARMS.length][1],
     look: q(Math.sin(f * 0.04 + seed) * 0.7, 2), headTilt: beat % 2 ? 5 : -5,
-    blink: blinkAt(f, seed), ...(extra.opts || {}),
+    blink: blinkAt(f, seed), weight: 1.7, ...(extra.opts || {}),
   };
   return {
     key: who + JSON.stringify(o),
-    draw: (p) => { p.g.translate(300, 975); p.g.scale(1.5, 1.18); T.rick(p.g, CAST[who], o); },
+    draw: (p) => { p.g.translate(300, 975); p.g.scale(1.55, 1.08); T.rick(p.g, CAST[who], o); },
     x: pos[0], y: pos[1] + Math.abs(Math.sin(f * 0.22 + seed * 2)) * 0.07, z: pos[2],
     s: extra.s || 1, ground: 0, order: extra.order || 2,
   };
@@ -67,8 +67,8 @@ export const actorsAt = (f, T) => {
   out.push(actor(T, 'michael', f, [Math.sin(f * 0.02) * 0.3, 0, hz], 1, { expr: heroExpr, s: 1.12, order: 3 }));
   const zone = f < 700 ? 'friend' : f < 1700 ? 'host' : f < 2300 ? 'exec' : 'janie';
   const zone2 = f < 700 ? 'janie' : f < 1700 ? 'ed' : f < 2300 ? 'exec2' : 'ed';
-  out.push(actor(T, zone, f, [-2.35, 0, hz - 1.1], 2, { expr: f > 560 && f < 700 ? 'laugh' : f > 1800 ? 'shock' : undefined }));
-  out.push(actor(T, zone2, f, [2.35, 0, hz - 1.7], 3, { expr: f > 2450 ? 'beam' : undefined }));
+  out.push(actor(T, zone, f, [-1.55, 0, hz - 0.7], 2, { expr: f > 560 && f < 700 ? 'laugh' : f > 1800 ? 'shock' : undefined }));
+  out.push(actor(T, zone2, f, [1.55, 0, hz - 1.0], 3, { expr: f > 2450 ? 'beam' : undefined }));
   // penonton dua sisi sepanjang rute
   const crowd = ['friend', 'janie', 'ed', 'host', 'exec2'];
   for (let i = 0; i < 12; i++) {

@@ -172,7 +172,7 @@ for (let i = 0; i < 18; i++) {
   num.position.set(cx, cy, -7.49); num.userData.ndSkip = true; scene.add(num);
 }
 // ruang kontrol: meja, monitor, kursi
-for (const x of [-2.5, 0, 2.5]) {
+for (const x of [-2.9, 2.9]) {
   add(tbox(2.0, 0.95, 0.9, 1), cm('#5d4037'), x, 0.48, -12.2);
   add(tbox(1.15, 0.85, 0.35, 1), cm('#2c3e50'), x, 1.45, -12.35);
   const scr = add(new THREE.PlaneGeometry(0.95, 0.65), new THREE.MeshBasicMaterial({ color: '#aef2c0' }), x, 1.48, -12.16);
@@ -380,6 +380,7 @@ function worldState(S, f) {
   });
   const tl = Math.floor(f / 55) % 3;
   dyn.tlights.forEach((l, i) => l.material.color.set(i === tl ? l.userData.base : '#3a3a3a'));
+  dyn.check.visible = f > 2400;
   dyn.check.position.y = 3.4 + Math.sin(t * 1.6) * 0.14;
   dyn.check.rotation.y = Math.sin(t * 0.7) * 0.06;
   dyn.boat.position.y = Math.abs(Math.sin(t * 2.2)) * 0.16;
