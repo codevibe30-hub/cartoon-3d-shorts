@@ -83,7 +83,7 @@ sky.userData.sky = true; scene.add(sky);
 // ---------- lights ----------
 const hemi = new THREE.HemisphereLight('#ffffff', '#ffffff', 1); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#ffffff', 2); sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 2;
+sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 2;
 scene.add(sun); scene.add(sun.target);
 scene.fog = new THREE.Fog('#ffffff', 40, 600);
 
@@ -158,10 +158,10 @@ for (const [x, z, col] of [[-2.7, -2.6, '#e84393'], [0, -3.4, '#2471a3'], [2.7, 
 }
 dyn.button = add(new THREE.CylinderGeometry(0.34, 0.4, 0.22, 16), cm('#e74c3c'), 0, 1.38, -3.4);
 // PAPAN 18 KOTAK (6x3) di z=-7.5, kotak 4 & 8 emas
-add(tbox(8.6, 5.2, 0.4, 2), cm('#1a237e'), 0, 3.4, -7.9);
+add(tbox(8.6, 5.2, 0.4, 2), cm('#1a237e'), 0, 5.9, -7.9);
 const cellCols = ['#f39c12', '#27ae60', '#3498db', '#e84393', '#9b59b6', '#16a085'];
 for (let i = 0; i < 18; i++) {
-  const cx = -3.55 + (i % 6) * 1.42, cy = 5.15 - Math.floor(i / 6) * 1.55;
+  const cx = -3.55 + (i % 6) * 1.42, cy = 7.65 - Math.floor(i / 6) * 1.55;
   const safe = i === 3 || i === 7;
   const cell = add(tbox(1.24, 1.34, 0.22, 1), new THREE.MeshBasicMaterial({ color: safe ? '#f2c14e' : cellCols[i % 6] }), cx, cy, -7.62);
   cell.userData.base = safe ? '#f2c14e' : cellCols[i % 6];
@@ -200,9 +200,9 @@ for (let i = 0; i < 4; i++) {
   dyn.cars.push(car);
 }
 // finale: cek raksasa + perahu layar + tumpukan uang
-dyn.check = new THREE.Group(); dyn.check.position.set(0, 3.1, -24.5); scene.add(dyn.check);
+dyn.check = new THREE.Group(); dyn.check.position.set(0, 3.4, -26.8); scene.add(dyn.check);
 {
-  const board = new THREE.Mesh(new THREE.BoxGeometry(7.6, 3.1, 0.18),
+  const board = new THREE.Mesh(new THREE.BoxGeometry(6.6, 2.7, 0.18),
     [M.wood, M.wood, M.wood, M.wood, new THREE.MeshBasicMaterial({ map: signTex('CEK $110.237', '#fdf6e3') }), M.wood]);
   dyn.check.add(board);
 }
@@ -286,7 +286,7 @@ class Card {
 const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());
 
 // ---------- render targets & post ----------
-const rtColor = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
+const rtColor = new THREE.WebGLRenderTarget(W, H, { samples: 0, type: THREE.HalfFloatType });
 const rtNd = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
 const rtInk = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
 const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsGeo = new THREE.PlaneGeometry(2, 2);
@@ -380,7 +380,7 @@ function worldState(S, f) {
   });
   const tl = Math.floor(f / 55) % 3;
   dyn.tlights.forEach((l, i) => l.material.color.set(i === tl ? l.userData.base : '#3a3a3a'));
-  dyn.check.position.y = 3.1 + Math.sin(t * 1.6) * 0.14;
+  dyn.check.position.y = 3.4 + Math.sin(t * 1.6) * 0.14;
   dyn.check.rotation.y = Math.sin(t * 0.7) * 0.06;
   dyn.boat.position.y = Math.abs(Math.sin(t * 2.2)) * 0.16;
   dyn.boat.rotation.z = Math.sin(t * 1.8) * 0.05;
