@@ -231,7 +231,7 @@ for (let i = 0; i < 6; i++) { // truss langit-langit + spotlight berkilau
   for (const sx of [-3.4, 0, 3.4]) {
     add(new THREE.CylinderGeometry(0.2, 0.3, 0.55, 10), cm('#22232b'), sx, 7.25, 6 - i * 6);
     const cone = add(new THREE.ConeGeometry(1.5, 6.6, 18, 1, true),
-      new THREE.MeshBasicMaterial({ color: '#fff3b0', transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide }), sx, 3.9, 6 - i * 6, scene, { cast: false });
+      new THREE.MeshBasicMaterial({ color: '#fff3b0', transparent: true, opacity: 0.06, depthWrite: false, side: THREE.DoubleSide }), sx, 3.9, 6 - i * 6, scene, { cast: false });
     cone.userData.ndSkip = true;
   }
 }
@@ -246,9 +246,9 @@ for (const s of [-1, 1]) { const ant = add(new THREE.CylinderGeometry(0.025, 0.0
 for (let i = 0; i < 4; i++) add(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 10), cm('#f2c14e'), 5.45, 1.15 + i * 0.34, 5.95).rotation.x = Math.PI / 2;
 for (let i = 0; i < 7; i++) { // gedung + jendela menyala di belakang jalan
   const bh = 3.5 + (i % 3) * 1.6;
-  add(tbox(2.2, bh, 1.6, 1), cm(['#5d6d7e', '#7d6608', '#6c3483', '#1a5276'][i % 4]), -7.5 + i * 2.5, bh / 2, -21.5);
+  add(tbox(2.2, bh, 1.6, 1), cm(['#5d6d7e', '#7d6608', '#6c3483', '#1a5276'][i % 4]), -7.5 + i * 2.5, bh / 2, -25.5);
   for (let wy = 0; wy < 4; wy++) for (let wx = 0; wx < 3; wx++) {
-    const win = add(new THREE.PlaneGeometry(0.34, 0.42), new THREE.MeshBasicMaterial({ color: (wx + wy + i) % 3 ? '#ffe9a8' : '#2c3e50' }), -8.15 + i * 2.5 + wx * 0.65, 0.9 + wy * 0.95, -20.68, scene, { cast: false });
+    const win = add(new THREE.PlaneGeometry(0.34, 0.42), new THREE.MeshBasicMaterial({ color: (wx + wy + i) % 3 ? '#ffe9a8' : '#2c3e50' }), -8.15 + i * 2.5 + wx * 0.65, 0.9 + wy * 0.95, -24.68, scene, { cast: false });
     win.userData.ndSkip = true;
   }
 }

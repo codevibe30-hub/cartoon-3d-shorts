@@ -2617,7 +2617,7 @@ const rickBody = (g, o, opts = {}) => {
   const kid = !!o.kid, BW = kid ? 62 : 66, BH = kid ? 170 : 225, LL = kid ? 175 : 255;
   const bodyBot = pose === "sit" ? 0 : -LL, bodyTop = bodyBot - BH;
   const hcy = bodyTop - 92 + 30, hcx = 0;
-  const legCol = FC, limb = 11.5 * weight;
+  const legCol = FC, limb = 15; // anggota badan tetap berisi, outline saja yang tipis
   const b = { cx: 0, x0: -BW, x1: BW, y0: bodyTop, y1: bodyBot, w: 2 * BW, h: BH };
   // legs
   if (pose === "sit") {
@@ -2631,7 +2631,7 @@ const rickBody = (g, o, opts = {}) => {
       limbStroke(g, qc([kx, ky], [(kx + ax) / 2 - s * 2, (ky + ay) / 2], [ax, ay], 8), limb, limb * 0.78, legCol); // betis
       ell(g, kx, ky, limb * 0.62, limb * 0.62, legCol, 0); ell(g, kx - limb * 0.2, ky - limb * 0.2, limb * 0.22, limb * 0.22, "rgba(255,255,255,0.35)", 0); // sendi lutut + glossy
       ell(g, ax, ay, limb * 0.45, limb * 0.45, legCol, 0); // pergelangan
-      ell(g, fx + s * 13, fy + 1, 20 * weight + 6, 9 * weight + 3, o.shoes ?? FC, 0); // sepatu
+      ell(g, fx + s * 13, fy + 1, 24, 11, o.shoes ?? FC, 0); // sepatu
       ell(g, fx + s * 24, fy - 2, 8, 5, "rgba(255,255,255,0.4)", 0); // kilap ujung sepatu
       line(g, [[fx - 8, fy + 9], [fx + s * 30, fy + 9]], 3.5, "rgba(255,255,255,0.55)"); } // sol
   }
@@ -2664,7 +2664,7 @@ const rickBody = (g, o, opts = {}) => {
     const wx = h[0] - (h[0] - k[0]) * 0.14, wy = h[1] - (h[1] - k[1]) * 0.14;
     ell(g, wx, wy, limb * 0.42, limb * 0.42, FC, 0); // pergelangan tangan
     if (prop && PROPS[prop] && prop !== "pipe") PROPS[prop](g, h[0], h[1]);
-    ell(g, h[0], h[1], 11 * weight + 4, 11 * weight + 4, FC, 0); // telapak
+    ell(g, h[0], h[1], 13, 13, FC, 0); // telapak
     const fa = Math.atan2(h[1] - k[1], h[0] - k[0]); // jari-jari berartikulasi mengikuti arah lengan bawah
     for (let fi = -1.5; fi <= 1.5; fi++) { const a1 = fa + fi * 0.34, mx = h[0] + Math.cos(a1) * 15, my = h[1] + Math.sin(a1) * 15;
       const a2 = a1 + fi * 0.22 + 0.35, tx = mx + Math.cos(a2) * 11, ty = my + Math.sin(a2) * 11;

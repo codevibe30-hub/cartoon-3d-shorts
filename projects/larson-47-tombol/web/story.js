@@ -8,10 +8,10 @@ export const SHOTS = Array.from({ length: Math.ceil(TOTAL / SHOT_LEN) }, (_, i) 
 }));
 export const shotAt = (f) => SHOTS[Math.min(SHOTS.length - 1, Math.floor(f / SHOT_LEN))];
 export const LIGHTS = {
-  day: { az: 130, el: 48, sky: '#d6e6ff', ground: '#8a7a5a', hemi: 1.25, sun: '#fff1dc', sunI: 2.4, fog: '#cfe0f2', fogNear: 60, fogFar: 500,
-    skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.12, vig: 0.18, shadowExt: 22 },
-  golden: { az: 20, el: 22, sky: '#ffe0c0', ground: '#7a5a48', hemi: 1.15, sun: '#ffb46c', sunI: 2.7, fog: '#f2d2ae', fogNear: 55, fogFar: 480,
-    skyTop: '#7a6ab0', skyHor: '#ffc27e', sunDisc: '#fff0c8', sunSize: 0.004, sat: 1.14, vig: 0.22, shadowExt: 22 },
+  day: { az: 130, el: 48, sky: '#d6e6ff', ground: '#8a7a5a', hemi: 1.25, sun: '#fff1dc', sunI: 2.4, fog: '#cfe0f2', fogNear: 95, fogFar: 800,
+    skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.28, vig: 0.18, shadowExt: 22 },
+  golden: { az: 20, el: 22, sky: '#ffe0c0', ground: '#7a5a48', hemi: 1.15, sun: '#ffb46c', sunI: 2.7, fog: '#f2d2ae', fogNear: 90, fogFar: 760,
+    skyTop: '#7a6ab0', skyHor: '#ffc27e', sunDisc: '#fff0c8', sunSize: 0.004, sat: 1.3, vig: 0.22, shadowExt: 22 },
 };
 export const lightFor = (S) => LIGHTS[S.light];
 // rute hero: ruang TV -> panggung -> papan -> ruang kontrol -> jalan -> cek/perahu
@@ -27,7 +27,7 @@ const KEYS = [];
 for (let i = 0; i <= 46; i++) {
   const f = Math.min(TOTAL - 1, i * SHOT_LEN), hz = heroZ(f);
   const ang = Math.sin(i * 0.55) * 0.62;              // orbit perlahan kiri-kanan, selalu menyambung
-  const rad = 6.1 + Math.sin(i * 0.37 + 1.2) * 1.15;  // dolly masuk-keluar halus
+  const rad = 7.0 + Math.sin(i * 0.37 + 1.2) * 0.9;  // dolly masuk-keluar halus
   const pos = [Math.sin(ang) * rad, 2.15 + Math.sin(i * 0.43) * 0.75, hz + Math.cos(ang) * rad];
   const look = [Math.sin(i * 0.3) * 0.5, 1.5, hz - 1.1 - Math.max(0, Math.sin(i * 0.5)) * 1.6];
   KEYS.push({ f, pos, look, fov: 44 + Math.sin(i * 0.4) * 2, roll: Math.sin(i * 0.6) * 1.6 });
