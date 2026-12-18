@@ -142,16 +142,16 @@ export function drawPerson(opts = {}) {
   // ang = direction the fingers point; side = -1 left hand, +1 right hand; curl 0 open .. 1 grip.
   const handShape = (hx, hy, ang, side, curl = 0.35, spread = 1) => {
     const ux = Math.cos(ang), uy = Math.sin(ang), px = -uy, py = ux, skin = '#fdfbf7';
-    const lens = [54, 64, 59, 45];
+    const lens = [66, 78, 72, 55];
     for (let i = 0; i < 4; i++) {
-      const off = (i - 1.5) * 17 * spread;
+      const off = (i - 1.5) * 20 * spread;
       const bx = hx + px * off + ux * 16, by = hy + py * off + uy * 16;
       const a1 = ang + (i - 1.5) * 0.11 * spread;
       const mx = bx + Math.cos(a1) * lens[i] * 0.55, my = by + Math.sin(a1) * lens[i] * 0.55;
       const a2 = a1 + curl * 0.95;
       const tx = mx + Math.cos(a2) * lens[i] * 0.48, ty = my + Math.sin(a2) * lens[i] * 0.48;
-      hand(g, [[bx, by], [mx, my], [tx, ty]], 21, INK, 0.1);
-      hand(g, [[bx, by], [mx, my], [tx, ty]], 14, skin, 0.1);
+      hand(g, [[bx, by], [mx, my], [tx, ty]], 25, INK, 0.1);
+      hand(g, [[bx, by], [mx, my], [tx, ty]], 17, skin, 0.1);
       blob(g, mx, my, 4.5, 4.5, 'rgba(120,90,70,0.45)');           // knuckle crease
     }
     // thumb: two segments angled out from the inner side of the palm
@@ -164,9 +164,9 @@ export function drawPerson(opts = {}) {
     hand(g, [[tbx, tby], [tmx, tmy], [ttx, tty]], 16, skin, 0.1);
     // palm over the finger bases, with volume and creases
     g.save(); g.translate(hx, hy); g.rotate(ang - Math.PI / 2);
-    g.beginPath(); g.ellipse(0, 0, 36, 42, 0, 0, 7); g.fillStyle = INK; g.fill();
-    g.beginPath(); g.ellipse(0, 0, 31, 37, 0, 0, 7); g.fillStyle = skin; g.fill();
-    g.save(); g.beginPath(); g.ellipse(0, 0, 31, 37, 0, 0, 7); g.clip();
+    g.beginPath(); g.ellipse(0, 0, 43, 50, 0, 0, 7); g.fillStyle = INK; g.fill();
+    g.beginPath(); g.ellipse(0, 0, 38, 45, 0, 0, 7); g.fillStyle = skin; g.fill();
+    g.save(); g.beginPath(); g.ellipse(0, 0, 38, 45, 0, 0, 7); g.clip();
     const pg = g.createLinearGradient(-31, -37, 31, 37);
     pg.addColorStop(0, 'rgba(255,255,255,0.5)'); pg.addColorStop(0.5, 'rgba(255,255,255,0)'); pg.addColorStop(1, 'rgba(150,140,180,0.45)');
     g.fillStyle = pg; g.fillRect(-36, -42, 72, 84);
@@ -180,7 +180,7 @@ export function drawPerson(opts = {}) {
   };
   // a shaped shoe: heel, sole with midsole line, toe cap, laces, glossy highlight. pitch = toe up/down.
   const shoeShape = (ax, ay, pitch, dir, color) => {
-    g.save(); g.translate(ax, ay); g.rotate(pitch);
+    g.save(); g.translate(ax, ay); g.rotate(pitch); g.scale(1.22, 1.22);
     const upper = () => { g.beginPath(); g.moveTo(-36, 36); g.lineTo(dir * 86, 36);
       g.quadraticCurveTo(dir * 106, 32, dir * 98, 10); g.quadraticCurveTo(dir * 58, -16, dir * 16, -22);
       g.lineTo(-16, -28); g.quadraticCurveTo(-38, -16, -36, 36); g.closePath(); };
@@ -210,9 +210,9 @@ export function drawPerson(opts = {}) {
     const ax = x0 + swing, ay = foot - 40 - lift;
     const kneeBend = 16 + lift * 0.6 + Math.max(0, -swing) * 0.14;
     const kx = (x0 + ax) / 2 + kneeBend, ky = (hip + bob + ay) / 2 - lift * 0.16;
-    seg(x0, hip + bob - 10, kx, ky, 72, 56, pants, 'rgba(0,0,40,0.4)');
-    seg(kx, ky, ax, ay, 54, 40, pants, 'rgba(0,0,40,0.4)');
-    joint(kx, ky, 25, pants);
+    seg(x0, hip + bob - 10, kx, ky, 82, 64, pants, 'rgba(0,0,40,0.4)');
+    seg(kx, ky, ax, ay, 62, 46, pants, 'rgba(0,0,40,0.4)');
+    joint(kx, ky, 28, pants);
     joint(ax, ay, 17, '#f4f1ea');                                   // ankle / sock
     const pitch = walk == null ? 0 : dir * (Math.sin(ph) * 0.16) - lift * 0.0022;
     shoeShape(ax, ay + 4, pitch, dir, shoeC);
