@@ -35,7 +35,7 @@ const fill = new THREE.DirectionalLight('#cfe8ff', 0.55); fill.position.set(-6, 
 const floorTex = tex(1024, 1024, (g, w, h) => {
   const n = 6, t = w / n;
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
-    g.fillStyle = shade((i + j) % 2 ? '#eef4f2' : '#bcd9dc', (rnd() - 0.5) * 0.04); g.fillRect(i * t, j * t, t, t);
+    g.fillStyle = shade((i + j) % 2 ? '#c98d4e' : '#a96f35', (rnd() - 0.5) * 0.05); g.fillRect(i * t, j * t, t, t);
     g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.ellipse(i * t + t * 0.3, j * t + t * 0.25, t * 0.28, t * 0.1, -0.4, 0, 7); g.fill();
   }
   for (let i = 0; i <= n; i++) { line(g, i * t, 0, i * t, h, 3); line(g, 0, i * t, w, i * t, 3); }
@@ -155,9 +155,9 @@ function bench(x, z, cols = [TEAL, '#f4ead8', NAVY]) {
     cyl(0.035, 0.035, 0.5, M.chrome, [x + sx * 1.0, 0.25, z + 0.22]); cyl(0.035, 0.035, 0.5, M.chrome, [x + sx * 1.0, 0.25, z - 0.22]); }
 }
 function sofa(x, z) {
-  box(2.3, 0.5, 0.95, M.teal, [x, 0.45, z], 0.12);
-  box(2.3, 0.85, 0.28, M.teal, [x, 0.95, z - 0.36], 0.12);
-  for (const sx of [-1, 1]) box(0.34, 0.42, 0.95, M.teal2, [x + sx * 1.12, 0.82, z], 0.12);
+  box(2.3, 0.5, 0.95, paint({color: '#8e2434', roughness: 0.45}), [x, 0.45, z], 0.12);
+  box(2.3, 0.85, 0.28, paint({color: '#8e2434', roughness: 0.45}), [x, 0.95, z - 0.36], 0.12);
+  for (const sx of [-1, 1]) box(0.34, 0.42, 0.95, paint({color: '#a92c40', roughness: 0.45}), [x + sx * 1.12, 0.82, z], 0.12);
   for (const [dx, c] of [[-0.55, GOLD], [0.05, CREAM], [0.62, NAVY]])
     box(0.48, 0.48, 0.16, paint({color: c, roughness: 0.55}), [x + dx, 0.88, z - 0.18], 0.1, [-0.15, dx * 0.2, dx * 0.12]);
   box(0.7, 0.08, 0.9, paint({color: '#e9f2ee', roughness: 0.8}), [x + 0.85, 0.74, z + 0.05], 0.04, [0, 0.15, 0]);
@@ -285,8 +285,8 @@ L.dust(70, [-3.5, 0.3, -3], [3.5, 3.4, 1.5], '#ffe9bb', 0.02, 0.4);
 
 // ---------- AREA 2: rumah (x=-10) ----------
 const homeWall = tex(1024, 512, (g, w, h) => {
-  g.fillStyle = '#f7ecd4'; g.fillRect(0, 0, w, h); brush(g, w, h, '#ffffff', 60, 60, 0.25);
-  g.fillStyle = GOLD; g.fillRect(0, h * 0.8, w, 12); g.fillStyle = TEAL; g.fillRect(0, h * 0.83, w, h * 0.17);
+  g.fillStyle = '#cfe0c3'; g.fillRect(0, 0, w, h); brush(g, w, h, '#ffffff', 60, 60, 0.25);
+  g.fillStyle = '#8e2434'; g.fillRect(0, h * 0.8, w, 12); g.fillStyle = '#5a7d4f'; g.fillRect(0, h * 0.83, w, h * 0.17);
 }, [3, 1]);
 room(-10, paint({map: homeWall}));
 windowUnit(-12.8, 2.35, -3.24);
@@ -314,7 +314,12 @@ const clock3 = clockUnit(-8.3, 3.05, -3.24);
 L.dust(60, [-13.5, 0.3, -3], [-7, 3.4, 1.2], '#ffe9bb', 0.02, 0.35);
 
 // ---------- AREA 3: rumah sakit (x=10) ----------
-room(10, paint({map: wallTex}));
+const rsWall = tex(1024, 512, (g, w, h) => {
+  g.fillStyle = '#e6def2'; g.fillRect(0, 0, w, h); brush(g, w, h, '#ffffff', 60, 60, 0.25);
+  g.fillStyle = '#6b4fa1'; g.fillRect(0, h * 0.78, w, h * 0.22); g.fillStyle = GOLD; g.fillRect(0, h * 0.76, w, 10);
+  for (let i = 0; i <= 6; i++) line(g, i * w / 6, 0, i * w / 6, h * 0.76, 3);
+}, [3, 1]);
+room(10, paint({map: rsWall}));
 const signRS = box(2.2, 0.82, 0.1, paint({map: signTex('65 TAHUN', 'BARU KETAHUAN'), emissive: '#ffffff', emissiveMap: signTex('65 TAHUN', 'BARU KETAHUAN'), emissiveIntensity: 0.25}), [10, 3.55, -3.22], 0.04);
 bed(8.35, -1.55);
 const opLampArm = cyl(0.045, 0.045, 1.1, M.chrome, [8.35, 3.75, -1.55]);
@@ -331,7 +336,13 @@ bench(13.3, -1.1, [TEAL, CREAM, NAVY]);
 L.dust(60, [7, 0.3, -3], [13.5, 3.4, 1.2], '#bfeaff', 0.02, 0.35);
 
 // ---------- AREA 4: laboratorium DNA (x=20) ----------
-room(20, paint({map: wallTex}));
+const labWall = tex(1024, 512, (g, w, h) => {
+  g.fillStyle = '#16283f'; g.fillRect(0, 0, w, h); brush(g, w, h, '#2aa7b5', 50, 60, 0.18);
+  g.fillStyle = TEAL; g.fillRect(0, h * 0.8, w, 12); g.fillStyle = '#0e1a2c'; g.fillRect(0, h * 0.83, w, h * 0.17);
+  g.fillStyle = 'rgba(159,232,255,0.5)';
+  for (let i = 0; i < 40; i++) { g.beginPath(); g.arc((i * 173) % w, (i * 97) % (h * 0.7), 3, 0, 7); g.fill(); }
+}, [3, 1]);
+room(20, paint({map: labWall}));
 windowUnit(17.4, 2.35, -3.24); windowUnit(22.6, 2.35, -3.24);
 const signDNA = box(2.3, 0.82, 0.1, paint({map: signTex('FAAH-OUT', 'MUTASI LANGKA'), emissive: '#ffffff', emissiveMap: signTex('FAAH-OUT', 'MUTASI LANGKA'), emissiveIntensity: 0.25}), [20, 3.55, -3.22], 0.04);
 const helixStand = cyl(0.05, 0.05, 0.5, M.gold, [20, 0.25, -2.15]);
@@ -348,11 +359,11 @@ const clock4 = clockUnit(22.9, 3.05, -3.24);
 L.dust(60, [16.5, 0.3, -3], [23.5, 3.4, 1.2], '#ffe9bb', 0.02, 0.35);
 
 // ---------- karakter stickman glossy ----------
-const joLooks = {seed: 31, hair: '#c9c9c9', top: GOLD, topShade: '#c07f24', apron: null, hat: false, face: 'happy',
-                 holding: 'none', buttons: true, pants: NAVY, shoes: '#8a5426', longHair: true};
-const doctorLooks = {seed: 9, hair: '#3a2a1c', top: '#12808e', topShade: '#0d6672', apron: null, hat: false, face: 'smirk',
+const joLooks = {seed: 47, hair: '#f2f2f2', top: '#8e2434', topShade: '#641826', apron: '#f4ead8', apronShade: '#d9c9a8', hat: false, face: 'happy',
+                 holding: 'none', buttons: true, pants: '#5a4028', shoes: '#22304a'};
+const doctorLooks = {seed: 59, hair: '#a96f35', top: '#12808e', topShade: '#0d6672', apron: null, hat: false, face: 'smirk',
                      holding: 'none', buttons: false, coat: true, pants: NAVY, shoes: '#f2f2f2', longHair: true};
-const husbandLooks = {seed: 5, hair: '#5a3a24', top: TEAL, topShade: '#0a5a63', apron: null, hat: false, face: 'smirk',
+const husbandLooks = {seed: 53, hair: '#1c1c22', top: NAVY, topShade: '#0f2748', apron: null, hat: false, face: 'smirk',
                       holding: 'none', buttons: false, zip: true, pants: NAVY, shoes: '#8a5426', stubble: true};
 const kidLooks = {seed: 17, hair: '#5a3a24', top: RED, topShade: '#a92820', apron: null, hat: false, face: 'happy',
                   holding: 'none', buttons: false, pants: TEAL, shoes: '#f2f2f2'};
