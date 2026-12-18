@@ -4,8 +4,8 @@ import {makeLook} from '/cartoon/look.js';
 import {CAPTIONS, LINES, TOTAL} from '/scene/timing.js';
 
 console.log('SCENE START');
-const L = makeLook({bg: '#dcebf2', fog: '#dcebf2', fogDensity: 0.008, exposure: 1.18, focus: 3.2, blur: 3.2,
-                    bloom: [0.32, 0.5, 0.88], lineWidth: 1.45, seed: 41});
+const L = makeLook({bg: '#dcebf2', fog: '#dcebf2', fogDensity: 0.003, exposure: 1.18, focus: 3.2, blur: 0,
+                    bloom: [0.12, 0.35, 0.92], lineWidth: 1.45, seed: 41});
 const {THREE, scene, camera, rnd, tex, line, brush, shade, paint, add, box, at, mix, smooth, ease} = L;
 
 // palette terbatas: navy, teal, emas, krem, aksen merah kecil
