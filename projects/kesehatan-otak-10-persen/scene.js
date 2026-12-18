@@ -221,7 +221,7 @@ desk(2.35, -2.45);
 cabinet(3.85, -2.9);
 const clock1 = clockUnit(1.55, 3.0, -3.24);
 const plant1 = plant(-3.9, -2.7, 1.05);
-bench(-3.55, 0.35);
+bench(-3.55, -2.75);
 const monStand = cyl(0.05, 0.05, 1.15, M.chrome, [2.0, 0.58, -2.25]);
 cyl(0.34, 0.4, 0.09, M.navy, [2.0, 0.05, -2.25]);
 const monExam = monitor(2.0, 1.85, -2.25, brainScan(true), 1.35);
@@ -257,7 +257,7 @@ const homeWall = tex(1024, 512, (g, w, h) => {
 }, [3, 1]);
 room(-10, paint({map: homeWall}));
 windowUnit(-12.8, 2.35, -3.24);
-sofa(-10.7, -1.9);
+sofa(-10.7, -2.45);
 cyl(1.45, 1.45, 0.035, paint({color: NAVY, roughness: 0.7}), [-10.4, 0.02, -0.5], [0, 0, 0], 44);
 cyl(1.15, 1.15, 0.04, paint({color: GOLD, roughness: 0.7}), [-10.4, 0.025, -0.5], [0, 0, 0], 44);
 box(1.25, 0.09, 0.65, M.wood, [-10.4, 0.42, -0.55], 0.03);
@@ -287,16 +287,16 @@ desk(18.6, -2.3); desk(21.6, -2.3);
 monitor(18.6, 1.45, -2.55, brainScan(false), 0.95);
 monitor(21.6, 1.45, -2.55, signTex('KERJA', 'NORMAL'), 0.95);
 cabinet(23.9, -2.9);
-bench(20, 1.2, [TEAL2, GOLD, TEAL]);
+bench(23.1, -2.75, [TEAL2, GOLD, TEAL]);
 const plant4 = plant(16.2, -2.7, 1.0);
 const signIQ = box(1.7, 0.64, 0.1, paint({map: signTex('IQ 75', 'HIDUP UTUH'), emissive: '#ffffff', emissiveMap: signTex('IQ 75', 'HIDUP UTUH'), emissiveIntensity: 0.25}), [20, 3.55, -3.22], 0.04);
 // kota mini di meja panjang (metafora adaptasi)
-box(3.4, 0.1, 0.9, M.wood, [20, 0.72, -1.15], 0.03);
+box(3.4, 0.1, 0.9, M.wood, [20, 0.72, -2.05], 0.03);
 const cityLights = [];
 for (let i = 0; i < 11; i++) {
   const bx = 18.6 + i * 0.28, bh = 0.35 + ((i * 37) % 5) * 0.16;
-  box(0.22, bh, 0.3, paint({color: [NAVY, TEAL, GOLD, TEAL2][i % 4], roughness: 0.35}), [bx, 0.77 + bh / 2, -1.15], 0.02);
-  for (let wy = 0; wy < 3; wy++) cityLights.push(box(0.05, 0.05, 0.02, M.lampGlow, [bx - 0.05 + (wy % 2) * 0.1, 0.9 + wy * 0.18, -0.99], 0.005));
+  box(0.22, bh, 0.3, paint({color: [NAVY, TEAL, GOLD, TEAL2][i % 4], roughness: 0.35}), [bx, 0.77 + bh / 2, -2.05], 0.02);
+  for (let wy = 0; wy < 3; wy++) cityLights.push(box(0.05, 0.05, 0.02, M.lampGlow, [bx - 0.05 + (wy % 2) * 0.1, 0.9 + wy * 0.18, -1.89], 0.005));
 }
 L.dust(60, [16.5, 0.3, -3], [23.5, 3.4, 1.2], '#ffe9bb', 0.02, 0.35);
 
@@ -313,11 +313,11 @@ const hero = L.person(heroLooks, [-0.55, 0, -0.7], 1.78, 0.16);
 const doctor = L.person(doctorLooks, [0.75, 0, -1.05], 1.7, 0.16);
 const heroMRI = L.person(heroLooks, [9.35, 0, -0.35], 1.78, 0.16);
 const doctorMRI = L.person(doctorLooks, [11.95, 0, -0.5], 1.7, 0.16);
-const heroHome = L.person(heroLooks, [-10.15, 0, -0.75], 1.78, 0.16);
-const wife = L.person(wifeLooks, [-11.25, 0, -0.95], 1.66, 0.16);
-const kid = L.person(kidLooks, [-9.35, 0, -0.55], 1.12, 0.16);
-const heroOffice = L.person(heroLooks, [19.35, 0, -0.6], 1.78, 0.16);
-const colleague = L.person({...wifeLooks, seed: 21, top: TEAL2, topShade: TEAL}, [20.75, 0, -0.8], 1.66, 0.16);
+const heroHome = L.person(heroLooks, [-10.15, 0, 0.05], 1.78, 0.16);
+const wife = L.person(wifeLooks, [-11.35, 0, -0.1], 1.66, 0.16);
+const kid = L.person(kidLooks, [-9.25, 0, 0.15], 1.12, 0.16);
+const heroOffice = L.person(heroLooks, [19.35, 0, -0.35], 1.78, 0.16);
+const colleague = L.person({...wifeLooks, seed: 21, top: TEAL2, topShade: TEAL}, [20.75, 0, -0.5], 1.66, 0.16);
 const allPeople = [hero, doctor, heroMRI, doctorMRI, heroHome, wife, kid, heroOffice, colleague];
 
 // pose helper: gerak manusiawi, sendi easing + offset fase, kedip berkala
@@ -343,6 +343,7 @@ function shot(from, to, camA, camB, lookA, lookB, zoom, actFn, fade = 0.38) {
       const e = smooth(k);
       camera.position.set(...mix(camA, camB, e));
       camera.lookAt(...mix(lookA, lookB, e));
+      for (const p of allPeople) L.face(p);
       if (actFn) actFn(t, k);
     }});
 }
@@ -361,7 +362,7 @@ S(2, 0, 0.5, [0.4, 1.6, 3.2], [1.5, 1.7, 2.7], [0.1, 1.1, -0.9], [0.8, 1.25, -1.
 S(2, 0.5, 1, [1.5, 1.7, 2.7], [2.15, 1.95, 1.15], [0.8, 1.25, -1.2], [2.0, 1.85, -2.25], {start: 1.15, creep: 0.15},
   (t) => { pose(hero, t, {face: 'down', lean: 2}); pose(doctor, t, {face: 'smirk', phase: 2, reach: [2.0, 1.85, -2.1]}); });
 // 3 hasil keluar, ruangan sunyi: crane turun + punch ke wajah
-S(3, 0, 0.55, [2.15, 2.5, 2.6], [1.2, 1.8, 2.9], [1.0, 1.5, -1.4], [0.3, 1.2, -0.9], {start: 1.0, creep: 0.1},
+S(3, 0, 0.55, [1.6, 2.3, 3.4], [0.9, 1.8, 3.2], [0.5, 1.3, -1.0], [0.1, 1.2, -0.9], {start: 1.0, creep: 0.1},
   (t) => { pose(hero, t, {face: 'shock'}); pose(doctor, t, {face: 'shock', phase: 2}); });
 S(3, 0.55, 1, [1.2, 1.8, 2.9], [0.15, 1.45, 1.9], [0.3, 1.2, -0.9], [-0.35, 1.3, -0.75], {start: 1.1, creep: 0.08, punches: [[lineAt(3).start + 2.0, 0.5, 0.4]]},
   (t) => { pose(hero, t, {face: 'shock', lean: -3, tilt: 5}); pose(doctor, t, {face: 'shock', phase: 2, lean: -2}); });
@@ -401,7 +402,7 @@ S(11, 0, 0.55, [9.2, 1.9, 1.8], [8.15, 1.97, 0.1], [8.4, 1.9, -2.0], [8.15, 1.95
 S(11, 0.55, 1, [8.15, 1.97, 0.1], [9.9, 1.7, 3.7], [8.15, 1.95, -2.2], [10.2, 1.25, -0.9], {start: 1.9, creep: -0.7},
   (t) => { pose(heroMRI, t, {face: 'tired', lean: 3}); pose(doctorMRI, t, {face: 'tired', phase: 2, tilt: -4}); });
 // 12 hidrosefalus sejak bayi: model otak + dokter menjelaskan, crane
-S(12, 0, 0.55, [-2.3, 1.5, 2.9], [-1.15, 1.65, 2.2], [-1.1, 1.15, -1.6], [-0.8, 1.25, -1.8], {start: 1.08, creep: 0.12},
+S(12, 0, 0.55, [-1.9, 1.6, 3.4], [-0.9, 1.65, 3.0], [-0.7, 1.15, -1.2], [-0.4, 1.2, -1.1], {start: 1.05, creep: 0.1},
   (t) => { pose(hero, t, {face: 'down'}); pose(doctor, t, {face: 'smirk', phase: 2, reach: [-1.15, 1.35, -2.35]}); });
 S(12, 0.55, 1, [-1.15, 1.65, 2.2], [0.3, 2.3, 3.4], [-0.8, 1.25, -1.8], [0.1, 1.35, -1.0], {start: 1.18, creep: -0.05},
   (t) => { pose(hero, t, {face: 'tired', tilt: 4}); pose(doctor, t, {face: 'smirk', phase: 2, wave: waveAt(t) * 0.6}); });
@@ -424,9 +425,9 @@ S(16, 0, 1, [-12.4, 2.7, 3.9], [-11.0, 1.6, 3.1], [-10.6, 1.6, -1.2], [-10.4, 1.
   (t) => { pose(heroHome, t, {face: 'happy', lean: 2}); pose(wife, t, {face: 'happy', phase: 1.4, lean: -2});
           pose(kid, t, {face: 'happy', phase: 2.8, bob: -Math.abs(Math.sin(t * 6)) * 24}); });
 // 17 kota pinggiran: kota mini dolly + lampu menyala bergelombang
-S(17, 0, 0.55, [18.2, 1.35, 1.9], [19.7, 1.25, 1.55], [19.6, 0.95, -1.15], [20.1, 1.0, -1.15], {start: 1.1, creep: 0.12},
+S(17, 0, 0.55, [18.0, 1.9, 3.4], [19.4, 1.75, 3.1], [19.7, 1.1, -1.2], [20.0, 1.1, -1.2], {start: 1.05, creep: 0.1},
   (t) => { pose(heroOffice, t, {face: 'smirk', reach: [20.0, 1.15, -1.0]}); pose(colleague, t, {face: 'happy', phase: 1.2}); });
-S(17, 0.55, 1, [19.7, 1.25, 1.55], [20.6, 2.1, 3.3], [20.1, 1.0, -1.15], [20.05, 1.25, -0.9], {start: 1.2, creep: -0.08},
+S(17, 0.55, 1, [19.4, 1.75, 3.1], [20.6, 2.2, 3.6], [20.0, 1.1, -1.2], [20.05, 1.25, -0.9], {start: 1.12, creep: -0.05},
   (t) => { pose(heroOffice, t, {face: 'happy', wave: waveAt(t) * 0.7}); pose(colleague, t, {face: 'happy', phase: 1.2, wave: waveAt(t)}); });
 // 18 twist: extreme zoom in wajah hero di rumah sakit
 S(18, 0, 1, [0.3, 1.6, 3.2], [-0.35, 1.5, 1.55], [-0.2, 1.25, -0.8], [-0.52, 1.38, -0.72], {start: 1.05, creep: 0.05, punches: [[lineAt(18).start + 0.25, 0.75, 0.4]]},
