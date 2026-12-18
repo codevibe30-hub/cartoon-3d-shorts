@@ -1,0 +1,42 @@
+name: render-sen
+on:
+  workflow_dispatch:
+    inputs:
+      project_path: { required: true, default: "projects/kesehatan-otak-10-persen" }
+      from_frame: { required: false, default: "" }
+      to_frame: { required: false, default: "" }
+      stills: { required: false, default: "" }
+      ref: { required: false, default: "" }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+      - name: render with Sen Yapardin kit engine
+        env:
+          FROM: ${{ inputs.from_frame }}
+          TO: ${{ inputs.to_frame }}
+          STILLS: ${{ inputs.stills }}
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg zip
+          cd "${{ inputs.project_path }}"
+          (cd web && npm install --no-audit --no-fund)
+          echo "chrome: $CHROME"
+          if [ -n "$STILLS" ]; then
+            node make.mjs scene.js out/still.png --at "$STILLS"
+            cd out && zip -q ../output.mp4 *.png && cd ..
+          else
+            node make.mjs scene.js "chunk-$(printf %04d $FROM)-$(printf %04d $((TO - 1))).mp4" --from "$FROM" --to "$TO"
+            zip -q output.mp4 chunk-*.mp4
+          fi
+          ls -la output.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: hasil-render, path: "${{ inputs.project_path }}/output.mp4" }
