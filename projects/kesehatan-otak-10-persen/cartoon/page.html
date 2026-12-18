@@ -7,8 +7,14 @@
 <script type="importmap">
 {"imports": {"three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/"}}
 </script>
+<script>
+window.__err = '';
+window.addEventListener('error', e => { window.__err += 'ERR:' + e.message + ' @' + e.filename + ':' + e.lineno + ' '; console.error('PAGEERR', e.message, e.filename, e.lineno); });
+window.addEventListener('unhandledrejection', e => { window.__err += 'REJ:' + (e.reason && (e.reason.stack || e.reason.message || e.reason)) + ' '; console.error('PAGEREJ', String(e.reason && (e.reason.stack || e.reason))); });
+console.log('PAGE BOOT');
+</script>
 </head>
 <body>
-<script type="module">import(new URLSearchParams(location.search).get('scene'));</script>
+<script type="module">console.log('IMPORT START'); import(new URLSearchParams(location.search).get('scene')).then(() => console.log('IMPORT OK')).catch(e => { window.__err += 'IMP:' + (e.stack || e); console.error('IMPORT FAIL', String(e.stack || e)); });</script>
 </body>
 </html>

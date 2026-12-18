@@ -106,7 +106,9 @@ await send('Emulation.setDeviceMetricsOverride', {width: 1080, height: 1920, dev
 const port = server.address().port;
 await send('Page.navigate', {url: `http://127.0.0.1:${port}/cartoon/page.html?scene=/scene/${encodeURIComponent(path.basename(sceneFile))}`});
 const began = Date.now();
+let polls = 0;
 while (!(await evaluate('window.READY === true').catch(() => false))) {
+  if (++polls % 20 === 0) console.log('WAIT READY', polls, await evaluate('JSON.stringify({ready: window.READY, fps: window.FPS, err: window.__err, href: location.href})').catch(e => 'evalfail ' + e.message));
   await new Promise(r => setTimeout(r, 250));
   if (pageError || Date.now() - began > 240000) { console.error(pageError ? '=== the scene file has an error (above) ===' : '=== the scene did not get ready in 240 s ==='); await stop(1); }
 }

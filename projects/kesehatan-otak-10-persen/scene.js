@@ -3,6 +3,7 @@
 import {makeLook} from '/cartoon/look.js';
 import {CAPTIONS, LINES, TOTAL} from '/scene/timing.js';
 
+console.log('SCENE START');
 const L = makeLook({bg: '#dcebf2', fog: '#dcebf2', fogDensity: 0.008, exposure: 1.02, focus: 3.2, blur: 3.2,
                     bloom: [0.32, 0.5, 0.88], lineWidth: 1.45, seed: 41});
 const {THREE, scene, camera, rnd, tex, line, brush, shade, paint, add, box, at, mix, smooth, ease} = L;
@@ -455,4 +456,5 @@ function world(t) {
   plant3.rotation.z = Math.sin(t * 1.4 + 2) * 0.02; plant4.rotation.z = Math.sin(t * 1.4 + 3) * 0.02;
   lampLight.intensity = 14 + Math.sin(t * 7.3) * 0.8;
 }
+console.log('SCENE BUILT, PLAY');
 L.play({seconds: TOTAL, fps: 30, fade: 0.38, shots, captions: CAPTIONS, world});
