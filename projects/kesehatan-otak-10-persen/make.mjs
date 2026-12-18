@@ -96,7 +96,7 @@ ws.addEventListener('message', e => {
   const m = JSON.parse(e.data);
   if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); }
   else if (m.method === 'Runtime.exceptionThrown') { pageError = m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text; console.error('SCENE ERROR', pageError); }
-  else if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') console.error('SCENE', m.params.args.map(a => a.value ?? a.description).join(' '));
+  else if (m.method === 'Runtime.consoleAPICalled' && true) console.error('SCENE', m.params.args.map(a => a.value ?? a.description).join(' '));
 });
 const send = (method, params = {}) => new Promise(r => { const i = id++; waiting.set(i, r); ws.send(JSON.stringify({id: i, method, params})); });
 const evaluate = async expr => { const r = await send('Runtime.evaluate', {expression: expr, awaitPromise: true, returnByValue: true});
@@ -108,7 +108,7 @@ await send('Page.navigate', {url: `http://127.0.0.1:${port}/cartoon/page.html?sc
 const began = Date.now();
 while (!(await evaluate('window.READY === true').catch(() => false))) {
   await new Promise(r => setTimeout(r, 250));
-  if (pageError || Date.now() - began > 60000) { console.error(pageError ? '=== the scene file has an error (above) ===' : '=== the scene did not get ready in 60 s ==='); await stop(1); }
+  if (pageError || Date.now() - began > 240000) { console.error(pageError ? '=== the scene file has an error (above) ===' : '=== the scene did not get ready in 240 s ==='); await stop(1); }
 }
 const fps = await evaluate('window.FPS || 30'), frames = await evaluate('window.FRAMES || 1');
 const grab = async f => Buffer.from((await evaluate(`renderFrame(${f}).then(() => window.FRAME.toDataURL('image/png'))`)).split(',')[1], 'base64');
