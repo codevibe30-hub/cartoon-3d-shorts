@@ -402,7 +402,7 @@ function caption(text) {
       const kk = next ? at(t, shot.to - (shot.fade ?? fade), shot.to) : 0;
       return renderMix(() => run(shot, t), () => next && run(next, t), kk, cap ? cap[2] : null);
     };
-    document.fonts.ready.then(() => { window.READY = true; });
+    window.READY = true; document.fonts.ready.then(() => { window.READY = true; });
   }
   window.CARTOON = {scene, camera, look: o, AIR, setLight};
   return {THREE, scene, camera, renderer, rnd, tex, line, brush, shade, paint, add, box, person, texture, use, dust, render, renderMix, redraw, setFocus, setZoom, face, act, hands, play, rain, wet, INK, ease, smooth, at, mix, PEOPLE, AIR};

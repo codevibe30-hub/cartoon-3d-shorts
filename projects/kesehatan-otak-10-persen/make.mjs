@@ -43,7 +43,7 @@ if (!chrome) { console.error('=== no browser found: run the skill\'s setup once 
 
 // a tiny local web server: the look (/cartoon), three.js (/three) and the folder the scene file is in (/scene)
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg'};
-const roots = {'/cartoon/': here, '/three/': three, '/scene/': path.dirname(sceneFile)};
+const roots = {'/cartoon/': path.join(here, 'cartoon'), '/three/': three, '/scene/': path.dirname(sceneFile)};
 if (lit) roots['/lit/'] = lit;
 const handed = new Set(), changed = new Set();
 // what is in a handed-over file, whatever order its textures were saved in (that order changes from run to run)
@@ -76,7 +76,7 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 
 const profile = await mkdtemp(path.join(os.tmpdir(), 'cartoon-browser-'));
 const flags = ['--headless=new', `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--enable-gpu', '--ignore-gpu-blocklist',
-  '--hide-scrollbars', '--mute-audio', '--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle', '--use-angle=swiftshader', '--no-first-run', '--no-default-browser-check', '--window-size=1080,1920', 'about:blank'];
+  '--hide-scrollbars', '--mute-audio', '--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run', '--no-default-browser-check', '--window-size=1080,1920', 'about:blank'];
 if (process.platform === 'darwin') flags.splice(1, 0, '--use-angle=metal');
 const browser = spawn(chrome, flags, {stdio: 'ignore'});
 const stop = async code => { browser.kill(); server.close(); await new Promise(r => setTimeout(r, 300)); await rm(profile, {recursive: true, force: true}).catch(() => {}); process.exit(code); };

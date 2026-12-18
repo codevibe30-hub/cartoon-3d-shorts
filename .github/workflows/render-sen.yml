@@ -26,7 +26,7 @@ jobs:
           STILLS: ${{ inputs.stills }}
           CHROME: ${{ steps.chrome.outputs.chrome-path }}
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg zip
+          ffmpeg -version | head -1; which zip || sudo apt-get install -y zip
           cd "${{ inputs.project_path }}"
           (cd web && npm install --no-audit --no-fund)
           echo "chrome: $CHROME"

@@ -120,8 +120,8 @@ export function drawPerson(opts = {}) {
   const pants = o.pants || '#1d3a6e', shoeC = o.shoes || '#8a5426';
   const legs = (x0, dx, lift, toe) => {
     const kx = x0 + dx * 0.45 + 14, ky = 1760 - lift * 0.5, ax = x0 + dx - 8, ay = foot - 26 - lift;
-    hand(g, [[x0, hip + bob], [kx, ky]], 44, pants);            // thigh
-    hand(g, [[kx, ky], [ax, ay]], 36, pants);                   // shin
+    hand(g, [[x0, hip + bob], [kx, ky]], 60, pants);            // thigh
+    hand(g, [[kx, ky], [ax, ay]], 48, pants);                   // shin
     blob(g, kx, ky, 21, 21, pants);                              // knee joint
     g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.ellipse(kx - 7, ky - 8, 8, 5, -0.5, 0, 7); g.fill();
     // glossy shoe: sole + toe cap
@@ -183,7 +183,7 @@ export function drawPerson(opts = {}) {
   g.restore();
 
   // ---- arms: thin freehand lines, round ball hands ----
-  const armW = 34, handR = 30;
+  const armW = 54, handR = 34;
   const handBall = (hx, hy) => { blob(g, hx, hy, handR, handR, '#fdfbf7'); for (let fi = -1.5; fi <= 1.5; fi++) hand(g, [[hx + fi * 13, hy + 18], [hx + fi * 16, hy + 52 - Math.abs(fi) * 7]], 11, '#fdfbf7', 0.2); g.fillStyle = 'rgba(255,255,255,0.8)'; g.beginPath(); g.ellipse(hx - 10, hy - 12, 11, 7, -0.5, 0, 7); g.fill(); };
   // an arm to a given spot on the canvas, bending at the elbow like a real one
   const reachTo = (to, side) => {

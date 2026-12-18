@@ -4,7 +4,7 @@ import {makeLook} from '/cartoon/look.js';
 import {CAPTIONS, LINES, TOTAL} from '/scene/timing.js';
 
 console.log('SCENE START');
-const L = makeLook({bg: '#dcebf2', fog: '#dcebf2', fogDensity: 0.008, exposure: 1.02, focus: 3.2, blur: 3.2,
+const L = makeLook({bg: '#dcebf2', fog: '#dcebf2', fogDensity: 0.008, exposure: 1.18, focus: 3.2, blur: 3.2,
                     bloom: [0.32, 0.5, 0.88], lineWidth: 1.45, seed: 41});
 const {THREE, scene, camera, rnd, tex, line, brush, shade, paint, add, box, at, mix, smooth, ease} = L;
 
@@ -22,7 +22,7 @@ const M = {
 M.lampGlow.color.multiplyScalar(1.35);
 
 // lights: key tegas buat shadow + fill + lampu hangat
-scene.add(new THREE.HemisphereLight('#fff6e6', '#7d94ad', 0.95));
+scene.add(new THREE.HemisphereLight('#fff6e6', '#7d94ad', 1.2));
 const sun = new THREE.DirectionalLight('#fff1d6', 2.1);
 sun.position.set(4, 7, 6); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
@@ -121,13 +121,13 @@ function plant(x, z, s = 1) {
   for (let i = 0; i < 14; i++) {
     const a = i / 14 * Math.PI * 2, leaf = sph(0.3 * s, i % 3 ? M.leaf : paint({color: '#2fae72', roughness: 0.35}),
       [Math.cos(a) * 0.3 * s, (i % 4) * 0.16 * s, Math.sin(a) * 0.3 * s], [0.55, 1.15, 0.22]);
-    leaf.rotation.set(Math.sin(a) * 0.7, a, Math.cos(a) * 0.7); leaves.attach(leaf);
+    leaf.rotation.set(Math.sin(a) * 0.7, a, Math.cos(a) * 0.7); leaves.add(leaf); leaf.position.set(Math.cos(a) * 0.3 * s, (i % 4) * 0.16 * s, Math.sin(a) * 0.3 * s);
   }
   return leaves;
 }
 function bed(x, z, blanket = TEAL) {
   const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
-  const B = (w, h, d, mat, at, r = 0.04, rot) => { const m = box(w, h, d, mat, [0, 0, 0], r, rot); m.position.set(...at); g.attach(m); return m; };
+  const B = (w, h, d, mat, at, r = 0.04, rot) => { const m = box(w, h, d, mat, [0, 0, 0], r, rot); m.position.set(...at); g.add(m); return m; };
   B(1.05, 0.16, 2.3, M.white, [0, 0.72, 0], 0.06);
   B(0.95, 0.14, 1.5, paint({color: blanket, roughness: 0.5}), [0, 0.84, 0.32], 0.07);
   B(0.7, 0.16, 0.45, M.cream, [0, 0.88, -0.82], 0.08);
@@ -136,16 +136,16 @@ function bed(x, z, blanket = TEAL) {
     for (const dz of [-0.4, 0.6]) B(0.045, 0.3, 0.045, M.chrome, [sx * 0.56, 0.86, dz], 0.015); }
   B(0.8, 0.34, 1.7, M.navy, [0, 0.38, 0], 0.05);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    const wheel = cyl(0.11, 0.11, 0.07, M.dark, [0, 0, 0], [0, 0, Math.PI / 2]); wheel.position.set(sx * 0.42, 0.11, sz * 0.85); g.attach(wheel);
+    const wheel = cyl(0.11, 0.11, 0.07, M.dark, [0, 0, 0], [0, 0, Math.PI / 2]); wheel.position.set(sx * 0.42, 0.11, sz * 0.85); g.add(wheel);
   }
   return g;
 }
 function monitor(x, y, z, screen, w = 1.25) {
   const g = new THREE.Group(); g.position.set(x, y, z); scene.add(g);
-  const frame = box(w, w * 0.82, 0.09, M.dark, [0, 0, 0], 0.04); g.attach(frame);
+  const frame = box(w, w * 0.82, 0.09, M.dark, [0, 0, 0], 0.04); g.add(frame);
   const scr = add(new THREE.PlaneGeometry(w * 0.92, w * 0.74),
-    new THREE.MeshBasicMaterial({map: screen, toneMapped: false}), [0, 0, 0.055], [0, 0, 0], false); g.attach(scr);
-  const dotM = sph(0.028, new THREE.MeshBasicMaterial({color: '#51ff9a', toneMapped: false}), [w * 0.42, -w * 0.36, 0.06]); g.attach(dotM);
+    new THREE.MeshBasicMaterial({map: screen, toneMapped: false}), [0, 0, 0.055], [0, 0, 0], false); g.add(scr);
+  const dotM = sph(0.028, new THREE.MeshBasicMaterial({color: '#51ff9a', toneMapped: false}), [w * 0.42, -w * 0.36, 0.06]); g.add(dotM);
   return g;
 }
 function desk(x, z) {
@@ -170,16 +170,16 @@ function cabinet(x, z) {
 }
 function clockUnit(x, y, z) {
   const g = new THREE.Group(); g.position.set(x, y, z); scene.add(g);
-  const rim = cyl(0.42, 0.42, 0.09, M.navy, [0, 0, 0], [Math.PI / 2, 0, 0], 40); g.attach(rim);
-  const face = cyl(0.37, 0.37, 0.1, M.cream, [0, 0, 0.01], [Math.PI / 2, 0, 0], 40); g.attach(face);
+  const rim = cyl(0.42, 0.42, 0.09, M.navy, [0, 0, 0], [Math.PI / 2, 0, 0], 40); g.add(rim);
+  const face = cyl(0.37, 0.37, 0.1, M.cream, [0, 0, 0.01], [Math.PI / 2, 0, 0], 40); g.add(face);
   for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2;
-    const tick = box(0.035, 0.09, 0.03, M.navy, [Math.sin(a) * 0.3, Math.cos(a) * 0.3, 0.07], 0.01, [0, 0, -a]); g.attach(tick); }
-  const hour = box(0.05, 0.2, 0.03, M.navy, [0, 0.07, 0.08], 0.01); g.attach(hour);
+    const tick = box(0.035, 0.09, 0.03, M.navy, [Math.sin(a) * 0.3, Math.cos(a) * 0.3, 0.07], 0.01, [0, 0, -a]); g.add(tick); }
+  const hour = box(0.05, 0.2, 0.03, M.navy, [0, 0.07, 0.08], 0.01); g.add(hour);
   const min = new THREE.Group(); min.position.set(0, 0, 0.09); g.add(min);
-  const minHand = box(0.04, 0.3, 0.025, M.teal, [0, 0.11, 0], 0.01); min.attach(minHand);
+  const minHand = box(0.04, 0.3, 0.025, M.teal, [0, 0.11, 0], 0.01); min.add(minHand);
   const sec = new THREE.Group(); sec.position.set(0, 0, 0.1); g.add(sec);
-  const secHand = box(0.018, 0.33, 0.02, M.red, [0, 0.1, 0], 0.008); sec.attach(secHand);
-  const pin = sph(0.045, M.gold, [0, 0, 0.11]); g.attach(pin);
+  const secHand = box(0.018, 0.33, 0.02, M.red, [0, 0.1, 0], 0.008); sec.add(secHand);
+  const pin = sph(0.045, M.gold, [0, 0, 0.11]); g.add(pin);
   return {min, sec};
 }
 function bench(x, z, cols = [TEAL, '#f4ead8', NAVY]) {
@@ -204,9 +204,9 @@ function brainModel(x, y, z, s = 1) {
   for (let i = 0; i < 16; i++) {
     const a = i / 16 * Math.PI * 2, b = sph(0.16 * s, i % 3 ? pink : paint({color: '#f7c3d0', roughness: 0.2}),
       [Math.cos(a) * 0.3 * s, Math.sin(i * 2.3) * 0.13 * s, Math.sin(a) * 0.24 * s], [1.15, 0.85, 1]);
-    g.attach(b);
+    g.add(b);
   }
-  const core = sph(0.3 * s, pink, [0, 0, 0], [1.25, 0.95, 1]); g.attach(core);
+  const core = sph(0.3 * s, pink, [0, 0, 0], [1.25, 0.95, 1]); g.add(core);
   return g;
 }
 
@@ -216,15 +216,15 @@ windowUnit(-2.9, 2.35, -3.24);
 add(new THREE.PlaneGeometry(0.85, 1.28), paint({map: posterTex}), [2.95, 2.3, -3.26], [0, 0, 0], false);
 box(0.95, 1.38, 0.06, M.wood, [2.95, 2.3, -3.3], 0.02);
 const signRS = box(2.2, 0.82, 0.1, paint({map: signTex('RUMAH SAKIT', 'MARSEILLE · 2007'), emissive: '#ffffff', emissiveMap: signTex('RUMAH SAKIT', 'MARSEILLE · 2007'), emissiveIntensity: 0.25}), [0, 3.55, -3.22], 0.04);
-bed(-2.15, -1.15);
+bed(-2.75, -1.5);
 desk(2.35, -2.45);
 cabinet(3.85, -2.9);
 const clock1 = clockUnit(1.55, 3.0, -3.24);
 const plant1 = plant(-3.9, -2.7, 1.05);
-bench(-3.1, 1.15);
-const monStand = cyl(0.05, 0.05, 1.15, M.chrome, [1.35, 0.58, -1.7]);
-cyl(0.34, 0.4, 0.09, M.navy, [1.35, 0.05, -1.7]);
-const monExam = monitor(1.35, 1.85, -1.7, brainScan(true), 1.35);
+bench(-3.55, 0.35);
+const monStand = cyl(0.05, 0.05, 1.15, M.chrome, [2.0, 0.58, -2.25]);
+cyl(0.34, 0.4, 0.09, M.navy, [2.0, 0.05, -2.25]);
+const monExam = monitor(2.0, 1.85, -2.25, brainScan(true), 1.35);
 const brainStand = cyl(0.04, 0.04, 0.95, M.gold, [-1.15, 0.48, -2.5]);
 cyl(0.3, 0.36, 0.08, M.navy, [-1.15, 0.04, -2.5]);
 const brain1 = brainModel(-1.15, 1.28, -2.5, 1.0);
@@ -357,21 +357,21 @@ S(1, 0.55, 1, [-1.2, 1.35, 3.1], [-0.2, 1.15, 2.55], [-0.7, 1.05, -0.7], [-0.45,
   (t, k) => { pose(hero, t, {face: 'tired', lean: 5, tilt: -4, reachL: [-0.95, 0.45, -0.5]}); pose(doctor, t, {face: 'smirk', phase: 2, tilt: 3}); });
 // 2 dokter memeriksa -> orbit ke monitor
 S(2, 0, 0.5, [0.4, 1.6, 3.2], [1.5, 1.7, 2.7], [0.1, 1.1, -0.9], [0.8, 1.25, -1.2], {start: 1.05, creep: 0.12},
-  (t) => { pose(hero, t, {face: 'tired', lean: 3}); pose(doctor, t, {face: 'smirk', phase: 2, reach: [1.35, 1.85, -1.55]}); });
-S(2, 0.5, 1, [1.5, 1.7, 2.7], [2.15, 1.95, 1.15], [0.8, 1.25, -1.2], [1.35, 1.85, -1.7], {start: 1.15, creep: 0.15},
-  (t) => { pose(hero, t, {face: 'down', lean: 2}); pose(doctor, t, {face: 'smirk', phase: 2, reach: [1.35, 1.85, -1.55]}); });
+  (t) => { pose(hero, t, {face: 'tired', lean: 3}); pose(doctor, t, {face: 'smirk', phase: 2, reach: [2.0, 1.85, -2.1]}); });
+S(2, 0.5, 1, [1.5, 1.7, 2.7], [2.15, 1.95, 1.15], [0.8, 1.25, -1.2], [2.0, 1.85, -2.25], {start: 1.15, creep: 0.15},
+  (t) => { pose(hero, t, {face: 'down', lean: 2}); pose(doctor, t, {face: 'smirk', phase: 2, reach: [2.0, 1.85, -2.1]}); });
 // 3 hasil keluar, ruangan sunyi: crane turun + punch ke wajah
 S(3, 0, 0.55, [2.15, 2.5, 2.6], [1.2, 1.8, 2.9], [1.0, 1.5, -1.4], [0.3, 1.2, -0.9], {start: 1.0, creep: 0.1},
   (t) => { pose(hero, t, {face: 'shock'}); pose(doctor, t, {face: 'shock', phase: 2}); });
 S(3, 0.55, 1, [1.2, 1.8, 2.9], [0.15, 1.45, 1.9], [0.3, 1.2, -0.9], [-0.35, 1.3, -0.75], {start: 1.1, creep: 0.08, punches: [[lineAt(3).start + 2.0, 0.5, 0.4]]},
   (t) => { pose(hero, t, {face: 'shock', lean: -3, tilt: 5}); pose(doctor, t, {face: 'shock', phase: 2, lean: -2}); });
 // 4 hampir tidak ada otak: extreme zoom in ke layar pindai
-S(4, 0, 0.5, [0.4, 1.7, 2.8], [1.35, 1.9, 1.6], [0.4, 1.4, -1.0], [1.35, 1.85, -1.7], {start: 1.0, creep: 0.1},
-  (t) => { pose(hero, t, {face: 'shock'}); pose(doctor, t, {face: 'shock', phase: 2, reach: [1.35, 1.85, -1.55]}); });
-S(4, 0.5, 1, [1.35, 1.9, 1.6], [1.35, 1.88, 0.15], [1.35, 1.85, -1.7], [1.35, 1.85, -1.7], {start: 1.1, creep: 0.05, punches: [[lineAt(4).start + 1.7, 0.85, 0.55]]},
+S(4, 0, 0.5, [0.4, 1.7, 2.8], [1.35, 1.9, 1.6], [0.4, 1.4, -1.0], [2.0, 1.85, -2.25], {start: 1.0, creep: 0.1},
+  (t) => { pose(hero, t, {face: 'shock'}); pose(doctor, t, {face: 'shock', phase: 2, reach: [2.0, 1.85, -2.1]}); });
+S(4, 0.5, 1, [1.35, 1.9, 1.6], [1.35, 1.88, 0.15], [2.0, 1.85, -2.25], [2.0, 1.85, -2.25], {start: 1.1, creep: 0.05, punches: [[lineAt(4).start + 1.7, 0.85, 0.55]]},
   (t) => { pose(hero, t, {face: 'shock'}); pose(doctor, t, {face: 'shock', phase: 2}); });
 // 5 yang ada cuma cairan: extreme zoom out balik ke dua karakter
-S(5, 0, 1, [1.35, 1.88, 0.15], [0.2, 1.65, 3.6], [1.35, 1.85, -1.7], [0.1, 1.15, -0.9], {start: 1.95, creep: -0.75},
+S(5, 0, 1, [2.0, 1.88, -0.35], [0.2, 1.65, 3.6], [2.0, 1.85, -2.25], [0.1, 1.15, -0.9], {start: 1.95, creep: -0.75},
   (t) => { pose(hero, t, {face: 'shock', lean: -4, wave: waveAt(t) * 0.4}); pose(doctor, t, {face: 'tired', phase: 2, tilt: -5}); });
 // 6 Prancis 2007: crane naik lebar, papan RS
 S(6, 0, 1, [-1.8, 1.2, 3.8], [-0.6, 2.6, 4.4], [-0.4, 1.1, -0.8], [0, 1.9, -1.6], {start: 0.92, creep: 0.06},
