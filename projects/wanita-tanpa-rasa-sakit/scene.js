@@ -219,7 +219,10 @@ function stove(x, z) {
   const pot = cyl(0.3, 0.26, 0.34, M.chrome, [0, 0, 0]); pot.position.set(0.32, 1.22, -0.2); g.add(pot);
   const lid = cyl(0.32, 0.32, 0.06, M.teal2, [0, 0, 0]); lid.position.set(0.32, 1.42, -0.2); g.add(lid);
   const knob = sph(0.07, M.dark, [0, 0, 0]); knob.position.set(0.32, 1.5, -0.2); g.add(knob);
-  const kettle = sph(0.24, M.red, [0, 0, 0], [1, 0.85, 1]); kettle.position.set(-0.32, 1.2, 0.22); g.add(kettle);
+  const kettle = sph(0.17, M.red, [0, 0, 0], [1, 0.85, 1]); kettle.position.set(-0.32, 1.16, 0.22); g.add(kettle);
+  const spout = cyl(0.035, 0.06, 0.22, M.red, [0, 0, 0], [0, 0, -0.8]); spout.position.set(-0.15, 1.22, 0.22); g.add(spout);
+  const handle = add(new THREE.TorusGeometry(0.13, 0.028, 12, 24, Math.PI), M.dark, [0, 0, 0]); handle.position.set(-0.32, 1.28, 0.22); g.add(handle);
+  const klid = cyl(0.09, 0.11, 0.05, M.dark, [0, 0, 0]); klid.position.set(-0.32, 1.31, 0.22); g.add(klid);
   return {g, flames};
 }
 function dnaHelix(x, y, z, s = 1) {
@@ -359,7 +362,7 @@ const clock4 = clockUnit(22.9, 3.05, -3.24);
 L.dust(60, [16.5, 0.3, -3], [23.5, 3.4, 1.2], '#ffe9bb', 0.02, 0.35);
 
 // ---------- karakter stickman glossy ----------
-const joLooks = {seed: 47, hair: '#f2f2f2', top: '#8e2434', topShade: '#641826', apron: '#f4ead8', apronShade: '#d9c9a8', hat: false, face: 'happy',
+const joLooks = {seed: 47, hair: '#8f8f96', top: '#8e2434', topShade: '#641826', apron: '#f4ead8', apronShade: '#d9c9a8', hat: false, face: 'happy',
                  holding: 'none', buttons: true, pants: '#5a4028', shoes: '#22304a'};
 const doctorLooks = {seed: 59, hair: '#a96f35', top: '#12808e', topShade: '#0d6672', apron: null, hat: false, face: 'smirk',
                      holding: 'none', buttons: false, coat: true, pants: NAVY, shoes: '#f2f2f2', longHair: true};
@@ -368,7 +371,7 @@ const husbandLooks = {seed: 53, hair: '#1c1c22', top: NAVY, topShade: '#0f2748',
 const kidLooks = {seed: 17, hair: '#5a3a24', top: RED, topShade: '#a92820', apron: null, hat: false, face: 'happy',
                   holding: 'none', buttons: false, pants: TEAL, shoes: '#f2f2f2'};
 const jo = L.person(joLooks, [0.35, 0, -0.85], 1.66, 0.16);
-const husband = L.person(husbandLooks, [-1.35, 0, -0.55], 1.78, 0.16);
+const husband = L.person(husbandLooks, [-2.35, 0, -0.35], 1.78, 0.16);
 const joHome = L.person(joLooks, [-10.15, 0, 0.05], 1.66, 0.16);
 const husbandHome = L.person(husbandLooks, [-11.35, 0, -0.1], 1.78, 0.16);
 const kid = L.person(kidLooks, [-9.25, 0, 0.15], 1.12, 0.16);
