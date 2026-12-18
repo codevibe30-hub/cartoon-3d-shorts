@@ -364,7 +364,7 @@ S(2, 0.5, 1, [1.5, 1.7, 2.7], [2.15, 1.95, 1.15], [0.8, 1.25, -1.2], [2.0, 1.85,
 // 3 hasil keluar, ruangan sunyi: crane turun + punch ke wajah
 S(3, 0, 0.55, [1.6, 2.3, 3.4], [0.9, 1.8, 3.2], [0.5, 1.3, -1.0], [0.1, 1.2, -0.9], {start: 1.0, creep: 0.1},
   (t) => { pose(hero, t, {face: 'shock'}); pose(doctor, t, {face: 'shock', phase: 2}); });
-S(3, 0.55, 1, [1.2, 1.8, 2.9], [0.15, 1.45, 1.9], [0.3, 1.2, -0.9], [-0.35, 1.3, -0.75], {start: 1.1, creep: 0.08, punches: [[lineAt(3).start + 2.0, 0.5, 0.4]]},
+S(3, 0.55, 1, [0.9, 1.8, 3.2], [0.1, 1.5, 2.7], [0.1, 1.2, -0.9], [-0.2, 1.25, -0.8], {start: 1.05, creep: 0.06, punches: [[lineAt(3).start + 2.0, 0.35, 0.4]]},
   (t) => { pose(hero, t, {face: 'shock', lean: -3, tilt: 5}); pose(doctor, t, {face: 'shock', phase: 2, lean: -2}); });
 // 4 hampir tidak ada otak: extreme zoom in ke layar pindai
 S(4, 0, 0.5, [0.4, 1.7, 2.8], [1.35, 1.9, 1.6], [0.4, 1.4, -1.0], [2.0, 1.85, -2.25], {start: 1.0, creep: 0.1},
@@ -380,7 +380,7 @@ S(6, 0, 1, [-1.8, 1.2, 3.8], [-0.6, 2.6, 4.4], [-0.4, 1.1, -0.8], [0, 1.9, -1.6]
 // 7 pria 44 pegawai berkeluarga: rumah, tracking keluarga
 S(7, 0, 0.55, [-12.6, 1.6, 3.3], [-11.2, 1.45, 3.0], [-11.2, 1.05, -0.9], [-10.5, 1.05, -0.8], {start: 1.0, creep: 0.12},
   (t) => { pose(heroHome, t, {face: 'happy', wave: waveAt(t)}); pose(wife, t, {face: 'happy', phase: 1.4, wave: waveAt(t + 0.4)}); pose(kid, t, {face: 'happy', phase: 2.8, bob: -Math.abs(Math.sin(t * 6)) * 26}); });
-S(7, 0.55, 1, [-11.2, 1.45, 3.0], [-10.1, 1.3, 2.5], [-10.5, 1.05, -0.8], [-10.15, 1.1, -0.75], {start: 1.12, creep: 0.12, punches: [[lineAt(7).start + 2.4, 0.25, 0.4]]},
+S(7, 0.55, 1, [-11.2, 1.45, 3.2], [-10.4, 1.45, 3.5], [-10.5, 1.05, -0.5], [-10.35, 1.05, -0.3], {start: 1.05, creep: 0.08, punches: [[lineAt(7).start + 2.4, 0.2, 0.4]]},
   (t) => { pose(heroHome, t, {face: 'happy', lean: 3}); pose(wife, t, {face: 'happy', phase: 1.4, lean: -3}); pose(kid, t, {face: 'happy', phase: 2.8, bob: -Math.abs(Math.sin(t * 6)) * 26}); });
 // 8 hidup normal: orbit sofa
 S(8, 0, 1, [-8.6, 1.7, 3.2], [-10.2, 1.5, 3.5], [-10.2, 1.0, -0.9], [-10.4, 1.05, -0.9], {start: 1.05, creep: 0.1},
@@ -392,7 +392,7 @@ S(9, 0, 0.5, [-0.4, 0.55, 2.6], [-0.5, 0.75, 2.1], [-0.55, 0.45, -0.7], [-0.55, 
 S(9, 0.5, 1, [-0.5, 0.75, 2.1], [0.5, 1.7, 3.0], [-0.55, 0.6, -0.7], [0.1, 1.2, -0.9], {start: 1.2, creep: -0.08},
   (t) => { pose(hero, t, {face: 'tired', lean: 4, reachL: [-0.95, 0.45, -0.5]}); pose(doctor, t, {face: 'smirk', phase: 2, reach: [0.1, 1.2, -0.8]}); });
 // 10 lapisan tipis: MRI orbit + zoom ring
-S(10, 0, 0.5, [8.2, 1.7, 3.4], [9.6, 1.85, 2.9], [9.8, 1.3, -0.8], [10.4, 1.45, -1.4], {start: 1.0, creep: 0.12},
+S(10, 0, 0.5, [8.0, 1.75, 3.8], [9.3, 1.85, 3.3], [9.7, 1.3, -0.9], [10.2, 1.4, -1.3], {start: 0.98, creep: 0.1},
   (t) => { pose(heroMRI, t, {face: 'shock'}); pose(doctorMRI, t, {face: 'smirk', phase: 2, reach: [10.9, 1.7, -1.5]}); });
 S(10, 0.5, 1, [9.6, 1.85, 2.9], [10.85, 1.75, 1.35], [10.4, 1.45, -1.4], [10.9, 1.62, -1.9], {start: 1.12, creep: 0.1, punches: [[lineAt(10).start + 2.6, 0.55, 0.5]]},
   (t) => { pose(heroMRI, t, {face: 'shock', lean: -3}); pose(doctorMRI, t, {face: 'shock', phase: 2}); });
@@ -418,7 +418,7 @@ S(14, 0.55, 1, [19.2, 1.45, 3.0], [20.1, 1.35, 2.5], [19.7, 1.05, -0.7], [20.05,
 // 15 IQ 75 hidup utuh: papan IQ + orbit
 S(15, 0, 0.5, [18.4, 2.2, 3.6], [19.6, 1.9, 3.2], [19.8, 1.8, -1.4], [20.0, 1.5, -1.0], {start: 1.0, creep: 0.1, punches: [[lineAt(15).start + 2.2, 0.35, 0.4]]},
   (t) => { pose(heroOffice, t, {face: 'smirk'}); pose(colleague, t, {face: 'happy', phase: 1.2}); });
-S(15, 0.5, 1, [19.6, 1.9, 3.2], [20.9, 1.5, 2.7], [20.0, 1.5, -1.0], [20.05, 1.1, -0.7], {start: 1.15, creep: 0.1},
+S(15, 0.5, 1, [19.6, 1.9, 3.4], [20.5, 1.6, 3.4], [20.0, 1.4, -1.0], [20.05, 1.1, -0.7], {start: 1.05, creep: 0.08},
   (t) => { pose(heroOffice, t, {face: 'happy', wave: waveAt(t)}); pose(colleague, t, {face: 'happy', phase: 1.2, wave: waveAt(t + 0.5)}); });
 // 16 adaptasi sejak kecil: rumah hangat, crane turun
 S(16, 0, 1, [-12.4, 2.7, 3.9], [-11.0, 1.6, 3.1], [-10.6, 1.6, -1.2], [-10.4, 1.05, -0.85], {start: 0.95, creep: 0.12},
