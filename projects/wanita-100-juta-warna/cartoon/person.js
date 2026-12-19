@@ -115,110 +115,13 @@ export function drawPerson(opts = {}) {
   const LIT = RX * 2 * 0.008, HEAVY = RX * 2 * 0.028;       // outline: about 2% lit side, up to 6% shadow side
 
 
-  // ---- articulated limbs: tapered capsules with ink outline, shaded volume, real joints ----
-  const seg = (x1, y1, x2, y2, w1, w2, color, shadeC) => {
-    const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, px = -uy, py = ux;
-    const cap = (a, b) => { g.beginPath(); g.moveTo(x1 + px * a, y1 + py * a); g.lineTo(x2 + px * b, y2 + py * b);
-      g.arc(x2, y2, b, Math.atan2(py, px), Math.atan2(-py, -px), false);
-      g.lineTo(x1 - px * a, y1 - py * a); g.arc(x1, y1, a, Math.atan2(-py, -px), Math.atan2(py, px), false); g.closePath(); };
-    cap(w1 / 2 + 5, w2 / 2 + 5); g.fillStyle = INK; g.fill();
-    cap(w1 / 2, w2 / 2); g.fillStyle = color; g.fill();
-    g.save(); cap(w1 / 2, w2 / 2); g.clip();
-    const gr = g.createLinearGradient(x1 - px * w1 * 0.6, y1 - py * w1 * 0.6, x1 + px * w1 * 0.6, y1 + py * w1 * 0.6);
-    gr.addColorStop(0, 'rgba(255,255,255,0.42)'); gr.addColorStop(0.35, 'rgba(255,255,255,0)');
-    gr.addColorStop(1, shadeC || 'rgba(0,0,30,0.30)');
-    g.fillStyle = gr; g.fillRect(Math.min(x1, x2) - w1, Math.min(y1, y2) - w1, Math.abs(dx) + w1 * 2, Math.abs(dy) + w1 * 2);
-    hand(g, [[x1 - px * w1 * 0.20 + ux * 14, y1 - py * w1 * 0.20 + uy * 14],
-             [x2 - px * w2 * 0.20 - ux * 14, y2 - py * w2 * 0.20 - uy * 14]], 7, 'rgba(255,255,255,0.5)', 0.08);
-    g.restore();
-  };
-  const joint = (x, y, r, color) => {
-    blob(g, x, y, r + 5, r + 5, INK); blob(g, x, y, r, r, color);
-    g.fillStyle = 'rgba(255,255,255,0.55)'; g.beginPath(); g.ellipse(x - r * 0.35, y - r * 0.4, r * 0.34, r * 0.2, -0.5, 0, 7); g.fill();
-    g.strokeStyle = 'rgba(40,25,18,0.35)'; g.lineWidth = 4;
-    g.beginPath(); g.arc(x, y, r * 0.62, 0.35, 2.4); g.stroke();
-  };
-  // a real hand: palm with outline, four two-segment fingers that curl, and a thumb on the inner side.
-  // ang = direction the fingers point; side = -1 left hand, +1 right hand; curl 0 open .. 1 grip.
-  const handShape = (hx, hy, ang, side, curl = 0.35, spread = 1) => {
-    const ux = Math.cos(ang), uy = Math.sin(ang), px = -uy, py = ux, skin = '#fdfbf7';
-    const lens = [66, 78, 72, 55];
-    for (let i = 0; i < 4; i++) {
-      const off = (i - 1.5) * 20 * spread;
-      const bx = hx + px * off + ux * 16, by = hy + py * off + uy * 16;
-      const a1 = ang + (i - 1.5) * 0.11 * spread;
-      const mx = bx + Math.cos(a1) * lens[i] * 0.55, my = by + Math.sin(a1) * lens[i] * 0.55;
-      const a2 = a1 + curl * 0.95;
-      const tx = mx + Math.cos(a2) * lens[i] * 0.48, ty = my + Math.sin(a2) * lens[i] * 0.48;
-      hand(g, [[bx, by], [mx, my], [tx, ty]], 25, INK, 0.1);
-      hand(g, [[bx, by], [mx, my], [tx, ty]], 17, skin, 0.1);
-      blob(g, mx, my, 4.5, 4.5, 'rgba(120,90,70,0.45)');           // knuckle crease
-    }
-    // thumb: two segments angled out from the inner side of the palm
-    const tbx = hx + px * side * 26 - ux * 6, tby = hy + py * side * 26 - uy * 6;
-    const ta = ang + side * (0.85 - curl * 0.35);
-    const tmx = tbx + Math.cos(ta) * 30, tmy = tby + Math.sin(ta) * 30;
-    const ta2 = ta - side * curl * 0.7;
-    const ttx = tmx + Math.cos(ta2) * 26, tty = tmy + Math.sin(ta2) * 26;
-    hand(g, [[tbx, tby], [tmx, tmy], [ttx, tty]], 23, INK, 0.1);
-    hand(g, [[tbx, tby], [tmx, tmy], [ttx, tty]], 16, skin, 0.1);
-    // palm over the finger bases, with volume and creases
-    g.save(); g.translate(hx, hy); g.rotate(ang - Math.PI / 2);
-    g.beginPath(); g.ellipse(0, 0, 43, 50, 0, 0, 7); g.fillStyle = INK; g.fill();
-    g.beginPath(); g.ellipse(0, 0, 38, 45, 0, 0, 7); g.fillStyle = skin; g.fill();
-    g.save(); g.beginPath(); g.ellipse(0, 0, 38, 45, 0, 0, 7); g.clip();
-    const pg = g.createLinearGradient(-31, -37, 31, 37);
-    pg.addColorStop(0, 'rgba(255,255,255,0.5)'); pg.addColorStop(0.5, 'rgba(255,255,255,0)'); pg.addColorStop(1, 'rgba(150,140,180,0.45)');
-    g.fillStyle = pg; g.fillRect(-36, -42, 72, 84);
-    g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); g.ellipse(-13, -18, 10, 15, 0.4, 0, 7); g.fill();
-    g.restore();
-    g.strokeStyle = 'rgba(120,90,70,0.5)'; g.lineWidth = 4;
-    g.beginPath(); g.moveTo(-18, 6); g.quadraticCurveTo(0, 14, 18, 4); g.stroke();
-    g.beginPath(); g.moveTo(-14, 20); g.quadraticCurveTo(2, 26, 16, 18); g.stroke();
-    g.restore();
-    joint(hx - ux * 40, hy - uy * 40, 15, skin);                    // wrist
-  };
-  // a shaped shoe: heel, sole with midsole line, toe cap, laces, glossy highlight. pitch = toe up/down.
-  const shoeShape = (ax, ay, pitch, dir, color) => {
-    g.save(); g.translate(ax, ay); g.rotate(pitch); g.scale(1.22, 1.22);
-    const upper = () => { g.beginPath(); g.moveTo(-36, 36); g.lineTo(dir * 86, 36);
-      g.quadraticCurveTo(dir * 106, 32, dir * 98, 10); g.quadraticCurveTo(dir * 58, -16, dir * 16, -22);
-      g.lineTo(-16, -28); g.quadraticCurveTo(-38, -16, -36, 36); g.closePath(); };
-    upper(); g.fillStyle = color; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
-    g.save(); upper(); g.clip();
-    const sg = g.createLinearGradient(0, -28, 0, 38);
-    sg.addColorStop(0, 'rgba(255,255,255,0.45)'); sg.addColorStop(0.45, 'rgba(255,255,255,0)'); sg.addColorStop(1, 'rgba(0,0,20,0.32)');
-    g.fillStyle = sg; g.fillRect(-42, -32, 154, 74);
-    g.fillStyle = 'rgba(255,255,255,0.65)'; g.beginPath(); g.ellipse(dir * 62, 2, 24, 8, dir * -0.18, 0, 7); g.fill();
-    g.restore();
-    // sole + midsole
-    g.beginPath(); g.moveTo(-38, 36); g.lineTo(dir * 92, 36); g.quadraticCurveTo(dir * 108, 34, dir * 104, 24);
-    g.lineTo(dir * 96, 22); g.lineTo(-36, 22); g.closePath(); g.fillStyle = '#3a2a1c'; g.fill();
-    hand(g, [[-34, 27], [dir * 94, 27]], 5, 'rgba(255,255,255,0.75)', 0.1);
-    // laces
-    for (let i = 0; i < 3; i++) { const lx = dir * (14 + i * 17), ly = -16 + i * 7;
-      hand(g, [[lx - 11, ly], [lx + 11, ly + 5]], 6, 'rgba(255,250,240,0.9)', 0.1); }
-    g.restore();
-  };
-
-  // ---- legs: thigh + shin with knee/ankle joints, natural walk cycle ----
+  // ---- legs: kit line limbs (thin freehand lines, short L-stroke feet, no shoes/joints) ----
+  // Articulation kept: alternating steps with lift while walking, like a normal walk.
   const hip = 1560, foot = 1965;
-  const pants = o.pants || '#1d3a6e', shoeC = o.shoes || '#8a5426';
-  const legPose = (x0, ph, dir) => {
-    const swing = walk == null ? dir * 8 : Math.sin(ph) * 92;
-    const lift = walk == null ? 0 : Math.max(0, Math.cos(ph)) * 62;
-    const ax = x0 + swing, ay = foot - 40 - lift;
-    const kneeBend = 16 + lift * 0.6 + Math.max(0, -swing) * 0.14;
-    const kx = (x0 + ax) / 2 + kneeBend, ky = (hip + bob + ay) / 2 - lift * 0.16;
-    seg(x0, hip + bob - 10, kx, ky, 82, 64, pants, 'rgba(0,0,40,0.4)');
-    seg(kx, ky, ax, ay, 62, 46, pants, 'rgba(0,0,40,0.4)');
-    joint(kx, ky, 28, pants);
-    joint(ax, ay, 17, '#f4f1ea');                                   // ankle / sock
-    const pitch = walk == null ? 0 : dir * (Math.sin(ph) * 0.16) - lift * 0.0022;
-    shoeShape(ax, ay + 4, pitch, dir, shoeC);
-  };
-  legPose(442, walk == null ? 0 : walk + Math.PI, -1);
-  legPose(558, walk == null ? 0 : walk, 1);
+  const step = walk == null ? [0, 0, 0, 0] : [Math.sin(walk) * 55, Math.max(0, Math.cos(walk)) * 40, -Math.sin(walk) * 55, Math.max(0, -Math.cos(walk)) * 40];
+  const legs = (x0, dx, lift, toe) => hand(g, [[x0, hip + bob], [x0 + dx * 0.45 - 4, 1760 - lift * 0.5], [x0 + dx - 8, foot - 6 - lift], [x0 + dx - 8 + toe, foot - lift]], 17);
+  legs(440, step[0], step[1], -40);
+  legs(560, step[2], step[3], 44);
   g.save(); g.translate(0, bob);                                   // everything above the legs rides the bob
 
   // ---- body: a bean with the clothes painted on, two-tone ----
@@ -266,44 +169,28 @@ export function drawPerson(opts = {}) {
   }
   g.restore();
 
-  // ---- arms: upper arm + forearm with elbow/wrist joints and real hands ----
-  const armPose = (side, swingAng, elbowBend, curl = 0.35) => {
-    const sx = HX + side * (BW / 2 - 24), sy = BT + 238;
-    const a1 = side * 0.30 + swingAng;
-    const ex = sx + Math.sin(a1) * 238, ey = sy + Math.cos(a1) * 238;
-    const a2 = a1 - side * elbowBend + swingAng * 0.55;
-    const hx = ex + Math.sin(a2) * 218, hy = ey + Math.cos(a2) * 218;
-    seg(sx, sy, ex, ey, 64, 52, o.top, 'rgba(0,0,30,0.32)');
-    seg(ex, ey, hx, hy, 50, 39, o.top, 'rgba(0,0,30,0.32)');
-    joint(ex, ey, 24, o.topShade || o.top);
-    handShape(hx, hy, Math.PI / 2 - a2, side, curl);
-  };
-  // two-bone IK arm to a canvas point, elbow bending down-and-out like a real arm
+  // ---- arms: kit line limbs (thin freehand lines, round ball hands, no fingers/joints) ----
+  // Articulation kept: opposite swing while walking, wave, reach/reachL bending to the target.
+  const armW = 17, handR = 27;
   const reachTo = (to, side) => {
     const c = Math.cos(-lean), n = Math.sin(-lean), dx = to[0] - 200 - 500, dy = to[1] - 100 - 1965;
-    const sx = HX + side * (BW / 2 - 24), sy = BT + 238;
-    let hx = 500 + dx * c - dy * n, hy = 1965 + dx * n + dy * c - bob;
-    const L1 = 238, L2 = 218;
-    let vx = hx - sx, vy = hy - sy, d = Math.hypot(vx, vy) || 1;
-    const maxD = (L1 + L2) * 0.985;
-    if (d > maxD) { vx *= maxD / d; vy *= maxD / d; d = maxD; hx = sx + vx; hy = sy + vy; }
-    const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
-    const ux = vx / d, uy = vy / d;
-    let px = -uy, py = ux; if (py < 0) { px = -px; py = -py; }     // elbow below the shoulder-hand line
-    const ex = sx + ux * a + px * h * 0.92 + side * h * 0.25, ey = sy + uy * a + py * h * 0.92;
-    seg(sx, sy, ex, ey, 64, 52, o.top, 'rgba(0,0,30,0.32)');
-    seg(ex, ey, hx, hy, 50, 39, o.top, 'rgba(0,0,30,0.32)');
-    joint(ex, ey, 24, o.topShade || o.top);
-    handShape(hx, hy, Math.atan2(hy - ey, hx - ex), side, 0.55);
+    const sx = HX + side * (BW / 2 - 14), sy = BT + 250;
+    let hx = 500 + dx * c - dy * n - sx, hy = 1965 + dx * n + dy * c - bob - sy;
+    const far = Math.hypot(hx, hy) || 1, k = Math.min(1, 560 / far), bend = Math.sqrt(Math.max(0, 400 ** 2 - (far * k) ** 2)) * 0.35;
+    hx = sx + hx * k; hy = sy + hy * k;
+    hand(g, [[sx, sy], [(sx + hx) / 2 + side * bend, (sy + hy) / 2 + bend * 0.6], [hx, hy]], armW);
+    blob(g, hx, hy, handR, handR);
   };
-  const walkSwing = walk == null ? 0 : Math.sin(walk) * 0.40;
   if (o.reachL) reachTo(o.reachL, -1);
-  else armPose(-1, walkSwing + (o.armL || 0) / 260, 0.38 + Math.max(0, walkSwing) * 0.55);
+  const sw = (walk == null ? 0 : -Math.sin(walk) * 45) + (o.armL || 0);
+  if (!o.reachL) {
+    hand(g, [[HX - BW / 2 + 14, BT + 250], [HX - BW / 2 - 40 + sw * 0.4, BT + 470], [HX - BW / 2 - 30 + sw, BT + 600]], armW);
+    blob(g, HX - BW / 2 - 30 + sw, BT + 610, handR, handR);
+  }
   if (o.reach) { reachTo(o.reach, 1); o.holding = 'reach'; }
   if (o.holding === 'pin') {
     const hx = HX + BW / 2 + 55, hy = BT + 520;
-    const sx = HX + BW / 2 - 24, sy = BT + 238, ex = sx + 74, ey = sy + 190;
-    seg(sx, sy, ex, ey, 64, 52, o.top); seg(ex, ey, hx, hy, 50, 39, o.top); joint(ex, ey, 24, o.topShade || o.top);
+    hand(g, [[HX + BW / 2 - 14, BT + 250], [HX + BW / 2 + 50, BT + 400], [hx, hy]], armW);
     g.save(); g.translate(hx, hy); g.rotate(-0.95);
     const pin = [[-140, -32], [140, -32], [140, 32], [-140, 32]];
     const round = pts => { const out = []; for (let i = 0; i < 40; i++) { const t = i / 40, a = t * Math.PI * 2; out.push([Math.cos(a) * 140, Math.sin(a) * 32]); } return out.map(([x, y]) => [Math.sign(x) * Math.min(140, Math.abs(x) * 1.6), y]); };
@@ -313,34 +200,33 @@ export function drawPerson(opts = {}) {
     polygon(g, body2); g.fillStyle = '#d7a462'; g.fill();
     g.save(); polygon(g, body2); g.clip(); g.fillStyle = '#b07a3e'; g.fillRect(-150, 6, 300, 40); g.restore();
     g.restore();
-    handShape(hx, hy, Math.PI / 2, 1, 0.9);
+    blob(g, hx, hy, handR, handR);
   }
   if (o.holding === 'phone') {
-    const sx = HX + BW / 2 - 24, sy = BT + 238, hx = HX + 85, hy = BT + 330, ex = sx + 40, ey = BT + 460;
-    seg(sx, sy, ex, ey, 64, 52, o.top); seg(ex, ey, hx + 20, hy + 40, 50, 39, o.top); joint(ex, ey, 24, o.topShade || o.top);
+    const sx = HX + BW / 2 - 14, sy = BT + 250, hx = HX + 85, hy = BT + 330;
+    hand(g, [[sx, sy], [sx + 25, BT + 440], [hx + 20, hy + 40]], armW);
     g.save(); g.translate(hx, hy - 30); g.rotate(-0.12);
     const ph = [[-48, -85], [48, -85], [48, 85], [-48, 85]];
     inkRing(g, ph, LIT, HEAVY * 0.6); polygon(g, ph); g.fillStyle = '#2b2d33'; g.fill();
     g.fillStyle = o.screen || '#bfe3ff'; g.fillRect(-38, -72, 76, 140);
     g.restore();
-    handShape(hx + 18, hy + 38, Math.PI / 2, 1, 0.85);
+    blob(g, hx + 18, hy + 38, handR, handR);
   }
   if (o.holding === 'none' || o.holding == null) {
+    const sx = HX + BW / 2 - 14, sy = BT + 250;
     if (o.wave != null) {
-      const sx = HX + BW / 2 - 24, sy = BT + 238;
-      const a = o.wave * Math.PI / 180, ex = sx + 128, ey = sy - 36;
-      const hx = ex + Math.sin(a) * 232, hy = ey - Math.cos(a) * 232;
-      seg(sx, sy, ex, ey, 64, 52, o.top); seg(ex, ey, hx, hy, 50, 39, o.top);
-      joint(ex, ey, 24, o.topShade || o.top);
-      handShape(hx, hy, Math.atan2(hy - ey, hx - ex), 1, 0.08, 1.25);
+      const a = o.wave * Math.PI / 180, ex = sx + 115, ey = sy - 50, hx = ex + Math.sin(a) * 250, hy = ey - Math.cos(a) * 250;
+      hand(g, [[sx, sy], [ex, ey], [hx, hy]], armW);
+      blob(g, hx, hy, handR, handR);
     } else {
-      armPose(1, -walkSwing, 0.38 + Math.max(0, -walkSwing) * 0.55);
+      const swR = walk == null ? 0 : Math.sin(walk) * 45;
+      hand(g, [[sx, sy], [sx + 40 + swR * 0.4, BT + 470], [sx + 30 + swR, BT + 600]], armW);
+      blob(g, sx + 30 + swR, BT + 610, handR, handR);
     }
   }
   if (o.holding === 'basket') {
     const bx = HX + 40, by = BT + 470, bw2 = 330, bh2 = 200;
-    const sx = HX + BW / 2 - 24, sy = BT + 238, ex = sx + 34, ey = BT + 400;
-    seg(sx, sy, ex, ey, 64, 52, o.top); seg(ex, ey, bx + 60, by - 110, 50, 39, o.top); joint(ex, ey, 24, o.topShade || o.top);
+    hand(g, [[HX + BW / 2 - 14, BT + 250], [HX + BW / 2 + 10, BT + 380], [bx + 60, by - 110]], armW);
     hand(g, [[bx - 120, by + 5], [bx - 100, by - 120], [bx + 100, by - 120], [bx + 120, by + 5]], 16, INK, 0.25);
     hand(g, [[bx - 112, by + 2], [bx - 95, by - 112], [bx + 95, by - 112], [bx + 112, by + 2]], 8, '#c8312a', 0.2);
     g.fillStyle = '#d79a4a'; g.beginPath(); g.ellipse(bx - 60, by - 10, 85, 34, -0.25, 0, 7); g.fill(); hand(g, [[bx - 140, by + 5], [bx - 60, by - 46], [bx + 20, by - 30]], 7);
@@ -352,7 +238,7 @@ export function drawPerson(opts = {}) {
     g.save(); polygon(g, bk); g.clip(); g.fillStyle = '#a92820'; g.fillRect(bx + bw2 * 0.2, by, bw2, bh2);
     g.fillStyle = '#7a1c16'; for (let r = 0; r < 3; r++) for (let k = 0; k < 6; k++) g.fillRect(bx - bw2 / 2 + 40 + k * 46, by + 34 + r * 52, 26, 30);
     g.restore();
-    handShape(bx + 60, by - 110, Math.PI / 2, 1, 0.9);
+    blob(g, bx + 60, by - 110, handR, handR);
   }
 
   // ---- head (it tips on the neck) ----
