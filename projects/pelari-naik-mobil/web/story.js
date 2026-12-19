@@ -4,7 +4,7 @@
 // Timing dari tools/timing.py: voice_tight 69,03 dtk, TOTAL 2080 frame (69,33 dtk).
 import { M, camFromKeys, blinkAt, q, clamp, lerp, ramp } from './motion.js';
 export const FPS = 30, TOTAL = 2080, DECK = 0;
-const SHOT_LEN = 60;
+const SHOT_LEN = 45;
 export const SHOTS = Array.from({ length: Math.ceil(TOTAL / SHOT_LEN) }, (_, i) => ({
   id: 's' + i, a: i * SHOT_LEN, b: Math.min(TOTAL - 1, (i + 1) * SHOT_LEN - 1),
   light: i >= 4 && i <= 6 ? 'night' : (i >= 29 ? 'golden' : 'day'),
@@ -39,15 +39,19 @@ export const carAt = (f) => {
   const arrive = M.smooth(ramp(f, 680, 760));
   const leave = M.smooth(ramp(f, 1000, 1150));
   const z = lerp(hz + 7, hz - 0.2, arrive) + leave * 6;
-  return { x: 1.7, z, moving: arrive * (1 - leave), smoke: M.smooth(ramp(f, 950, 1010)) };
+  // v3: mobil TIDAK motong jalur kamera — datang dari kanan luar, mogok menepi kanan
+  const x = lerp(3.9, 1.7, arrive * arrive) + leave * leave * 2.6;
+  return { x, z, moving: arrive * (1 - leave), smoke: M.smooth(ramp(f, 950, 1010)) };
 };
 // Kamera: satu penerbangan kontinu, kunci tiap ~2 dtk bergantian skala/sudut (kit F28-F31)
 const BEATS = [];
-for (let i = 0, f = 0; f <= TOTAL; i++, f += 60) {
-  const ang = [ -0.30, 0.26, -0.10, 0.32, -0.24, 0.14 ][i % 6];
-  const rad = [ 8.2, 5.8, 7.2, 5.6, 7.8, 6.2 ][i % 6];
-  const y = [ 2.9, 1.9, 2.5, 1.8, 2.8, 2.2 ][i % 6];
-  const fov = [ 50, 36, 44, 34, 46, 40 ][i % 6];
+for (let i = 0, f = 0; f <= TOTAL; i++, f += 45) {
+  // v3: sudut dibatasi |ang|<=0.24 (kamera |x|<=1,85, jauh dari elemen samping >=5,7),
+  // ayunan radius/fov/y diperlebar + kunci 45 frame -> komposisi berubah <=2,2 dtk
+  const ang = [ -0.24, 0.20, -0.08, 0.24, -0.18, 0.10 ][i % 6];
+  const rad = [ 7.6, 5.4, 6.9, 5.2, 7.3, 5.9 ][i % 6];
+  const y = [ 3.0, 1.8, 2.6, 1.7, 2.9, 2.1 ][i % 6];
+  const fov = [ 52, 33, 46, 32, 49, 38 ][i % 6];
   BEATS.push([Math.min(f, TOTAL), ang, rad, y, 1.42, fov]);
 }
 const KEYS = BEATS.map(([f, ang, rad, y, lookY, fov]) => {
@@ -126,7 +130,7 @@ export const actorsAt = (f, T) => {
   // penonton dua sisi sepanjang rute (extras >=25% frame, kit D21)
   const crowd = ['fan', 'alice', 'rival3', 'manager', 'rival1', 'rival2'];
   for (let i = 0; i < 16; i++) {
-    out.push(actor(T, crowd[i % crowd.length], f, [i % 2 ? 4.35 : -4.35, 0, 7 - i * 3.1], 20 + i, { s: 0.8 }));
+    out.push(actor(T, crowd[i % crowd.length], f, [i % 2 ? 5.7 : -5.7, 0, 7 - i * 3.1], 20 + i, { s: 0.8 }));
   }
   return out;
 };
