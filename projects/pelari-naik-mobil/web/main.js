@@ -137,13 +137,13 @@ const grandstand = (zc) => {
 grandstand(4); grandstand(-20); grandstand(-39);
 // gerbang finis + pita (3 zona)
 const finishGate = (zc, label, col) => {
-  for (const side of [-1, 1]) add(new THREE.CylinderGeometry(0.16, 0.2, 4.6, 9), cm(col), side * 3.1, 2.3, zc);
-  add(new THREE.BoxGeometry(7.0, 0.85, 0.3), [M.wood, M.wood, M.wood, M.wood, new THREE.MeshBasicMaterial({ map: signTex(label, '#fdf6e3') }), M.wood], 0, 4.55, zc);
-  const tape = add(tbox(6.2, 0.18, 0.05, 1), cm('#e8e2d2'), 0, 1.25, zc); tape.userData.tape = true;
+  for (const side of [-1, 1]) add(new THREE.CylinderGeometry(0.16, 0.2, 4.6, 9), cm(col), side * 3.9, 2.3, zc);
+  add(new THREE.BoxGeometry(8.6, 0.85, 0.3), [M.wood, M.wood, M.wood, M.wood, new THREE.MeshBasicMaterial({ map: signTex(label, '#fdf6e3') }), M.wood], 0, 4.55, zc);
+  const tape = add(tbox(7.8, 0.18, 0.05, 1), cm('#e8e2d2'), 0, 1.25, zc); tape.userData.tape = true;
   for (let i = 0; i < 9; i++) {
     const flag = add(new THREE.PlaneGeometry(0.5, 0.65),
       new THREE.MeshBasicMaterial({ color: ['#b83a3a', '#f2c14e', '#2e6da4', '#5f8a3c'][i % 4], side: THREE.DoubleSide }),
-      -3.2 + i * 0.8, 3.85 - Math.sin((i / 8) * Math.PI) * 0.45, zc);
+      -4.0 + i * 1.0, 4.30 - Math.sin((i / 8) * Math.PI) * 0.35, zc);
     flag.userData.ndSkip = true; dyn.flags.push(flag);
   }
   return tape;
@@ -152,23 +152,23 @@ dyn.tapes = [finishGate(4.6, 'FINIS OLIMPIADE', '#b83a3a'), finishGate(-19.4, 'F
 // jalan malam kota: rumah bata, lentera menyala, tumpukan bata tukang
 for (let i = 0; i < 6; i++) {
   const side = i % 2 ? 1 : -1, z = 1.5 - Math.floor(i / 2) * 3.4, bh = 3.6 + (i % 3);
-  add(tbox(3.0, bh, 3.0, 1.4), texM(P.plaster(30 + i, 24), 1, 1), side * 6.4, bh / 2, z);
-  const rf = add(new THREE.ConeGeometry(2.5, 1.3, 4), M.roof, side * 6.4, bh + 0.65, z); rf.rotation.y = Math.PI / 4;
+  add(tbox(3.0, bh, 3.0, 1.4), texM(P.plaster(30 + i, 24), 1, 1), side * 7.9, bh / 2, z);
+  const rf = add(new THREE.ConeGeometry(2.5, 1.3, 4), M.roof, side * 7.9, bh + 0.65, z); rf.rotation.y = Math.PI / 4;
   for (let wy = 0; wy < 3; wy++) for (let wx = 0; wx < 2; wx++) {
     const win = add(new THREE.PlaneGeometry(0.42, 0.55), new THREE.MeshBasicMaterial({ color: (wx + wy + i) % 3 ? '#ffe9a8' : '#2c3e50' }),
-      side * 4.88, 1.0 + wy * 1.15, z - 0.7 + wx * 1.4, scene, { cast: false });
+      side * 6.38, 1.0 + wy * 1.15, z - 0.7 + wx * 1.4, scene, { cast: false });
     win.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; win.userData.ndSkip = true;
   }
 }
-for (const [x, z] of [[-4.6, 1.8], [4.6, -0.6], [-4.6, -3.0], [4.6, -5.2], [-4.6, -8], [4.6, -11], [-4.6, -14], [4.6, -17], [-4.6, -24], [4.6, -30], [-4.6, -36]]) {
+for (const [x, z] of [[-6.4, 1.8], [6.4, -0.6], [-6.4, -3.0], [6.4, -5.2], [-6.4, -8], [6.4, -11], [-6.4, -14], [6.4, -17], [-6.4, -24], [6.4, -30], [-6.4, -36]]) {
   add(new THREE.CylinderGeometry(0.07, 0.1, 3.4, 7), cm('#2c3e50'), x, 1.7, z);
   const lamp = add(new THREE.SphereGeometry(0.24, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffd76a' }), x, 3.55, z);
   lamp.userData.ndSkip = true; dyn.flags.push(lamp);
 }
-for (let i = 0; i < 18; i++) add(tbox(0.62, 0.3, 0.32, 1), cm(i % 2 ? '#b85c3a' : '#a34a2e'), -3.9 + (i % 3) * 0.68, 0.16 + Math.floor(i / 6) * 0.32, 0.8 - Math.floor(i / 3) % 2 * 0.4);
+for (let i = 0; i < 18; i++) add(tbox(0.62, 0.3, 0.32, 1), cm(i % 2 ? '#b85c3a' : '#a34a2e'), -5.4 + (i % 3) * 0.68, 0.16 + Math.floor(i / 6) * 0.32, 0.8 - Math.floor(i / 3) % 2 * 0.4);
 // pohon + semak + batu sepanjang rute (parallax foreground kit G)
 for (let i = 0; i < 22; i++) {
-  const side = i % 2 ? 1 : -1, z = 9 - i * 2.45, x = side * (6.3 + (i % 3) * 0.9);
+  const side = i % 2 ? 1 : -1, z = 9 - i * 2.45, x = side * (7.9 + (i % 3) * 0.9);
   const tr = new THREE.Group(); tr.position.set(x, 0, z); scene.add(tr);
   add(new THREE.CylinderGeometry(0.14, 0.22, 1.7, 7), M.trunk, 0, 0.85, 0, tr);
   add(new THREE.SphereGeometry(1.05, 10, 8), cm(i % 3 ? '#3f7a34' : '#5c8a3c'), 0, 2.45, 0, tr);
@@ -177,17 +177,17 @@ for (let i = 0; i < 22; i++) {
 }
 for (let i = 0; i < 26; i++) {
   const side = i % 2 ? 1 : -1;
-  add(new THREE.SphereGeometry(0.32 + (i % 4) * 0.09, 8, 7), cm('#8a8f96'), side * (4.35 + (i % 3) * 0.35), 0.22, 8 - i * 2.0);
-  add(new THREE.ConeGeometry(0.3, 0.65, 7), cm('#5f8a3c'), -side * 4.4, 0.32, 6.8 - i * 2.0);
+  add(new THREE.SphereGeometry(0.32 + (i % 4) * 0.09, 8, 7), cm('#8a8f96'), side * (5.9 + (i % 3) * 0.35), 0.22, 8 - i * 2.0);
+  add(new THREE.ConeGeometry(0.3, 0.65, 7), cm('#5f8a3c'), -side * 5.9, 0.32, 6.8 - i * 2.0);
 }
 // tiang kilometer + papan in-world (kit G37: 3-6 papan lelucon/fakta)
-sign('SAINT LOUIS 1904', '#bcd6ea', 3.6, -5.0, 3.6, -3.4, 0.35);
-sign('32°C', '#f9e79f', 2.2, 5.0, 3.4, -6.2, -0.35);
-sign('KM 14', '#e8c9a8', 2.2, -5.0, 3.2, -9.6, 0.35);
-sign('KM 30', '#e8c9a8', 2.2, 5.0, 3.2, -15.6, -0.35);
-sign('CURANG?', '#f2c9c9', 2.8, -5.0, 3.6, -27.6, 0.35);
-sign('DILARANG SEUMUR HIDUP', '#c9d4e4', 4.2, -4.7, 3.9, -33.8, 0.35);
-sign('2:38:25', '#cfe0c8', 2.6, 5.0, 3.4, -37.6, -0.35);
+sign('SAINT LOUIS 1904', '#bcd6ea', 3.6, -7.6, 3.6, -3.4, 0.35);
+sign('32°C', '#f9e79f', 2.2, 7.6, 3.4, -6.2, -0.35);
+sign('KM 14', '#e8c9a8', 2.2, -7.6, 3.2, -9.6, 0.35);
+sign('KM 30', '#e8c9a8', 2.2, 7.6, 3.2, -15.6, -0.35);
+sign('CURANG?', '#f2c9c9', 2.8, -7.6, 3.6, -27.6, 0.35);
+sign('DILARANG SEUMUR HIDUP', '#c9d4e4', 4.2, -7.4, 3.9, -33.8, 0.35);
+sign('2:38:25', '#cfe0c8', 2.6, 7.6, 3.4, -37.6, -0.35);
 // MOBIL TERBUKA 1904 (hero prop): bodi, kursi, roda jari-jari, lampu kuningan, setir
 dyn.car = new THREE.Group(); scene.add(dyn.car);
 {
@@ -220,7 +220,7 @@ dyn.car = new THREE.Group(); scene.add(dyn.car);
 }
 // kolam analogi renang (set analogi kit docs/08 #9)
 {
-  const pool = new THREE.Group(); pool.position.set(-5.6, 0, -27.2); pool.rotation.y = 0.5; scene.add(pool);
+  const pool = new THREE.Group(); pool.position.set(-7.6, 0, -27.2); pool.rotation.y = 0.5; scene.add(pool);
   add(tbox(7.6, 0.5, 4.6, 1), cm('#e8e2d2'), 0, 0.25, 0, pool);
   const water = add(new THREE.PlaneGeometry(6.9, 3.9), new THREE.MeshPhongMaterial({ color: '#3fa8d8', shininess: 200, transparent: true, opacity: 0.92 }), 0, 0.52, 0, pool, { cast: false });
   water.rotation.x = -Math.PI / 2; dyn.water = water;
@@ -231,7 +231,7 @@ dyn.car = new THREE.Group(); scene.add(dyn.car);
   }
 }
 // medali emas raksasa melayang zona medali
-dyn.medal = new THREE.Group(); dyn.medal.position.set(3.0, 3.5, -22.6); dyn.medal.scale.setScalar(0.72); scene.add(dyn.medal);
+dyn.medal = new THREE.Group(); dyn.medal.position.set(4.9, 3.5, -22.6); dyn.medal.scale.setScalar(0.72); scene.add(dyn.medal);
 {
   const disc = add(new THREE.CylinderGeometry(0.85, 0.85, 0.14, 24), cm('#f2c14e'), 0, 0, 0, dyn.medal);
   disc.rotation.x = Math.PI / 2;
@@ -468,7 +468,7 @@ window.renderFrame = (f) => {
   if (window.DEBUG_ND) { const dm = new THREE.MeshBasicMaterial({ map: rtNd.texture }); const ds = fs(dm); renderer.setRenderTarget(null); renderer.render(ds, fsCam); return true; }
   // ink + grade
   const D = dofAt(f);
-  inkU.px.value = 1.05; inkU.flash.value = window.DEBUG_E ? -1 : (C.flash || 0); inkU.vig.value = L.vig ?? 0.22;
+  inkU.px.value = 0.85; inkU.flash.value = window.DEBUG_E ? -1 : (C.flash || 0); inkU.vig.value = L.vig ?? 0.22;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
   // lens
   dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = D.near ?? 1;
