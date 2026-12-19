@@ -139,7 +139,7 @@ grandstand(4); grandstand(-20); grandstand(-39);
 const finishGate = (zc, label, col) => {
   for (const side of [-1, 1]) add(new THREE.CylinderGeometry(0.16, 0.2, 4.6, 9), cm(col), side * 3.9, 2.3, zc);
   add(new THREE.BoxGeometry(8.6, 0.85, 0.3), [M.wood, M.wood, M.wood, M.wood, new THREE.MeshBasicMaterial({ map: signTex(label, '#fdf6e3') }), M.wood], 0, 4.55, zc);
-  const tape = add(tbox(7.8, 0.18, 0.05, 1), cm('#e8e2d2'), 0, 1.25, zc); tape.userData.tape = true;
+  const tape = add(tbox(7.8, 0.14, 0.05, 1), cm('#e8e2d2'), 0, 0.72, zc); tape.userData.tape = true;
   for (let i = 0; i < 9; i++) {
     const flag = add(new THREE.PlaneGeometry(0.5, 0.65),
       new THREE.MeshBasicMaterial({ color: ['#b83a3a', '#f2c14e', '#2e6da4', '#5f8a3c'][i % 4], side: THREE.DoubleSide }),
@@ -377,9 +377,9 @@ function worldState(S, f) {
   const tapeAt = [4.6, -19.4, -39.6];
   dyn.tapes.forEach((tape, i) => {
     const d = tapeAt[i] - hz; // hero bergerak ke -z
-    const broken = Math.min(1, Math.max(0, (0.4 - d) / 0.8));
+    const broken = Math.min(1, Math.max(0, (1.6 - d) / 1.2));
     tape.scale.x = 1 - broken * 0.92;
-    tape.position.y = 1.25 - broken * 0.8; tape.position.x = broken * 2.6;
+    tape.position.y = 0.72 - broken * 0.55; tape.position.x = broken * 2.6;
     tape.rotation.z = broken * 0.5;
   });
   dyn.medal.visible = f > 1150 && f < 1750;
