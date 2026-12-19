@@ -170,7 +170,7 @@ const doseTex = tex(768, 512, (g, w, h) => {
 
 // ---------- AREA 1: pusat donor Sydney (x=0) ----------
 room(0, paint({map: wallTex('#fbeedd', RED)}));
-signBoard('2,4 JUTA BAYI', 'LENGAN EMAS', RED, 0.3, 3.38, -3.22, 3.1);
+signBoard('2,4 JUTA BAYI', 'LENGAN EMAS', RED, 0.3, 3.18, -3.22, 3.1);
 donorChair(-1.15, -1.25, TEAL); donorChair(1.55, -1.35, PLUM);
 // mesin plasma
 box(0.95, 1.35, 0.75, paintOf('#d5e4f5'), [0.25, 0.72, -2.15], 0.05);
@@ -188,7 +188,7 @@ L.dust(45, [-3.5, 0.3, -3], [3.5, 3.4, 1.2], '#ffd98a', 0.02, 0.35);
 
 // ---------- AREA 2: RS remaja operasi (x=-10) ----------
 room(-10, paint({map: wallTex('#e2eef2', TEAL)}));
-signBoard('UMUR 14 TAHUN', 'OPERASI DADA', NAVY, -9.7, 3.38, -3.22, 3.1);
+signBoard('UMUR 14 TAHUN', 'OPERASI DADA', NAVY, -9.7, 3.18, -3.22, 3.1);
 box(2.6, 0.2, 1.05, M.white, [-10.3, 0.78, -1.7], 0.05);
 box(2.6, 0.13, 1.0, paintOf('#9fd8d2'), [-10.3, 0.94, -1.7], 0.04);
 box(0.8, 0.15, 0.72, M.cream, [-11.25, 1.05, -1.7], 0.05);
@@ -207,7 +207,7 @@ L.dust(45, [-13.5, 0.3, -3], [-6.5, 3.4, 1.2], '#bfeaff', 0.02, 0.35);
 
 // ---------- AREA 3: lab anti-D (x=10) ----------
 room(10, paint({map: wallTex('#e8e2f4', PLUM)}));
-signBoard('ANTI-D', 'ANTIBODI LANGKA', PLUM, 10.3, 3.38, -3.22, 3.1);
+signBoard('ANTI-D', 'ANTIBODI LANGKA', PLUM, 10.3, 3.18, -3.22, 3.1);
 box(3.4, 0.1, 1.0, M.wood, [10, 0.85, -2.0], 0.03);
 for (const sx of [-1, 1]) box(0.1, 0.82, 0.85, M.woodDark, [10 + sx * 1.55, 0.42, -2.0], 0.02);
 const vialBig = vial(9.1, 1.55, -2.05, 1.35);
@@ -225,7 +225,7 @@ L.dust(45, [6.5, 0.3, -3], [13.5, 3.4, 1.2], '#e6ccff', 0.02, 0.35);
 
 // ---------- AREA 4: ruang bayi (x=20) ----------
 room(20, paint({map: wallTex('#fde8ef', PINK)}));
-signBoard('BAYI SELAMAT', 'TERIMA KASIH JAMES', TEAL, 20.3, 3.38, -3.22, 3.2);
+signBoard('BAYI SELAMAT', 'TERIMA KASIH JAMES', TEAL, 20.3, 3.18, -3.22, 3.2);
 const crib1 = crib(18.35, -1.55, PINK), crib2 = crib(20.15, -1.85, SKY), crib3 = crib(21.95, -1.55, GOLD);
 // balon
 const balloons = [];
@@ -281,7 +281,7 @@ function shot(from, to, camA, camB, lookA, lookB, zoom, actFn, fade = 0.2) {
   shots.push({from, to, fade, zoom: z2, focusOn: () => lookB,
     camera(t, k) {
       const e = smooth(k);
-      const cp = mix(camA, camB, e); cp[2] += 0.55;
+      const cp = mix(camA, camB, e); cp[2] += 0.9;
       camera.position.set(...cp);
       camera.lookAt(...mix(lookA, lookB, e));
       for (const p of allPeople) L.face(p);
