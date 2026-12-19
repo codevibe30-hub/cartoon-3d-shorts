@@ -13,7 +13,7 @@ export const shotAt = (f) => SHOTS[Math.min(SHOTS.length - 1, Math.floor(f / SHO
 export const LIGHTS = {
   day: { az: 130, el: 52, sky: '#d6e6ff', ground: '#8a7a5a', hemi: 0.95, sun: '#fff1dc', sunI: 3.1, fog: '#cfe0f2', fogNear: 95, fogFar: 800,
     skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.28, vig: 0.16, shadowExt: 22 },
-  night: { az: 200, el: 35, sky: '#8fb4e8', ground: '#3a4460', hemi: 0.8, sun: '#bcd6ff', sunI: 2.2, fog: '#5a76b8', fogNear: 80, fogFar: 700,
+  night: { az: 200, el: 35, sky: '#a8c8f0', ground: '#4a5678', hemi: 1.05, sun: '#bcd6ff', sunI: 2.6, fog: '#5a76b8', fogNear: 80, fogFar: 700,
     skyTop: '#274b8f', skyHor: '#7aa0d8', sat: 1.3, vig: 0.2, shadowExt: 22 },
   golden: { az: 20, el: 24, sky: '#ffe0c0', ground: '#7a5a48', hemi: 0.88, sun: '#ffb46c', sunI: 3.3, fog: '#f2d2ae', fogNear: 90, fogFar: 760,
     skyTop: '#7a6ab0', skyHor: '#ffc27e', sunDisc: '#fff0c8', sunSize: 0.004, sat: 1.3, vig: 0.2, shadowExt: 22 },
@@ -44,9 +44,9 @@ export const carAt = (f) => {
 // Kamera: satu penerbangan kontinu, kunci tiap ~2 dtk bergantian skala/sudut (kit F28-F31)
 const BEATS = [];
 for (let i = 0, f = 0; f <= TOTAL; i++, f += 120) {
-  const ang = [ -0.34, 0.30, -0.12, 0.38, -0.28, 0.14 ][i % 6];
-  const rad = [ 8.6, 5.2, 6.8, 4.8, 7.4, 5.6 ][i % 6];
-  const y = [ 3.2, 1.7, 2.6, 1.55, 3.0, 2.1 ][i % 6];
+  const ang = [ -0.20, 0.18, -0.08, 0.22, -0.16, 0.10 ][i % 6];
+  const rad = [ 7.6, 5.6, 6.6, 5.4, 7.2, 6.0 ][i % 6];
+  const y = [ 2.9, 1.9, 2.5, 1.8, 2.8, 2.2 ][i % 6];
   const fov = [ 50, 36, 44, 34, 46, 40 ][i % 6];
   BEATS.push([Math.min(f, TOTAL), ang, rad, y, 1.42, fov]);
 }
@@ -92,7 +92,7 @@ const actor = (T, who, f, pos, seed, extra = {}) => {
   if (extra.laurel) o.laurel = true;
   return {
     key: who + JSON.stringify(o),
-    draw: (p) => { p.g.translate(300, 975); T.rick(p.g, CAST[who], o); },
+    draw: (p) => { p.g.translate(300, 975); p.g.scale(1.55, 1.08); T.rick(p.g, CAST[who], o); },
     x: pos[0] + Math.sin(f * 0.017 + seed * 3) * 0.1,
     y: pos[1] + Math.abs(Math.sin(phase * Math.PI * 2)) * (0.02 + run * 0.07),
     z: pos[2], s: extra.s || 1, ground: 0, order: extra.order || 2,
@@ -117,7 +117,7 @@ export const actorsAt = (f, T) => {
   // rival lari di samping hero (reactors), tertinggal saat hero naik mobil
   const lag = sit * 2.2;
   out.push(actor(T, 'rival1', f, [-1.8, 0, hz - 0.6 - lag], 2, { run: 1, expr: sit > 0.5 ? 'shock' : undefined }));
-  out.push(actor(T, 'rival2', f, [1.85, 0, hz - 1.1 - lag * 0.7], 3, { run: 1 }));
+  out.push(actor(T, 'rival2', f, [2.7, 0, hz - 1.4 - lag * 0.7], 3, { run: 1 }));
   out.push(actor(T, 'rival3', f, [-1.7, 0, hz + 1.3], 4, { run: 1 }));
   // Alice + ofisial di zona medali/protes
   out.push(actor(T, 'alice', f, [1.75, 0, -21.6], 6, { expr: f > 1505 ? 'shock' : 'beam' }));
@@ -126,7 +126,7 @@ export const actorsAt = (f, T) => {
   // penonton dua sisi sepanjang rute (extras >=25% frame, kit D21)
   const crowd = ['fan', 'alice', 'rival3', 'manager', 'rival1', 'rival2'];
   for (let i = 0; i < 16; i++) {
-    out.push(actor(T, crowd[i % crowd.length], f, [i % 2 ? 3.8 : -3.8, 0, 7 - i * 3.1], 20 + i, { s: 0.88 }));
+    out.push(actor(T, crowd[i % crowd.length], f, [i % 2 ? 4.35 : -4.35, 0, 7 - i * 3.1], 20 + i, { s: 0.8 }));
   }
   return out;
 };

@@ -128,17 +128,17 @@ for (let i = 0; i < 30; i++) { // garis lintasan kapur
 const grandstand = (zc) => {
   for (const side of [-1, 1]) {
     for (let r = 0; r < 4; r++)
-      add(tbox(1.1, 0.55, 13, 1), cm(['#b83a3a', '#d9a441', '#2e6da4', '#5f8a3c'][r]), side * (5.6 + r * 0.85), 0.4 + r * 0.55, zc);
-    add(tbox(0.3, 4.6, 13, 1), M.plank, side * 9.2, 2.3, zc);
-    const roof = add(tbox(3.6, 0.18, 13.4, 1), M.roof, side * 7.6, 4.9, zc); roof.rotation.z = side * -0.18;
-    for (let i = 0; i < 5; i++) add(new THREE.CylinderGeometry(0.09, 0.09, 4.4, 7), M.wood, side * 6.2, 2.2, zc - 5.6 + i * 2.8);
+      add(tbox(1.1, 0.55, 13, 1), cm(['#b83a3a', '#d9a441', '#2e6da4', '#5f8a3c'][r]), side * (6.6 + r * 0.85), 0.4 + r * 0.55, zc);
+    add(tbox(0.3, 4.6, 13, 1), M.plank, side * 10.2, 2.3, zc);
+    const roof = add(tbox(3.2, 0.18, 13.4, 1), M.roof, side * 8.6, 5.1, zc); roof.rotation.z = side * -0.18;
+    for (let i = 0; i < 5; i++) add(new THREE.CylinderGeometry(0.09, 0.09, 4.4, 7), M.wood, side * 7.2, 2.2, zc - 5.6 + i * 2.8);
   }
 };
 grandstand(4); grandstand(-20); grandstand(-39);
 // gerbang finis + pita (3 zona)
 const finishGate = (zc, label, col) => {
   for (const side of [-1, 1]) add(new THREE.CylinderGeometry(0.16, 0.2, 4.6, 9), cm(col), side * 3.1, 2.3, zc);
-  add(tbox(7.0, 0.85, 0.3, 1), new THREE.MeshBasicMaterial({ map: signTex(label, '#fdf6e3') }), 0, 4.55, zc);
+  add(tbox(7.0, 0.85, 0.3, 1), [M.wood, M.wood, M.wood, M.wood, new THREE.MeshBasicMaterial({ map: signTex(label, '#fdf6e3') }), M.wood], 0, 4.55, zc);
   const tape = add(tbox(6.2, 0.34, 0.05, 1), cm('#ffffff'), 0, 1.25, zc); tape.userData.tape = true;
   for (let i = 0; i < 9; i++) {
     const flag = add(new THREE.PlaneGeometry(0.5, 0.65),
@@ -168,7 +168,7 @@ for (const [x, z] of [[-4.6, 1.8], [4.6, -0.6], [-4.6, -3.0], [4.6, -5.2], [-4.6
 for (let i = 0; i < 18; i++) add(tbox(0.62, 0.3, 0.32, 1), cm(i % 2 ? '#b85c3a' : '#a34a2e'), -3.9 + (i % 3) * 0.68, 0.16 + Math.floor(i / 6) * 0.32, 0.8 - Math.floor(i / 3) % 2 * 0.4);
 // pohon + semak + batu sepanjang rute (parallax foreground kit G)
 for (let i = 0; i < 22; i++) {
-  const side = i % 2 ? 1 : -1, z = 9 - i * 2.45, x = side * (5.0 + (i % 3) * 0.9);
+  const side = i % 2 ? 1 : -1, z = 9 - i * 2.45, x = side * (6.3 + (i % 3) * 0.9);
   const tr = new THREE.Group(); tr.position.set(x, 0, z); scene.add(tr);
   add(new THREE.CylinderGeometry(0.14, 0.22, 1.7, 7), M.trunk, 0, 0.85, 0, tr);
   add(new THREE.SphereGeometry(1.05, 10, 8), cm(i % 3 ? '#3f7a34' : '#5c8a3c'), 0, 2.45, 0, tr);
@@ -220,7 +220,7 @@ dyn.car = new THREE.Group(); scene.add(dyn.car);
 }
 // kolam analogi renang (set analogi kit docs/08 #9)
 {
-  const pool = new THREE.Group(); pool.position.set(0, 0, -27.2); scene.add(pool);
+  const pool = new THREE.Group(); pool.position.set(-4.6, 0, -27.2); pool.rotation.y = 0.5; scene.add(pool);
   add(tbox(7.6, 0.5, 4.6, 1), cm('#e8e2d2'), 0, 0.25, 0, pool);
   const water = add(new THREE.PlaneGeometry(6.9, 3.9), new THREE.MeshPhongMaterial({ color: '#3fa8d8', shininess: 200, transparent: true, opacity: 0.92 }), 0, 0.52, 0, pool, { cast: false });
   water.rotation.x = -Math.PI / 2; dyn.water = water;
@@ -231,7 +231,7 @@ dyn.car = new THREE.Group(); scene.add(dyn.car);
   }
 }
 // medali emas raksasa melayang zona medali
-dyn.medal = new THREE.Group(); dyn.medal.position.set(0, 3.1, -22.6); scene.add(dyn.medal);
+dyn.medal = new THREE.Group(); dyn.medal.position.set(3.0, 3.5, -22.6); dyn.medal.scale.setScalar(0.72); scene.add(dyn.medal);
 {
   const disc = add(new THREE.CylinderGeometry(0.85, 0.85, 0.14, 24), cm('#f2c14e'), 0, 0, 0, dyn.medal);
   disc.rotation.x = Math.PI / 2;
@@ -256,8 +256,8 @@ const sunBall = add(new THREE.SphereGeometry(2.6, 16, 12), new THREE.MeshBasicMa
 sunBall.userData.ndSkip = true;
 // debu jalan 3D (kit D22b: partikel = geometri 3D) + asap mogok + confetti finis Boston
 for (let i = 0; i < 40; i++) {
-  const d = add(new THREE.SphereGeometry(0.14 + (i % 4) * 0.05, 7, 6),
-    new THREE.MeshBasicMaterial({ color: '#d8c39a', transparent: true, opacity: 0.55 }), 0, -5, 0, scene, { cast: false });
+  const d = add(new THREE.SphereGeometry(0.07 + (i % 4) * 0.03, 7, 6),
+    new THREE.MeshBasicMaterial({ color: '#d8c39a', transparent: true, opacity: 0.16 }), 0, -5, 0, scene, { cast: false });
   d.userData.ndSkip = true; dyn.dust.push(d);
 }
 for (let i = 0; i < 16; i++) {
@@ -369,7 +369,7 @@ function worldState(S, f) {
   const t = f / 30, hz = S.heroZ, car = S.car;
   // mobil: posisi dari story, roda berputar sebanding gerak, goyang jalan tanah
   dyn.car.position.set(car.x, Math.abs(Math.sin(t * 9)) * 0.035 * car.moving, car.z);
-  dyn.car.rotation.y = Math.PI; // moncong menghadap -z (arah lari)
+  dyn.car.rotation.y = 0;
   dyn.car.rotation.z = Math.sin(t * 7.3) * 0.012 * car.moving;
   dyn.wheels.forEach((w) => { w.rotation.x = -f * 0.16 * Math.max(car.moving, 0.001) - (f > 1000 ? 160 : f * 0.16 * car.moving); });
   if (dyn.steer) dyn.steer.rotation.z = Math.sin(t * 1.7) * 0.5 * car.moving;
@@ -379,11 +379,11 @@ function worldState(S, f) {
     const d = tapeAt[i] - hz; // hero bergerak ke -z
     const broken = Math.min(1, Math.max(0, (0.4 - d) / 0.8));
     tape.scale.x = 1 - broken * 0.92;
-    tape.position.y = 1.25 - broken * 0.55;
+    tape.position.y = 1.25 - broken * 0.8; tape.position.x = broken * 2.6;
     tape.rotation.z = broken * 0.5;
   });
   dyn.medal.visible = f > 1150 && f < 1750;
-  dyn.medal.position.y = 3.1 + Math.sin(t * 1.8) * 0.16;
+  dyn.medal.position.y = 3.5 + Math.sin(t * 1.8) * 0.16;
   dyn.medal.rotation.y = Math.sin(t * 0.9) * 0.35;
   if (dyn.water) dyn.water.position.y = 0.52 + Math.sin(t * 2.6) * 0.02;
   dyn.flags.forEach((fl, i) => { fl.rotation.y = Math.sin(t * 3.1 + i * 0.9) * 0.5; });
@@ -398,7 +398,7 @@ function worldState(S, f) {
     const ph = (t * 0.5 + i / 40) % 1;
     d.position.set(Math.sin(i * 7.3) * 3.4, 0.25 + ph * 1.5, hz + 2.5 - ph * 7);
     const sc = 0.7 + ph * 1.6; d.scale.set(sc, sc * 0.7, sc);
-    d.material.opacity = 0.5 * (1 - ph);
+    d.material.opacity = 0.16 * (1 - ph);
   });
   // asap mogok dari kap mobil
   dyn.smoke.forEach((s, i) => {
