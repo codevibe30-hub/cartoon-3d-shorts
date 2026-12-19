@@ -49,15 +49,16 @@ for (let i = 0, f = 0; f <= TOTAL; i++, f += 45) {
   // v3: sudut dibatasi |ang|<=0.24 (kamera |x|<=1,85, jauh dari elemen samping >=5,7),
   // ayunan radius/fov/y diperlebar + kunci 45 frame -> komposisi berubah <=2,2 dtk
   const ang = [ -0.24, 0.20, -0.08, 0.24, -0.18, 0.10 ][i % 6];
-  const rad = [ 7.6, 5.4, 6.9, 5.2, 7.3, 5.9 ][i % 6];
+  const rad = [ 8.0, 6.1, 7.3, 5.9, 7.7, 6.5 ][i % 6];
   const y = [ 3.0, 1.8, 2.6, 1.7, 2.9, 2.1 ][i % 6];
-  const fov = [ 52, 33, 46, 32, 49, 38 ][i % 6];
+  const fov = [ 52, 37, 46, 36, 49, 40 ][i % 6];
   BEATS.push([Math.min(f, TOTAL), ang, rad, y, 1.42, fov]);
 }
-const KEYS = BEATS.map(([f, ang, rad, y, lookY, fov]) => {
-  const hz = heroZ(f);
+const KEYS = BEATS.map(([f, ang0, rad, y, lookY, fov]) => {
+  const hz = heroZ(f), sit = sitAmt(f);
+  const ang = sit > 0.05 ? -Math.abs(ang0) - 0.04 : ang0; // v4: kamera kiri saat di mobil, bodi mobil tidak foreground
   return { f, ease: 'smooth', pos: [Math.sin(ang) * rad, y, hz + Math.cos(ang) * rad],
-           look: [Math.sin(ang) * 0.3, lookY, hz - 0.5], fov, roll: Math.sin(f * 0.004) * 1.2 };
+           look: [lerp(Math.sin(ang) * 0.3, 1.15, sit), lerp(lookY, 1.85, sit), hz - 0.5], fov, roll: Math.sin(f * 0.004) * 1.2 };
 });
 export const camAt = (f) => camFromKeys(KEYS, f, { creep: 0, kicks: [{ f: 1153, a: 0.03 }, { f: 1992, a: 0.035 }] });
 export const dofAt = () => ({ focus: 5.6, cinf: 4, near: 1 });
