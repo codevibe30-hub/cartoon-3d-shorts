@@ -176,12 +176,12 @@ const oldTex = tex(768, 512, (g, w, h) => {
 
 // ---------- AREA 1: kolam hotel Opatija (x=0) ----------
 room(0, paint({map: wallTex('#e3f2f8', AQUA)}));
-signBoard('29 MENIT 3 DETIK', 'TANPA BERNAPAS', DEEP, 0.2, 3.05, -3.22, 2.9);
+signBoard('29 MENIT 3 DETIK', 'TANPA BERNAPAS', DEEP, 0.0, 3.0, -3.22, 2.45);
 const pool1 = pool(0.2, -2.0);
 const monTimer = monitor(3.3, 2.25, -2.55, timerTex, 1.35);
 cyl(0.05, 0.05, 1.6, M.chrome, [3.3, 0.8, -2.55]);
 const ring1 = ring(-3.1, 1.05, -1.7, RED);
-const ring2 = ring(2.9, 0.85, -1.15, GOLD);
+const ring2 = ring(-3.15, 2.0, -2.7, GOLD);
 const clock1 = clockUnit(-3.3, 3.05, -3.24);
 puff(-0.9, 0.75, -1.8, '#bfefff', 10, 1.3);
 puff(1.3, 0.75, -2.1, '#8fe3ff', 8, 1.1);
@@ -189,7 +189,7 @@ L.dust(45, [-3.5, 0.3, -3], [3.5, 3.3, 1.2], '#bfefff', 0.02, 0.35);
 
 // ---------- AREA 2: persiapan oksigen (x=-10) ----------
 room(-10, paint({map: wallTex('#e6f4ec', GREEN)}));
-signBoard('OKSIGEN MURNI', '10 MENIT SEBELUM MULAI', '#14532d', -9.8, 3.05, -3.22, 2.9);
+signBoard('OKSIGEN MURNI', '10 MENIT SEBELUM MULAI', '#14532d', -10.0, 3.0, -3.22, 2.45);
 const tankBig = o2Tank(-11.3, -2.0, 1.25);
 o2Tank(-12.4, -2.2, 0.95); o2Tank(-8.1, -2.25, 0.9);
 box(3.2, 0.1, 0.95, M.wood, [-9.9, 0.82, -2.05], 0.03);
@@ -205,13 +205,13 @@ L.dust(45, [-13.5, 0.3, -3], [-6.5, 3.3, 1.2], '#c9f5d8', 0.02, 0.35);
 
 // ---------- AREA 3: lab tubuh (x=10) ----------
 room(10, paint({map: wallTex('#ece7f7', '#7a5ec9')}));
-signBoard('MODE HEMAT', 'JANTUNG MELAMBAT', '#3b2a6e', 10.2, 3.05, -3.22, 2.9);
+signBoard('MODE HEMAT', 'JANTUNG MELAMBAT', '#3b2a6e', 10.0, 3.0, -3.22, 2.45);
 // paru-paru raksasa
-const lungL = sph(0.62, paintOf(PINK), [9.35, 1.75, -2.15], [0.85, 1.35, 0.7]);
-const lungR = sph(0.62, paintOf('#f28bb0'), [10.65, 1.75, -2.15], [0.85, 1.35, 0.7]);
-cyl(0.11, 0.13, 0.85, paintOf('#c9b8ff'), [10, 2.75, -2.15]);
-cyl(0.08, 0.08, 0.75, paintOf('#c9b8ff'), [9.68, 2.35, -2.15], [0, 0, 0.7]);
-cyl(0.08, 0.08, 0.75, paintOf('#c9b8ff'), [10.32, 2.35, -2.15], [0, 0, -0.7]);
+const lungL = sph(0.5, paintOf(PINK), [9.45, 1.6, -2.15], [0.85, 1.3, 0.7]);
+const lungR = sph(0.5, paintOf('#f28bb0'), [10.55, 1.6, -2.15], [0.85, 1.3, 0.7]);
+cyl(0.1, 0.12, 0.55, paintOf('#c9b8ff'), [10, 2.42, -2.15]);
+cyl(0.07, 0.07, 0.6, paintOf('#c9b8ff'), [9.72, 2.12, -2.15], [0, 0, 0.7]);
+cyl(0.07, 0.07, 0.6, paintOf('#c9b8ff'), [10.28, 2.12, -2.15], [0, 0, -0.7]);
 box(2.6, 0.1, 0.9, M.wood, [10, 0.82, -2.1], 0.03);
 for (const sx of [-1, 1]) box(0.1, 0.8, 0.75, M.woodDark, [10 + sx * 1.15, 0.4, -2.1], 0.02);
 const monHeart = monitor(12.65, 2.25, -2.55, heartTex, 1.45);
@@ -223,9 +223,9 @@ L.dust(45, [6.5, 0.3, -3], [13.5, 3.3, 1.2], '#d9ccff', 0.02, 0.35);
 
 // ---------- AREA 4: podium + laut (x=20) ----------
 room(20, paint({map: wallTex('#e0f4f7', CORAL)}));
-signBoard('REKOR DUNIA BARU', 'GUINNESS 2025', '#0b5e63', 20.2, 3.05, -3.22, 2.9);
-const trophyBig = trophy(20.1, -2.15, 1.35);
-trophy(18.35, -2.3, 0.8); trophy(21.9, -2.3, 0.8);
+signBoard('REKOR DUNIA BARU', 'GUINNESS 2025', '#0b5e63', 20.0, 3.0, -3.22, 2.45);
+const trophyBig = trophy(20.1, -2.45, 0.95);
+trophy(18.35, -2.45, 0.6); trophy(21.9, -2.45, 0.6);
 const pool4 = pool(20.1, -1.15);
 const fish1 = fish(17.6, 2.35, -2.6, CORAL, 1.0);
 const fish2 = fish(22.7, 2.5, -2.6, AQUA, 0.85);
@@ -296,7 +296,7 @@ const S = (i, a, b, camA, camB, lookA, lookB, zoom, fn) => {
   const ln = lineAt(i); shot(ln.start + a * (ln.end - ln.start), ln.start + b * (ln.end - ln.start), camA, camB, lookA, lookB, zoom, fn);
 };
 // 1 hook: Vitomir di kolam, gelembung naik, papan 29 menit
-S(1, 0, 1, [-0.5, 1.65, 3.3], [0.4, 1.6, 2.9], [-0.4, 1.3, -0.95], [0.5, 1.35, -1.05], {start: 1.22, creep: 0.12, punches: [[lineAt(1).start + 1.8, 0.4, 0.45]]},
+S(1, 0, 1, [-0.5, 1.65, 3.3], [0.4, 1.6, 2.9], [-0.4, 1.3, -0.95], [0.5, 1.35, -1.05], {start: 1.02, creep: 0.12, punches: [[lineAt(1).start + 1.8, 0.4, 0.45]]},
   (t) => { pose(vitoPool, t, {face: 'happy', wave: waveAt(t)}); pose(judgePool, t, {face: 'shock', phase: 3}); pose(coachPool, t, {face: 'happy', phase: 5}); });
 // 2 tanpa bernapas: zoom timer
 S(2, 0, 0.55, [2.5, 2.05, 2.2], [3.05, 2.25, 0.2], [2.9, 1.85, -1.5], [3.3, 2.25, -2.55], {start: 0.9, creep: 0.05, punches: [[lineAt(2).start + 2.0, 0.65, 0.5]]},
@@ -304,17 +304,17 @@ S(2, 0, 0.55, [2.5, 2.05, 2.2], [3.05, 2.25, 0.2], [2.9, 1.85, -1.5], [3.3, 2.25
 S(2, 0.55, 1, [3.05, 2.25, 0.2], [0.4, 1.65, 3.5], [3.3, 2.25, -2.55], [0.3, 1.3, -0.95], {start: 1.45, creep: -0.5},
   (t) => { pose(vitoPool, t, {face: 'happy'}); pose(fanPool, t, {face: 'happy', phase: 4, wave: waveAt(t)}); });
 // 3 perkenalan Vitomir
-S(3, 0, 1, [-2.8, 1.65, 3.2], [-1.8, 1.55, 2.8], [-2.3, 1.25, -0.85], [-1.4, 1.25, -0.9], {start: 1.24, creep: 0.12},
+S(3, 0, 1, [-2.8, 1.65, 3.2], [-1.8, 1.55, 2.8], [-2.3, 1.25, -0.85], [-1.4, 1.25, -0.9], {start: 1.04, creep: 0.12},
   (t, k) => { coachPool.position.x = mix([-2.8], [-2.1], smooth(k))[0];
     pose(coachPool, t, {face: 'happy', walk: t * 7.5}); pose(vitoPool, t, {face: 'happy', wave: waveAt(t)}); });
 // 4 tanggal + berbaring dasar kolam
-S(4, 0, 1, [-1.9, 1.7, 3.4], [-0.7, 1.6, 3.0], [-1.4, 1.25, -0.95], [-0.5, 1.25, -1.0], {start: 1.2, creep: 0.12},
+S(4, 0, 1, [-1.9, 1.7, 3.4], [-0.7, 1.6, 3.0], [-1.4, 1.25, -0.95], [-0.5, 1.25, -1.0], {start: 1.0, creep: 0.12},
   (t) => { pose(vitoPool, t, {face: 'smirk', tilt: 5, reach: [0.4, 0.7, -1.9]}); pose(judgePool, t, {face: 'smirk', phase: 3}); pose(coachPool, t, {face: 'happy', phase: 5}); });
 // 5 kolam 3 meter hotel Opatija: crane papan
-S(5, 0, 1, [-0.6, 1.4, 3.9], [0.3, 2.3, 4.0], [-0.2, 1.3, -1.1], [0.2, 2.0, -1.9], {start: 1.06, creep: 0.08, punches: [[lineAt(5).start + 2.0, 0.4, 0.45]]},
+S(5, 0, 1, [-0.6, 1.4, 3.9], [0.3, 2.3, 4.0], [-0.2, 1.3, -1.1], [0.2, 2.0, -1.9], {start: 0.92, creep: 0.08, punches: [[lineAt(5).start + 2.0, 0.4, 0.45]]},
   (t) => { pose(vitoPool, t, {face: 'happy', wave: waveAt(t) * 0.7}); pose(fanPool, t, {face: 'happy', phase: 4, wave: waveAt(t + 0.4)}); });
 // 6 juri + penonton
-S(6, 0, 1, [2.4, 1.65, 3.3], [1.6, 1.55, 2.9], [2.0, 1.25, -0.9], [1.4, 1.25, -0.9], {start: 1.2, creep: 0.12},
+S(6, 0, 1, [2.4, 1.65, 3.3], [1.6, 1.55, 2.9], [2.0, 1.25, -0.9], [1.4, 1.25, -0.9], {start: 1.0, creep: 0.12},
   (t) => { pose(judgePool, t, {face: 'smirk', phase: 3, wave: waveAt(t) * 0.6}); pose(fanPool, t, {face: 'happy', phase: 4, wave: waveAt(t + 0.4)}); pose(vitoPool, t, {face: 'happy'}); });
 // 7 rahasia oksigen murni: zoom tabung besar
 S(7, 0, 0.55, [-12.0, 1.85, 2.1], [-11.5, 1.75, 0.15], [-11.6, 1.6, -1.5], [-11.3, 1.7, -2.0], {start: 0.9, creep: 0.05, punches: [[lineAt(7).start + 1.8, 0.7, 0.5]]},
@@ -322,7 +322,7 @@ S(7, 0, 0.55, [-12.0, 1.85, 2.1], [-11.5, 1.75, 0.15], [-11.6, 1.6, -1.5], [-11.
 S(7, 0.55, 1, [-11.5, 1.75, 0.15], [-10.2, 1.65, 3.5], [-11.3, 1.7, -2.0], [-10.1, 1.3, -0.95], {start: 1.45, creep: -0.5},
   (t) => { pose(vitoO2, t, {face: 'happy', wave: waveAt(t) * 0.7}); pose(doctorO2, t, {face: 'happy', phase: 2}); });
 // 8 sepuluh menit tabung 100%
-S(8, 0, 1, [-11.4, 1.65, 3.3], [-10.6, 1.55, 2.9], [-11.0, 1.25, -0.95], [-10.4, 1.25, -0.9], {start: 1.08, creep: 0.12, punches: [[lineAt(8).start + 1.8, 0.4, 0.45]]},
+S(8, 0, 1, [-11.4, 1.65, 3.3], [-10.6, 1.55, 2.9], [-11.0, 1.25, -0.95], [-10.4, 1.25, -0.9], {start: 0.94, creep: 0.12, punches: [[lineAt(8).start + 1.8, 0.4, 0.45]]},
   (t) => { pose(vitoO2, t, {face: 'happy', reach: [-11.3, 1.7, -1.85]}); pose(doctorO2, t, {face: 'smirk', phase: 2}); pose(coachO2, t, {face: 'happy', phase: 5}); });
 // 9 udara biasa 21%: zoom monitor O2
 S(9, 0, 0.55, [-8.3, 2.05, 2.2], [-7.8, 2.25, 0.2], [-8.0, 1.9, -1.5], [-7.55, 2.25, -2.55], {start: 0.9, creep: 0.05, punches: [[lineAt(9).start + 1.6, 0.65, 0.5]]},
@@ -335,21 +335,21 @@ S(10, 0, 0.55, [9.3, 1.9, 2.1], [9.8, 1.8, 0.15], [9.7, 1.65, -1.5], [10, 1.8, -
 S(10, 0.55, 1, [9.8, 1.8, 0.15], [10.5, 1.65, 3.5], [10, 1.8, -2.15], [10.5, 1.3, -0.95], {start: 1.45, creep: -0.5},
   (t) => { pose(vitoLab, t, {face: 'happy', wave: waveAt(t) * 0.7}); pose(judgeLab, t, {face: 'happy', phase: 4}); });
 // 11 kategori mengizinkan
-S(11, 0, 1, [11.6, 1.65, 3.3], [10.8, 1.55, 2.9], [11.2, 1.25, -0.95], [10.7, 1.25, -0.9], {start: 1.08, creep: 0.12, punches: [[lineAt(11).start + 2.0, 0.4, 0.45]]},
+S(11, 0, 1, [11.6, 1.65, 3.3], [10.8, 1.55, 2.9], [11.2, 1.25, -0.95], [10.7, 1.25, -0.9], {start: 0.94, creep: 0.12, punches: [[lineAt(11).start + 2.0, 0.4, 0.45]]},
   (t) => { pose(vitoLab, t, {face: 'happy', wave: waveAt(t)}); pose(judgeLab, t, {face: 'smirk', phase: 4, wave: waveAt(t + 0.4) * 0.6}); pose(doctorLab, t, {face: 'happy', phase: 2}); });
 // 12 tanpa bantuan 10 menit 8 detik: kolam lagi
-S(12, 0, 1, [-1.8, 1.65, 3.4], [-0.6, 1.55, 3.0], [-1.3, 1.25, -0.95], [-0.4, 1.25, -0.95], {start: 1.22, creep: 0.12},
+S(12, 0, 1, [-1.8, 1.65, 3.4], [-0.6, 1.55, 3.0], [-1.3, 1.25, -0.95], [-0.4, 1.25, -0.95], {start: 1.02, creep: 0.12},
   (t, k) => { coachPool.position.x = mix([-3.0], [-2.2], smooth(k))[0];
     pose(coachPool, t, {face: 'happy', phase: 5, walk: t * 7}); pose(vitoPool, t, {face: 'happy', wave: waveAt(t)}); });
 // 13 orang biasa menyerah <1 menit
-S(13, 0, 1, [2.2, 1.65, 3.3], [1.5, 1.55, 2.9], [1.9, 1.25, -0.9], [1.4, 1.25, -0.9], {start: 1.1, creep: 0.12, punches: [[lineAt(13).start + 1.4, 0.4, 0.45]]},
+S(13, 0, 1, [2.2, 1.65, 3.3], [1.5, 1.55, 2.9], [1.9, 1.25, -0.9], [1.4, 1.25, -0.9], {start: 0.95, creep: 0.12, punches: [[lineAt(13).start + 1.4, 0.4, 0.45]]},
   (t) => { pose(fanPool, t, {face: 'shock', phase: 4, tilt: 6}); pose(judgePool, t, {face: 'shock', phase: 3}); pose(vitoPool, t, {face: 'smirk'}); });
 // 14 latih otak tahan CO2: lab
-S(14, 0, 1, [9.1, 1.65, 3.3], [10.3, 1.55, 2.9], [9.6, 1.3, -1.05], [10.6, 1.25, -0.95], {start: 1.1, creep: 0.14},
+S(14, 0, 1, [9.1, 1.65, 3.3], [10.3, 1.55, 2.9], [9.6, 1.3, -1.05], [10.6, 1.25, -0.95], {start: 0.95, creep: 0.14},
   (t, k) => { vitoLab.position.x = mix([9.7], [10.9], smooth(k))[0];
     pose(vitoLab, t, {face: 'happy', walk: t * 7.5, reach: [10.4, 1.9, -1.95]}); pose(doctorLab, t, {face: 'smirk', phase: 2}); });
 // 15 CO2 bikin panik
-S(15, 0, 1, [11.9, 1.65, 3.2], [11.1, 1.55, 2.8], [11.5, 1.25, -0.95], [10.9, 1.25, -0.9], {start: 1.08, creep: 0.12},
+S(15, 0, 1, [11.9, 1.65, 3.2], [11.1, 1.55, 2.8], [11.5, 1.25, -0.95], [10.9, 1.25, -0.9], {start: 0.94, creep: 0.12},
   (t) => { vitoLab.position.x = 10.7; pose(vitoLab, t, {face: 'smirk', tilt: 4}); pose(doctorLab, t, {face: 'shock', phase: 2}); pose(judgeLab, t, {face: 'happy', phase: 4}); });
 // 16 jantung melambat: zoom monitor jantung
 S(16, 0, 0.55, [11.9, 2.05, 2.2], [12.4, 2.25, 0.2], [12.2, 1.9, -1.5], [12.65, 2.25, -2.55], {start: 0.9, creep: 0.05, punches: [[lineAt(16).start + 1.8, 0.65, 0.5]]},
@@ -357,7 +357,7 @@ S(16, 0, 0.55, [11.9, 2.05, 2.2], [12.4, 2.25, 0.2], [12.2, 1.9, -1.5], [12.65, 
 S(16, 0.55, 1, [12.4, 2.25, 0.2], [10.5, 1.65, 3.5], [12.65, 2.25, -2.55], [10.5, 1.3, -0.95], {start: 1.45, creep: -0.5},
   (t) => { pose(vitoLab, t, {face: 'tired', tilt: 5}); pose(doctorLab, t, {face: 'happy', phase: 2}); });
 // 17 menit demi menit diam di dasar
-S(17, 0, 1, [-0.4, 1.7, 3.5], [0.6, 1.6, 3.1], [0.0, 1.3, -1.05], [0.7, 1.3, -1.05], {start: 1.2, creep: 0.12},
+S(17, 0, 1, [-0.4, 1.7, 3.5], [0.6, 1.6, 3.1], [0.0, 1.3, -1.05], [0.7, 1.3, -1.05], {start: 1.0, creep: 0.12},
   (t) => { pose(vitoPool, t, {face: 'tired', tilt: 6}); pose(judgePool, t, {face: 'smirk', phase: 3}); pose(coachPool, t, {face: 'happy', phase: 5}); pose(fanPool, t, {face: 'happy', phase: 4}); });
 // 18 rekor lama 24:37 zoom monitor lama
 S(18, 0, 0.55, [8.2, 2.1, 2.1], [7.7, 2.3, 0.15], [7.9, 1.95, -1.5], [7.5, 2.3, -2.55], {start: 0.9, creep: 0.05, punches: [[lineAt(18).start + 1.6, 0.65, 0.5]]},
@@ -365,22 +365,22 @@ S(18, 0, 0.55, [8.2, 2.1, 2.1], [7.7, 2.3, 0.15], [7.9, 1.95, -1.5], [7.5, 2.3, 
 S(18, 0.55, 1, [7.7, 2.3, 0.15], [10.4, 1.65, 3.5], [7.5, 2.3, -2.55], [10.4, 1.3, -0.95], {start: 1.45, creep: -0.5},
   (t) => { pose(vitoLab, t, {face: 'happy'}); pose(judgeLab, t, {face: 'happy', phase: 4}); });
 // 19 Budimir Sobat Kroasia juga
-S(19, 0, 1, [9.2, 1.65, 3.4], [10.5, 1.55, 3.0], [9.7, 1.25, -0.95], [10.7, 1.25, -0.95], {start: 1.2, creep: 0.12},
+S(19, 0, 1, [9.2, 1.65, 3.4], [10.5, 1.55, 3.0], [9.7, 1.25, -0.95], [10.7, 1.25, -0.95], {start: 1.0, creep: 0.12},
   (t) => { pose(vitoLab, t, {face: 'happy', wave: waveAt(t)}); pose(doctorLab, t, {face: 'happy', phase: 2, wave: waveAt(t + 0.4)}); pose(judgeLab, t, {face: 'happy', phase: 4, wave: waveAt(t + 0.8)}); });
 // 20 melewati hampir 5 menit: kolam tegang
-S(20, 0, 1, [1.9, 1.65, 3.4], [0.9, 1.55, 3.0], [1.4, 1.25, -0.95], [0.7, 1.25, -0.95], {start: 1.1, creep: 0.12, punches: [[lineAt(20).start + 1.4, 0.45, 0.45]]},
+S(20, 0, 1, [1.9, 1.65, 3.4], [0.9, 1.55, 3.0], [1.4, 1.25, -0.95], [0.7, 1.25, -0.95], {start: 0.95, creep: 0.12, punches: [[lineAt(20).start + 1.4, 0.45, 0.45]]},
   (t) => { pose(judgePool, t, {face: 'shock', phase: 3, reach: [3.15, 2.1, -2.3]}); pose(vitoPool, t, {face: 'tired', tilt: 6}); pose(fanPool, t, {face: 'shock', phase: 4}); });
 // 21 muncul ke permukaan 29:03
-S(21, 0, 1, [-1.7, 1.6, 3.3], [-0.5, 1.65, 2.9], [-1.2, 1.25, -0.95], [-0.3, 1.35, -1.0], {start: 1.22, creep: 0.12, punches: [[lineAt(21).start + 2.2, 0.45, 0.45]]},
+S(21, 0, 1, [-1.7, 1.6, 3.3], [-0.5, 1.65, 2.9], [-1.2, 1.25, -0.95], [-0.3, 1.35, -1.0], {start: 1.02, creep: 0.12, punches: [[lineAt(21).start + 2.2, 0.45, 0.45]]},
   (t) => { pose(vitoPool, t, {face: 'happy', wave: waveAt(t)}); pose(coachPool, t, {face: 'happy', phase: 5, wave: waveAt(t + 0.4)}); pose(fanPool, t, {face: 'happy', phase: 4, wave: waveAt(t + 0.8)}); });
 // 22 Guinness rekor dunia baru: podium trofi
-S(22, 0, 1, [18.7, 1.65, 3.4], [19.9, 1.55, 3.0], [19.1, 1.25, -0.95], [20.0, 1.25, -0.95], {start: 1.22, creep: 0.12},
+S(22, 0, 1, [18.7, 1.65, 3.4], [19.9, 1.55, 3.0], [19.1, 1.25, -0.95], [20.0, 1.25, -0.95], {start: 1.02, creep: 0.12},
   (t) => { pose(vitoPod, t, {face: 'happy', wave: waveAt(t)}); pose(judgePod, t, {face: 'happy', phase: 3, wave: waveAt(t + 0.4) * 0.7}); pose(fanPod, t, {face: 'happy', phase: 4}); });
 // 23 konservasi laut: ikan + koral
-S(23, 0, 1, [21.8, 1.7, 3.4], [20.9, 1.6, 3.0], [21.4, 1.35, -1.05], [20.7, 1.3, -1.0], {start: 1.1, creep: 0.12},
+S(23, 0, 1, [21.8, 1.7, 3.4], [20.9, 1.6, 3.0], [21.4, 1.35, -1.05], [20.7, 1.3, -1.0], {start: 0.95, creep: 0.12},
   (t) => { pose(vitoPod, t, {face: 'happy', reach: [21.9, 1.9, -2.4]}); pose(coachPod, t, {face: 'happy', phase: 5}); pose(judgePod, t, {face: 'happy', phase: 3}); });
 // 24 jangan ditiru fatal
-S(24, 0, 1, [19.0, 1.65, 3.3], [19.9, 1.55, 2.9], [19.4, 1.25, -0.9], [20.1, 1.25, -0.95], {start: 1.1, creep: 0.1},
+S(24, 0, 1, [19.0, 1.65, 3.3], [19.9, 1.55, 2.9], [19.4, 1.25, -0.9], [20.1, 1.25, -0.95], {start: 0.95, creep: 0.1},
   (t) => { pose(vitoPod, t, {face: 'smirk', tilt: 4}); pose(fanPod, t, {face: 'shock', phase: 4}); pose(judgePod, t, {face: 'smirk', phase: 3}); });
 // 25 satu tarikan napas: zoom timer lalu lebar semua melambai
 S(25, 0, 0.5, [2.5, 2.05, 2.0], [3.05, 2.25, 0.1], [2.9, 1.9, -1.5], [3.3, 2.25, -2.55], {start: 0.9, creep: 0.05, punches: [[lineAt(25).start + 1.8, 0.7, 0.5]]},
@@ -396,9 +396,9 @@ function world(t) {
   pool1.surf.position.y = 0.52 + Math.sin(t * 2.6) * 0.018;
   pool4.surf.position.y = 0.52 + Math.sin(t * 2.6 + 1.4) * 0.018;
   ring1.position.y = 1.05 + Math.sin(t * 2.1) * 0.07; ring1.rotation.z = Math.sin(t * 1.6) * 0.09;
-  ring2.position.y = 0.85 + Math.sin(t * 2.4 + 1.2) * 0.06; ring2.rotation.z = Math.sin(t * 1.8 + 0.6) * 0.09;
+  ring2.position.y = 2.0 + Math.sin(t * 2.4 + 1.2) * 0.06; ring2.rotation.z = Math.sin(t * 1.8 + 0.6) * 0.09;
   const breathe = 1 + Math.sin(t * 1.9) * 0.045;
-  lungL.scale.set(0.85 * breathe, 1.35 * breathe, 0.7); lungR.scale.set(0.85 * breathe, 1.35 * breathe, 0.7);
+  lungL.scale.set(0.85 * breathe, 1.3 * breathe, 0.7); lungR.scale.set(0.85 * breathe, 1.3 * breathe, 0.7);
   tankBig.rotation.z = Math.sin(t * 1.5) * 0.015;
   trophyBig.rotation.y = Math.sin(t * 1.3) * 0.22;
   [[fish1, 17.6, 2.35], [fish2, 22.7, 2.5], [fish3, 21.9, 1.85]].forEach(([f, fx, fy], i) => {
