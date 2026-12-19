@@ -147,11 +147,11 @@ function opTable(x, z) {
 function opLamp(x, y, z) {
   const g = new THREE.Group(); g.position.set(x, y, z); scene.add(g);
   g.add(cyl(0.05, 0.05, 1.1, M.chrome, [0, 0.75, 0]));
-  g.add(cyl(0.55, 0.68, 0.22, M.white, [0, 0, 0], [0.35, 0, 0], 36));
-  g.add(cyl(0.48, 0.48, 0.06, M.lampGlow, [0, -0.1, 0.08], [0.35, 0, 0], 36));
+  g.add(cyl(0.42, 0.52, 0.2, M.white, [0, 0, 0], [0.35, 0, 0], 36));
+  g.add(cyl(0.37, 0.37, 0.06, M.lampGlow, [0, -0.1, 0.08], [0.35, 0, 0], 36));
   for (let i = 0; i < 5; i++) {
     const a = i / 5 * Math.PI * 2;
-    g.add(sph(0.075, M.lampGlow, [Math.cos(a) * 0.32, -0.12, 0.08 + Math.sin(a) * 0.32]));
+    g.add(sph(0.075, M.lampGlow, [Math.cos(a) * 0.25, -0.12, 0.08 + Math.sin(a) * 0.25]));
   }
   return g;
 }
@@ -222,10 +222,10 @@ function plateShield(x, z) {
   const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
   g.add(box(0.9, 0.12, 0.6, M.woodDark, [0, 0.06, 0], 0.02));
   g.add(cyl(0.045, 0.045, 1.0, M.chrome, [0, 0.55, -0.12]));
-  const plate = sph(0.62, paint({color: '#e8eef2', roughness: 0.15, metalness: 0.25}), [0, 1.35, 0], [0.95, 1.25, 0.28]);
+  const plate = sph(0.5, paint({color: '#e8eef2', roughness: 0.15, metalness: 0.25}), [0, 1.35, 0], [0.95, 1.25, 0.28]);
   g.add(plate);
-  const rim = add(new THREE.TorusGeometry(0.56, 0.04, 12, 40), paintOf(SKY), [0, 1.35, 0.13]); rim.scale.set(0.95, 1.25, 1); g.add(rim);
-  const mini = heartUnit(0, 0, 0, 0.42); mini.position.set(x, 1.42, z + 0.2);
+  const rim = add(new THREE.TorusGeometry(0.45, 0.035, 12, 40), paintOf(SKY), [0, 1.35, 0.13]); rim.scale.set(0.95, 1.25, 1); g.add(rim);
+  const mini = heartUnit(0, 0, 0, 0.3); mini.position.set(x, 1.42, z + 0.2);
   return g;
 }
 function pipes(x, z) {
@@ -307,10 +307,10 @@ const guinTex = tex(768, 512, (g, w, h) => {
 });
 // ---------- AREA 1: ruang bayi RS (x=0) ----------
 room(0, paint({map: wallTex('#f2e2da', RED)}));
-signBoard('JANTUNG DI LUAR DADA', 'DETAKNYA TERLIHAT', '#7a1f2b', 0, 2.98, -3.22);
+signBoard('JANTUNG DI LUAR DADA', 'DETAKNYA TERLIHAT', '#7a1f2b', 0, 2.8, -3.22);
 const inc1 = incubator(-1.85, -2.1);
-const heartBig = heartUnit(1.7, 1.75, -2.0, 1.35);
-box(0.8, 0.72, 0.6, M.woodDark, [1.7, 0.36, -2.0], 0.03);
+const heartBig = heartUnit(1.35, 1.7, -2.0, 1.12);
+box(0.8, 0.72, 0.6, M.woodDark, [1.35, 0.36, -2.0], 0.03);
 const monEcg = monitor(3.0, 1.3, -2.75, ecgTex, 1.12);
 const monRare = monitor(-3.25, 2.5, -2.8, rareTex, 1.08);
 const clock1 = clockUnit(3.5, 3.15, -3.24);
@@ -319,19 +319,19 @@ puff(-1.85, 1.8, -1.9, '#ffe2a8', 8, 0.8);
 L.dust(45, [-3.5, 0.3, -3], [3.5, 3.3, 1.2], '#ffd9d9', 0.02, 0.35);
 // ---------- AREA 2: ruang operasi (x=-10) ----------
 room(-10, paint({map: wallTex('#dcecea', TEAL)}));
-signBoard('TANPA TULANG DADA', 'JANTUNG DITUTUP KULIT', '#0d4d54', -10, 2.98, -3.22);
+signBoard('TANPA TULANG DADA', 'JANTUNG DITUTUP KULIT', '#0d4d54', -10, 2.8, -3.22);
 const table2 = opTable(-10.6, -2.15);
-const lamp2 = opLamp(-10.6, 2.55, -2.0);
+const lamp2 = opLamp(-10.6, 2.72, -2.4);
 const vent2 = ventilator(-13.1, -2.2);
 const monOps = monitor(-7.55, 2.35, -2.8, opsTex, 1.15);
-const heartOp = heartUnit(-8.35, 1.15, -1.8, 0.85);
+const heartOp = heartUnit(-8.35, 1.1, -1.8, 0.72);
 box(0.7, 0.62, 0.55, M.woodDark, [-8.35, 0.31, -1.8], 0.03);
 const clock2 = clockUnit(-13.4, 3.15, -3.24);
 puff(-10.6, 2.1, -1.85, '#a8e6ff', 9, 0.85);
 L.dust(45, [-13.5, 0.3, -3], [-6.5, 3.3, 1.2], '#a8e6ff', 0.02, 0.35);
 // ---------- AREA 3: lapangan sekolah (x=10) ----------
 room(10, paint({map: wallTex('#e4eed8', GREEN)}));
-signBoard('PELAT PELINDUNG', 'DI DALAM BAJU', '#2a5a32', 10, 2.98, -3.22);
+signBoard('PELAT PELINDUNG', 'DI DALAM BAJU', '#2a5a32', 10, 2.8, -3.22);
 const bike3 = bike(7.95, -2.15);
 const hoop3 = hoop(12.5, -2.55);
 const ball3 = basketBall(11.35, 0.3, -1.5);
@@ -342,14 +342,14 @@ puff(10.15, 2.4, -2.2, '#d9f2c9', 9, 0.9);
 L.dust(45, [6.5, 0.3, -3], [13.5, 3.3, 1.2], '#d9f2c9', 0.02, 0.35);
 // ---------- AREA 4: bengkel pipa Philadelphia (x=20) ----------
 room(20, paint({map: wallTex('#e8e0d2', ORANGE)}));
-signBoard('PHILADELPHIA', 'KERJA KONSTRUKSI PIPA', '#7a3d10', 20, 2.98, -3.22);
+signBoard('PHILADELPHIA', 'KERJA KONSTRUKSI PIPA', '#7a3d10', 20, 2.8, -3.22);
 const pipes4 = pipes(17.95, -2.35);
 const wrench4 = wrench(22.5, 1.75, -2.5);
 const trophy4 = trophy(22.35, 0.8, -2.2, 1.1);
 box(0.9, 0.8, 0.65, M.woodDark, [22.35, 0.4, -2.2], 0.03);
 const monGuin = monitor(20.2, 2.02, -2.85, guinTex, 1.22);
 cyl(0.05, 0.05, 1.45, M.chrome, [20.2, 0.72, -2.85]);
-const heartHome = heartUnit(18.6, 1.5, -1.75, 0.95);
+const heartHome = heartUnit(18.6, 1.42, -1.75, 0.78);
 box(0.72, 0.66, 0.55, M.woodDark, [18.6, 0.33, -1.75], 0.03);
 const clock4 = clockUnit(23.4, 3.15, -3.24);
 puff(20.2, 2.9, -2.5, '#ffd9a8', 9, 0.85);
@@ -387,7 +387,7 @@ const allPeople = [chrisRoom, motherRoom, doctorRoom, nurseRoom, chrisOp, doctor
                    chrisSchool, friendSchool, motherSchool, nurseSchool, chrisWork, workerWork, motherWork, doctorWork];
 // jantung kecil di dada luar tiap Christopher, berdenyut mengikuti posisi
 const chestHearts = [chrisRoom, chrisOp, chrisSchool, chrisWork].map(p => {
-  const h = heartUnit(p.position.x, 1.08, -0.08, 0.34);
+  const h = heartUnit(p.position.x, 0.92, -0.08, 0.19);
   return {person: p, group: h};
 });
 const blinkAt = (t, off = 0) => ((t + off) % 3.1) < 0.09;
@@ -520,7 +520,7 @@ function world(t) {
     h.group.scale.set(s, s, s);
   }
   for (const c of chestHearts) {
-    c.group.position.set(c.person.position.x, 1.08 + Math.sin(t * 2.6) * 0.015, -0.08);
+    c.group.position.set(c.person.position.x, 0.92 + Math.sin(t * 2.6) * 0.015, -0.08);
   }
   inc1.position.y = Math.sin(t * 1.8) * 0.012;
   lamp2.rotation.z = Math.sin(t * 1.1) * 0.04;
