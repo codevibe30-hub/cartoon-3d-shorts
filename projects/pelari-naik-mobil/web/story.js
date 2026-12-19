@@ -43,9 +43,9 @@ export const carAt = (f) => {
 };
 // Kamera: satu penerbangan kontinu, kunci tiap ~2 dtk bergantian skala/sudut (kit F28-F31)
 const BEATS = [];
-for (let i = 0, f = 0; f <= TOTAL; i++, f += 120) {
-  const ang = [ -0.20, 0.18, -0.08, 0.22, -0.16, 0.10 ][i % 6];
-  const rad = [ 7.8, 6.4, 7.0, 6.2, 7.6, 6.6 ][i % 6];
+for (let i = 0, f = 0; f <= TOTAL; i++, f += 60) {
+  const ang = [ -0.30, 0.26, -0.10, 0.32, -0.24, 0.14 ][i % 6];
+  const rad = [ 8.2, 5.8, 7.2, 5.6, 7.8, 6.2 ][i % 6];
   const y = [ 2.9, 1.9, 2.5, 1.8, 2.8, 2.2 ][i % 6];
   const fov = [ 50, 36, 44, 34, 46, 40 ][i % 6];
   BEATS.push([Math.min(f, TOTAL), ang, rad, y, 1.42, fov]);
