@@ -164,7 +164,8 @@ function brain(x, y, z, s = 1) {
   g.add(sph(0.62, paintOf('#f2a7bb'), [-0.3, 0, 0], [1, 0.88, 1.15]));
   g.add(sph(0.62, paintOf('#ec8fa9'), [0.3, 0, 0], [1, 0.88, 1.15]));
   // lobus frontal disorot emas di depan
-  g.add(sph(0.4, M.gold, [0, 0.14, 0.52], [1.15, 0.8, 0.7]));
+  g.add(sph(0.34, paintOf('#f08c3c'), [-0.34, 0.18, 0.5], [0.95, 0.8, 0.65]));
+  g.add(box(0.07, 0.85, 0.1, paintOf('#c45a7d'), [0, 0.05, 0.62], 0.03));
   for (let i = 0; i < 7; i++) {
     const a = i / 7 * Math.PI * 2;
     g.add(sph(0.16, paintOf(i % 2 ? '#f6bcc9' : '#e87f9c'), [Math.cos(a) * 0.52, Math.sin(a) * 0.34 + 0.1, Math.sin(a * 2) * 0.3]));
@@ -236,28 +237,28 @@ const liveTex = tex(768, 512, (g, w, h) => {
 
 // ---------- AREA 1: rel Vermont (x=0) ----------
 room(0, paint({map: wallTex('#e9e2cc', BROWN)}));
-signBoard('BESI 1 METER', 'MENEMBUS KEPALANYA', '#5c3317', 0.0, 2.95, -3.22);
+signBoard('BESI 1 METER', 'MENEMBUS KEPALANYA', '#5c3317', 0.45, 2.95, -3.22);
 rails(0.1, -2.05);
 const rockBig = rock(2.15, -2.15, 1.15);
 rock(-2.9, -2.5, 0.7);
 barrel(-2.15, -1.85, 'MESIU'); barrel(-2.95, -2.15, '');
-const rodHero = ironRod(-0.55, 2.15, -1.35, 2.5, 0.52);
+const rodHero = ironRod(-1.35, 2.05, -1.35, 2.5, 0.52);
 tree(-3.55, -2.6, 1.05); tree(3.7, -2.65, 0.9);
-const monRod = monitor(3.35, 2.2, -2.6, rodTex, 1.3);
-cyl(0.05, 0.05, 1.55, M.chrome, [3.35, 0.78, -2.6]);
+const monRod = monitor(2.95, 2.2, -2.6, rodTex, 1.25);
+cyl(0.05, 0.05, 1.55, M.chrome, [2.95, 0.78, -2.6]);
 const clock1 = clockUnit(-3.35, 3.0, -3.24);
 puff(2.15, 1.6, -1.95, '#ffd9a8', 10, 1.2);
-puff(-0.55, 2.9, -1.3, '#ffe2a8', 8, 0.9);
+puff(-1.35, 2.8, -1.3, '#ffe2a8', 8, 0.9);
 L.dust(45, [-3.5, 0.3, -3], [3.5, 3.3, 1.2], '#ffe2a8', 0.02, 0.35);
 
 // ---------- AREA 2: kota Cavendish (x=-10) ----------
 room(-10, paint({map: wallTex('#f0e6d2', RUST)}));
 signBoard('DIA MASIH BICARA', 'BEBERAPA MENIT KEMUDIAN', '#7a2e1d', -10.0, 2.95, -3.22);
 house(-12.1, -2.75);
-const cart = cartOx(-9.35, -1.75);
+const cart = cartOx(-10.05, -2.0);
 tree(-7.15, -2.6, 0.95);
-const monYear = monitor(-7.5, 2.2, -2.6, yearTex, 1.3);
-cyl(0.05, 0.05, 1.55, M.chrome, [-7.5, 0.78, -2.6]);
+const monYear = monitor(-7.85, 2.2, -2.6, yearTex, 1.25);
+cyl(0.05, 0.05, 1.55, M.chrome, [-7.85, 0.78, -2.6]);
 barrel(-13.1, -1.9, '');
 const clock2 = clockUnit(-13.0, 3.0, -3.24);
 puff(-9.3, 1.9, -1.6, '#ffd9a8', 8, 0.9);
@@ -268,10 +269,10 @@ room(10, paint({map: wallTex('#f3e3ea', PINK)}));
 signBoard('SIFATNYA BERUBAH', 'KATA TEMAN-TEMANNYA', '#6e2447', 10.0, 2.95, -3.22);
 box(2.9, 0.1, 0.95, M.wood, [10, 0.82, -2.1], 0.03);
 for (const sx of [-1, 1]) box(0.1, 0.8, 0.8, M.woodDark, [10 + sx * 1.3, 0.4, -2.1], 0.02);
-const brainBig = brain(10, 1.75, -2.1, 1.05);
+const brainBig = brain(10, 1.68, -2.1, 0.88);
 const rodLab = ironRod(8.35, 1.55, -2.0, 2.0, 0.45);
-const monBrain = monitor(12.6, 2.2, -2.6, brainTex, 1.4);
-cyl(0.05, 0.05, 1.55, M.chrome, [12.6, 0.78, -2.6]);
+const monBrain = monitor(12.2, 2.2, -2.6, brainTex, 1.3);
+cyl(0.05, 0.05, 1.55, M.chrome, [12.2, 0.78, -2.6]);
 const clock3 = clockUnit(7.35, 3.0, -3.24);
 puff(10, 2.6, -1.95, '#ffc9da', 9, 0.9);
 L.dust(45, [6.5, 0.3, -3], [13.5, 3.3, 1.2], '#ffc9da', 0.02, 0.35);
@@ -282,14 +283,14 @@ signBoard('MUSEUM HARVARD', 'TENGKORAK + BESINYA', NAVY, 20.0, 2.95, -3.22);
 const caseMuseum = skullCase(20.15, -2.15);
 const wheel1 = stageWheel(17.7, 1.15, -2.55, 1.0);
 const wheel2 = stageWheel(22.75, 1.05, -2.6, 0.82);
-const monLive = monitor(22.65, 2.45, -2.65, liveTex, 1.25);
-cyl(0.05, 0.05, 1.8, M.chrome, [22.65, 0.9, -2.65]);
+const monLive = monitor(22.25, 2.45, -2.65, liveTex, 1.2);
+cyl(0.05, 0.05, 1.8, M.chrome, [22.25, 0.9, -2.65]);
 const clock4 = clockUnit(17.35, 3.0, -3.24);
 puff(20.15, 2.5, -1.9, '#ffe2a8', 9, 0.9);
 L.dust(45, [16.5, 0.3, -3], [23.5, 3.3, 1.2], '#ffe2a8', 0.02, 0.35);
 
 // ---------- karakter (beda total) ----------
-const gageLooks = {seed: 613, hair: '#3a2a1c', top: '#8a5a2b', topShade: '#5f3d1c', apron: null, hat: false,
+const gageLooks = {seed: 613, hair: '#3a2a1c', top: '#b5522e', topShade: '#7e3a1f', apron: null, hat: false,
                    face: 'happy', holding: 'none', buttons: true, stubble: true};
 const workerLooks = {seed: 617, hair: '#1f1a16', top: '#3d5a80', topShade: '#2a405c', apron: null, hat: false,
                      face: 'shock', holding: 'none', buttons: true};
@@ -354,9 +355,9 @@ S(3, 0, 1, [-2.7, 1.65, 3.2], [-1.7, 1.55, 2.8], [-2.2, 1.25, -0.9], [-1.3, 1.25
   (t, k) => { worker2Rail.position.x = mix([-2.9], [-2.2], smooth(k))[0];
     pose(worker2Rail, t, {face: 'happy', phase: 5, walk: t * 7.5}); pose(gageRail, t, {face: 'happy', wave: waveAt(t)}); });
 // 4 tanggal 1848 zoom monitor tahun
-S(4, 0, 0.55, [-8.25, 2.0, 2.1], [-7.75, 2.2, 0.15], [-8.0, 1.85, -1.5], [-7.5, 2.2, -2.6], {start: 0.9, creep: 0.05, punches: [[lineAt(4).start + 2.0, 0.65, 0.5]]},
-  (t) => { pose(doctorTown, t, {face: 'smirk', phase: 2, reach: [-7.65, 2.05, -2.35]}); });
-S(4, 0.55, 1, [-7.75, 2.2, 0.15], [-10.4, 1.65, 3.5], [-7.5, 2.2, -2.6], [-10.3, 1.3, -0.95], {start: 1.45, creep: -0.5},
+S(4, 0, 0.55, [-8.25, 2.0, 2.1], [-7.75, 2.2, 0.15], [-8.15, 1.85, -1.5], [-7.85, 2.2, -2.6], {start: 0.9, creep: 0.05, punches: [[lineAt(4).start + 2.0, 0.65, 0.5]]},
+  (t) => { pose(doctorTown, t, {face: 'smirk', phase: 2, reach: [-7.95, 2.05, -2.35]}); });
+S(4, 0.55, 1, [-7.75, 2.2, 0.15], [-10.4, 1.65, 3.5], [-7.85, 2.2, -2.6], [-10.3, 1.3, -0.95], {start: 1.45, creep: -0.5},
   (t) => { pose(gageTown, t, {face: 'happy'}); pose(workerTown, t, {face: 'happy', phase: 4}); });
 // 5 meledakkan batu buat rel: zoom batu
 S(5, 0, 0.55, [1.45, 1.7, 2.0], [1.95, 1.6, 0.1], [1.8, 1.35, -1.5], [2.15, 1.35, -2.15], {start: 0.9, creep: 0.05, punches: [[lineAt(5).start + 1.4, 0.65, 0.5]]},
@@ -367,9 +368,9 @@ S(5, 0.55, 1, [1.95, 1.6, 0.1], [0.1, 1.65, 3.5], [2.15, 1.35, -2.15], [0.1, 1.3
 S(6, 0, 1, [-2.9, 1.65, 3.3], [-1.9, 1.55, 2.9], [-2.4, 1.25, -1.0], [-1.5, 1.25, -0.95], {start: 0.95, creep: 0.12, punches: [[lineAt(6).start + 1.8, 0.4, 0.45]]},
   (t) => { pose(worker2Rail, t, {face: 'smirk', phase: 5, reach: [-2.15, 1.1, -1.75]}); pose(gageRail, t, {face: 'happy'}); });
 // 7 tongkat 1 meter 6 kg zoom monitor besi
-S(7, 0, 0.55, [2.6, 2.0, 2.1], [3.1, 2.2, 0.15], [2.95, 1.85, -1.5], [3.35, 2.2, -2.6], {start: 0.9, creep: 0.05, punches: [[lineAt(7).start + 1.8, 0.65, 0.5]]},
-  (t) => { pose(womanRail, t, {face: 'shock', phase: 4, reach: [3.2, 2.05, -2.35]}); });
-S(7, 0.55, 1, [3.1, 2.2, 0.15], [0.0, 1.65, 3.5], [3.35, 2.2, -2.6], [0.0, 1.3, -0.95], {start: 1.45, creep: -0.5},
+S(7, 0, 0.55, [2.6, 2.0, 2.1], [3.1, 2.2, 0.15], [2.7, 1.85, -1.5], [2.95, 2.2, -2.6], {start: 0.9, creep: 0.05, punches: [[lineAt(7).start + 1.8, 0.65, 0.5]]},
+  (t) => { pose(womanRail, t, {face: 'shock', phase: 4, reach: [2.85, 2.05, -2.35]}); });
+S(7, 0.55, 1, [2.8, 2.2, 0.15], [0.0, 1.65, 3.5], [2.95, 2.2, -2.6], [0.0, 1.3, -0.95], {start: 1.45, creep: -0.5},
   (t) => { pose(gageRail, t, {face: 'smirk'}); pose(workerRail, t, {face: 'happy', phase: 3}); });
 // 8 mesiu meledak terlalu cepat
 S(8, 0, 1, [1.8, 1.7, 3.4], [0.8, 1.6, 3.0], [1.3, 1.3, -1.0], [0.5, 1.3, -1.0], {start: 0.95, creep: 0.12, punches: [[lineAt(8).start + 1.8, 0.5, 0.5]]},
@@ -418,9 +419,9 @@ S(21, 0, 0.55, [9.3, 2.0, 2.0], [9.8, 1.9, 0.1], [9.7, 1.75, -1.5], [10, 1.85, -
 S(21, 0.55, 1, [9.8, 1.9, 0.1], [10.6, 1.65, 3.5], [10, 1.85, -2.1], [10.6, 1.3, -0.95], {start: 1.45, creep: -0.5},
   (t) => { pose(gageLab, t, {face: 'happy'}); pose(workerLab, t, {face: 'happy', phase: 5}); });
 // 22 bukti awal tiap bagian otak beda tugas: zoom monitor otak
-S(22, 0, 0.55, [11.85, 2.0, 2.1], [12.35, 2.2, 0.15], [12.15, 1.85, -1.5], [12.6, 2.2, -2.6], {start: 0.9, creep: 0.05, punches: [[lineAt(22).start + 1.8, 0.65, 0.5]]},
-  (t) => { pose(workerLab, t, {face: 'happy', phase: 5, reach: [12.45, 2.05, -2.35]}); });
-S(22, 0.55, 1, [12.35, 2.2, 0.15], [10.5, 1.65, 3.5], [12.6, 2.2, -2.6], [10.5, 1.3, -0.95], {start: 1.45, creep: -0.5},
+S(22, 0, 0.55, [11.85, 2.0, 2.1], [12.35, 2.2, 0.15], [11.9, 1.85, -1.5], [12.2, 2.2, -2.6], {start: 0.9, creep: 0.05, punches: [[lineAt(22).start + 1.8, 0.65, 0.5]]},
+  (t) => { pose(workerLab, t, {face: 'happy', phase: 5, reach: [12.05, 2.05, -2.35]}); });
+S(22, 0.55, 1, [12.35, 2.2, 0.15], [10.5, 1.65, 3.5], [12.2, 2.2, -2.6], [10.5, 1.3, -0.95], {start: 1.45, creep: -0.5},
   (t) => { pose(gageLab, t, {face: 'happy', wave: waveAt(t) * 0.7}); pose(doctorLab, t, {face: 'happy', phase: 2}); });
 // 23 hidup 12 tahun, sopir Chile: museum roda kereta
 S(23, 0, 1, [18.4, 1.7, 3.4], [19.5, 1.6, 3.0], [18.8, 1.3, -1.0], [19.7, 1.3, -0.95], {start: 0.98, creep: 0.12},
@@ -441,14 +442,14 @@ function world(t) {
   monRod.group.scale.set(pulse, pulse, 1); monYear.group.scale.set(pulse, pulse, 1);
   monBrain.group.scale.set(pulse, pulse, 1); monLive.group.scale.set(pulse, pulse, 1);
   rodHero.rotation.z = 0.52 + Math.sin(t * 1.8) * 0.045;
-  rodHero.position.y = 2.15 + Math.sin(t * 2.3) * 0.06;
+  rodHero.position.y = 2.05 + Math.sin(t * 2.3) * 0.06;
   rodLab.rotation.z = 0.45 + Math.sin(t * 1.6 + 1.2) * 0.04;
   rockBig.rotation.y = Math.sin(t * 0.9) * 0.03;
   cart.wheels.forEach(w => { w.rotation.z = Math.sin(t * 1.4) * 0.12; });
   cart.ox.position.y = Math.abs(Math.sin(t * 2.6)) * 0.035;
   cart.ox.rotation.y = Math.sin(t * 0.8) * 0.08;
   const breathe = 1 + Math.sin(t * 2.1) * 0.035;
-  brainBig.scale.set(1.05 * breathe, 1.05 * breathe, 1.05);
+  brainBig.scale.set(0.88 * breathe, 0.88 * breathe, 0.88);
   brainBig.rotation.y = Math.sin(t * 1.1) * 0.18;
   caseMuseum.skull.rotation.y = Math.sin(t * 1.2) * 0.22;
   caseMuseum.rod.rotation.z = 0.42 + Math.sin(t * 1.7) * 0.03;
