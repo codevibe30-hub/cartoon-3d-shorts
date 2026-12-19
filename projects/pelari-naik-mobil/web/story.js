@@ -39,7 +39,7 @@ export const carAt = (f) => {
   const arrive = M.smooth(ramp(f, 680, 760));
   const leave = M.smooth(ramp(f, 1000, 1150));
   const z = lerp(hz + 7, hz - 0.2, arrive) + leave * 6;
-  return { x: 2.15, z, moving: arrive * (1 - leave), smoke: M.smooth(ramp(f, 950, 1010)) };
+  return { x: 1.7, z, moving: arrive * (1 - leave), smoke: M.smooth(ramp(f, 950, 1010)) };
 };
 // Kamera: satu penerbangan kontinu, kunci tiap ~2 dtk bergantian skala/sudut (kit F28-F31)
 const BEATS = [];
