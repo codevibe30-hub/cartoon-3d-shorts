@@ -39,13 +39,13 @@ export const carAt = (f) => {
   const arrive = M.smooth(ramp(f, 680, 760));
   const leave = M.smooth(ramp(f, 1000, 1150));
   const z = lerp(hz + 7, hz - 0.2, arrive) + leave * 6;
-  return { x: 1.55, z, moving: arrive * (1 - leave), smoke: M.smooth(ramp(f, 950, 1010)) };
+  return { x: 2.15, z, moving: arrive * (1 - leave), smoke: M.smooth(ramp(f, 950, 1010)) };
 };
 // Kamera: satu penerbangan kontinu, kunci tiap ~2 dtk bergantian skala/sudut (kit F28-F31)
 const BEATS = [];
 for (let i = 0, f = 0; f <= TOTAL; i++, f += 120) {
   const ang = [ -0.20, 0.18, -0.08, 0.22, -0.16, 0.10 ][i % 6];
-  const rad = [ 7.6, 5.6, 6.6, 5.4, 7.2, 6.0 ][i % 6];
+  const rad = [ 7.8, 6.4, 7.0, 6.2, 7.6, 6.6 ][i % 6];
   const y = [ 2.9, 1.9, 2.5, 1.8, 2.8, 2.2 ][i % 6];
   const fov = [ 50, 36, 44, 34, 46, 40 ][i % 6];
   BEATS.push([Math.min(f, TOTAL), ang, rad, y, 1.42, fov]);
@@ -60,7 +60,7 @@ export const dofAt = () => ({ focus: 5.6, cinf: 4, near: 1 });
 export const worldAt = (f) => ({ f, heroZ: heroZ(f), car: carAt(f), sit: sitAmt(f) });
 
 const CAST = {
-  fred: { outfit: 'tee', top: '#f6f3ee', hairStyle: 'hair', hair: '#3a2415' },
+  fred: { outfit: 'tee', top: '#c0392b', pants: '#f6f3ee', hairStyle: 'hair', hair: '#3a2415' },
   manager: { outfit: 'suit', top: '#7a4a2a', tie: '#b83a3a', hat: 'bowler', hatCol: '#2a2428', moustache: '#3a2415' },
   alice: { outfit: 'dress', top: '#2e6da4', hairStyle: 'long', hair: '#5a3a1f' },
   official: { outfit: 'suit', top: '#22232b', tie: '#f2c14e', hairStyle: 'bald', beard: '#888888', glasses: 'round' },
@@ -84,7 +84,7 @@ const actor = (T, who, f, pos, seed, extra = {}) => {
     R: { a: A[1], b: B[1], t: easeJoint(0.10, 0.14), ph: q(f * 0.045 + seed + 2.1, 3) },
     look: q(Math.sin(f * 0.021 + seed * 2.1) * 0.75, 2),
     headTilt: q(Math.sin(f * 0.03 + seed) * 6 + Math.sin(f * 0.11 + seed) * 1.6, 1),
-    blink: blinkAt(f, seed), weight: 1,
+    blink: blinkAt(f, seed), weight: 1.35,
     walk: q(phase, 3),
     squash: q(Math.sin(f * (0.1 + run * 0.22) + seed * 2) * (0.012 + run * 0.02), 3),
     ...(extra.opts || {}),
@@ -103,14 +103,14 @@ export const actorsAt = (f, T) => {
   const heroExpr = f < 200 ? 'beam' : f < 530 ? 'think' : f < 700 ? 'nervous' : f < 950 ? 'smirk'
     : f < 1310 ? 'beam' : f < 1510 ? 'shock' : f < 1740 ? 'nervous' : 'beam';
   const runAmt = (1 - sit) * (f > 620 && f < 700 ? 0.15 : 1);
-  out.push(actor(T, 'fred', f, [lerp(Math.sin(f * 0.02) * 0.25, car.x, sit), sit * 1.02, hz], 1, {
+  out.push(actor(T, 'fred', f, [lerp(Math.sin(f * 0.02) * 0.25, car.x - 0.45, sit), sit * 1.02, hz], 1, {
     expr: heroExpr, s: 1.12, order: 3, run: runAmt,
     arms: sit > 0.5 ? [['wave', 'hold'], ['wave', 'up'], ['hold', 'wave']] : undefined,
     opts: sit > 0.05 ? { pose: 'sit' } : {},
     laurel: f > 1205 && f < 1650,
   }));
   // manajer di mobil (selalu duduk, ikut posisi mobil)
-  out.push(actor(T, 'manager', f, [car.x - 0.75, 1.02, car.z - 0.15], 5, {
+  out.push(actor(T, 'manager', f, [car.x + 0.45, 1.02, car.z - 0.15], 5, {
     expr: f > 950 && f < 1100 ? 'shock' : 'grin', s: 1.0, order: 3, opts: { pose: 'sit' },
     arms: [['hold', 'hold'], ['point', 'hold']],
   }));

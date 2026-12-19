@@ -138,8 +138,8 @@ grandstand(4); grandstand(-20); grandstand(-39);
 // gerbang finis + pita (3 zona)
 const finishGate = (zc, label, col) => {
   for (const side of [-1, 1]) add(new THREE.CylinderGeometry(0.16, 0.2, 4.6, 9), cm(col), side * 3.1, 2.3, zc);
-  add(tbox(7.0, 0.85, 0.3, 1), [M.wood, M.wood, M.wood, M.wood, new THREE.MeshBasicMaterial({ map: signTex(label, '#fdf6e3') }), M.wood], 0, 4.55, zc);
-  const tape = add(tbox(6.2, 0.34, 0.05, 1), cm('#ffffff'), 0, 1.25, zc); tape.userData.tape = true;
+  add(new THREE.BoxGeometry(7.0, 0.85, 0.3), [M.wood, M.wood, M.wood, M.wood, new THREE.MeshBasicMaterial({ map: signTex(label, '#fdf6e3') }), M.wood], 0, 4.55, zc);
+  const tape = add(tbox(6.2, 0.18, 0.05, 1), cm('#e8e2d2'), 0, 1.25, zc); tape.userData.tape = true;
   for (let i = 0; i < 9; i++) {
     const flag = add(new THREE.PlaneGeometry(0.5, 0.65),
       new THREE.MeshBasicMaterial({ color: ['#b83a3a', '#f2c14e', '#2e6da4', '#5f8a3c'][i % 4], side: THREE.DoubleSide }),
@@ -186,7 +186,7 @@ sign('32°C', '#f9e79f', 2.2, 5.0, 3.4, -6.2, -0.35);
 sign('KM 14', '#e8c9a8', 2.2, -5.0, 3.2, -9.6, 0.35);
 sign('KM 30', '#e8c9a8', 2.2, 5.0, 3.2, -15.6, -0.35);
 sign('CURANG?', '#f2c9c9', 2.8, -5.0, 3.6, -27.6, 0.35);
-sign('DILARANG SEUMUR HIDUP', '#c9d4e4', 4.2, 0, 4.3, -33.8, 0);
+sign('DILARANG SEUMUR HIDUP', '#c9d4e4', 4.2, -4.7, 3.9, -33.8, 0.35);
 sign('2:38:25', '#cfe0c8', 2.6, 5.0, 3.4, -37.6, -0.35);
 // MOBIL TERBUKA 1904 (hero prop): bodi, kursi, roda jari-jari, lampu kuningan, setir
 dyn.car = new THREE.Group(); scene.add(dyn.car);
@@ -220,7 +220,7 @@ dyn.car = new THREE.Group(); scene.add(dyn.car);
 }
 // kolam analogi renang (set analogi kit docs/08 #9)
 {
-  const pool = new THREE.Group(); pool.position.set(-4.6, 0, -27.2); pool.rotation.y = 0.5; scene.add(pool);
+  const pool = new THREE.Group(); pool.position.set(-5.6, 0, -27.2); pool.rotation.y = 0.5; scene.add(pool);
   add(tbox(7.6, 0.5, 4.6, 1), cm('#e8e2d2'), 0, 0.25, 0, pool);
   const water = add(new THREE.PlaneGeometry(6.9, 3.9), new THREE.MeshPhongMaterial({ color: '#3fa8d8', shininess: 200, transparent: true, opacity: 0.92 }), 0, 0.52, 0, pool, { cast: false });
   water.rotation.x = -Math.PI / 2; dyn.water = water;
