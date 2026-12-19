@@ -249,7 +249,7 @@ const plant1 = plant(-4.05, -2.55, 0.95);
 // karpet
 cyl(1.45, 1.45, 0.03, paint({color: '#bfe0da', roughness: 0.8}), [0.3, 0.015, -0.35], [0, 0, 0], 44);
 cyl(1.1, 1.1, 0.035, paint({color: '#8fc7bd', roughness: 0.8}), [0.3, 0.02, -0.35], [0, 0, 0], 44);
-scent(1.35, 1.55, -0.75, GOLD, 10, 1.25);
+scent(1.05, 1.55, -0.75, GOLD, 10, 1.25);
 L.dust(60, [-3.5, 0.3, -3], [3.5, 3.4, 1.5], '#c8f2e8', 0.02, 0.35);
 
 // ---------- AREA 2: aula kelompok dukungan (x=-10) ----------
@@ -383,7 +383,7 @@ const crowdB = {seed: 173, hair: '#4a3626', top: GOLD, topShade: '#c07f24', apro
 const crowdC = {seed: 179, hair: '#8a8a96', top: SKY, topShade: '#1d52a8', apron: null, hat: false, face: 'tired', holding: 'none', buttons: false, longHair: true};
 
 const joyHome = L.person(joyLooks, [-0.7, 0, -0.45], 1.62, 0.16);
-const lesHome = L.person(lesLooks, [1.35, 0, -0.75], 1.76, 0.16);
+const lesHome = L.person(lesLooks, [1.05, 0, -0.75], 1.76, 0.16);
 const joyHall = L.person(joyLooks, [-10.15, 0, 0.15], 1.62, 0.16);
 const lesHall = L.person(lesLooks, [-11.5, 0, -0.55], 1.76, 0.16);
 const crowd1 = L.person(crowdA, [-12.35, 0, -0.35], 1.6, 0.16);
@@ -393,7 +393,7 @@ const joyTest = L.person(joyLooks, [9.55, 0, -0.55], 1.62, 0.16);
 const tiloTest = L.person(tiloLooks, [11.15, 0, -0.65], 1.78, 0.16);
 const joyLab = L.person(joyLooks, [19.55, 0, -0.35], 1.62, 0.16);
 const perdita = L.person(perditaLooks, [20.95, 0, -0.5], 1.7, 0.16);
-const tiloLab = L.person(tiloLooks, [22.15, 0, -0.35], 1.78, 0.16);
+const tiloLab = L.person(tiloLooks, [22.9, 0, -0.25], 1.78, 0.16);
 const allPeople = [joyHome, lesHome, joyHall, lesHall, crowd1, crowd2, crowd3, joyTest, tiloTest, joyLab, perdita, tiloLab];
 
 const blinkAt = (t, off = 0) => ((t + off) % 3.1) < 0.09;
@@ -410,7 +410,7 @@ function pose(p, t, o = {}) {
 const waveAt = t => 28 + 16 * Math.sin(t * 7.5);
 const lineAt = i => LINES[i - 1];
 const shots = [];
-function shot(from, to, camA, camB, lookA, lookB, zoom, actFn, fade = 0.38) {
+function shot(from, to, camA, camB, lookA, lookB, zoom, actFn, fade = 0.2) {
   const z2 = {start: (zoom.start || 1) * 0.86, creep: (zoom.creep || 0) * 0.6,
               punches: (zoom.punches || []).map(([a, b, c]) => [a, b * 0.5, c])};
   shots.push({from, to, fade, zoom: z2, focusOn: () => lookB,
@@ -555,4 +555,4 @@ function world(t) {
     if (qMark.m.visible) { const s = 1 + Math.sin(t * 6) * 0.1; qMark.m.scale.set(s, s, 1); } }
 }
 console.log('SCENE BUILT, PLAY');
-L.play({seconds: TOTAL, fps: 30, fade: 0.38, shots, captions: CAPTIONS, world});
+L.play({seconds: TOTAL, fps: 30, fade: 0.2, shots, captions: CAPTIONS, world});
