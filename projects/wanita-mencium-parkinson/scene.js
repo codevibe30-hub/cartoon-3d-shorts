@@ -158,7 +158,7 @@ function plant(x, z, s = 1) {
 const scentPuffs = [];
 function scent(x, y, z, color = GOLD, n = 9, rise = 1.1) {
   for (let i = 0; i < n; i++) {
-    const o = sph(0.035 + (i % 3) * 0.018,
+    const o = sph(0.022 + (i % 3) * 0.011,
       new THREE.MeshBasicMaterial({color, toneMapped: false, transparent: true, opacity: 0.9}), [x, y, z]);
     o.material.color.multiplyScalar(1.15);
     o.userData = {x, y, z, ph: i / n, rise};
@@ -171,7 +171,7 @@ function tshirt(x, y, z, color, num = null) {
   const g = new THREE.Group(); g.position.set(x, y, z); scene.add(g);
   const body = box(0.52, 0.66, 0.07, paintOf(color), [0, -0.36, 0], 0.05); g.add(body);
   for (const sx of [-1, 1]) { const sl = box(0.24, 0.3, 0.07, paintOf(color), [sx * 0.34, -0.16, 0], 0.05, [0, 0, sx * 0.5]); g.add(sl); }
-  const collar = cyl(0.13, 0.13, 0.08, M.cream, [0, -0.02, 0], [Math.PI / 2, 0, 0], 24); g.add(collar);
+  const collar = cyl(0.09, 0.09, 0.05, M.cream, [0, -0.04, 0.02], [Math.PI / 2, 0, 0], 24); g.add(collar);
   if (num != null) {
     const tag = tex(160, 160, (gg, w, h) => { gg.fillStyle = '#ffffff'; gg.fillRect(0, 0, w, h);
       gg.strokeStyle = DEEP; gg.lineWidth = 10; gg.strokeRect(6, 6, w - 12, h - 12);
@@ -265,7 +265,7 @@ box(3.1, 0.82, 0.1, paint({map: signTex('KELOMPOK DUKUNGAN', 'PARKINSON', BURG),
 function chair(x, z, color, rotY = 0) {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; scene.add(g);
   const seat = box(0.52, 0.08, 0.5, paintOf(color), [0, 0, 0], 0.03); seat.position.set(0, 0.48, 0); g.add(seat);
-  const back = box(0.52, 0.62, 0.07, paintOf(color), [0, 0, 0], 0.03); back.position.set(0, 0.85, -0.24); g.add(back);
+  const back = box(0.52, 0.45, 0.07, paintOf(color), [0, 0, 0], 0.03); back.position.set(0, 0.72, -0.24); g.add(back);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
     const leg = cyl(0.028, 0.028, 0.48, M.chrome, [0, 0, 0]); leg.position.set(sx * 0.21, 0.24, sz * 0.2); g.add(leg); }
   return g;
@@ -370,7 +370,7 @@ scent(20.4, 1.15, -1.1, '#51d6c2', 9, 1.1);
 L.dust(60, [16.5, 0.3, -3], [23.5, 3.4, 1.2], '#bfeaff', 0.02, 0.35);
 
 // ---------- karakter (beda total dari episode lama) ----------
-const joyLooks = {seed: 141, hair: '#c9c9d4', top: TEAL, topShade: '#0a5a63', apron: null, hat: false,
+const joyLooks = {seed: 141, hair: '#8f96a6', top: TEAL, topShade: '#0a5a63', apron: null, hat: false,
                   face: 'smirk', holding: 'none', buttons: true, collar: CREAM};
 const lesLooks = {seed: 149, hair: '#6e625a', top: BURG, topShade: '#6b2230', apron: null, hat: false,
                   face: 'tired', holding: 'none', buttons: false, tie: NAVY, collar: '#f2e8d8'};
@@ -411,10 +411,13 @@ const waveAt = t => 28 + 16 * Math.sin(t * 7.5);
 const lineAt = i => LINES[i - 1];
 const shots = [];
 function shot(from, to, camA, camB, lookA, lookB, zoom, actFn, fade = 0.38) {
-  shots.push({from, to, fade, zoom, focusOn: () => lookB,
+  const z2 = {start: (zoom.start || 1) * 0.86, creep: (zoom.creep || 0) * 0.6,
+              punches: (zoom.punches || []).map(([a, b, c]) => [a, b * 0.5, c])};
+  shots.push({from, to, fade, zoom: z2, focusOn: () => lookB,
     camera(t, k) {
       const e = smooth(k);
-      camera.position.set(...mix(camA, camB, e));
+      const cp = mix(camA, camB, e); cp[2] += 1.25;
+      camera.position.set(...cp);
       camera.lookAt(...mix(lookA, lookB, e));
       for (const p of allPeople) L.face(p);
       if (actFn) actFn(t, k);
@@ -542,7 +545,7 @@ function world(t) {
   monNose.scale.set(pulse, pulse, 1); monSebum.scale.set(pulse, pulse, 1); monGraph.scale.set(pulse, pulse, 1);
   scentPuffs.forEach(o => { const u = o.userData, k = (t * 0.32 + u.ph) % 1;
     o.position.set(u.x + Math.sin(k * 9 + u.ph * 7) * 0.16, u.y + k * u.rise, u.z + Math.cos(k * 7) * 0.06);
-    const s = 0.7 + k * 0.9; o.scale.set(s, s, s);
+    const s = 0.65 + k * 0.7; o.scale.set(s, s, s);
     o.material.opacity = 0.95 * (1 - k * 0.75); });
   // centang hijau muncul di baris 13, tanda tanya di 14, berubah hijau di 16
   const showChecks = t >= lineAt(13).start + 0.7;
