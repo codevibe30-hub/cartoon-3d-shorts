@@ -188,7 +188,7 @@ const skyWall = tex(1024, 512, (g, w, h) => {
   g.fillStyle = '#dceef8'; g.beginPath(); g.moveTo(w * 0.62, h * 0.52); g.lineTo(w * 0.72, h * 0.34); g.lineTo(w * 0.83, h * 0.55); g.lineTo(w * 0.72, h * 0.47); g.fill();
 }, [1, 1]);
 box(11, 4.4, 0.24, paint({map: skyWall}), [0, 2.2, -3.4], 0.02);
-signBoard('80 MENIT', 'DI BAWAH ES', RED, 0.4, 3.62, -3.2, 3.2);
+signBoard('80 MENIT', 'DI BAWAH ES', RED, 0.4, 3.38, -3.2, 3.2);
 const pine1 = pine(-3.9, -2.5, 1.05), pine2 = pine(4.0, -2.6, 0.9), pine3 = pine(-2.9, -2.9, 0.7);
 // sungai beku retak di depan
 cyl(1.9, 1.9, 0.07, M.ice, [0.9, 0.035, -1.15], [0, 0, 0], 48);
@@ -209,7 +209,7 @@ L.dust(40, [-3.5, 0.3, -3], [3.5, 3.4, 1.2], '#ffffff', 0.02, 0.35);
 // ---------- AREA 2: penyelamatan di es + helikopter (x=-10) ----------
 add(new THREE.PlaneGeometry(11, 12), paint({color: '#eef8ff', roughness: 0.45}), [-10, 0, 0.6], [-Math.PI / 2, 0, 0], false);
 box(11, 4.4, 0.24, paint({map: skyWall}), [-10, 2.2, -3.4], 0.02);
-signBoard('DITARIK KELUAR', 'JANTUNG DIPOMPA', DEEP, -10, 3.62, -3.2, 3.3);
+signBoard('DITARIK KELUAR', 'JANTUNG DIPOMPA', DEEP, -10, 3.38, -3.2, 3.3);
 const pine4 = pine(-13.9, -2.55, 1.0), pine5 = pine(-6.2, -2.65, 0.85);
 // lubang es besar
 cyl(2.1, 2.1, 0.07, M.ice, [-10.6, 0.035, -1.5], [0, 0, 0], 48);
@@ -243,7 +243,7 @@ const orWall = tex(1024, 512, (g, w, h) => {
 }, [3, 1]);
 room(10, paint({map: orWall}));
 windowSnow(6.85, 2.4, -3.24);
-signBoard('RS TROMSO', 'DIHANGATKAN PELAN', NAVY, 10.6, 3.62, -3.22, 3.1);
+signBoard('RS TROMSO', 'DIHANGATKAN PELAN', NAVY, 10.6, 3.38, -3.22, 3.1);
 // meja operasi
 box(2.6, 0.2, 1.05, M.white, [9.7, 0.78, -1.7], 0.05);
 box(2.6, 0.13, 1.0, paintOf('#9fd8d2'), [9.7, 0.94, -1.7], 0.04);
@@ -279,7 +279,7 @@ const rehabWall = tex(1024, 512, (g, w, h) => {
 }, [3, 1]);
 room(20, paint({map: rehabWall}));
 windowSnow(16.85, 2.4, -3.24);
-signBoard('KERJA LAGI', 'DI RS YANG SAMA', TEAL, 20.6, 3.62, -3.22, 3.1);
+signBoard('KERJA LAGI', 'DI RS YANG SAMA', TEAL, 20.6, 3.38, -3.22, 3.1);
 // palang rehabilitasi jalan
 for (const sx of [-1, 1]) { cyl(0.04, 0.04, 0.95, M.chrome, [19.2 + sx * 1.5, 0.48, -1.15]);
   cyl(0.04, 0.04, 0.95, M.chrome, [19.2 + sx * 1.5, 0.48, -1.95]); }
@@ -359,7 +359,7 @@ const S = (i, a, b, camA, camB, lookA, lookB, zoom, fn) => {
   const ln = lineAt(i); shot(ln.start + a * (ln.end - ln.start), ln.start + b * (ln.end - ln.start), camA, camB, lookA, lookB, zoom, fn);
 };
 // 1 hook: Anna meluncur jalan di salju ke lubang es, salju turun frame 0
-S(1, 0, 0.55, [-1.9, 1.65, 3.5], [-0.3, 1.55, 3.2], [-1.2, 1.2, -0.7], [0.2, 1.15, -0.8], {start: 1.02, creep: 0.12},
+S(1, 0, 0.55, [-1.9, 1.65, 3.5], [-0.3, 1.55, 3.2], [-1.2, 1.2, -0.7], [0.2, 1.15, -0.8], {start: 1.28, creep: 0.12},
   (t, k) => { annaSlope.position.x = mix([-1.5], [0.05], smooth(k))[0];
     pose(annaSlope, t, {face: 'shock', walk: t * 8.5, lean: 5});
     pose(friendMSlope, t, {face: 'shock', phase: 2}); pose(friendFSlope, t, {face: 'shock', phase: 4}); });
@@ -372,12 +372,12 @@ S(2, 0, 1, [-0.5, 1.35, 3.9], [0.4, 2.4, 4.0], [0.2, 1.25, -1.0], [0.4, 2.1, -1.
   (t) => { pose(annaSlope, t, {face: 'tired', tilt: 4});
     pose(friendMSlope, t, {face: 'shock', phase: 2}); pose(friendFSlope, t, {face: 'shock', phase: 4}); });
 // 3 perkenalan Anna
-S(3, 0, 1, [1.9, 1.6, 3.2], [0.9, 1.5, 2.9], [1.2, 1.2, -0.8], [0.35, 1.15, -0.7], {start: 1.05, creep: 0.12},
+S(3, 0, 1, [1.9, 1.6, 3.2], [0.9, 1.5, 2.9], [1.2, 1.2, -0.8], [0.35, 1.15, -0.7], {start: 1.22, creep: 0.12},
   (t) => { annaSlope.position.x = 0.05;
     pose(annaSlope, t, {face: 'happy', wave: waveAt(t)});
     pose(friendMSlope, t, {face: 'smirk', phase: 2}); pose(friendFSlope, t, {face: 'happy', phase: 4, wave: waveAt(t + 0.4) * 0.6}); });
 // 4 main ski Norwegia: bertiga jalan menyusuri lereng
-S(4, 0, 1, [-2.7, 1.65, 3.7], [-0.7, 1.55, 3.4], [-1.9, 1.2, -0.8], [0.1, 1.15, -0.8], {start: 1.0, creep: 0.12},
+S(4, 0, 1, [-2.7, 1.65, 3.7], [-0.7, 1.55, 3.4], [-1.9, 1.2, -0.8], [0.1, 1.15, -0.8], {start: 1.26, creep: 0.12},
   (t, k) => { annaSlope.position.x = mix([-2.1], [-0.35], smooth(k))[0];
     friendMSlope.position.x = mix([-3.3], [-1.75], smooth(k))[0];
     friendFSlope.position.x = mix([1.7], [2.55], smooth(k))[0];
@@ -391,9 +391,9 @@ S(5, 0, 1, [-0.9, 1.6, 3.3], [0.5, 1.45, 2.8], [-0.3, 1.15, -0.8], [0.7, 1.05, -
     pose(friendMSlope, t, {face: 'shock', phase: 2, reach: [-0.2, 1.3, -0.7]});
     pose(friendFSlope, t, {face: 'shock', phase: 4}); });
 // 6 cuma kaki dan ski kelihatan: zoom lubang + ski merah
-S(6, 0, 0.55, [-0.6, 1.5, 2.6], [0.55, 1.05, 0.7], [0.2, 1.0, -1.0], [0.9, 0.55, -1.15], {start: 1.1, creep: 0.05, punches: [[lineAt(6).start + 2.0, 0.65, 0.5]]},
+S(6, 0, 0.55, [-0.6, 1.5, 2.6], [0.55, 1.05, 0.7], [0.2, 1.0, -1.0], [0.9, 0.55, -1.15], {start: 0.88, creep: 0.05, punches: [[lineAt(6).start + 2.0, 0.65, 0.5]]},
   (t) => { pose(annaSlope, t, {face: 'shock', lean: 7}); pose(friendMSlope, t, {face: 'shock', phase: 2}); });
-S(6, 0.55, 1, [0.55, 1.05, 0.7], [0.2, 1.6, 3.6], [0.9, 0.55, -1.15], [0.3, 1.2, -0.8], {start: 1.8, creep: -0.65},
+S(6, 0.55, 1, [0.55, 1.05, 0.7], [0.2, 1.6, 3.6], [0.9, 0.55, -1.15], [0.3, 1.2, -0.8], {start: 1.45, creep: -0.5},
   (t) => { pose(annaSlope, t, {face: 'tired', tilt: 5});
     pose(friendMSlope, t, {face: 'shock', phase: 2}); pose(friendFSlope, t, {face: 'shock', phase: 4}); });
 // 7 kantong udara: gelembung naik dari lubang
@@ -401,7 +401,7 @@ S(7, 0, 1, [1.8, 1.6, 3.1], [1.1, 1.45, 2.7], [1.1, 1.1, -0.9], [0.8, 1.0, -0.95
   (t) => { pose(annaSlope, t, {face: 'tired', lean: 6, reach: [0.95, 0.9, -1.15]});
     pose(friendMSlope, t, {face: 'shock', phase: 2}); pose(friendFSlope, t, {face: 'shock', phase: 4}); });
 // 8 empat puluh menit lalu berhenti
-S(8, 0, 1, [-1.6, 1.6, 3.4], [-0.4, 1.5, 3.0], [-0.9, 1.15, -0.8], [0.2, 1.1, -0.85], {start: 1.04, creep: 0.12},
+S(8, 0, 1, [-1.6, 1.6, 3.4], [-0.4, 1.5, 3.0], [-0.9, 1.15, -0.8], [0.2, 1.1, -0.85], {start: 1.24, creep: 0.12},
   (t) => { pose(annaSlope, t, {face: 'tired', lean: 8, tilt: 7});
     pose(friendMSlope, t, {face: 'shock', phase: 2, reach: [0.1, 1.2, -0.7]});
     pose(friendFSlope, t, {face: 'shock', phase: 4, wave: waveAt(t) * 0.5}); });
@@ -411,7 +411,7 @@ S(9, 0, 1, [-9.9, 1.6, 3.3], [-8.9, 1.5, 2.9], [-9.3, 1.15, -0.8], [-8.7, 1.1, -
     pose(friendMIce, t, {face: 'shock', phase: 2, lean: 6, reach: [-8.7, 1.05, -0.75], bob: Math.sin(t * 9) * 16});
     pose(friendFIce, t, {face: 'shock', phase: 4}); });
 // 10 ditarik keluar delapan puluh menit
-S(10, 0, 1, [-11.9, 1.65, 3.6], [-9.7, 1.55, 3.3], [-11.2, 1.2, -0.9], [-9.3, 1.15, -0.85], {start: 1.0, creep: 0.12},
+S(10, 0, 1, [-11.9, 1.65, 3.6], [-9.7, 1.55, 3.3], [-11.2, 1.2, -0.9], [-9.3, 1.15, -0.85], {start: 1.26, creep: 0.12},
   (t, k) => { annaIce.position.x = mix([-10.35], [-8.6], smooth(k))[0];
     pose(annaIce, t, {face: 'tired', tilt: 8});
     pose(friendMIce, t, {face: 'smirk', phase: 2, walk: t * 7.5, reach: [-9.6, 1.0, -0.75]});
@@ -423,16 +423,16 @@ S(11, 0, 1, [-8.1, 1.6, 3.1], [-8.7, 1.5, 2.7], [-8.5, 1.15, -0.8], [-8.65, 1.1,
     pose(friendMIce, t, {face: 'shock', phase: 2, lean: 6, reach: [-8.7, 1.05, -0.75], bob: Math.sin(t * 9) * 16});
     pose(friendFIce, t, {face: 'shock', phase: 4, wave: waveAt(t)}); });
 // 12 penerbangan helikopter: zoom heli
-S(12, 0, 0.55, [-11.4, 2.2, 2.2], [-12.25, 2.55, 0.35], [-11.9, 2.1, -1.6], [-12.6, 2.55, -2.35], {start: 1.1, creep: 0.05, punches: [[lineAt(12).start + 2.2, 0.65, 0.5]]},
+S(12, 0, 0.55, [-11.4, 2.2, 2.2], [-12.25, 2.55, 0.35], [-11.9, 2.1, -1.6], [-12.6, 2.55, -2.35], {start: 0.88, creep: 0.05, punches: [[lineAt(12).start + 2.2, 0.65, 0.5]]},
   (t) => { pose(friendFIce, t, {face: 'shock', phase: 4, wave: waveAt(t)}); });
-S(12, 0.55, 1, [-12.25, 2.55, 0.35], [-9.4, 1.6, 3.6], [-12.6, 2.55, -2.35], [-9.2, 1.2, -0.85], {start: 1.8, creep: -0.65},
+S(12, 0.55, 1, [-12.25, 2.55, 0.35], [-9.4, 1.6, 3.6], [-12.6, 2.55, -2.35], [-9.2, 1.2, -0.85], {start: 1.45, creep: -0.5},
   (t) => { pose(annaIce, t, {face: 'tired', tilt: 8});
     pose(friendMIce, t, {face: 'smirk', phase: 2, reach: [-8.7, 1.05, -0.75], bob: Math.sin(t * 9) * 14});
     pose(friendFIce, t, {face: 'happy', phase: 4, wave: waveAt(t)}); });
 // 13 suhu 13,7: zoom termometer RS
-S(13, 0, 0.55, [12.9, 1.9, 2.4], [13.55, 1.95, 0.35], [13.4, 1.65, -1.6], [13.85, 1.95, -2.5], {start: 1.1, creep: 0.05, punches: [[lineAt(13).start + 2.4, 0.7, 0.5]]},
+S(13, 0, 0.55, [12.9, 1.9, 2.4], [13.55, 1.95, 0.35], [13.4, 1.65, -1.6], [13.85, 1.95, -2.5], {start: 0.88, creep: 0.05, punches: [[lineAt(13).start + 2.4, 0.7, 0.5]]},
   (t) => { pose(annaOr, t, {face: 'tired', tilt: 6}); pose(nurseOr, t, {face: 'shock', phase: 4}); });
-S(13, 0.55, 1, [13.55, 1.95, 0.35], [10.9, 1.6, 3.6], [13.85, 1.95, -2.5], [10.8, 1.2, -0.85], {start: 1.85, creep: -0.7},
+S(13, 0.55, 1, [13.55, 1.95, 0.35], [10.9, 1.6, 3.6], [13.85, 1.95, -2.5], [10.8, 1.2, -0.85], {start: 1.5, creep: -0.55},
   (t) => { pose(annaOr, t, {face: 'tired', tilt: 6});
     pose(gilbertOr, t, {face: 'shock', phase: 2}); pose(nurseOr, t, {face: 'shock', phase: 4}); });
 // 14 normalnya 37: dokter tunjuk termometer
@@ -445,26 +445,26 @@ S(15, 0, 1, [9.6, 1.65, 3.2], [9.0, 1.55, 2.8], [9.3, 1.2, -0.85], [8.85, 1.15, 
   (t) => { pose(gilbertOr, t, {face: 'smirk', phase: 2, wave: waveAt(t) * 0.55, lean: -3});
     pose(annaOr, t, {face: 'tired', tilt: 6}); pose(nurseOr, t, {face: 'happy', phase: 4}); });
 // 16 mesin jantung-paru: zoom mesin + selang
-S(16, 0, 0.55, [8.3, 1.6, 2.3], [7.75, 1.35, 0.25], [8.0, 1.2, -1.5], [7.55, 1.3, -2.3], {start: 1.1, creep: 0.05, punches: [[lineAt(16).start + 2.4, 0.65, 0.5]]},
+S(16, 0, 0.55, [8.3, 1.6, 2.3], [7.75, 1.35, 0.25], [8.0, 1.2, -1.5], [7.55, 1.3, -2.3], {start: 0.88, creep: 0.05, punches: [[lineAt(16).start + 2.4, 0.65, 0.5]]},
   (t) => { pose(gilbertOr, t, {face: 'smirk', phase: 2, reachL: [7.6, 1.5, -2.2]}); });
-S(16, 0.55, 1, [7.75, 1.35, 0.25], [10.2, 1.6, 3.6], [7.55, 1.3, -2.3], [10.2, 1.2, -0.85], {start: 1.8, creep: -0.65},
+S(16, 0.55, 1, [7.75, 1.35, 0.25], [10.2, 1.6, 3.6], [7.55, 1.3, -2.3], [10.2, 1.2, -0.85], {start: 1.45, creep: -0.5},
   (t) => { pose(gilbertOr, t, {face: 'happy', phase: 2, wave: waveAt(t) * 0.5});
     pose(annaOr, t, {face: 'tired', tilt: 4}); pose(nurseOr, t, {face: 'happy', phase: 4}); });
 // 17 jantung berdetak lagi: zoom ECG berdetak
-S(17, 0, 0.55, [11.3, 2.0, 2.3], [11.9, 2.15, 0.3], [11.8, 1.8, -1.6], [12.15, 2.15, -2.5], {start: 1.1, creep: 0.05, punches: [[lineAt(17).start + 2.2, 0.7, 0.5]]},
+S(17, 0, 0.55, [11.3, 2.0, 2.3], [11.9, 2.15, 0.3], [11.8, 1.8, -1.6], [12.15, 2.15, -2.5], {start: 0.88, creep: 0.05, punches: [[lineAt(17).start + 2.2, 0.7, 0.5]]},
   (t) => { pose(annaOr, t, {face: 'happy'}); pose(nurseOr, t, {face: 'happy', phase: 4}); });
-S(17, 0.55, 1, [11.9, 2.15, 0.3], [10.6, 1.6, 3.6], [12.15, 2.15, -2.5], [10.6, 1.2, -0.85], {start: 1.85, creep: -0.7},
+S(17, 0.55, 1, [11.9, 2.15, 0.3], [10.6, 1.6, 3.6], [12.15, 2.15, -2.5], [10.6, 1.2, -0.85], {start: 1.5, creep: -0.55},
   (t) => { pose(annaOr, t, {face: 'happy', wave: waveAt(t)});
     pose(gilbertOr, t, {face: 'happy', phase: 2, wave: waveAt(t + 0.4)});
     pose(nurseOr, t, {face: 'happy', phase: 4, wave: waveAt(t + 0.8)}); });
 // 18 dingin melindungi otak: monitor otak area pemulihan
-S(18, 0, 0.55, [21.8, 1.75, 2.2], [22.35, 1.6, 0.15], [22.2, 1.4, -1.5], [22.6, 1.55, -2.45], {start: 1.1, creep: 0.05, punches: [[lineAt(18).start + 2.4, 0.65, 0.5]]},
+S(18, 0, 0.55, [21.8, 1.75, 2.2], [22.35, 1.6, 0.15], [22.2, 1.4, -1.5], [22.6, 1.55, -2.45], {start: 0.88, creep: 0.05, punches: [[lineAt(18).start + 2.4, 0.65, 0.5]]},
   (t) => { pose(gilbertRehab, t, {face: 'smirk', phase: 2, reach: [22.5, 1.6, -2.3]}); });
-S(18, 0.55, 1, [22.35, 1.6, 0.15], [20.4, 1.6, 3.6], [22.6, 1.55, -2.45], [20.4, 1.2, -0.9], {start: 1.8, creep: -0.65},
+S(18, 0.55, 1, [22.35, 1.6, 0.15], [20.4, 1.6, 3.6], [22.6, 1.55, -2.45], [20.4, 1.2, -0.9], {start: 1.45, creep: -0.5},
   (t) => { pose(annaRehab, t, {face: 'happy', wave: waveAt(t) * 0.6});
     pose(gilbertRehab, t, {face: 'happy', phase: 2}); pose(nurseRehab, t, {face: 'happy', phase: 4}); });
 // 19 buka mata, lumpuh sementara: ranjang pemulihan
-S(19, 0, 1, [18.3, 1.6, 3.2], [19.0, 1.5, 2.9], [18.4, 1.15, -0.95], [19.1, 1.15, -1.1], {start: 1.05, creep: 0.12},
+S(19, 0, 1, [18.3, 1.6, 3.2], [19.0, 1.5, 2.9], [18.4, 1.15, -0.95], [19.1, 1.15, -1.1], {start: 1.22, creep: 0.12},
   (t) => { annaRehab.position.x = 18.35;
     pose(annaRehab, t, {face: 'tired', tilt: 6, lean: 3});
     pose(nurseRehab, t, {face: 'happy', phase: 4, reach: [18.4, 1.2, -1.2]});
@@ -482,9 +482,9 @@ S(21, 0, 1, [21.2, 1.6, 3.3], [20.5, 1.5, 2.9], [20.9, 1.2, -0.9], [20.4, 1.15, 
     pose(gilbertRehab, t, {face: 'happy', phase: 2, wave: waveAt(t + 0.4) * 0.6});
     pose(nurseRehab, t, {face: 'happy', phase: 4, wave: waveAt(t + 0.8) * 0.6}); });
 // 22 rekor suhu terendah selamat: zoom termometer + semua melambai
-S(22, 0, 0.5, [12.9, 1.9, 2.4], [13.55, 1.95, 0.35], [13.4, 1.65, -1.6], [13.85, 1.95, -2.5], {start: 1.12, creep: 0.05, punches: [[lineAt(22).start + 1.8, 0.7, 0.5]]},
+S(22, 0, 0.5, [12.9, 1.9, 2.4], [13.55, 1.95, 0.35], [13.4, 1.65, -1.6], [13.85, 1.95, -2.5], {start: 0.9, creep: 0.05, punches: [[lineAt(22).start + 1.8, 0.7, 0.5]]},
   (t) => { pose(annaOr, t, {face: 'happy'}); pose(nurseOr, t, {face: 'happy', phase: 4}); });
-S(22, 0.5, 1, [13.55, 1.95, 0.35], [10.6, 2.3, 5.2], [13.85, 1.95, -2.5], [10.6, 1.4, -1.2], {start: 1.85, creep: -0.75},
+S(22, 0.5, 1, [13.55, 1.95, 0.35], [10.6, 2.3, 5.2], [13.85, 1.95, -2.5], [10.6, 1.4, -1.2], {start: 1.5, creep: -0.6},
   (t) => { pose(annaOr, t, {face: 'happy', wave: waveAt(t)});
     pose(gilbertOr, t, {face: 'happy', phase: 2, wave: waveAt(t + 0.4)});
     pose(nurseOr, t, {face: 'happy', phase: 4, wave: waveAt(t + 0.8)}); });
