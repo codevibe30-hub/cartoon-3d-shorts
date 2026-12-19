@@ -160,16 +160,19 @@ function cartOx(x, z) {
   return {group: g, wheels, ox};
 }
 function brain(x, y, z, s = 1) {
+  // otak tampak samping: satu belahan profil, lobus frontal oranye di depan (kiri)
   const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s); scene.add(g);
-  g.add(sph(0.62, paintOf('#f2a7bb'), [-0.3, 0, 0], [1, 0.88, 1.15]));
-  g.add(sph(0.62, paintOf('#ec8fa9'), [0.3, 0, 0], [1, 0.88, 1.15]));
-  // lobus frontal disorot emas di depan
-  g.add(sph(0.34, paintOf('#f08c3c'), [-0.34, 0.18, 0.5], [0.95, 0.8, 0.65]));
-  g.add(box(0.07, 0.85, 0.1, paintOf('#c45a7d'), [0, 0.05, 0.62], 0.03));
-  for (let i = 0; i < 7; i++) {
-    const a = i / 7 * Math.PI * 2;
-    g.add(sph(0.16, paintOf(i % 2 ? '#f6bcc9' : '#e87f9c'), [Math.cos(a) * 0.52, Math.sin(a) * 0.34 + 0.1, Math.sin(a * 2) * 0.3]));
+  g.add(sph(0.68, paintOf('#f2a7bb'), [0.08, 0.05, 0], [1.3, 0.92, 0.82]));
+  g.add(sph(0.42, paintOf('#f08c3c'), [-0.62, 0.12, 0.12], [0.85, 0.95, 0.8]));
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * Math.PI;
+    g.add(sph(0.2, paintOf(i % 2 ? '#f6bcc9' : '#e87f9c'),
+      [Math.cos(a) * 0.72 + 0.05, Math.sin(a) * 0.5 + 0.18, 0.28]));
   }
+  for (let i = 0; i < 5; i++)
+    g.add(sph(0.15, paintOf('#f6bcc9'), [-0.45 + i * 0.3, 0.42 - Math.abs(i - 2) * 0.09, 0.42]));
+  g.add(cyl(0.11, 0.14, 0.55, paintOf('#e87f9c'), [0.62, -0.55, 0], [0, 0, 0.35]));
+  g.add(sph(0.24, paintOf('#ec8fa9'), [0.78, -0.32, 0], [1, 0.8, 0.8]));
   return g;
 }
 function skullCase(x, z) {
@@ -223,8 +226,8 @@ const brainTex = tex(768, 512, (g, w, h) => {
   g.fillStyle = '#3d1030'; g.fillRect(0, 0, w, h);
   g.textAlign = 'center'; g.fillStyle = '#ffb8d1'; g.font = '900 52px "DejaVu Sans",sans-serif';
   g.fillText('BAGIAN DEPAN OTAK', w / 2, 76);
-  g.fillStyle = '#ffffff'; g.font = '900 118px "DejaVu Sans",sans-serif'; g.fillText('SIFAT +', w / 2, 230);
-  g.fillText('KENDALI DIRI', w / 2, 362);
+  g.fillStyle = '#ffffff'; g.font = '900 96px "DejaVu Sans",sans-serif'; g.fillText('SIFAT +', w / 2, 230);
+  g.fillText('KENDALI DIRI', w / 2, 352);
   g.fillStyle = GOLD; g.font = '900 50px "DejaVu Sans",sans-serif'; g.fillText('BUKTI AWAL SAINS OTAK', w / 2, 462);
 });
 const liveTex = tex(768, 512, (g, w, h) => {
