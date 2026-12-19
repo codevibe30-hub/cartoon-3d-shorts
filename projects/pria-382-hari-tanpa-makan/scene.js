@@ -371,12 +371,12 @@ const waveAt = t => 28 + 16 * Math.sin(t * 7.5);
 const lineAt = i => LINES[i - 1];
 const shots = [];
 function shot(from, to, camA, camB, lookA, lookB, zoom, actFn, fade = 0.2) {
-  const z2 = {start: (zoom.start || 1) * 0.86, creep: (zoom.creep || 0) * 0.6,
+  const z2 = {start: (zoom.start || 1) * 0.98, creep: (zoom.creep || 0) * 0.6,
               punches: (zoom.punches || []).map(([a, b, c]) => [a, b * 0.5, c])};
   shots.push({from, to, fade, zoom: z2, focusOn: () => lookB,
     camera(t, k) {
       const e = smooth(k);
-      const cp = mix(camA, camB, e); cp[2] += 1.25;
+      const cp = mix(camA, camB, e); cp[2] += 0.55;
       camera.position.set(...cp);
       camera.lookAt(...mix(lookA, lookB, e));
       for (const p of allPeople) L.face(p);
