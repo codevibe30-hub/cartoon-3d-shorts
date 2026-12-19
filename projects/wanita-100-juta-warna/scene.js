@@ -46,7 +46,7 @@ const signTex = (word, sub, bg = PURPLE, fg = '#ffffff') => tex(1024, 384, (g, w
   g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.ellipse(w * 0.25, h * 0.2, w * 0.4, h * 0.22, -0.3, 0, 7); g.fill();
   for (let i = 0; i < 8; i++) { g.fillStyle = RAINBOW[i]; g.fillRect(i * w / 8, h - 26, w / 8, 26); }
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = fg;
-  g.font = '900 138px "Arial Rounded MT Bold","Arial Black","DejaVu Sans",sans-serif';
+  g.font = `900 ${word.length > 9 ? 92 : 138}px "Arial Rounded MT Bold","Arial Black","DejaVu Sans",sans-serif`;
   g.fillText(word, w / 2, sub ? h * 0.34 : h * 0.48);
   if (sub) { g.font = '900 62px "Arial Rounded MT Bold","Arial Black","DejaVu Sans",sans-serif'; g.fillStyle = GOLD; g.fillText(sub, w / 2, h * 0.72); }
   line(g, 10, 10, w - 10, 10, 8); line(g, w - 10, 10, w - 10, h - 10, 10); line(g, w - 10, h - 10, 10, h - 10, 8); line(g, 10, h - 10, 10, 10, 8);
@@ -84,8 +84,8 @@ const conesTex = tex(768, 768, (g, w, h) => {
   cone(w * 0.74 - 135, 400, BLUE); cone(w * 0.74 - 45, 400, GREEN); cone(w * 0.74 + 45, 400, '#f07f13'); cone(w * 0.74 + 135, 400, RED);
   g.strokeStyle = GOLD; g.lineWidth = 12; g.beginPath(); g.arc(w * 0.74 + 45, 400, 118, 0, 7); g.stroke();
   g.fillStyle = GOLD; g.font = '900 58px "DejaVu Sans",sans-serif'; g.fillText('EKSTRA!', w * 0.74 + 45, 610);
-  g.fillStyle = '#ffffff'; g.font = '900 46px "DejaVu Sans",sans-serif';
-  g.fillText('1 JUTA WARNA', w * 0.27, 680); g.fillStyle = GOLD; g.fillText('100 JUTA WARNA', w * 0.74, 680);
+  g.fillStyle = '#ffffff'; g.font = '900 36px "DejaVu Sans",sans-serif';
+  g.fillText('1 JUTA WARNA', w * 0.25, 680); g.fillStyle = GOLD; g.fillText('100 JUTA WARNA', w * 0.75, 680);
 });
 const spectrumTex = tex(768, 768, (g, w, h) => {
   g.fillStyle = '#160b33'; g.fillRect(0, 0, w, h);
@@ -220,7 +220,7 @@ function clockUnit(x, y, z) {
 const orbs = [];
 function colorOrbs(cx, cy, cz, n = 14, spread = 2.6) {
   for (let i = 0; i < n; i++) {
-    const o = sph(0.09 + (i % 3) * 0.035, new THREE.MeshBasicMaterial({color: RAINBOW[i % 8], toneMapped: false}),
+    const o = sph(0.045 + (i % 3) * 0.02, new THREE.MeshBasicMaterial({color: RAINBOW[i % 8], toneMapped: false}),
       [cx + Math.sin(i * 2.4) * spread * 0.5, cy + Math.cos(i * 1.7) * 0.8, cz + Math.cos(i * 3.1) * 0.7]);
     o.material.color.multiplyScalar(1.15);
     o.userData = {x: o.position.x, y: o.position.y, z: o.position.z, ph: i * 1.37};
@@ -301,9 +301,9 @@ for (let i = 0; i < 34; i++) {
 }
 // bangku taman + jalan setapak
 for (let i = 0; i < 3; i++) box(1.9, 0.09, 0.3, M.wood, [-10.2, 0.52, -1.75 + i * 0.02], 0.03, [0, 0, 0]);
-box(1.9, 0.5, 0.09, M.wood, [-10.2, 0.95, -1.95], 0.03, [-0.15, 0, 0]);
+box(1.9, 0.34, 0.09, M.wood, [-10.2, 0.85, -1.95], 0.03, [-0.15, 0, 0]);
 for (const sx of [-1, 1]) cyl(0.04, 0.04, 0.52, M.dark, [-10.2 + sx * 0.8, 0.26, -1.72]);
-for (let i = 0; i < 5; i++) cyl(0.42, 0.46, 0.05, paint({color: '#e8dcc4', roughness: 0.7}), [-10.2 + Math.sin(i * 1.4) * 0.35, 0.025, 1.9 - i * 0.72], [0, 0, 0], 26);
+for (let i = 0; i < 5; i++) cyl(0.29, 0.33, 0.05, paint({color: '#e8dcc4', roughness: 0.7}), [-10.2 + Math.sin(i * 1.4) * 0.35, 0.025, 1.9 - i * 0.72], [0, 0, 0], 26);
 // bayangan mosaik di tanah
 const shadowTex = tex(512, 512, (g, w, h) => {
   g.clearRect(0, 0, w, h);
@@ -341,11 +341,8 @@ const irisTex = tex(512, 512, (g, w, h) => {
   g.fillStyle = '#14101f'; g.beginPath(); g.arc(w/2, h/2, 78, 0, 7); g.fill();
   g.fillStyle = 'rgba(255,255,255,0.9)'; g.beginPath(); g.arc(w/2 - 52, h/2 - 58, 34, 0, 7); g.fill();
 });
-const iris = add(new THREE.CircleGeometry(0.42, 44), new THREE.MeshBasicMaterial({map: irisTex, toneMapped: false}), [0, 0, 0.72], [0, 0, 0], false);
+const iris = add(new THREE.CircleGeometry(0.42, 44), new THREE.MeshBasicMaterial({map: irisTex, toneMapped: false}), [0, 0, 0.8], [0, 0, 0], false);
 eyeGroup.add(iris);
-for (let i = 0; i < 5; i++) { const a = -0.7 + i * 0.35;
-  const vein = cyl(0.016, 0.016, 0.5, paintOf(RED), [0, 0, 0], [0, 0, a + Math.PI / 2]);
-  vein.position.set(Math.sin(a) * 0.58, Math.cos(a) * 0.58, 0.55); eyeGroup.add(vein); }
 desk(12.3, -1.1);
 cabinet(13.9, -2.9);
 const plant2 = plant(6.6, -2.7, 0.95);
@@ -388,8 +385,8 @@ const scientistLooks = {seed: 97, hair: '#4a4a55', top: BLUE, topShade: '#1d52a8
                         holding: 'none', buttons: false, coat: true, pants: '#2a2438', shoes: '#8a5426', stubble: true};
 const concetta = L.person(concettaLooks, [0.55, 0, -0.55], 1.68, 0.16);
 const visitor = L.person(visitorLooks, [-1.55, 0, -0.35], 1.8, 0.16);
-const concettaGarden = L.person(concettaLooks, [-10.0, 0, -0.25], 1.68, 0.16);
-const visitorGarden = L.person(visitorLooks, [-11.45, 0, -0.1], 1.8, 0.16);
+const concettaGarden = L.person(concettaLooks, [-9.9, 0, -0.05], 1.68, 0.16);
+const visitorGarden = L.person(visitorLooks, [-12.35, 0, -0.55], 1.8, 0.16);
 const concettaLab = L.person(concettaLooks, [9.85, 0, -0.4], 1.68, 0.16);
 const researcher = L.person(researcherLooks, [11.35, 0, -0.55], 1.7, 0.16);
 const scientist = L.person(scientistLooks, [12.35, 0, -0.35], 1.76, 0.16);
@@ -427,12 +424,12 @@ const S = (i, a, b, camA, camB, lookA, lookB, zoom, fn) => {
 };
 // 1 hook taman: daun/pohon warna, Concetta jalan masuk frame 0 bergerak
 S(1, 0, 0.55, [-12.3, 1.7, 3.5], [-11.2, 1.55, 3.2], [-11.3, 1.3, -1.2], [-10.4, 1.15, -0.7], {start: 1.02, creep: 0.12},
-  (t, k) => { concettaGarden.position.x = mix([-11.6], [-10.0], smooth(k))[0];
+  (t, k) => { concettaGarden.position.x = mix([-11.05], [-9.9], smooth(k))[0];
     pose(concettaGarden, t, {face: 'happy', walk: t * 8.5}); pose(visitorGarden, t, {face: 'smirk', phase: 2}); });
 S(1, 0.55, 1, [-11.2, 1.55, 3.2], [-10.2, 1.45, 2.55], [-10.4, 1.15, -0.7], [-10.0, 1.2, -0.6], {start: 1.1, creep: 0.1, punches: [[lineAt(1).start + 2.4, 0.35, 0.4]]},
   (t) => { pose(concettaGarden, t, {face: 'happy', reach: [-11.3, 1.9, -1.6]}); pose(visitorGarden, t, {face: 'shock', phase: 2}); });
 // 2 studio papan 100 juta crane
-S(2, 0, 0.55, [-1.7, 1.3, 3.9], [-0.5, 2.5, 4.2], [-0.4, 1.15, -0.9], [0.3, 1.9, -1.6], {start: 0.94, creep: 0.06},
+S(2, 0, 0.55, [-1.7, 1.3, 3.9], [-0.5, 2.5, 4.2], [-0.4, 1.15, -0.9], [0.3, 1.9, -1.6], {start: 1.1, creep: 0.06},
   (t) => { pose(concetta, t, {face: 'happy', wave: waveAt(t)}); pose(visitor, t, {face: 'shock', phase: 2}); });
 S(2, 0.55, 1, [-0.5, 2.5, 4.2], [0.4, 1.55, 3.2], [0.3, 1.9, -1.6], [0.45, 1.15, -0.8], {start: 1.0, creep: 0.1, punches: [[lineAt(2).start + 2.6, 0.3, 0.4]]},
   (t) => { pose(concetta, t, {face: 'happy', reach: [1.7, 1.9, -2.0]}); pose(visitor, t, {face: 'shock', phase: 2, wave: waveAt(t + 0.4) * 0.5}); });
@@ -461,7 +458,7 @@ S(8, 0, 0.55, [0.2, 1.55, 3.3], [1.2, 1.6, 2.2], [0.7, 1.2, -1.0], [1.5, 1.5, -1
 S(8, 0.55, 1, [1.2, 1.6, 2.2], [0.1, 1.6, 3.6], [1.5, 1.5, -1.7], [0.2, 1.2, -0.8], {start: 1.65, creep: -0.5},
   (t) => { pose(concetta, t, {face: 'happy', wave: waveAt(t)}); pose(visitor, t, {face: 'shock', phase: 2, wave: waveAt(t + 0.4)}); });
 // 9 daun lapisan warna taman tracking
-S(9, 0, 1, [-12.6, 1.65, 3.3], [-10.9, 1.5, 3.0], [-11.4, 1.2, -0.9], [-10.4, 1.15, -0.7], {start: 1.02, creep: 0.12, punches: [[lineAt(9).start + 2.2, 0.3, 0.4]]},
+S(9, 0, 1, [-11.9, 1.65, 3.4], [-10.2, 1.5, 3.0], [-10.8, 1.2, -0.8], [-9.95, 1.15, -0.6], {start: 1.02, creep: 0.12, punches: [[lineAt(9).start + 2.2, 0.3, 0.4]]},
   (t) => { pose(concettaGarden, t, {face: 'happy', walk: t * 7.5, reach: [-12.2, 1.8, -1.7]}); pose(visitorGarden, t, {face: 'shock', phase: 2}); });
 // 10 bayangan mosaik dolly rendah
 S(10, 0, 0.55, [-12.5, 0.75, 2.7], [-11.7, 0.95, 2.2], [-11.5, 0.45, 0.2], [-11.3, 0.7, -0.2], {start: 1.12, creep: 0.1},
