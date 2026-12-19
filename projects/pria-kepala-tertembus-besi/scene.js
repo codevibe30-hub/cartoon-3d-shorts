@@ -164,10 +164,10 @@ function brain(x, y, z, s = 1) {
   const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s); scene.add(g);
   g.add(sph(0.68, paintOf('#f2a7bb'), [0.08, 0.05, 0], [1.3, 0.92, 0.82]));
   g.add(sph(0.42, paintOf('#f08c3c'), [-0.62, 0.12, 0.12], [0.85, 0.95, 0.8]));
-  for (let i = 0; i < 8; i++) {
-    const a = i / 8 * Math.PI;
-    g.add(sph(0.2, paintOf(i % 2 ? '#f6bcc9' : '#e87f9c'),
-      [Math.cos(a) * 0.72 + 0.05, Math.sin(a) * 0.5 + 0.18, 0.28]));
+  for (let i = 0; i < 6; i++) {
+    const a = 0.35 + i / 6 * (Math.PI - 0.7);
+    g.add(sph(0.17, paintOf(i % 2 ? '#f6bcc9' : '#e87f9c'),
+      [Math.cos(a) * 0.78 + 0.05, Math.sin(a) * 0.52 + 0.12, 0.34]));
   }
   for (let i = 0; i < 5; i++)
     g.add(sph(0.15, paintOf('#f6bcc9'), [-0.45 + i * 0.3, 0.42 - Math.abs(i - 2) * 0.09, 0.42]));
@@ -453,7 +453,7 @@ function world(t) {
   cart.ox.rotation.y = Math.sin(t * 0.8) * 0.08;
   const breathe = 1 + Math.sin(t * 2.1) * 0.035;
   brainBig.scale.set(0.88 * breathe, 0.88 * breathe, 0.88);
-  brainBig.rotation.y = Math.sin(t * 1.1) * 0.18;
+  brainBig.rotation.y = Math.sin(t * 1.1) * 0.07;
   caseMuseum.skull.rotation.y = Math.sin(t * 1.2) * 0.22;
   caseMuseum.rod.rotation.z = 0.42 + Math.sin(t * 1.7) * 0.03;
   wheel1.rotation.z = t * 0.55; wheel2.rotation.z = -t * 0.45;
