@@ -307,7 +307,7 @@ const guinTex = tex(768, 512, (g, w, h) => {
 });
 // ---------- AREA 1: ruang bayi RS (x=0) ----------
 room(0, paint({map: wallTex('#f2e2da', RED)}));
-signBoard('JANTUNG DI LUAR DADA', 'DETAKNYA TERLIHAT', '#7a1f2b', 0, 2.8, -3.22);
+signBoard('JANTUNG DI LUAR DADA', 'DETAKNYA TERLIHAT', '#7a1f2b', 0, 2.72, -3.22);
 const inc1 = incubator(-1.85, -2.1);
 const heartBig = heartUnit(1.35, 1.7, -2.0, 1.12);
 box(0.8, 0.72, 0.6, M.woodDark, [1.35, 0.36, -2.0], 0.03);
@@ -319,9 +319,9 @@ puff(-1.85, 1.8, -1.9, '#ffe2a8', 8, 0.8);
 L.dust(45, [-3.5, 0.3, -3], [3.5, 3.3, 1.2], '#ffd9d9', 0.02, 0.35);
 // ---------- AREA 2: ruang operasi (x=-10) ----------
 room(-10, paint({map: wallTex('#dcecea', TEAL)}));
-signBoard('TANPA TULANG DADA', 'JANTUNG DITUTUP KULIT', '#0d4d54', -10, 2.8, -3.22);
+signBoard('TANPA TULANG DADA', 'JANTUNG DITUTUP KULIT', '#0d4d54', -10, 2.72, -3.22);
 const table2 = opTable(-10.6, -2.15);
-const lamp2 = opLamp(-10.6, 2.72, -2.4);
+const lamp2 = opLamp(-11.45, 2.72, -2.4);
 const vent2 = ventilator(-13.1, -2.2);
 const monOps = monitor(-7.55, 2.35, -2.8, opsTex, 1.15);
 const heartOp = heartUnit(-8.35, 1.1, -1.8, 0.72);
@@ -331,7 +331,7 @@ puff(-10.6, 2.1, -1.85, '#a8e6ff', 9, 0.85);
 L.dust(45, [-13.5, 0.3, -3], [-6.5, 3.3, 1.2], '#a8e6ff', 0.02, 0.35);
 // ---------- AREA 3: lapangan sekolah (x=10) ----------
 room(10, paint({map: wallTex('#e4eed8', GREEN)}));
-signBoard('PELAT PELINDUNG', 'DI DALAM BAJU', '#2a5a32', 10, 2.8, -3.22);
+signBoard('PELAT PELINDUNG', 'DI DALAM BAJU', '#2a5a32', 10, 2.72, -3.22);
 const bike3 = bike(7.95, -2.15);
 const hoop3 = hoop(12.5, -2.55);
 const ball3 = basketBall(11.35, 0.3, -1.5);
@@ -342,7 +342,7 @@ puff(10.15, 2.4, -2.2, '#d9f2c9', 9, 0.9);
 L.dust(45, [6.5, 0.3, -3], [13.5, 3.3, 1.2], '#d9f2c9', 0.02, 0.35);
 // ---------- AREA 4: bengkel pipa Philadelphia (x=20) ----------
 room(20, paint({map: wallTex('#e8e0d2', ORANGE)}));
-signBoard('PHILADELPHIA', 'KERJA KONSTRUKSI PIPA', '#7a3d10', 20, 2.8, -3.22);
+signBoard('PHILADELPHIA', 'KERJA KONSTRUKSI PIPA', '#7a3d10', 20, 2.72, -3.22);
 const pipes4 = pipes(17.95, -2.35);
 const wrench4 = wrench(22.5, 1.75, -2.5);
 const trophy4 = trophy(22.35, 0.8, -2.2, 1.1);
@@ -387,7 +387,7 @@ const allPeople = [chrisRoom, motherRoom, doctorRoom, nurseRoom, chrisOp, doctor
                    chrisSchool, friendSchool, motherSchool, nurseSchool, chrisWork, workerWork, motherWork, doctorWork];
 // jantung kecil di dada luar tiap Christopher, berdenyut mengikuti posisi
 const chestHearts = [chrisRoom, chrisOp, chrisSchool, chrisWork].map(p => {
-  const h = heartUnit(p.position.x, 0.92, -0.08, 0.19);
+  const h = heartUnit(p.position.x, 0.76, -0.08, 0.155);
   return {person: p, group: h};
 });
 const blinkAt = (t, off = 0) => ((t + off) % 3.1) < 0.09;
@@ -520,7 +520,7 @@ function world(t) {
     h.group.scale.set(s, s, s);
   }
   for (const c of chestHearts) {
-    c.group.position.set(c.person.position.x, 0.92 + Math.sin(t * 2.6) * 0.015, -0.08);
+    c.group.position.set(c.person.position.x, 0.76 + Math.sin(t * 2.6) * 0.015, -0.08);
   }
   inc1.position.y = Math.sin(t * 1.8) * 0.012;
   lamp2.rotation.z = Math.sin(t * 1.1) * 0.04;
