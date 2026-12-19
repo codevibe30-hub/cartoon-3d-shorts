@@ -111,7 +111,7 @@ function bedUnit(x, z, blanket) {
 function alarmClock(x, y, z, s = 1) {
   const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s); scene.add(g);
   for (const sx of [-0.42, 0.42]) {
-    const bell = sph(0.24, M.gold, [sx, 0.52, 0], [1, 0.75, 0.8]); bell.rotation.z = sx > 0 ? -0.5 : 0.5;
+    const bell = sph(0.24, M.gold, [sx, 0.52, 0], [1, 0.75, 0.8]); bell.rotation.z = sx > 0 ? -0.5 : 0.5; g.add(bell);
     g.add(cyl(0.035, 0.035, 0.34, M.chrome, [sx * 0.8, 0.36, 0], [0, 0, sx > 0 ? 0.6 : -0.6]));
     g.add(cyl(0.04, 0.04, 0.36, M.dark, [sx * 0.75, -0.62, 0], [0, 0, sx > 0 ? -0.35 : 0.35]));
   }
@@ -318,7 +318,7 @@ box(0.85, 0.75, 0.6, M.woodDark, [1.55, 0.38, -1.85], 0.03);
 moonWindow(-3.15, 2.35, -3.24);
 const cal1 = calendarWall(2.35, 2.5, -3.24);
 const monHours = monitor(2.85, 1.15, -2.75, hoursTex, 1.1);
-sodaCan(-0.35, 0, -1.55); sodaCan(-0.05, 0, -1.75, TEAL); sodaCan(0.55, 0.76, -1.85, PURPLE);
+sodaCan(-0.35, 0, -1.55); sodaCan(-0.05, 0, -1.75, TEAL); sodaCan(1.15, 0.76, -1.7, PURPLE);
 const note1 = musicNote(-3.3, 1.35, -1.7, PINK);
 const note2 = musicNote(-2.85, 1.75, -1.85, GOLD);
 const clock1 = clockUnit(3.45, 3.15, -3.24);
@@ -344,8 +344,8 @@ signBoard('DIAWASI PENELITI', 'DARI STANFORD', '#0d4d54', 10, 2.98, -3.22);
 const pin = pinball(8.35, -2.05);
 const hoopUnit = hoop(12.45, -2.55);
 const ball1 = basketBall(11.35, 0.3, -1.55);
-const monEeg = monitor(10.15, 2.25, -2.85, eegTex, 1.25);
-cyl(0.05, 0.05, 1.6, M.chrome, [10.15, 0.8, -2.85]);
+const monEeg = monitor(10.15, 2.02, -2.85, eegTex, 1.25);
+cyl(0.05, 0.05, 1.45, M.chrome, [10.15, 0.72, -2.85]);
 const clip3 = clipboard(12.6, 1.55, -2.6);
 const shower = showerUnit(7.15, -2.45);
 const clock3 = clockUnit(7.0, 3.15, -3.24);
@@ -358,7 +358,7 @@ const bed4 = bedUnit(19.55, -2.15, PURPLE);
 const alarm4 = alarmClock(22.35, 1.5, -1.9, 0.95);
 box(0.8, 0.72, 0.6, M.woodDark, [22.35, 0.36, -1.9], 0.03);
 moonWindow(17.15, 2.35, -3.24);
-const monStop = monitor(22.55, 2.5, -2.8, stopTex, 1.15);
+const monStop = monitor(22.3, 2.5, -2.8, stopTex, 1.15);
 const zzz = zzzSign(19.3, 2.05, -1.75);
 const trophy4 = trophy(17.55, 0.8, -2.2, 1.0);
 box(0.9, 0.8, 0.65, M.woodDark, [17.55, 0.4, -2.2], 0.03);
@@ -451,7 +451,7 @@ S(6, 0, 1, [-11.9, 1.65, 3.4], [-10.5, 1.55, 3.0], [-11.3, 1.25, -0.95], [-10.2,
 S(7, 0, 1, [-9.3, 1.9, 2.6], [-8.5, 1.95, 1.9], [-8.9, 1.7, -1.4], [-8.35, 1.9, -2.2], {start: 0.94, creep: 0.1},
   (t) => { friendSchool.position.x = -11.55; pose(friend2School, t, {face: 'smirk', phase: 5, reach: [-8.2, 2.05, -2.9]}); pose(randySchool, t, {face: 'tired'}); });
 // 8 soda, mandi dingin, musik keras: kamar
-S(8, 0, 1, [-2.8, 1.65, 3.3], [-1.7, 1.55, 2.9], [-2.3, 1.25, -1.0], [-1.4, 1.25, -0.95], {start: 0.96, creep: 0.12, punches: [[lineAt(8).start + 2.0, 0.4, 0.45]]},
+S(8, 0, 1, [-2.3, 1.65, 3.5], [-1.3, 1.55, 3.1], [-1.9, 1.35, -1.0], [-1.0, 1.35, -0.95], {start: 0.96, creep: 0.12, punches: [[lineAt(8).start + 2.0, 0.4, 0.45]]},
   (t) => { pose(friend2Room, t, {face: 'happy', phase: 5, wave: waveAt(t)}); pose(randyRoom, t, {face: 'tired', tilt: 4}); });
 // 9 hari kedua mata sulit fokus
 S(9, 0, 1, [-1.2, 1.65, 3.2], [-0.3, 1.55, 2.8], [-0.8, 1.3, -0.9], [0.0, 1.3, -0.9], {start: 0.96, creep: 0.12},
@@ -460,7 +460,7 @@ S(9, 0, 1, [-1.2, 1.65, 3.2], [-0.3, 1.55, 2.8], [-0.8, 1.3, -0.9], [0.0, 1.3, -
 S(10, 0, 1, [0.7, 1.65, 3.3], [1.5, 1.55, 2.9], [0.4, 1.25, -0.9], [1.2, 1.25, -0.9], {start: 0.95, creep: 0.12},
   (t) => { pose(randyRoom, t, {face: 'angry', tilt: 5}); pose(reporterRoom, t, {face: 'shock', phase: 4}); pose(friendRoom, t, {face: 'shock', phase: 3}); });
 // 11 hari keempat halusinasi: kalender + bulan
-S(11, 0, 1, [-2.9, 1.9, 3.4], [-1.8, 1.8, 3.0], [-2.4, 1.6, -1.2], [-1.5, 1.55, -1.1], {start: 0.94, creep: 0.1, punches: [[lineAt(11).start + 1.8, 0.45, 0.45]]},
+S(11, 0, 1, [-2.4, 1.9, 3.6], [-1.4, 1.8, 3.2], [-2.0, 1.65, -1.2], [-1.1, 1.6, -1.1], {start: 0.94, creep: 0.1, punches: [[lineAt(11).start + 1.8, 0.45, 0.45]]},
   (t) => { pose(randyRoom, t, {face: 'shock', tilt: 8, reach: [-2.6, 2.1, -2.6]}); pose(friend2Room, t, {face: 'shock', phase: 5}); });
 // 12 mengira pemain sepak bola: basket lab
 S(12, 0, 1, [11.3, 1.7, 3.4], [12.2, 1.6, 3.0], [11.6, 1.35, -1.0], [12.3, 1.4, -1.1], {start: 0.96, creep: 0.12},
@@ -470,9 +470,9 @@ S(13, 0, 1, [10.2, 1.65, 3.3], [11.1, 1.55, 2.9], [10.6, 1.25, -0.95], [11.2, 1.
   (t, k) => { dementLab.position.x = mix([12.1], [11.05], smooth(k))[0];
     pose(dementLab, t, {face: 'smirk', phase: 2, walk: t * 7}); pose(randyLab, t, {face: 'tired'}); });
 // 14 dokter angkatan laut memeriksa: zoom EEG
-S(14, 0, 0.55, [9.75, 2.05, 1.9], [10.25, 2.25, -0.3], [9.9, 1.95, -1.5], [10.15, 2.25, -2.85], {start: 0.9, creep: 0.05, punches: [[lineAt(14).start + 1.6, 0.65, 0.5]]},
-  (t) => { dementLab.position.x = 11.05; pose(navyLab, t, {face: 'happy', phase: 6, reachL: [10.3, 2.1, -2.6]}); });
-S(14, 0.55, 1, [10.25, 2.25, -0.3], [10.6, 1.65, 3.5], [10.15, 2.25, -2.85], [10.5, 1.3, -0.95], {start: 1.45, creep: -0.5},
+S(14, 0, 0.55, [9.75, 1.95, 2.1], [10.25, 2.05, 0.25], [9.9, 1.85, -1.5], [10.15, 2.02, -2.85], {start: 0.9, creep: 0.05, punches: [[lineAt(14).start + 1.6, 0.65, 0.5]]},
+  (t) => { dementLab.position.x = 11.05; pose(navyLab, t, {face: 'happy', phase: 6, reachL: [10.3, 1.9, -2.6]}); });
+S(14, 0.55, 1, [10.25, 2.05, 0.25], [10.6, 1.65, 3.5], [10.15, 2.02, -2.85], [10.5, 1.3, -0.95], {start: 1.45, creep: -0.5},
   (t) => { pose(randyLab, t, {face: 'tired'}); pose(dementLab, t, {face: 'happy', phase: 2}); });
 // 15 pinball + basket supaya tidak tertidur
 S(15, 0, 1, [7.6, 1.75, 3.2], [8.6, 1.65, 2.8], [8.0, 1.45, -1.1], [8.7, 1.45, -1.1], {start: 0.96, creep: 0.12},
@@ -500,14 +500,14 @@ S(22, 0, 1, [19.3, 1.65, 3.4], [20.6, 1.55, 3.0], [19.7, 1.25, -0.95], [20.8, 1.
   (t, k) => { randyHome.position.x = mix([19.7], [20.8], smooth(k))[0];
     pose(randyHome, t, {face: 'happy', walk: t * 7.5, wave: waveAt(t) * 0.6}); pose(dementHome, t, {face: 'happy', phase: 2}); });
 // 23 otak mengejar tidur dalam + mimpi: zoom EEG lab
-S(23, 0, 0.55, [9.75, 2.05, 1.9], [10.25, 2.25, -0.3], [9.9, 1.95, -1.5], [10.15, 2.25, -2.85], {start: 0.9, creep: 0.05, punches: [[lineAt(23).start + 1.8, 0.65, 0.5]]},
-  (t) => { pose(dementLab, t, {face: 'smirk', phase: 2, reach: [10.0, 2.1, -2.6]}); });
-S(23, 0.55, 1, [10.25, 2.25, -0.3], [20.2, 1.65, 3.6], [10.15, 2.25, -2.85], [20.2, 1.3, -0.95], {start: 1.45, creep: -0.5},
+S(23, 0, 0.55, [9.75, 1.95, 2.1], [10.25, 2.05, 0.25], [9.9, 1.85, -1.5], [10.15, 2.02, -2.85], {start: 0.9, creep: 0.05, punches: [[lineAt(23).start + 1.8, 0.65, 0.5]]},
+  (t) => { pose(dementLab, t, {face: 'smirk', phase: 2, reach: [10.0, 1.9, -2.6]}); });
+S(23, 0.55, 1, [10.25, 2.05, 0.25], [20.2, 1.65, 3.6], [10.15, 2.02, -2.85], [20.2, 1.3, -0.95], {start: 1.45, creep: -0.5},
   (t) => { randyHome.position.x = 20.65; pose(randyHome, t, {face: 'happy'}); pose(friendHome, t, {face: 'happy', phase: 3}); });
 // 24 Guinness stop 1997 zoom monitor
-S(24, 0, 0.55, [22.15, 2.3, 1.8], [22.65, 2.5, -0.3], [22.3, 2.2, -1.5], [22.55, 2.5, -2.8], {start: 0.9, creep: 0.05, punches: [[lineAt(24).start + 1.8, 0.65, 0.5]]},
-  (t) => { pose(reporterHome, t, {face: 'shock', phase: 4, reach: [22.4, 2.35, -2.55]}); });
-S(24, 0.55, 1, [22.65, 2.5, -0.3], [20.4, 1.65, 3.6], [22.55, 2.5, -2.8], [20.4, 1.3, -0.95], {start: 1.45, creep: -0.5},
+S(24, 0, 0.55, [21.95, 2.3, 1.8], [22.4, 2.5, -0.3], [22.1, 2.2, -1.5], [22.3, 2.5, -2.8], {start: 0.9, creep: 0.05, punches: [[lineAt(24).start + 1.8, 0.65, 0.5]]},
+  (t) => { pose(reporterHome, t, {face: 'shock', phase: 4, reach: [22.15, 2.35, -2.55]}); });
+S(24, 0.55, 1, [22.4, 2.5, -0.3], [20.4, 1.65, 3.6], [22.3, 2.5, -2.8], [20.4, 1.3, -0.95], {start: 1.45, creep: -0.5},
   (t) => { pose(randyHome, t, {face: 'smirk'}); pose(dementHome, t, {face: 'happy', phase: 2}); });
 // 25 terlalu berbahaya: lebar semua wave
 S(25, 0, 1, [20.1, 1.9, 4.6], [20.15, 2.15, 5.1], [20.1, 1.5, -1.2], [20.15, 1.5, -1.2], {start: 0.95, creep: 0.06},
