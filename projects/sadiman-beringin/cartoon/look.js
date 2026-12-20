@@ -291,7 +291,11 @@ composer.addPass(new OutputPass());
 const out = document.createElement('canvas'); out.id = 'frame'; window.FRAME = out; out.width = W; out.height = H;
 const og = out.getContext('2d');
 function caption(text) {
-  og.font = '900 92px "Arial Rounded MT Bold", "Nunito", "Arial Black", "Segoe UI Black", "DejaVu Sans", sans-serif'; og.textAlign = 'center'; og.textBaseline = 'middle';
+  let capSize = 92;
+  const capFont = () => `900 ${capSize}px "Arial Rounded MT Bold", "Nunito", "Arial Black", "Segoe UI Black", "DejaVu Sans", sans-serif`;
+  og.font = capFont();
+  while (og.measureText(text).width > W * 0.92 && capSize > 40) { capSize -= 4; og.font = capFont(); }
+  og.textAlign = 'center'; og.textBaseline = 'middle';
   const x = W / 2, y = H * 0.7;
   og.shadowColor = 'rgba(0,0,0,0.55)'; og.shadowBlur = 18; og.shadowOffsetY = 6;
   og.lineWidth = 12; og.strokeStyle = '#141414'; og.lineJoin = 'round'; og.strokeText(text, x, y);

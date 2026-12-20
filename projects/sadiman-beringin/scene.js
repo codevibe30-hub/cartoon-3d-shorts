@@ -79,8 +79,7 @@ function ground(cx, texture, rough = 0.85) {
 }
 function hills(cx, color, color2) {
   for (const [dx, r, h, c] of [[-3.6, 3.4, 2.6, color2], [0.4, 4.4, 3.4, color], [3.9, 3.2, 2.4, color2]]) {
-    const m = cone(r, h, paint({color: c, roughness: 0.85}), [cx + dx, h / 2 - 0.15, -3.9], 36);
-    m.scale.z = 0.55;
+    sph(r, paint({color: c, roughness: 0.85}), [cx + dx, -r + h, -4.1], [1.15, 1, 0.5]);
   }
 }
 function tree(x, z, s = 1, leafMat = M.leaf, bare = false) {
@@ -345,7 +344,7 @@ const sadimanOld = {...sadimanYoung, seed: 12, hair: '#e8e4da'};
 const neighborA = {seed: 21, hair: '#17131f', top: '#2b6fd6', topShade: '#1d52a8', apron: null, hat: false,
   face: 'smirk', holding: 'none', buttons: false, zip: true, pants: '#2a2438', shoes: '#f2f2f2'};
 const neighborB = {seed: 22, hair: '#4a2e1a', top: '#e8a83c', topShade: '#c07f24', apron: null, hat: true,
-  face: 'smirk', holding: 'none', buttons: false, pants: '#7a4f26', shoes: '#f2f2f2'};
+  face: 'smirk', holding: 'none', buttons: false, caping: true, pants: '#7a4f26', shoes: '#f2f2f2'};
 const womanA = {seed: 31, hair: '#241a12', top: '#c94f8e', topShade: '#a03c70', apron: '#f5e3c2', apronShade: '#d9c49a',
   hat: false, face: 'happy', holding: 'none', buttons: false, pants: '#5a2e4a', shoes: '#f2f2f2', longHair: true, flour: false};
 const kidA = {seed: 41, hair: '#17131f', top: '#35b463', topShade: '#27854a', apron: null, hat: false,
@@ -353,7 +352,7 @@ const kidA = {seed: 41, hair: '#17131f', top: '#35b463', topShade: '#27854a', ap
 const kidB = {seed: 42, hair: '#241a12', top: '#ffd23c', topShade: '#d9ae1e', apron: null, hat: false,
   face: 'happy', holding: 'none', buttons: false, pants: '#c94f38', shoes: '#2b6fd6', longHair: true};
 const trader = {seed: 51, hair: '#3a2a1a', top: '#0e7c86', topShade: '#0a5c64', apron: '#e9d6b4', apronShade: '#c9ad84',
-  hat: true, face: 'smirk', holding: 'none', buttons: false, pants: '#2a2438', shoes: '#5a4028', flour: false};
+  hat: false, caping: true, face: 'smirk', holding: 'none', buttons: false, pants: '#2a2438', shoes: '#5a4028', flour: false};
 
 const P = {};
 P.sadA = L.person(sadimanYoung, [-0.75, 0, -0.3], 1.72, 0.16);
@@ -416,7 +415,7 @@ S(1, 0.55, 1, [1.9, 1.55, 3.2], [1.55, 1.5, 2.7], [1.6, 1.1, -0.5], [1.7, 1.1, -
   t => { pose(P.sadA, t, {face: 'tired', lean: 5, reach: [0.15, 0.5, -0.35]});
          pose(P.nA1, t, {...laugh(t), phase: 2}); pose(P.nB1, t, {...laugh(t + 0.4), phase: 4}); });
 // L2 perkenalan desa
-S(2, 0, 0.55, [9.7, 1.9, 4.4], [10.6, 1.75, 3.8], [11.6, 1.15, -0.8], [11.4, 1.1, -0.7], Z(0.98, 0.1),
+S(2, 0, 0.55, [9.9, 1.95, 4.8], [10.7, 1.8, 4.25], [11.7, 1.15, -0.8], [11.5, 1.1, -0.7], Z(0.98, 0.1),
   t => { P.sadB.position.x = mix([10.2], [11.1], smooth(Math.min(1, (t - lineAt(2).start) / 2)))[0];
          pose(P.sadB, t, {face: 'happy', walk: t * 8}); pose(P.wB, t, {face: 'happy', phase: 2}); });
 S(2, 0.55, 1, [11.9, 1.6, 3.3], [11.35, 1.5, 2.8], [11.3, 1.15, -0.6], [11.15, 1.15, -0.55], Z(1.1, 0.1),
@@ -424,7 +423,7 @@ S(2, 0.55, 1, [11.9, 1.6, 3.3], [11.35, 1.5, 2.8], [11.3, 1.15, -0.6], [11.15, 1
 // L3 hijau ditebang kebakaran
 S(3, 0, 0.5, [22.2, 1.8, 4.2], [23.0, 1.7, 3.7], [23.8, 1.25, -1.2], [23.9, 1.2, -1.1], Z(0.98, 0.08),
   t => pose(P.sadC, t, {face: 'happy', reach: [22.6, 1.8, -1.5]}));
-S(3, 0.5, 1, [25.4, 1.65, 3.6], [24.7, 1.55, 3.1], [24.6, 1.1, -0.9], [24.3, 1.05, -0.8], Z(1.06, 0.1, [[lineAt(3).start + 3.2, 0.3, 0.4]]),
+S(3, 0.5, 1, [25.6, 1.8, 4.3], [24.9, 1.7, 3.8], [24.2, 1.15, -0.9], [24.0, 1.1, -0.85], Z(1.06, 0.1, [[lineAt(3).start + 3.2, 0.3, 0.4]]),
   t => pose(P.sadC, t, {face: 'shock', lean: -4, wave: waveAt(t) * 0.5}));
 // L4 gersang retak
 S(4, 0, 0.55, [-2.6, 2.3, 5.2], [-1.4, 2.0, 4.6], [0.2, 1.0, -1.2], [0.2, 0.95, -1.0], Z(0.94, 0.08),
@@ -432,12 +431,12 @@ S(4, 0, 0.55, [-2.6, 2.3, 5.2], [-1.4, 2.0, 4.6], [0.2, 1.0, -1.2], [0.2, 0.95, 
 S(4, 0.55, 1, [0.9, 0.85, 2.9], [0.35, 0.75, 2.4], [0.15, 0.4, -0.5], [0.1, 0.35, -0.45], Z(1.12, 0.12),
   t => pose(P.sadA, t, {face: 'tired', lean: 8, reach: [0.15, 0.3, -0.35]}));
 // L5 sumur kering
-S(5, 0, 0.55, [14.2, 1.7, 3.6], [13.6, 1.6, 3.1], [13.2, 1.0, -0.8], [13.0, 0.95, -0.75], Z(1.04, 0.1),
+S(5, 0, 0.55, [14.6, 1.8, 4.2], [14.0, 1.7, 3.7], [13.3, 1.05, -0.8], [13.15, 1.0, -0.75], Z(1.04, 0.1),
   t => { pose(P.wB, t, {face: 'tired', lean: 6, reach: [12.9, 0.75, -0.7]}); pose(P.sadB, t, {face: 'tired', phase: 2}); });
 S(5, 0.55, 1, [12.2, 2.2, 2.6], [12.7, 2.0, 2.1], [12.9, 0.7, -0.7], [12.9, 0.65, -0.7], Z(1.15, 0.1),
   t => { pose(P.wB, t, {face: 'shock', phase: 1}); pose(P.sadB, t, {face: 'tired', phase: 3, tilt: 5}); });
 // L6 antre jeriken
-S(6, 0, 0.55, [10.1, 1.65, 3.9], [10.9, 1.55, 3.4], [11.9, 1.05, -0.7], [12.1, 1.0, -0.7], Z(1.0, 0.1),
+S(6, 0, 0.55, [10.3, 1.75, 4.5], [11.0, 1.65, 4.0], [12.0, 1.05, -0.7], [12.1, 1.0, -0.7], Z(1.0, 0.1),
   t => { pose(P.nB2, t, {face: 'tired', walk: t * 5}); pose(P.sadB, t, {face: 'tired', phase: 2, lean: 4});
          pose(P.wB, t, {face: 'tired', phase: 4, reach: [13.9, 0.45, 0.2]}); });
 S(6, 0.55, 1, [13.1, 1.5, 3.2], [12.5, 1.45, 2.8], [12.6, 1.0, -0.6], [12.4, 1.0, -0.55], Z(1.08, 0.1),
@@ -454,7 +453,7 @@ S(8, 0, 0.55, [35.9, 1.55, 3.2], [35.35, 1.5, 2.75], [35.5, 1.15, -0.6], [35.3, 
 S(8, 0.55, 1, [33.9, 2.4, 5.0], [34.6, 2.15, 4.5], [36.0, 1.2, -1.2], [36.1, 1.15, -1.1], Z(0.94, 0.08),
   t => pose(P.sadD, t, {face: 'tired', phase: 2, ...shakeHead(t)}));
 // L9 akar mengikat tanah
-S(9, 0, 0.55, [38.6, 1.15, 3.0], [38.1, 1.05, 2.55], [37.5, 0.8, -1.2], [37.4, 0.75, -1.1], Z(1.1, 0.12),
+S(9, 0, 0.55, [38.4, 1.45, 4.0], [37.9, 1.35, 3.5], [36.9, 0.95, -1.1], [36.8, 0.9, -1.05], Z(1.1, 0.12),
   t => pose(P.sadD, t, {face: 'happy', lean: 5, reach: [36.9, 0.5, -1.3]}));
 S(9, 0.55, 1, [35.2, 1.5, 3.1], [35.7, 1.45, 2.7], [36.2, 1.0, -0.7], [36.3, 0.95, -0.65], Z(1.08, 0.1),
   t => pose(P.sadD, t, {face: 'happy', wave: waveAt(t) * 0.6}));
@@ -469,7 +468,7 @@ S(11, 0, 0.55, [46.4, 1.7, 3.9], [47.1, 1.6, 3.4], [47.9, 1.1, -0.7], [48.0, 1.0
 S(11, 0.55, 1, [48.9, 1.35, 2.9], [48.5, 1.25, 2.45], [48.45, 0.75, 0.1], [48.5, 0.7, 0.15], Z(1.14, 0.12),
   t => { pose(P.sadE, t, {face: 'shock', phase: 1}); pose(P.trE, t, {face: 'smirk', phase: 3, wave: waveAt(t) * 0.4}); });
 // L12 cengkeh vs mistis
-S(12, 0, 0.55, [50.3, 1.65, 3.7], [49.7, 1.55, 3.2], [49.2, 1.1, -0.8], [49.0, 1.05, -0.75], Z(1.02, 0.1),
+S(12, 0, 0.55, [50.5, 1.8, 4.4], [49.9, 1.7, 3.9], [48.9, 1.1, -0.8], [48.75, 1.05, -0.75], Z(1.02, 0.1),
   t => { pose(P.trE, t, {face: 'smirk', reach: [49.7, 0.85, -1.55]}); pose(P.sadE, t, {face: 'tired', phase: 2, tilt: 4}); });
 S(12, 0.55, 1, [47.0, 1.55, 3.2], [47.45, 1.5, 2.75], [47.7, 1.1, -0.4], [47.75, 1.1, -0.35], Z(1.1, 0.1),
   t => { pose(P.sadE, t, {face: 'happy', lean: 4, reach: [47.5, 0.85, 0.35]}); pose(P.trE, t, {face: 'shock', phase: 2}); });
@@ -540,7 +539,7 @@ S(24, 0, 0.55, [70.1, 1.2, 3.1], [70.55, 1.12, 2.7], [70.9, 0.75, -1.0], [71.0, 
 S(24, 0.55, 1, [72.1, 1.4, 3.2], [71.7, 1.35, 2.8], [71.6, 0.95, -0.7], [71.5, 0.9, -0.65], Z(1.08, 0.1),
   t => pose(P.sadG, t, {face: 'shock', lean: 5, reach: [72.4, 0.5, -0.8]}));
 // L25 tetes pertama tebing
-S(25, 0, 0.55, [74.1, 1.35, 3.1], [73.65, 1.28, 2.7], [73.1, 0.9, -0.7], [73.0, 0.85, -0.65], Z(1.1, 0.12, [[lineAt(25).start + 2.2, 0.35, 0.45]]),
+S(25, 0, 0.55, [74.3, 1.6, 4.0], [73.9, 1.5, 3.55], [72.9, 1.0, -0.7], [72.8, 0.95, -0.65], Z(1.1, 0.12, [[lineAt(25).start + 2.2, 0.35, 0.45]]),
   t => pose(P.sadG, t, {face: 'shock', lean: 6, reach: [72.75, 0.8, -0.55]}));
 S(25, 0.55, 1, [71.9, 1.5, 3.2], [72.3, 1.45, 2.8], [72.5, 1.0, -0.6], [72.55, 0.95, -0.55], Z(1.08, 0.1),
   t => pose(P.sadG, t, {face: 'happy', wave: waveAt(t)}));
@@ -576,7 +575,7 @@ S(30, 0.55, 1, [85.9, 1.55, 3.4], [85.4, 1.48, 3.0], [85.2, 1.05, -0.6], [85.1, 
 S(31, 0, 0.55, [82.2, 1.85, 4.1], [82.85, 1.72, 3.65], [83.6, 1.35, -1.2], [83.7, 1.3, -1.1], Z(0.98, 0.1, [[lineAt(31).start + 3.4, 0.3, 0.4]]),
   t => { pose(P.sadH, t, {face: 'happy', wave: waveAt(t)}); pose(P.nH, t, {face: 'happy', phase: 2, wave: waveAt(t + 0.3)});
          pose(P.wH, t, {face: 'happy', phase: 4, wave: waveAt(t + 0.6)}); });
-S(31, 0.55, 1, [83.9, 1.45, 3.0], [83.5, 1.4, 2.6], [83.25, 1.1, -0.7], [83.15, 1.1, -0.65], Z(1.12, 0.12),
+S(31, 0.55, 1, [84.1, 1.55, 3.6], [83.7, 1.5, 3.2], [83.3, 1.1, -0.7], [83.2, 1.1, -0.65], Z(1.12, 0.12),
   t => pose(P.sadH, t, {face: 'happy', lean: 4, reach: [82.9, 1.35, -0.9]}));
 // L32 payoff beringin raksasa
 S(32, 0, 0.55, [70.0, 1.65, 3.9], [70.6, 1.58, 3.45], [71.2, 1.25, -0.9], [71.3, 1.2, -0.85], Z(1.0, 0.1),
