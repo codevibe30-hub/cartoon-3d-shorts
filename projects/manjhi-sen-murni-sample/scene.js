@@ -102,9 +102,9 @@ for (const [x, z, s] of [[-2.35, -1.7, 1], [2.15, -2.5, 1.15], [-2.5, -0.6, 0.8]
     b.position.set(dx * s, dy * s, 0); b.scale.set(1.15, 0.85, 0.9); can.add(b);
   }
 }
-// papan GEHLAUR di tepi jalan (utuh di frame lebar, di luar frame close-up)
-add(new THREE.CylinderGeometry(0.03, 0.04, 0.95, 8), M.trunk, [-1.55, 0.47, -3.2]);
-box(0.92, 0.33, 0.05, M.sign, [-1.55, 1.05, -3.2], 0.015, [0, 0.1, 0]);
+// papan GEHLAUR di latar tengah, tinggi di atas jalan (utuh di frame lebar)
+add(new THREE.CylinderGeometry(0.03, 0.04, 1.5, 8), M.trunk, [-0.18, 0.75, -3.35]);
+box(0.92, 0.33, 0.05, M.sign, [-0.18, 1.62, -3.35], 0.015, [0, 0.05, 0]);
 
 // ---------- light: siang hangat sekelas golden milk-shop ----------
 scene.add(new THREE.HemisphereLight('#fff3df', '#8a7a64', 1.3));
