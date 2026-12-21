@@ -94,7 +94,7 @@ for (const [x, z, s] of [[-2.15, -3.1, 1], [-1.25, -3.5, 0.82]]) {
   box(0.24 * s, 0.42 * s, 0.05, M.dark, [x, 0.24 * s, z + 0.42 * s], 0.01);
 }
 const trees = [];
-for (const [x, z, s] of [[-1.85, -1.7, 1], [2.15, -2.5, 1.15], [-2.5, -0.6, 0.8]]) {
+for (const [x, z, s] of [[-2.35, -1.7, 1], [2.15, -2.5, 1.15], [-2.5, -0.6, 0.8]]) {
   add(new THREE.CylinderGeometry(0.07 * s, 0.12 * s, 1.25 * s, 10), M.trunk, [x, 0.62 * s, z]);
   const can = new THREE.Group(); can.position.set(x, 1.65 * s, z); scene.add(can); trees.push(can);
   for (const [dx, dy, r] of [[0, 0.18, 0.52], [-0.4, -0.05, 0.38], [0.4, -0.02, 0.4], [0.05, 0.5, 0.4]]) {
@@ -103,8 +103,8 @@ for (const [x, z, s] of [[-1.85, -1.7, 1], [2.15, -2.5, 1.15], [-2.5, -0.6, 0.8]
   }
 }
 // papan GEHLAUR di tepi jalan (utuh di frame lebar, di luar frame close-up)
-add(new THREE.CylinderGeometry(0.03, 0.04, 0.95, 8), M.trunk, [-1.32, 0.47, -2.35]);
-box(0.8, 0.29, 0.05, M.sign, [-1.32, 1.02, -2.35], 0.015, [0, 0.1, 0]);
+add(new THREE.CylinderGeometry(0.03, 0.04, 0.95, 8), M.trunk, [-1.55, 0.47, -3.2]);
+box(0.92, 0.33, 0.05, M.sign, [-1.55, 1.05, -3.2], 0.015, [0, 0.1, 0]);
 
 // ---------- light: siang hangat sekelas golden milk-shop ----------
 scene.add(new THREE.HemisphereLight('#fff3df', '#8a7a64', 1.3));
@@ -117,15 +117,15 @@ sun.shadow.bias = -0.0015; sun.shadow.radius = 5; scene.add(sun, sun.target);
 const manjhi = L.person({seed: 31, hat: false, hair: '#2b211c', top: '#d96f32', topShade: '#b5501f',
                          apron: null, buttons: false, zip: false, face: 'tired', holding: 'none'}, [0.3, 0, -0.05], 1.74, 0.26);
 const neigh1 = L.person({seed: 17, hat: false, hair: '#5a3a24', top: '#3b8fd9', topShade: '#2a6aa8',
-                         apron: null, buttons: false, zip: true, face: 'happy', holding: 'none'}, [-0.58, 0, -0.25], 1.72, 0.26);
+                         apron: null, buttons: false, zip: true, face: 'happy', holding: 'none'}, [-0.5, 0, -0.25], 1.72, 0.26);
 const neigh2 = L.person({seed: 23, hat: false, hair: '#8f8a86', top: '#4cab6a', topShade: '#37854f',
-                         apron: null, buttons: false, zip: false, face: 'happy', holding: 'none'}, [-1.08, 0, 0.1], 1.68, 0.26);
+                         apron: null, buttons: false, zip: false, face: 'happy', holding: 'none'}, [-0.98, 0, 0.1], 1.68, 0.26);
 const air = L.dust(36, [-1.6, 0.4, -2.2], [1.4, 2.6, 0.8], '#fff4dc', 0.02, 0.5);
 
 // palu + pahat: prop painted di dunia, tangan reach ke prop
 const hammer = new THREE.Group(); scene.add(hammer);
-const handle = add(new THREE.CylinderGeometry(0.024, 0.028, 0.58, 10), M.wood, [0, 0.29, 0]); hammer.add(handle);
-const head = box(0.24, 0.11, 0.11, M.steel, [0, 0.58, 0], 0.02); hammer.add(head);
+const handle = add(new THREE.CylinderGeometry(0.017, 0.02, 0.5, 10), M.wood, [0, 0.25, 0]); hammer.add(handle);
+const head = box(0.21, 0.1, 0.1, M.steel, [0, 0.5, 0], 0.02); hammer.add(head);
 const chisel = add(new THREE.CylinderGeometry(0.016, 0.026, 0.34, 8), M.steel, [0.98, 1.24, 0.02], [0, 0, 1.25]);
 
 const MX = 0.3; // posisi dasar Manjhi saat memukul
@@ -133,11 +133,11 @@ function poseHit(t, mx = MX, face = 'tired') {
   manjhi.position.x = mx; manjhi.position.z = -0.05;
   const p = t * Math.PI * 2 * 1.35;                       // 1,35 pukulan/detik
   const swing = Math.sin(p);
-  const grip = [mx + 0.36 + 0.05 * Math.cos(p), 1.04 + 0.12 * Math.max(0, swing), 0.22];
+  const grip = [mx + 0.29 + 0.04 * Math.cos(p), 1.0 + 0.1 * Math.max(0, swing), 0.12];
   hammer.position.set(...grip); hammer.rotation.z = -0.5 + 0.48 * swing;
-  chisel.visible = true; chisel.position.set(mx + 0.55, 1.22, 0.16); chisel.rotation.z = 1.25;
+  chisel.visible = true; chisel.position.set(mx + 0.46, 1.2, 0.1); chisel.rotation.z = 1.25;
   L.act(manjhi, {face, lean: 5 + 3.5 * swing, tilt: 3 + 3 * swing, bob: -4 * Math.max(0, -swing),
-                 reach: grip, reachL: [mx + 0.44, 1.16, 0.22],
+                 reach: grip, reachL: [mx + 0.37, 1.14, 0.12],
                  blink: (t % 2.7) > 2.55 && (t % 2.7) < 2.62});
   chips.forEach((c, i) => {
     const k = ((t * 1.35 + i / 6) % 1);
@@ -146,8 +146,8 @@ function poseHit(t, mx = MX, face = 'tired') {
   });
 }
 function poseLaugh(t) {
-  neigh1.position.set(-0.58, neigh1.position.y, -0.25);
-  neigh2.position.set(-1.08, neigh2.position.y, 0.1);
+  neigh1.position.set(-0.5, neigh1.position.y, -0.25);
+  neigh2.position.set(-0.98, neigh2.position.y, 0.1);
   L.act(neigh1, {face: 'happy', lean: -4 + 4 * Math.sin(t * 7.5), tilt: 8 + 5 * Math.sin(t * 7.5 + 1),
                  bob: -11 * Math.abs(Math.sin(t * 7.5)), wave: 24 + 18 * Math.sin(t * 11)});
   L.act(neigh2, {face: 'happy', lean: 5 + 4 * Math.sin(t * 6.8 + 2), tilt: -7 + 5 * Math.sin(t * 6.8),
