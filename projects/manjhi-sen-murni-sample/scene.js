@@ -57,9 +57,17 @@ add(new THREE.PlaneGeometry(1.5, 11), M.road, [-0.55, 0.012, -0.6], [-Math.PI / 
 add(new THREE.PlaneGeometry(5.5, 2.6), M.field, [1.9, 0.008, -3.4], [-Math.PI / 2, 0, 0], false);
 
 // punggung gunung di latar
-for (const [x, h, r, mat] of [[-2.6, 3.4, 1.9, M.rockD], [-1.1, 4.2, 2.2, M.rock], [0.6, 3.6, 2.0, M.rockL], [2.2, 4.4, 2.3, M.rock], [3.6, 3.2, 1.8, M.rockD]]) {
-  const c = add(new THREE.ConeGeometry(r, h, 7), mat, [x, h / 2 - 0.15, -4.8]);
-  c.rotation.y = x * 1.7;
+for (const [x, h, r, mat] of [[-2.8, 2.6, 2.0, M.rockL], [-1.2, 3.1, 2.3, M.rock], [0.5, 2.7, 2.1, M.rockL], [2.1, 3.3, 2.4, M.rock], [3.7, 2.5, 1.9, M.rockL]]) {
+  const c = add(new THREE.ConeGeometry(r, h, 9), mat, [x, h / 2 - 0.2, -5.6]);
+  c.rotation.y = x * 1.7; c.scale.z = 0.55;
+}
+// matahari + awan painted
+const sunDisc = add(new THREE.CircleGeometry(0.42, 32), new THREE.MeshBasicMaterial({color: '#fff3c4', toneMapped: false}), [1.55, 3.15, -5.9], [0, 0, 0], false);
+for (const [x, y, s] of [[-1.7, 3.0, 1], [0.2, 3.45, 0.8], [2.6, 2.75, 0.7]]) {
+  for (const [dx, dy, r] of [[0, 0, 0.34], [0.34, -0.05, 0.26], [-0.34, -0.04, 0.25]]) {
+    const b = add(new THREE.SphereGeometry(r * s, 14, 11), paint({color: '#ffffff'}), [x + dx * s, y + dy * s, -5.4], [0, 0, 0], false);
+    b.scale.set(1.5, 0.55, 0.5);
+  }
 }
 // tebing yang dipukul Manjhi (kanan): tumpukan batu painted beroutline tinta
 const cliffParts = [
@@ -95,12 +103,12 @@ for (const [x, z, s] of [[-1.85, -1.7, 1], [2.15, -2.5, 1.15], [-2.5, -0.6, 0.8]
   }
 }
 // papan GEHLAUR di tepi jalan (utuh di frame lebar, di luar frame close-up)
-add(new THREE.CylinderGeometry(0.035, 0.045, 1.05, 8), M.trunk, [-1.18, 0.52, 0.55]);
-box(0.92, 0.33, 0.05, M.sign, [-1.18, 1.08, 0.55], 0.015, [0, 0.12, 0]);
+add(new THREE.CylinderGeometry(0.03, 0.04, 0.95, 8), M.trunk, [-1.32, 0.47, -2.35]);
+box(0.8, 0.29, 0.05, M.sign, [-1.32, 1.02, -2.35], 0.015, [0, 0.1, 0]);
 
 // ---------- light: siang hangat sekelas golden milk-shop ----------
-scene.add(new THREE.HemisphereLight('#fff3df', '#8a7a64', 1.0));
-const sun = new THREE.DirectionalLight('#ffe7c2', 1.2); sun.position.set(2.5, 5, 4); sun.target.position.set(-0.4, 0, -1.5);
+scene.add(new THREE.HemisphereLight('#fff3df', '#8a7a64', 1.3));
+const sun = new THREE.DirectionalLight('#ffe7c2', 1.55); sun.position.set(2.5, 5, 4); sun.target.position.set(-0.4, 0, -1.5);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 sun.shadow.camera.left = -4; sun.shadow.camera.right = 4; sun.shadow.camera.top = 6; sun.shadow.camera.bottom = -6;
 sun.shadow.bias = -0.0015; sun.shadow.radius = 5; scene.add(sun, sun.target);
@@ -109,9 +117,9 @@ sun.shadow.bias = -0.0015; sun.shadow.radius = 5; scene.add(sun, sun.target);
 const manjhi = L.person({seed: 31, hat: false, hair: '#2b211c', top: '#d96f32', topShade: '#b5501f',
                          apron: null, buttons: false, zip: false, face: 'tired', holding: 'none'}, [0.3, 0, -0.05], 1.74, 0.26);
 const neigh1 = L.person({seed: 17, hat: false, hair: '#5a3a24', top: '#3b8fd9', topShade: '#2a6aa8',
-                         apron: null, buttons: false, zip: true, face: 'happy', holding: 'none'}, [-0.85, 0, -0.25], 1.72, 0.26);
+                         apron: null, buttons: false, zip: true, face: 'happy', holding: 'none'}, [-0.58, 0, -0.25], 1.72, 0.26);
 const neigh2 = L.person({seed: 23, hat: false, hair: '#8f8a86', top: '#4cab6a', topShade: '#37854f',
-                         apron: null, buttons: false, zip: false, face: 'happy', holding: 'none'}, [-1.45, 0, 0.15], 1.68, 0.26);
+                         apron: null, buttons: false, zip: false, face: 'happy', holding: 'none'}, [-1.08, 0, 0.1], 1.68, 0.26);
 const air = L.dust(36, [-1.6, 0.4, -2.2], [1.4, 2.6, 0.8], '#fff4dc', 0.02, 0.5);
 
 // palu + pahat: prop painted di dunia, tangan reach ke prop
@@ -125,11 +133,11 @@ function poseHit(t, mx = MX, face = 'tired') {
   manjhi.position.x = mx; manjhi.position.z = -0.05;
   const p = t * Math.PI * 2 * 1.35;                       // 1,35 pukulan/detik
   const swing = Math.sin(p);
-  const grip = [mx + 0.44 + 0.07 * Math.cos(p), 1.06 + 0.13 * Math.max(0, swing), 0.08];
-  hammer.position.set(...grip); hammer.rotation.z = -0.68 + 0.55 * swing;
-  chisel.visible = true; chisel.position.set(mx + 0.68, 1.24, 0.02); chisel.rotation.z = 1.25;
+  const grip = [mx + 0.36 + 0.05 * Math.cos(p), 1.04 + 0.12 * Math.max(0, swing), 0.22];
+  hammer.position.set(...grip); hammer.rotation.z = -0.5 + 0.48 * swing;
+  chisel.visible = true; chisel.position.set(mx + 0.55, 1.22, 0.16); chisel.rotation.z = 1.25;
   L.act(manjhi, {face, lean: 5 + 3.5 * swing, tilt: 3 + 3 * swing, bob: -4 * Math.max(0, -swing),
-                 reach: grip, reachL: [mx + 0.56, 1.18, 0.08],
+                 reach: grip, reachL: [mx + 0.44, 1.16, 0.22],
                  blink: (t % 2.7) > 2.55 && (t % 2.7) < 2.62});
   chips.forEach((c, i) => {
     const k = ((t * 1.35 + i / 6) % 1);
@@ -138,8 +146,8 @@ function poseHit(t, mx = MX, face = 'tired') {
   });
 }
 function poseLaugh(t) {
-  neigh1.position.set(-0.85, neigh1.position.y, -0.25);
-  neigh2.position.set(-1.45, neigh2.position.y, 0.15);
+  neigh1.position.set(-0.58, neigh1.position.y, -0.25);
+  neigh2.position.set(-1.08, neigh2.position.y, 0.1);
   L.act(neigh1, {face: 'happy', lean: -4 + 4 * Math.sin(t * 7.5), tilt: 8 + 5 * Math.sin(t * 7.5 + 1),
                  bob: -11 * Math.abs(Math.sin(t * 7.5)), wave: 24 + 18 * Math.sin(t * 11)});
   L.act(neigh2, {face: 'happy', lean: 5 + 4 * Math.sin(t * 6.8 + 2), tilt: -7 + 5 * Math.sin(t * 6.8),
@@ -148,8 +156,8 @@ function poseLaugh(t) {
 function poseWalk(t, k) {
   const mx = -0.75 + 1.05 * k;
   manjhi.position.x = mx; manjhi.position.z = 0.35;
-  const grip = [mx + 0.34, 0.72 + 0.05 * Math.sin(t * 9.5), 0.48];
-  hammer.position.set(...grip); hammer.rotation.z = 0.55 + 0.12 * Math.sin(t * 9.5);
+  const grip = [mx + 0.38, 0.66 + 0.04 * Math.sin(t * 9.5), 0.55];
+  hammer.position.set(...grip); hammer.rotation.z = 1.05 + 0.12 * Math.sin(t * 9.5);
   chisel.visible = true; chisel.position.set(mx - 0.34, 0.78, 0.48); chisel.rotation.z = -0.5;
   L.act(manjhi, {face: 'tired', walk: t * 9.5, bob: -Math.abs(Math.sin(t * 9.5)) * 16,
                  lean: 3, tilt: 2, reach: grip, reachL: [mx - 0.32, 0.8, 0.48]});
@@ -166,7 +174,7 @@ L.play({
   shots: [
     {from: 0, to: 1.8, zoom: {punches: [[0, 0.22], [0.9, 0.14]]}, focusOn: () => manjhi.position.toArray(),
      camera(t, k) {
-       camera.position.set(...mix([-0.15, 1.45, 5.9], [-0.05, 1.42, 5.6], smooth(k))); camera.lookAt(-0.1, 1.2, -0.4);
+       camera.position.set(...mix([-0.1, 1.42, 5.15], [-0.02, 1.4, 4.9], smooth(k))); camera.lookAt(-0.08, 1.18, -0.4);
        L.face(manjhi); L.face(neigh1); L.face(neigh2);
        poseHit(t); poseLaugh(t);
      }},
@@ -177,7 +185,7 @@ L.play({
      }},
     {from: 3.6, to: 5.2, zoom: {punches: [[3.55, 0.2], [4.4, 0.1]]}, focusOn: () => neigh1.position.toArray(),
      camera(t, k) {
-       camera.position.set(...mix([-0.95, 1.32, 2.7], [-0.9, 1.3, 2.5], smooth(k))); camera.lookAt(-1.05, 1.1, -0.2);
+       camera.position.set(...mix([-0.82, 1.32, 2.95], [-0.8, 1.3, 2.75], smooth(k))); camera.lookAt(-0.82, 1.1, -0.2);
        L.face(neigh1); L.face(neigh2); L.face(manjhi);
        poseLaugh(t); poseHit(t);
      }},
@@ -195,7 +203,7 @@ L.play({
      }},
     {from: 8.6, to: 10, zoom: {start: 1.35, punches: [[8.55, -0.4, 0.7]]}, focusOn: () => manjhi.position.toArray(),
      camera(t, k) {
-       camera.position.set(...mix([-0.1, 1.5, 5.2], [-0.15, 1.55, 6.1], smooth(k))); camera.lookAt(-0.1, 1.25, -0.6);
+       camera.position.set(...mix([-0.05, 1.45, 4.7], [-0.12, 1.52, 5.6], smooth(k))); camera.lookAt(-0.1, 1.22, -0.6);
        L.face(manjhi); L.face(neigh1); L.face(neigh2);
        poseHit(t); poseLaugh(t);
      }},
