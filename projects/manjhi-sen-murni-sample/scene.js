@@ -103,8 +103,8 @@ for (const [x, z, s] of [[-2.35, -1.7, 1], [2.15, -2.5, 1.15], [-2.5, -0.6, 0.8]
   }
 }
 // papan GEHLAUR di latar tengah, tinggi di atas jalan (utuh di frame lebar)
-add(new THREE.CylinderGeometry(0.03, 0.04, 1.5, 8), M.trunk, [-0.18, 0.75, -3.35]);
-box(0.92, 0.33, 0.05, M.sign, [-0.18, 1.62, -3.35], 0.015, [0, 0.05, 0]);
+add(new THREE.CylinderGeometry(0.03, 0.04, 1.5, 8), M.trunk, [0.12, 0.75, -3.35]);
+box(0.92, 0.33, 0.05, M.sign, [0.12, 1.62, -3.35], 0.015, [0, 0.05, 0]);
 
 // ---------- light: siang hangat sekelas golden milk-shop ----------
 scene.add(new THREE.HemisphereLight('#fff3df', '#8a7a64', 1.3));
@@ -133,8 +133,8 @@ function poseHit(t, mx = MX, face = 'tired') {
   manjhi.position.x = mx; manjhi.position.z = -0.05;
   const p = t * Math.PI * 2 * 1.35;                       // 1,35 pukulan/detik
   const swing = Math.sin(p);
-  const grip = [mx + 0.29 + 0.04 * Math.cos(p), 1.0 + 0.1 * Math.max(0, swing), 0.12];
-  hammer.position.set(...grip); hammer.rotation.z = -0.5 + 0.48 * swing;
+  const grip = [mx + 0.35 + 0.04 * Math.cos(p), 0.96 + 0.09 * Math.max(0, swing), 0.14];
+  hammer.position.set(...grip); hammer.rotation.z = -0.38 + 0.42 * swing;
   chisel.visible = true; chisel.position.set(mx + 0.46, 1.2, 0.1); chisel.rotation.z = 1.25;
   L.act(manjhi, {face, lean: 5 + 3.5 * swing, tilt: 3 + 3 * swing, bob: -4 * Math.max(0, -swing),
                  reach: grip, reachL: [mx + 0.37, 1.14, 0.12],
