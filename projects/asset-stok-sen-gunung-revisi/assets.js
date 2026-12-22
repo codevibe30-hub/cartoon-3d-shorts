@@ -39,11 +39,8 @@ export function makeAssets(L) {
       if (i % 3 === 0) line(g, x + dx * 0.55, y + len * 0.55, x + dx * 0.55 + 34 + L.rnd() * 50,
                             y + len * 0.55 + 40 + L.rnd() * 60, 3, 'rgba(67,41,28,0.45)');
     }
-    for (let i = 0; i < 130; i++) {                      // semak nempel lereng
-      const x = L.rnd() * w, y = h * 0.3 + Math.pow(L.rnd(), 0.6) * h * 0.7, r = 7 + L.rnd() * 17;
-      g.fillStyle = i % 3 ? 'rgba(78,125,63,0.75)' : 'rgba(109,163,84,0.75)';
-      g.beginPath(); g.ellipse(x, y, r * 1.35, r * 0.72, L.rnd() * 0.8 - 0.4, 0, 7); g.fill();
-    }
+    // TIDAK ada ijo-ijo semak di muka gunung (ditolak Baginda Raja 2026-12-22:
+    // "Itu yang ijo ijo apaan" / "Jelek amat") — muka gunung dominan batu.
   }, [0.28, 0.28]);
   const hillTex = tex(1024, 512, (g, w, h) => {
     g.fillStyle = '#6f9a52'; g.fillRect(0, 0, w, h);
@@ -226,23 +223,180 @@ export function makeAssets(L) {
   }
 
   // ============================================================ ALAM
-  // Profil kontrol gunung 3 varian (lebar ±10,8, tinggi ±2,6) — REVISI 2026-12-22:
-  // puncak plateau LEBAR membulat, lembah dangkal, lereng landai asimetris.
-  // Titik kontrol jarang + interpolasi kosinus (smoothProfile) = garis singgung
-  // horizontal di tiap puncak/lembah, jadi tidak ada puncak segitiga runcing,
-  // bukan cone/piramida/deretan segitiga.
-  // v1 plateau lebar satu massa tengah · v2 punggungan panjang landai bergelombang
-  // v3 dua massa besar berlembah tengah.
-  const PROFILES = [
-    [[-5.4, 0.7], [-4.3, 1.3], [-3.1, 1.85], [-1.9, 2.35], [-0.7, 2.5], [0.6, 2.45],
-     [1.8, 2.2], [3.0, 1.9], [4.2, 1.35], [5.4, 0.75]],
-    [[-5.4, 0.95], [-4.2, 1.6], [-2.9, 2.05], [-1.6, 1.85], [-0.3, 2.3], [1.0, 2.45],
-     [2.3, 2.1], [3.6, 2.25], [4.7, 1.6], [5.4, 0.95]],
-    [[-5.4, 0.8], [-4.4, 1.5], [-3.2, 2.15], [-2.0, 2.35], [-0.9, 1.85], [0.2, 1.7],
-     [1.3, 2.2], [2.6, 2.5], [3.9, 2.05], [5.4, 0.9]],
+  // ============================================================ GUNUNG v3
+  // REVISI TOTAL 2026-12-22 — v2 ditolak Baginda Raja ("Itu yang ijo ijo apaan",
+  // "Jelek amat"): siluet ekstrusi pipih + gumpalan semak/pohon lollipop nempel
+  // lereng. v3 = massa 3D beneran: heightfield berfaset painted (flat shading +
+  // vertex color), beberapa puncak plateau membulat menyatu lewat punggungan,
+  // bahu depan lebih rendah/gelap, muka dominan BATU (nol ijo-ijo di lereng;
+  // pohon kecil beneran hanya 3-5 di kaki gunung). Bukan cone/piramida/segitiga:
+  // puncak super-Gaussian berplateau, lembah jelas, lereng asimetris.
+  // Lebar ±11,2 · dalam ±4,8 · tinggi ±4,7 (menjulang, bukan perbukitan rendah).
+  const PEAKS = [
+    // v1 · satu massa plateau lebar + bahu kiri/kanan + kaki depan
+    [{x: -0.7, z: -0.8, h: 4.35, rx: 3.5, rz: 1.95}, {x: -3.8, z: 0.1, h: 2.25, rx: 2.2, rz: 1.5},
+     {x: 3.3, z: -0.3, h: 2.95, rx: 2.6, rz: 1.65}, {x: 1.9, z: 1.25, h: 1.15, rx: 2.4, rz: 1.15},
+     {x: -2.4, z: 1.35, h: 0.95, rx: 2.1, rz: 1.05}],
+    // v2 · punggungan panjang diagonal, puncak tertinggi agak kiri-tengah
+    [{x: -4.0, z: -0.15, h: 3.1, rx: 2.3, rz: 1.6}, {x: -1.5, z: -0.85, h: 4.6, rx: 2.7, rz: 1.85},
+     {x: 1.3, z: -0.55, h: 3.95, rx: 2.5, rz: 1.7}, {x: 3.9, z: 0.05, h: 2.75, rx: 2.2, rz: 1.45},
+     {x: 0.2, z: 1.3, h: 1.05, rx: 2.6, rz: 1.1}, {x: -3.4, z: 1.25, h: 0.85, rx: 1.9, rz: 1.0}],
+    // v3 · dua massa besar berlembah tengah jelas
+    [{x: -2.85, z: -0.7, h: 4.45, rx: 2.75, rz: 1.9}, {x: 2.9, z: -0.75, h: 4.75, rx: 2.85, rz: 1.95},
+     {x: -4.6, z: 0.35, h: 2.0, rx: 1.9, rz: 1.35}, {x: 4.65, z: 0.3, h: 2.2, rx: 1.9, rz: 1.4},
+     {x: -1.7, z: 1.35, h: 1.0, rx: 2.0, rz: 1.05}, {x: 2.0, z: 1.35, h: 1.1, rx: 2.1, rz: 1.05}],
   ];
-  // Haluskan profil kontrol: interpolasi kosinus antar titik (tangen horizontal di
-  // tiap titik kontrol) + jitter tinggi kecil deterministik per seed.
+  // value-noise deterministik (hash kisi) + fbm — guratan punggungan batu
+  const hash2 = (ix, iz, seed) => {
+    let n = (ix * 374761393 + iz * 668265263 + seed * 974634211) | 0;
+    n = Math.imul(n ^ (n >> 13), 1274126177);
+    return ((n ^ (n >> 16)) >>> 0) / 4294967296;
+  };
+  const vnoise = (x, z, seed) => {
+    const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz;
+    const sx = fx * fx * (3 - 2 * fx), sz = fz * fz * (3 - 2 * fz);
+    const a = hash2(ix, iz, seed), b = hash2(ix + 1, iz, seed);
+    const c = hash2(ix, iz + 1, seed), d = hash2(ix + 1, iz + 1, seed);
+    return a + (b - a) * sx + (c - a) * sz + (a - b - c + d) * sx * sz;
+  };
+  const fbm = (x, z, seed) =>
+    vnoise(x, z, seed) * 0.55 + vnoise(x * 2.13 + 7.3, z * 2.13 + 3.1, seed + 5) * 0.3 +
+    vnoise(x * 4.31 + 13.7, z * 4.31 + 9.2, seed + 11) * 0.15;
+  const clamp01 = v => Math.min(1, Math.max(0, v));
+  const sstep = (a, b, v) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+  function mountainHeight(peaks, seed, valleyX) {
+    return (x, z) => {
+      let h = 0;
+      for (const p of peaks) {
+        const dx = (x - p.x) / p.rx, dz = (z - p.z) / p.rz;
+        const d2 = dx * dx + dz * dz;
+        // super-Gaussian: puncak plateau membulat, lereng turun tegas tapi melengkung
+        h = Math.max(h, p.h * Math.exp(-Math.pow(d2, 1.45)));
+      }
+      // punggungan/guratan batu: ridged noise, kuat di massa tinggi, hilang di kaki
+      const ridge = 1 - Math.abs(2 * fbm(x * 0.55 + 3.7, z * 0.55 + 8.1, seed) - 1);
+      const detail = fbm(x * 1.5 + 11.2, z * 1.5 + 4.6, seed + 23) - 0.5;
+      h += (ridge - 0.62) * 0.85 * sstep(0.4, 2.6, h) + detail * 0.34 * sstep(0.2, 1.8, h);
+      if (valleyX != null) {           // lembah tengah v3: ukir alur dari depan ke belakang
+        const g = Math.exp(-Math.pow((x - valleyX) / 0.95, 2));
+        h -= g * 1.55 * sstep(2.4, 0.6, z) * sstep(0.3, 2.2, h);
+      }
+      // envelope: kaki menyatu tanah di semua tepi, tidak ada dinding potongan
+      const env = sstep(5.65, 4.55, Math.abs(x)) * sstep(2.75, 1.75, Math.abs(z + 0.15));
+      return Math.max(0, h * (0.12 + 0.88 * env) - (1 - env) * 0.25);
+    };
+  }
+  // palet batu painted: cokelat hangat di kaki -> abu-cokelat -> mauve pucat di puncak
+  const ROCK_RAMP = [[0, '#7d5f45'], [0.28, '#8f7154'], [0.52, '#9d8265'], [0.76, '#b09a7c'], [1, '#c6b498']]
+    .map(([t, c]) => [t, new THREE.Color(c)]);
+  const ROCK_STEEP = new THREE.Color('#65503f');     // bidang curam: cokelat-ungu gelap
+  const ROCK_SHADE = new THREE.Color('#5c4d55');     // sisi jauh cahaya: mauve bayangan
+  const ROCK_LIT = new THREE.Color('#e6cf9f');       // sisi kena cahaya: hangat terang
+  const HAZE = new THREE.Color('#d9c8ab');
+  function rockColor(h, ny, light, patch, pale, out) {
+    const t = clamp01(h / 4.7);
+    let i = 0; while (i < ROCK_RAMP.length - 2 && t > ROCK_RAMP[i + 1][0]) i++;
+    const [t0, c0] = ROCK_RAMP[i], [t1, c1] = ROCK_RAMP[i + 1];
+    out.copy(c0).lerp(c1, clamp01((t - t0) / (t1 - t0 || 1)));
+    out.lerp(ROCK_STEEP, sstep(0.86, 0.45, ny) * 0.62);            // curam = gelap tegas
+    out.lerp(ROCK_SHADE, sstep(0.42, 0.05, light) * 0.5);          // membelakangi cahaya
+    out.lerp(ROCK_LIT, sstep(0.62, 0.95, light) * 0.38);           // menghadap cahaya
+    const band = 1 + Math.sin(h * 6.4 + patch * 5.0) * 0.045;      // strata halus mengikuti tinggi
+    out.multiplyScalar(band * (0.93 + patch * 0.14));
+    if (pale) out.lerp(HAZE, pale);
+    return out;
+  }
+  function mountainMesh(peaks, seed, {pale = 0, tintCol = null, valleyX = null} = {}) {
+    const heightAt = mountainHeight(peaks, seed, valleyX);
+    const NX = 66, NZ = 32, X0 = -5.6, X1 = 5.6, Z0 = -2.6, Z1 = 2.2;
+    const pos = [], idx = [];
+    for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) {
+      const x = X0 + (X1 - X0) * i / NX, z = Z0 + (Z1 - Z0) * j / NZ;
+      pos.push(x, heightAt(x, z) - 0.06, z);
+    }
+    for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
+      const a = j * (NX + 1) + i, b = a + 1, c = a + NX + 1, d = c + 1;
+      idx.push(a, c, b, b, c, d);
+    }
+    let geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setIndex(idx);
+    geo = geo.toNonIndexed();                       // faset datar = bidang batu painted
+    geo.computeVertexNormals();
+    const p = geo.getAttribute('position'), n = geo.getAttribute('normal');
+    const colors = new Float32Array(p.count * 3);
+    const sunDir = new THREE.Vector3(0.42, 0.78, 0.46).normalize();
+    const col = new THREE.Color(), nrm = new THREE.Vector3();
+    for (let f = 0; f < p.count; f += 3) {          // satu warna per faset
+      const cx = (p.getX(f) + p.getX(f + 1) + p.getX(f + 2)) / 3;
+      const cy = (p.getY(f) + p.getY(f + 1) + p.getY(f + 2)) / 3;
+      const cz = (p.getZ(f) + p.getZ(f + 1) + p.getZ(f + 2)) / 3;
+      nrm.set(n.getX(f), n.getY(f), n.getZ(f));
+      const light = clamp01(nrm.dot(sunDir) * 0.5 + 0.5);
+      const patch = fbm(cx * 0.8 + 21.4, cz * 0.8 + 6.9, seed + 41);
+      rockColor(cy + 0.06, nrm.y, light, patch, pale, col);
+      if (tintCol) col.multiply(tintCol);
+      for (let k = 0; k < 3; k++) colors.set([col.r, col.g, col.b], (f + k) * 3);
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    const mat = paint({vertexColors: true, roughness: 0.95, flatShading: true});
+    const mesh = add(geo, mat, [0, 0, 0]);
+    return {mesh, heightAt};
+  }
+  // pohon kaki gunung beneran: batang miring + tajuk berlapis (bukan lollipop/blob)
+  function footTree(x, z, s, r) {
+    const lean = (r() - 0.5) * 0.22;
+    cyl(0.035 * s, 0.06 * s, 0.62 * s, MAT.trunk, [x, 0.3 * s, z], [0, 0, lean], 8);
+    const tx = x - lean * 0.55 * s;
+    sph(0.34 * s, MAT.leafD, [tx, 0.78 * s, z], 1.25, 0.72, 1.05);
+    sph(0.27 * s, MAT.leaf, [tx + 0.2 * s, 0.94 * s, z + 0.05], 1.2, 0.7, 1.0);
+    sph(0.2 * s, MAT.leafL, [tx - 0.16 * s, 1.02 * s, z - 0.03], 1.15, 0.68, 0.95);
+  }
+  // gunung({variant:1|2|3, seed, lapisan:1|2, jalur:false, pohon:true, color})
+  // latar jauh, taruh z -5..-7. lapisan:2 = barisan jauh lebih pucat kena haze
+  // di belakang massa utama. jalur:true = jalan tanah zigzag di lereng depan.
+  function gunung(o = {}) {
+    const r = RNG(o.seed ?? 7);
+    const seed = (o.seed ?? 7) | 0;
+    const v = ((o.variant || 1) - 1 + 3) % 3;
+    const jitter = peaks => peaks.map(p => ({
+      ...p, x: p.x + (r() - 0.5) * 0.35, z: p.z + (r() - 0.5) * 0.22,
+      h: p.h * (0.94 + r() * 0.12), rx: p.rx * (0.94 + r() * 0.12),
+    }));
+    const tintCol = o.color ? new THREE.Color(o.color) : null;
+    return grp(o, () => {
+      if ((o.lapisan || 1) > 1) {
+        const far = mountainMesh(jitter(PEAKS[(v + 1) % 3]), seed + 101,
+                                 {pale: 0.55, tintCol, valleyX: v === 1 ? 0.1 : null});
+        far.mesh.position.set(-0.7, 0.35, -2.5);
+        far.mesh.scale.set(1.14, 1.13, 1);
+      }
+      const main = mountainMesh(jitter(PEAKS[v]), seed,
+                                {tintCol, valleyX: v === 2 ? 0.05 : null});
+      // batu berserak di kaki depan: menyambungkan massa ke tanah
+      for (let i = 0; i < 8; i++) {
+        const x = -4.6 + r() * 9.2, z = 1.75 + r() * 0.55, s = 0.14 + r() * 0.22;
+        const rock = add(new THREE.DodecahedronGeometry(s, 0),
+                         i % 2 ? MAT.rockD : MAT.rockL, [x, s * 0.42, z], [r() * 0.8, r() * 3, r() * 0.6]);
+        rock.scale.set(1.3, 0.75, 1);
+      }
+      if (o.pohon !== false) {          // sedikit saja, hanya di kaki/lembah depan
+        const spots = [[-4.15, 2.05], [-2.5, 2.25], [0.55, 2.3], [3.1, 2.15], [4.5, 1.95]];
+        for (const [x, z] of spots) if (r() > 0.18) footTree(x + (r() - 0.5) * 0.5, z, 0.85 + r() * 0.5, r);
+      }
+      if (o.jalur) {                    // jalur zigzag menempel permukaan lereng depan
+        const pts = [];
+        for (let i = 0; i <= 24; i++) {
+          const t = i / 24, x = 2.35 + Math.sin(t * Math.PI * 3.2) * 0.55, z = 2.05 - t * 2.5;
+          pts.push(new THREE.Vector3(x, main.heightAt(x, z) + 0.045, z));
+        }
+        const tube = new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 72, 0.055, 7), MAT.path);
+        tube.castShadow = false; tube.receiveShadow = true; scene.add(tube);
+      }
+    });
+  }
   function smoothProfile(ctrl, r, jitter = 0.07) {
     const c = ctrl.map(([x, y], i) =>
       [x, y + (i === 0 || i === ctrl.length - 1 ? 0 : (r() - 0.5) * 2 * jitter)]);
@@ -299,26 +453,6 @@ export function makeAssets(L) {
       const x = -4.8 + r() * 9.6, top = heightAt(pts, x);
       if (top > 1.2) slopeTree(x, top * (0.45 + r() * 0.25), FZ + 0.04, 0.75 + r() * 0.4);
     }
-  }
-  // gunung({variant:1|2|3, seed, jalur:true, lapisan:1|2, color}) — latar jauh, taruh z -5..-7.
-  // lapisan:2 menambah punggungan jauh lebih pucat di belakang (kena haze).
-  function gunung(o = {}) {
-    const r = RNG(o.seed ?? 7);
-    const v = ((o.variant || 1) - 1 + 3) % 3;
-    const pts = smoothProfile(PROFILES[v], r);
-    return grp(o, () => {
-      if ((o.lapisan || 1) > 1) {
-        const far = smoothProfile(PROFILES[(v + 1) % 3], r, 0.05)
-          .map(([x, y]) => [x * 1.06, y * 1.1 + 0.3]);
-        ridge(far, 0.8, MAT.mountainFar, -1.05);
-      }
-      ridge(pts, 0.95, o.color ? tint(mountainTex, o.color) : MAT.mountain, 0);
-      // tanpa facet segitiga puncak (itu yang bikin siluet runcing di v1):
-      // bidang terang-gelap dari tekstur + garis strata kontur mengikuti lereng.
-      ridgeDecor(pts, r, {facetL: MAT.facetL, facetD: MAT.facetD, crestMat: MAT.crest,
-                          bushes: 18, trees: 8, path: o.jalur !== false,
-                          facets: false, contours: true});
-    });
   }
   // bukit({seed, color}) — punggungan hijau rendah lebar ±9, tinggi ±1,6, buat latar tengah.
   function bukit(o = {}) {
