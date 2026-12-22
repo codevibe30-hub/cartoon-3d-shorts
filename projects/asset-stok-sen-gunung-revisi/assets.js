@@ -234,17 +234,18 @@ export function makeAssets(L) {
   // Lebar ±11,2 · dalam ±4,8 · tinggi ±4,7 (menjulang, bukan perbukitan rendah).
   const PEAKS = [
     // v1 · satu massa plateau lebar + bahu kiri/kanan + kaki depan
-    [{x: -0.7, z: -0.8, h: 4.35, rx: 3.5, rz: 1.95}, {x: -3.8, z: 0.1, h: 2.25, rx: 2.2, rz: 1.5},
-     {x: 3.3, z: -0.3, h: 2.95, rx: 2.6, rz: 1.65}, {x: 1.9, z: 1.25, h: 1.15, rx: 2.4, rz: 1.15},
-     {x: -2.4, z: 1.35, h: 0.95, rx: 2.1, rz: 1.05}],
+    [{x: -0.7, z: -0.8, h: 4.35, rx: 3.85, rz: 1.95}, {x: 0.9, z: -1.15, h: 3.7, rx: 2.2, rz: 1.5}, {x: -3.8, z: 0.1, h: 2.25, rx: 2.2, rz: 1.5},
+     {x: 3.3, z: -0.3, h: 2.95, rx: 2.6, rz: 1.65}, {x: 1.9, z: 1.25, h: 0.8, rx: 2.4, rz: 1.15},
+     {x: -2.4, z: 1.35, h: 0.7, rx: 2.1, rz: 1.05}],
     // v2 · punggungan panjang diagonal, puncak tertinggi agak kiri-tengah
     [{x: -4.0, z: -0.15, h: 3.1, rx: 2.3, rz: 1.6}, {x: -1.5, z: -0.85, h: 4.6, rx: 2.7, rz: 1.85},
      {x: 1.3, z: -0.55, h: 3.95, rx: 2.5, rz: 1.7}, {x: 3.9, z: 0.05, h: 2.75, rx: 2.2, rz: 1.45},
-     {x: 0.2, z: 1.3, h: 1.05, rx: 2.6, rz: 1.1}, {x: -3.4, z: 1.25, h: 0.85, rx: 1.9, rz: 1.0}],
+     {x: 0.2, z: 1.3, h: 0.75, rx: 2.6, rz: 1.1}, {x: -3.4, z: 1.25, h: 0.85, rx: 1.9, rz: 1.0}],
     // v3 · dua massa besar berlembah tengah jelas
-    [{x: -2.85, z: -0.7, h: 4.45, rx: 2.75, rz: 1.9}, {x: 2.9, z: -0.75, h: 4.75, rx: 2.85, rz: 1.95},
+    [{x: -2.85, z: -0.7, h: 4.3, rx: 3.25, rz: 1.95}, {x: 2.9, z: -0.75, h: 4.55, rx: 3.3, rz: 2.0},
+     {x: -1.55, z: -1.25, h: 3.55, rx: 2.0, rz: 1.45}, {x: 4.15, z: -1.2, h: 3.6, rx: 2.05, rz: 1.45},
      {x: -4.6, z: 0.35, h: 2.0, rx: 1.9, rz: 1.35}, {x: 4.65, z: 0.3, h: 2.2, rx: 1.9, rz: 1.4},
-     {x: -1.7, z: 1.35, h: 1.0, rx: 2.0, rz: 1.05}, {x: 2.0, z: 1.35, h: 1.1, rx: 2.1, rz: 1.05}],
+     {x: -1.7, z: 1.35, h: 0.72, rx: 2.0, rz: 1.05}, {x: 2.0, z: 1.35, h: 0.78, rx: 2.1, rz: 1.05}],
   ];
   // value-noise deterministik (hash kisi) + fbm — guratan punggungan batu
   const hash2 = (ix, iz, seed) => {
@@ -275,12 +276,15 @@ export function makeAssets(L) {
         h = Math.max(h, p.h * Math.exp(-Math.pow(d2, 1.45)));
       }
       // punggungan/guratan batu: ridged noise, kuat di massa tinggi, hilang di kaki
-      const ridge = 1 - Math.abs(2 * fbm(x * 0.55 + 3.7, z * 0.55 + 8.1, seed) - 1);
+      const ridge = 1 - Math.abs(2 * fbm(x * 0.78 + 3.7, z * 0.62 + 8.1, seed) - 1);
       const detail = fbm(x * 1.5 + 11.2, z * 1.5 + 4.6, seed + 23) - 0.5;
-      h += (ridge - 0.62) * 0.85 * sstep(0.4, 2.6, h) + detail * 0.34 * sstep(0.2, 1.8, h);
+      h += (ridge - 0.62) * 1.3 * sstep(0.4, 2.6, h) + detail * 0.42 * sstep(0.2, 1.8, h);
+      // alur erosi vertikal di muka lereng: kanal sempit memanjang turun
+      const gully = Math.pow(1 - Math.abs(2 * fbm(x * 1.45 + 17.9, z * 0.38 + 2.4, seed + 31) - 1), 3);
+      h -= gully * 0.42 * sstep(0.5, 2.4, h) * sstep(-1.6, 0.6, z);
       if (valleyX != null) {           // lembah tengah v3: ukir alur dari depan ke belakang
         const g = Math.exp(-Math.pow((x - valleyX) / 0.95, 2));
-        h -= g * 1.55 * sstep(2.4, 0.6, z) * sstep(0.3, 2.2, h);
+        h -= g * 1.25 * sstep(2.4, 0.6, z) * sstep(0.3, 2.2, h);
       }
       // envelope: kaki menyatu tanah di semua tepi, tidak ada dinding potongan
       const env = sstep(5.65, 4.55, Math.abs(x)) * sstep(2.75, 1.75, Math.abs(z + 0.15));
@@ -288,7 +292,7 @@ export function makeAssets(L) {
     };
   }
   // palet batu painted: cokelat hangat di kaki -> abu-cokelat -> mauve pucat di puncak
-  const ROCK_RAMP = [[0, '#7d5f45'], [0.28, '#8f7154'], [0.52, '#9d8265'], [0.76, '#b09a7c'], [1, '#c6b498']]
+  const ROCK_RAMP = [[0, '#6f5138'], [0.28, '#87684c'], [0.52, '#9a7d5f'], [0.76, '#b39d7d'], [1, '#cdb894']]
     .map(([t, c]) => [t, new THREE.Color(c)]);
   const ROCK_STEEP = new THREE.Color('#65503f');     // bidang curam: cokelat-ungu gelap
   const ROCK_SHADE = new THREE.Color('#5c4d55');     // sisi jauh cahaya: mauve bayangan
@@ -299,17 +303,17 @@ export function makeAssets(L) {
     let i = 0; while (i < ROCK_RAMP.length - 2 && t > ROCK_RAMP[i + 1][0]) i++;
     const [t0, c0] = ROCK_RAMP[i], [t1, c1] = ROCK_RAMP[i + 1];
     out.copy(c0).lerp(c1, clamp01((t - t0) / (t1 - t0 || 1)));
-    out.lerp(ROCK_STEEP, sstep(0.86, 0.45, ny) * 0.62);            // curam = gelap tegas
-    out.lerp(ROCK_SHADE, sstep(0.42, 0.05, light) * 0.5);          // membelakangi cahaya
-    out.lerp(ROCK_LIT, sstep(0.62, 0.95, light) * 0.38);           // menghadap cahaya
-    const band = 1 + Math.sin(h * 6.4 + patch * 5.0) * 0.045;      // strata halus mengikuti tinggi
-    out.multiplyScalar(band * (0.93 + patch * 0.14));
+    out.lerp(ROCK_STEEP, sstep(0.88, 0.42, ny) * 0.78);            // curam = gelap tegas
+    out.lerp(ROCK_SHADE, sstep(0.42, 0.05, light) * 0.62 + t * t * 0.22);          // membelakangi cahaya
+    out.lerp(ROCK_LIT, sstep(0.6, 0.95, light) * 0.52);           // menghadap cahaya
+    const band = 1 + Math.sin(h * 8.2 + patch * 6.0) * 0.09;      // strata halus mengikuti tinggi
+    out.multiplyScalar(band * (0.85 + patch * 0.3));
     if (pale) out.lerp(HAZE, pale);
     return out;
   }
   function mountainMesh(peaks, seed, {pale = 0, tintCol = null, valleyX = null} = {}) {
     const heightAt = mountainHeight(peaks, seed, valleyX);
-    const NX = 66, NZ = 32, X0 = -5.6, X1 = 5.6, Z0 = -2.6, Z1 = 2.2;
+    const NX = 52, NZ = 26, X0 = -5.6, X1 = 5.6, Z0 = -2.6, Z1 = 2.2;
     const pos = [], idx = [];
     for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) {
       const x = X0 + (X1 - X0) * i / NX, z = Z0 + (Z1 - Z0) * j / NZ;
@@ -347,11 +351,14 @@ export function makeAssets(L) {
   // pohon kaki gunung beneran: batang miring + tajuk berlapis (bukan lollipop/blob)
   function footTree(x, z, s, r) {
     const lean = (r() - 0.5) * 0.22;
-    cyl(0.035 * s, 0.06 * s, 0.62 * s, MAT.trunk, [x, 0.3 * s, z], [0, 0, lean], 8);
-    const tx = x - lean * 0.55 * s;
-    sph(0.34 * s, MAT.leafD, [tx, 0.78 * s, z], 1.25, 0.72, 1.05);
-    sph(0.27 * s, MAT.leaf, [tx + 0.2 * s, 0.94 * s, z + 0.05], 1.2, 0.7, 1.0);
-    sph(0.2 * s, MAT.leafL, [tx - 0.16 * s, 1.02 * s, z - 0.03], 1.15, 0.68, 0.95);
+    cyl(0.04 * s, 0.07 * s, 0.66 * s, MAT.trunk, [x, 0.32 * s, z], [0, 0, lean], 8);
+    const tx = x - lean * 0.6 * s;
+    cyl(0.02 * s, 0.035 * s, 0.42 * s, MAT.trunk, [tx + 0.14 * s, 0.72 * s, z], [0, 0, -0.65], 7);
+    cyl(0.018 * s, 0.032 * s, 0.38 * s, MAT.trunk, [tx - 0.13 * s, 0.74 * s, z], [0, 0, 0.6], 7);
+    sph(0.3 * s, MAT.leafD, [tx - 0.24 * s, 0.86 * s, z], 1.3, 0.66, 1.05);
+    sph(0.34 * s, MAT.leaf, [tx + 0.05 * s, 1.0 * s, z + 0.04], 1.28, 0.68, 1.05);
+    sph(0.26 * s, MAT.leafD, [tx + 0.34 * s, 0.88 * s, z - 0.02], 1.22, 0.64, 1.0);
+    sph(0.2 * s, MAT.leafL, [tx - 0.05 * s, 1.14 * s, z + 0.06], 1.18, 0.62, 0.95);
   }
   // gunung({variant:1|2|3, seed, lapisan:1|2, jalur:false, pohon:true, color})
   // latar jauh, taruh z -5..-7. lapisan:2 = barisan jauh lebih pucat kena haze
@@ -368,8 +375,8 @@ export function makeAssets(L) {
     return grp(o, () => {
       if ((o.lapisan || 1) > 1) {
         const far = mountainMesh(jitter(PEAKS[(v + 1) % 3]), seed + 101,
-                                 {pale: 0.55, tintCol, valleyX: v === 1 ? 0.1 : null});
-        far.mesh.position.set(-0.7, 0.35, -2.5);
+                                 {pale: 0.42, tintCol, valleyX: v === 1 ? 0.1 : null});
+        far.mesh.position.set(-1.1, 0.55, -2.6);
         far.mesh.scale.set(1.14, 1.13, 1);
       }
       const main = mountainMesh(jitter(PEAKS[v]), seed,
@@ -383,7 +390,7 @@ export function makeAssets(L) {
       }
       if (o.pohon !== false) {          // sedikit saja, hanya di kaki/lembah depan
         const spots = [[-4.15, 2.05], [-2.5, 2.25], [0.55, 2.3], [3.1, 2.15], [4.5, 1.95]];
-        for (const [x, z] of spots) if (r() > 0.18) footTree(x + (r() - 0.5) * 0.5, z, 0.85 + r() * 0.5, r);
+        for (const [x, z] of spots) if (r() > 0.18) footTree(x + (r() - 0.5) * 0.5, z, 0.62 + r() * 0.34, r);
       }
       if (o.jalur) {                    // jalur zigzag menempel permukaan lereng depan
         const pts = [];
