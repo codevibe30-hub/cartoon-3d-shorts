@@ -568,7 +568,7 @@ export function makeAssets(L) {
   // papanNama({teks:'', color}) — papan kayu di tiang, teks bisa diganti (kosong = papan polos).
   function papanNama(o = {}) {
     return grp(o, () => {
-      cyl(0.035, 0.045, 1.6, MAT.trunk, [0, 0.8, 0], [0, 0, 0.02], 8);
+      cyl(0.035, 0.045, 1.6, MAT.trunk, [0, 0.8, -0.07], [0, 0, 0.02], 8);
       const boardTex = tex(1024, 360, (g, w, h) => {
         g.fillStyle = o.color || '#7a5330'; g.fillRect(0, 0, w, h);
         brush(g, w, h, '#8f653c', 40, 70, 0.4);
@@ -581,7 +581,7 @@ export function makeAssets(L) {
         line(g, 10, 10, w - 10, 10, 11); line(g, w - 10, 10, w - 10, h - 10, 13);
         line(g, w - 10, h - 10, 10, h - 10, 13); line(g, 10, h - 10, 10, 10, 10);
       });
-      box(0.98, 0.36, 0.05, paint({map: boardTex}), [0, 1.62, 0], 0.015, [0, 0, -0.015]);
+      box(0.98, 0.36, 0.05, paint({map: boardTex}), [0, 1.62, 0.02], 0.015, [0, 0, -0.015]);
     });
   }
   // tiangLampu({nyala:true}) — tiang kayu + lentera menyala hangat. Tinggi ±2,3 m.

@@ -133,7 +133,7 @@ page(3, () => {
   A.palu({x: -1.62, y: ROWS[1] + 0.04, z: 0, scale: 1.5, rotY: 0.3});
   A.pahat({x: -1.02, y: ROWS[1] + 0.48, z: 0, scale: 2.3});
   A.kapak({x: -0.42, y: ROWS[1] + 0.04, z: 0, scale: 1.45, rotY: -0.2});
-  A.cangkul({x: 0.28, y: ROWS[1] + 0.04, z: 0, scale: 1.3});
+  A.cangkul({x: 0.28, y: ROWS[1] + 0.04, z: 0, scale: 1.3, rotY: 0.65});
   A.sekop({x: 0.98, y: ROWS[1] + 0.06, z: 0, scale: 1.3});
   person4 = L.person({seed: 17, hat: false, hair: '#5a3a24', top: '#3b8fd9', topShade: '#2a6aa8',
                       apron: null, buttons: false, zip: true, face: 'happy', holding: 'none'},
