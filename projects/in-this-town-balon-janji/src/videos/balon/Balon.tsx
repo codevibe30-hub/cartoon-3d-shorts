@@ -37,7 +37,7 @@ const faceTex = (kind: Face) => {
   const g = c.getContext("2d")!;
   g.clearRect(0, 0, 256, 256);
   g.fillStyle = "#26221f"; g.strokeStyle = "#26221f"; g.lineCap = "round";
-  for (const x of [88, 168]) { g.beginPath(); g.ellipse(x, 104, 13, 20, 0, 0, Math.PI * 2); g.fill(); }
+  for (const x of [88, 168]) { g.beginPath(); g.ellipse(x, 100, 16, 25, 0, 0, Math.PI * 2); g.fill(); }
   g.fillStyle = "rgba(255,255,255,0.9)";
   for (const x of [92, 172]) { g.beginPath(); g.ellipse(x, 96, 4, 6, 0, 0, Math.PI * 2); g.fill(); }
   g.lineWidth = 11;
@@ -104,7 +104,7 @@ const makeAvatar = (o: AvatarOpts): Avatar => {
   const skull = new THREE.Mesh(headGeo(), skin); skull.castShadow = true; head.add(skull);
   const faceMat = new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2 });
   const decal = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.487, 0.487, 0.72, 24, 1, true, -0.62, 1.24), faceMat);
+    new THREE.CylinderGeometry(0.487, 0.487, 0.8, 24, 1, true, -0.62, 1.24), faceMat);
   decal.rotation.y = 0; decal.position.y = -0.02; head.add(decal);
   // hair: smooth sculpted cap + fringe / ponytail / bun / cap
   const cap = new THREE.Mesh(new THREE.SphereGeometry(0.53, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.55), hairM);
@@ -131,8 +131,8 @@ const poseWalk = (a: Avatar, phase: number, amp = 1, armRUp = 0) => {
   const s = Math.sin(phase);
   a.legL.rotation.x = s * 0.62 * amp; a.legR.rotation.x = -s * 0.62 * amp;
   a.armL.rotation.x = -s * 0.55 * amp;
-  a.armR.rotation.x = lerp(s * 0.55 * amp, -2.5, armRUp);
-  a.armR.rotation.z = lerp(0.08, -0.5, armRUp);
+  a.armR.rotation.x = lerp(s * 0.55 * amp, -2.95, armRUp);
+  a.armR.rotation.z = lerp(0.08, -0.75, armRUp);
   a.armL.rotation.z = -0.08;
 };
 
@@ -141,7 +141,7 @@ type Balloon = { group: THREE.Group; ball: THREE.Mesh; string: THREE.Mesh };
 const makeBalloon = (color = 0xe63b3b): Balloon => {
   const group = new THREE.Group();
   const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24),
-    new THREE.MeshStandardMaterial({ color, roughness: 0.22, metalness: 0.05 }));
+    new THREE.MeshStandardMaterial({ color, roughness: 0.32, metalness: 0.0, emissive: 0x6e0d0d, emissiveIntensity: 0.55 }));
   ball.scale.set(1, 1.14, 1); ball.castShadow = true; group.add(ball);
   const knot = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.16, 12), mat(color, 0.4));
   knot.rotation.x = Math.PI; knot.position.y = -1.18; group.add(knot);
@@ -288,9 +288,9 @@ const buildWorld = () => {
   const baker = makeAvatar({ skin: 0xd99e73, shirt: 0xffffff, pants: 0x8a5a44, hair: 0x222222, style: "bun" });
   const postman = makeAvatar({ skin: 0xb87a52, shirt: 0x2e6fd8, pants: 0x2b3a55, hair: 0x1c1c1c, style: "cap" });
   for (const a of [hero, sister, baker, postman]) root.add(a.root);
-  const heroBalloon = makeBalloon(0xe63b3b);
-  const bakerBalloon = makeBalloon(0xe63b3b);
-  const postBalloons = [makeBalloon(0xe63b3b), makeBalloon(0xe63b3b), makeBalloon(0xe63b3b)];
+  const heroBalloon = makeBalloon(0xf04444);
+  const bakerBalloon = makeBalloon(0xf04444);
+  const postBalloons = [makeBalloon(0xf04444), makeBalloon(0xf04444), makeBalloon(0xf04444)];
   for (const b of [heroBalloon, bakerBalloon, ...postBalloons]) root.add(b.group, b.string);
   // lights
   const sun = new THREE.DirectionalLight(0xfff3dd, 3.1);
@@ -308,7 +308,7 @@ const buildWorld = () => {
 // ---------- story timeline (fractions of VO) ----------
 // S1 0-.16 hook jalan | S2 .16-.34 tukang roti + pak pos | S3 .34-.52 balon membesar, terangkat
 // S4 .52-.72 lari ke taman | S5 .72-.88 sampai, balon lepas | S6 .88-1 layangan senja
-const DAY_SKY = new THREE.Color(0x8fd0f2), DUSK_SKY = new THREE.Color(0xf7b26a);
+const DAY_SKY = new THREE.Color(0x8fd0f2), DUSK_SKY = new THREE.Color(0xef9a5f);
 const DAY_SUN = new THREE.Color(0xfff3dd), DUSK_SUN = new THREE.Color(0xff9a4d);
 const _sky = new THREE.Color();
 
@@ -318,7 +318,7 @@ const pose = (w: World, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Sc
   const dusk = seg(u, 0.7, 0.95);
   _sky.copy(DAY_SKY).lerp(DUSK_SKY, dusk);
   scene.background = _sky;
-  scene.fog = new THREE.Fog(_sky.getHex(), 55, 130);
+  scene.fog = new THREE.Fog(_sky.getHex(), 70, 150);
   w.sun.color.copy(DAY_SUN).lerp(DUSK_SUN, dusk);
   w.sun.intensity = lerp(3.1, 2.5, dusk);
   w.hemi.intensity = lerp(0.95, 0.7, dusk);
@@ -334,8 +334,8 @@ const pose = (w: World, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Sc
   postman.root.rotation.y = Math.PI / 2;
   poseWalk(postman, t * 7, u > 0.14 && u < 0.4 ? 1 : 0, 0.8);
   postman.faceMat.map = w.faces.smile;
-  sister.root.position.set(2.5, 0.95, -45.9); sister.root.rotation.y = -0.25;
-  sister.legL.rotation.x = -1.45; sister.legR.rotation.x = -1.45 + Math.sin(t * 2.2) * 0.14;
+  sister.root.position.set(2.5, 0.72, -45.9); sister.root.rotation.y = -0.25;
+  sister.legL.rotation.x = -0.95; sister.legR.rotation.x = -0.95 + Math.sin(t * 2.2) * 0.14;
   sister.armL.rotation.x = -0.35; sister.armR.rotation.x = -0.35; sister.armL.rotation.z = -0.1; sister.armR.rotation.z = 0.1;
   sister.head.rotation.x = u < 0.72 ? 0.22 : -0.08;
   sister.faceMat.map = u < 0.72 ? w.faces.sad : w.faces.grin;
@@ -348,16 +348,16 @@ const pose = (w: World, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Sc
     hero.root.position.set(5.2, 0.17 + Math.abs(Math.sin(t * 6.4)) * 0.07, lerp(16, 7, p));
     hero.root.rotation.y = Math.PI;
     poseWalk(hero, t * 6.4, 1, 0.85);
-    balloonR = lerp(1.25, 1.55, p);
-    camPos.set(2.2, 2.6, hero.root.position.z - 9.5);
-    camTgt.set(4.6, 3.4, hero.root.position.z);
+    balloonR = lerp(1.1, 1.35, p);
+    camPos.set(1.6, 3.1, hero.root.position.z - 12.5);
+    camTgt.set(4.7, 4.1, hero.root.position.z);
   } else if (u < 0.34) { // S2 everyday examples: baker small, postman three
     const p = (u - 0.16) / 0.18;
     hero.root.position.set(5.2, 0.17, 4.5); hero.root.rotation.y = Math.PI * 0.82;
     poseWalk(hero, 0, 0, 0.85); hero.head.rotation.y = Math.sin(t * 0.9) * 0.35;
-    balloonR = 1.55;
-    camPos.set(lerp(-3.5, -1.5, p), 3.4, lerp(13, -2, p));
-    camTgt.set(lerp(6.5, 3.5, p), 3.0, lerp(1, -6, p));
+    balloonR = 1.35;
+    camPos.set(lerp(-4.5, -7.5, p), 3.7, lerp(11, 2, p));
+    camTgt.set(lerp(6.2, 1.5, p), 3.2, lerp(1.5, -6.5, p));
   } else if (u < 0.52) { // S3 personal: balloon grows huge, lifts hero off ground
     const p = (u - 0.34) / 0.18;
     const lift = seg(p, 0.55, 1) * 1.15;
@@ -365,29 +365,29 @@ const pose = (w: World, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Sc
     hero.root.rotation.y = Math.PI + Math.sin(t * 1.6) * 0.16 * seg(p, 0.55, 1);
     poseWalk(hero, t * 5.2, seg(p, 0.55, 1) * 0.8, 1);
     hero.armL.rotation.x = lerp(-0.2, -2.2, seg(p, 0.55, 1));
-    balloonR = lerp(1.55, 2.45, ss(p));
+    balloonR = lerp(1.35, 2.15, ss(p));
     balloonLift = lerp(1.7, 2.3, ss(p));
     heroFace = p > 0.4 ? "wow" : "sad";
-    camPos.set(0.4, lerp(3.0, 4.6, p), -3.5);
-    camTgt.set(5.0, lerp(3.6, 5.2, p), 4.5);
+    camPos.set(-1.8, lerp(3.2, 4.8, p), -6.5);
+    camTgt.set(5.0, lerp(3.9, 5.4, p), 4.5);
   } else if (u < 0.72) { // S4 run to the park before sunset
     const p = (u - 0.52) / 0.2;
     const z = lerp(4.5, -40, ss(p));
     hero.root.position.set(lerp(5.2, 2.8, p), 0.17 + Math.abs(Math.sin(t * 11)) * 0.16, z);
     hero.root.rotation.y = Math.PI; hero.root.rotation.x = -0.14;
     poseWalk(hero, t * 11, 1.25, 0.9);
-    balloonR = 2.45; balloonLift = 2.5;
+    balloonR = 2.15; balloonLift = 2.5;
     heroFace = "wow";
-    camPos.set(hero.root.position.x - 7.5, 3.6, z + 6.5);
-    camTgt.set(hero.root.position.x + 0.5, 3.8, z - 2);
+    camPos.set(hero.root.position.x - 10, 4.3, z + 8.5);
+    camTgt.set(hero.root.position.x + 0.5, 4.4, z - 2);
   } else if (u < 0.88) { // S5 arrival: balloon shrinks and lets go
     const p = (u - 0.72) / 0.16;
     hero.root.rotation.x = 0;
     hero.root.position.set(lerp(2.8, 4.6, ss(p)), 0.1, lerp(-40, -43.6, ss(p)));
-    hero.root.rotation.y = lerp(Math.PI, 0.35, ss(p));
+    hero.root.rotation.y = lerp(Math.PI, -0.25, seg(p, 0.25, 0.7));
     poseWalk(hero, t * 6.4, p < 0.45 ? 0.9 : 0, p < 0.55 ? 0.9 : 0.25);
     if (p >= 0.45) { hero.armL.rotation.x = -0.4; hero.armR.rotation.x = -0.4; }
-    balloonR = lerp(2.45, 0.55, seg(p, 0.4, 0.85));
+    balloonR = lerp(2.15, 0.55, seg(p, 0.4, 0.85));
     balloonLift = lerp(2.5, 9.5, seg(p, 0.55, 1));
     heroFace = p > 0.45 ? "grin" : "smile";
     sister.head.rotation.x = -0.15;
@@ -408,13 +408,13 @@ const pose = (w: World, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Sc
     camPos.set(lerp(-3.2, -8.5, ss(p)), lerp(3.2, 6.5, ss(p)), lerp(-36.5, -29, ss(p)));
     camTgt.set(3.6, lerp(3.2, 5.5, ss(p)), -44.5);
   }
-  hero.faceMat.map = w.faces[heroFace];
+  hero.faceMat.map = w.faces[heroFace]; hero.faceMat.needsUpdate = true;
   hero.head.rotation.z = Math.sin(t * 1.3) * 0.04;
   // kite: in sister's lap early, flying in S6
   const fly = seg(u, 0.86, 0.93);
-  const kx = lerp(2.5, 7.5 + Math.sin(t * 0.9) * 1.6, fly);
-  const ky = lerp(1.5, 13.5 + Math.sin(t * 1.4) * 0.8, fly);
-  const kz = lerp(-45.2, -56, fly);
+  const kx = lerp(1.1, 7.5 + Math.sin(t * 0.9) * 1.6, fly);
+  const ky = lerp(1.35, 13.5 + Math.sin(t * 1.4) * 0.8, fly);
+  const kz = lerp(-45.0, -56, fly);
   w.kite.position.set(kx, ky, kz);
   w.kite.rotation.set(Math.sin(t * 1.7) * 0.18, 0.5, Math.sin(t * 1.2) * 0.3);
   w.kite.scale.setScalar(lerp(0.8, 1.5, fly));
