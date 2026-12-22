@@ -291,23 +291,35 @@ export function makeAssets(L) {
       return Math.max(0, h * (0.12 + 0.88 * env) - (1 - env) * 0.25);
     };
   }
-  // palet batu painted: cokelat hangat di kaki -> abu-cokelat -> mauve pucat di puncak
-  const ROCK_RAMP = [[0, '#6f5138'], [0.28, '#87684c'], [0.52, '#9a7d5f'], [0.76, '#b39d7d'], [1, '#cdb894']]
+  // REVISI PEGUNUNGAN INDONESIA 2026-12-22 — katalog 50 variasi sebelumnya
+  // ditolak Baginda Raja: "Pwgunungan nya khas indo ada pegetasi ino" / "Ijo" /
+  // "Jngan kaya pegunungan gurum". Palet muka gunung sekarang vegetasi tropis
+  // berlapis: hijau tua lembah/kaki -> hijau sedang lereng -> hijau kekuningan
+  // kena cahaya di punggungan/puncak. Tanah cokelat HANYA aksen bidang sangat
+  // curam (tebing kecil) + jalur. Vegetasi digambar sebagai mottling faset
+  // berlapis gelap->terang (teknik daun-rimbun.js), bukan gumpalan blob ijo
+  // yang dulu ditolak ("Itu yang ijo ijo apaan" / "Jelek amat").
+  const VEG_RAMP = [[0, '#2e5a30'], [0.24, '#3c6b34'], [0.48, '#4f7f3a'], [0.72, '#6f9a48'], [0.9, '#93b25c'], [1, '#b3bf72']]
     .map(([t, c]) => [t, new THREE.Color(c)]);
-  const ROCK_STEEP = new THREE.Color('#65503f');     // bidang curam: cokelat-ungu gelap
-  const ROCK_SHADE = new THREE.Color('#5c4d55');     // sisi jauh cahaya: mauve bayangan
-  const ROCK_LIT = new THREE.Color('#e6cf9f');       // sisi kena cahaya: hangat terang
-  const HAZE = new THREE.Color('#d9c8ab');
+  const VEG_DARK = new THREE.Color('#23482a');      // rumpun hutan rapat di bayangan
+  const VEG_LIT = new THREE.Color('#c4cf7d');       // tajuk kena matahari tropis
+  const CLIFF = new THREE.Color('#7a6248');         // aksen tebing tanah, minoritas
+  const HAZE = new THREE.Color('#d7e6cf');          // kabut putih-hijau pegunungan Indo
   function rockColor(h, ny, light, patch, pale, out) {
     const t = clamp01(h / 4.7);
-    let i = 0; while (i < ROCK_RAMP.length - 2 && t > ROCK_RAMP[i + 1][0]) i++;
-    const [t0, c0] = ROCK_RAMP[i], [t1, c1] = ROCK_RAMP[i + 1];
+    let i = 0; while (i < VEG_RAMP.length - 2 && t > VEG_RAMP[i + 1][0]) i++;
+    const [t0, c0] = VEG_RAMP[i], [t1, c1] = VEG_RAMP[i + 1];
     out.copy(c0).lerp(c1, clamp01((t - t0) / (t1 - t0 || 1)));
-    out.lerp(ROCK_STEEP, sstep(0.88, 0.42, ny) * 0.78);            // curam = gelap tegas
-    out.lerp(ROCK_SHADE, sstep(0.42, 0.05, light) * 0.62 + t * t * 0.22);          // membelakangi cahaya
-    out.lerp(ROCK_LIT, sstep(0.6, 0.95, light) * 0.52);           // menghadap cahaya
-    const band = 1 + Math.sin(h * 8.2 + patch * 6.0) * 0.09;      // strata halus mengikuti tinggi
-    out.multiplyScalar(band * (0.85 + patch * 0.3));
+    // mottling hutan: petak gelap/terang tajuk pohon mengikuti patch noise
+    out.lerp(VEG_DARK, sstep(0.62, 0.28, patch) * 0.55);
+    out.lerp(VEG_LIT, sstep(0.66, 0.92, patch) * 0.38);
+    // bidang SANGAT curam saja yang jadi tebing tanah cokelat (aksen, bukan dominan)
+    out.lerp(CLIFF, sstep(0.62, 0.3, ny) * 0.55);
+    out.lerp(VEG_DARK, sstep(0.42, 0.05, light) * 0.5);            // membelakangi cahaya
+    out.lerp(VEG_LIT, sstep(0.62, 0.95, light) * 0.42);           // menghadap cahaya
+    // pita kontur vegetasi mengikuti tinggi (lapisan hutan pegunungan)
+    const band = 1 + Math.sin(h * 9.5 + patch * 7.0) * 0.1;
+    out.multiplyScalar(band * (0.82 + patch * 0.36));
     if (pale) out.lerp(HAZE, pale);
     return out;
   }
@@ -373,11 +385,11 @@ export function makeAssets(L) {
   // massif lebar rendah), lalu tinggi-lebar, warna batu, lapisan haze, jalur,
   // pohon kaki, dan batu berserak. Opsi eksplisit (lapisan/jalur/pohon/color)
   // menimpa bawaan variasi; posisi/skala/rotY tetap bebas diatur scene.
-  const GUNUNG_TINT = ['#ffffff', '#f4e3c8', '#dfe3e8', '#ecd9dc', '#f2d2b6',
-                       '#e6e0c8', '#d8e0d4', '#ead9c2'];
-  const GUNUNG_TINT_NAMA = ['batu cokelat basis', 'cokelat hangat', 'abu kebiruan',
-                            'mauve lembut', 'kemerahan lembut', 'krem pasir',
-                            'abu kehijauan', 'tan hangat'];
+  const GUNUNG_TINT = ['#ffffff', '#eef3d8', '#dcead2', '#e2efd6', '#f3ecd2',
+                       '#d9ecd9', '#e8f0dc', '#eef0d4'];
+  const GUNUNG_TINT_NAMA = ['hijau tropis basis', 'hijau kekuningan', 'hijau kabut',
+                            'hijau muda lembah', 'hijau sawah hangat', 'hijau hutan basah',
+                            'hijau punggungan', 'hijau kemarau lembut'];
   const ARKETIPE = [
     {nama: 'massa plateau lebar', peaks: PEAKS[0]},
     {nama: 'dua massa berlembah', peaks: PEAKS[2], valleyX: 0.05},
@@ -413,8 +425,8 @@ export function makeAssets(L) {
   ];
   function gunungVariasiSpec(n) {
     n = Math.min(50, Math.max(1, Math.round(n) || 1));
-    if (n === 1) return {variasi: 1, arketipe: 'basis V1 · massa plateau', lapisan: 2,
-                         jalur: false, warna: GUNUNG_TINT_NAMA[0]};
+    if (n === 1) return {variasi: 1, arketipe: 'basis V1 · massa plateau hijau', lapisan: 2,
+                         jalur: false, warna: GUNUNG_TINT_NAMA[0], ciri: 'hutan pinus'};
     const r = RNG(7919 + n * 104729);
     const ark = ARKETIPE[(n - 1) % 10];
     const sub = Math.floor((n - 1) / 10);              // 0..4, putaran arketipe yang sama
@@ -430,6 +442,10 @@ export function makeAssets(L) {
       rz: p.rz * (0.9 + r() * 0.2),
     }));
     const tintIdx = (n * 7 + sub * 3) % GUNUNG_TINT.length;
+    // ciri khas Indonesia bergantian per nomor (tidak ditumpuk semua):
+    const CIRI = ['terasering sawah', 'air terjun', 'kawah gunung berapi',
+                  'hutan pinus', 'rumpun bambu tropis'];
+    const ciri = CIRI[(n + sub) % CIRI.length];
     const lapisan = n % 3 === 0 ? 1 : 2;
     const jalur = n % 4 === 1 || n % 4 === 2;
     const pohonN = (n * 3 + sub) % 7;                 // 0..6 pohon kaki
@@ -442,9 +458,118 @@ export function makeAssets(L) {
       valleyX: ark.valleyX != null ? ark.valleyX * wScale + geser : null,
       farArk: ARKETIPE[(n + 2) % 10], pale: 0.3 + ((n * 13) % 4) * 0.09,
       tint: GUNUNG_TINT[tintIdx], warna: GUNUNG_TINT_NAMA[tintIdx],
-      lapisan, jalur, jalurX: [-2.35, 0.1, 2.35][n % 3],
+      lapisan, jalur, jalurX: [-2.35, 0.1, 2.35][n % 3], ciri,
       pohonSpots, batuN: 5 + ((n * 5) % 10), seed: 3000 + n * 37,
     };
+  }
+
+  // ---------- vegetasi lereng kualitas daun-rimbun: helai/rumpun berlapis
+  // gelap->terang mengikuti kontur, BUKAN blob/lollipop ijo ----------
+  const VEG_MATS = ['#2c5227', '#35612d', '#3f7034', '#4e7d3f', '#6da354', '#93b25c'].map(c => col(c));
+  function leafTuft(x, y, z, s, r) {
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 + r() * 0.7;
+      const m = sph(0.11 * s, VEG_MATS[Math.min(5, (r() * r() * 6) | 0)],
+                    [x + Math.cos(a) * 0.1 * s, y + 0.05 * s + r() * 0.09 * s, z + Math.sin(a) * 0.05 * s],
+                    1.9, 0.42, 0.7, false);
+      m.rotation.set((r() - 0.5) * 0.5, -a, 0.5 + r() * 0.4);
+    }
+    sph(0.09 * s, VEG_MATS[4], [x, y + 0.13 * s, z + 0.02], 1.5, 0.55, 0.8, false);
+  }
+  function slopePine(x, y, z, s, r) {
+    cyl(0.016 * s, 0.03 * s, 0.34 * s, MAT.trunk, [x, y + 0.16 * s, z], [0, 0, (r() - 0.5) * 0.12], 7);
+    const tiers = [[0.34, 0.21], [0.52, 0.165], [0.68, 0.12]];
+    tiers.forEach(([dy, rad], i) => {
+      sph(rad * s, i % 2 ? MAT.pineL : MAT.pine, [x + (r() - 0.5) * 0.04 * s, y + dy * s, z], 1.35, 0.5, 1.05, false);
+      sph(rad * 0.62 * s, MAT.pineL, [x + rad * 0.62 * s, y + (dy - 0.05) * s, z + 0.02], 1.3, 0.42, 0.9, false);
+    });
+  }
+  function bambooClump(x, y, z, s, r) {
+    for (let i = 0; i < 6; i++) {
+      const bx = x + (r() - 0.5) * 0.3 * s, h = (0.75 + r() * 0.5) * s, lean = (r() - 0.5) * 0.24;
+      cyl(0.016 * s, 0.022 * s, h, col(i % 2 ? '#7d9a4a' : '#97ad55'),
+          [bx, y + h / 2, z + (r() - 0.5) * 0.12 * s], [0, 0, lean], 7);
+      leafTuft(bx - lean * h * 0.8, y + h, z, 0.62 * s, r);
+    }
+  }
+  function plantSlopeVegetation(main, r, ciri) {
+    // hutan lereng bawah-tengah: pinus + rumpun daun tropis mengikuti kontur
+    const pinusPadat = ciri === 'hutan pinus';
+    let planted = 0;
+    for (let i = 0; i < 90 && planted < (pinusPadat ? 34 : 24); i++) {
+      const x = -4.9 + r() * 9.8, z = -0.9 + r() * 2.9;
+      const y = main.heightAt(x, z);
+      if (y < 0.32 || y > 3.15) continue;
+      const s = 0.75 + r() * 0.75 - y * 0.07;
+      if (r() < (pinusPadat ? 0.72 : 0.45)) slopePine(x, y - 0.03, z, s, r);
+      else leafTuft(x, y, z, s * 1.15, r);
+      planted++;
+    }
+    // semak rimbun di kaki gunung
+    for (let i = 0; i < 9; i++) {
+      const x = -4.8 + r() * 9.6, z = 1.85 + r() * 0.5;
+      leafTuft(x, Math.max(0.02, main.heightAt(x, z)), z, 1.15 + r() * 0.8, r);
+    }
+    if (ciri === 'rumpun bambu tropis')
+      for (const bx of [-3.9, -1.4, 1.7, 4.1]) bambooClump(bx + (r() - 0.5) * 0.6, 0.02, 2.05 + r() * 0.3, 1.05, r);
+  }
+  function mistBands(r) {
+    const mat = new THREE.MeshBasicMaterial({color: '#f4f8ee', transparent: true, opacity: 0.3, depthWrite: false});
+    for (const [y, z, w] of [[1.15, 1.35, 3.6], [2.05, 0.55, 2.9], [2.85, -0.35, 2.2]]) {
+      const m = add(new THREE.SphereGeometry(1, 18, 12), mat,
+                    [(r() - 0.5) * 3.4, y, z], [0, 0, 0], false);
+      m.scale.set(w, 0.2, 0.55); m.castShadow = false; m.receiveShadow = false;
+    }
+  }
+  function terraces(r) {
+    // terasering sawah hijau di kaki gunung: undakan melengkung mengikuti kaki
+    const cx = r() > 0.5 ? -2.1 : 2.1;
+    const sawah = ['#8fbc5a', '#a9c95e', '#7cab4e', '#c2d06a'].map(c => col(c));
+    for (let lvl = 0; lvl < 4; lvl++) {
+      const w = 3.9 - lvl * 0.55, y = 0.1 + lvl * 0.17, z = 2.3 - lvl * 0.3;
+      for (let seg = -2; seg <= 2; seg++) {
+        const x = cx + seg * (w / 5);
+        box(w / 5 + 0.03, 0.13, 0.36, sawah[(lvl + seg + 2) % 4],
+            [x, y, z + Math.abs(seg) * 0.07], 0.03, [0, -seg * 0.1, 0]);
+        box(w / 5 + 0.03, 0.05, 0.05, MAT.trunk, [x, y - 0.05, z + 0.19 + Math.abs(seg) * 0.07], 0.015, [0, -seg * 0.1, 0]);
+      }
+    }
+  }
+  function waterfall(main, r) {
+    const x0 = [-2.6, -0.6, 1.5, 3.1][(r() * 4) | 0];
+    const pts = [];
+    for (let i = 0; i <= 20; i++) {
+      const t = i / 20, z = -0.75 + t * 2.85, x = x0 + Math.sin(t * 5.2) * 0.22;
+      pts.push(new THREE.Vector3(x, Math.max(0.06, main.heightAt(x, z)) + 0.05, z));
+    }
+    const fallMat = new THREE.MeshBasicMaterial({color: '#eaf6f8', transparent: true, opacity: 0.92});
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.075, 7), fallMat);
+    tube.castShadow = false; scene.add(tube);
+    const tube2 = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(
+      pts.map(p => new THREE.Vector3(p.x + 0.13, p.y, p.z))), 60, 0.04, 6),
+      new THREE.MeshBasicMaterial({color: '#bfe0ea', transparent: true, opacity: 0.85}));
+    tube2.castShadow = false; scene.add(tube2);
+    const base = pts[pts.length - 1];
+    const pond = add(new THREE.CircleGeometry(0.55, 20), col('#6fa8b8'), [base.x, 0.045, base.z + 0.35], [-Math.PI / 2, 0, 0], false);
+    pond.scale.set(1.35, 0.8, 1);
+    for (let i = 0; i < 6; i++)
+      sph(0.09 + r() * 0.07, MAT.cloud, [base.x + (r() - 0.5) * 0.55, 0.09, base.z + 0.12 + r() * 0.25], 1.5, 0.5, 0.9, false);
+  }
+  function crater(cfg, main, r) {
+    // kawah kecil gunung berapi di puncak tertinggi: bibir membulat, bukan runcing
+    const top = cfg.peaks.reduce((a, b) => (b.h > a.h ? b : a));
+    const y = main.heightAt(top.x, top.z);
+    const rim = tor(0.52, 0.17, col('#5d6b3f'), [top.x, y + 0.02, top.z], [Math.PI / 2, 0, 0]);
+    rim.scale.set(1.25, 0.85, 0.5);
+    const bowl = add(new THREE.CircleGeometry(0.5, 22), col('#3c4a33'),
+                     [top.x, y + 0.07, top.z], [-Math.PI / 2, 0, 0], false);
+    bowl.scale.set(1.25, 0.85, 1);
+    const smokeMat = new THREE.MeshBasicMaterial({color: '#f6f8f2', transparent: true, opacity: 0.42, depthWrite: false});
+    for (let i = 0; i < 3; i++) {
+      const m = add(new THREE.SphereGeometry(0.3 + i * 0.14, 14, 10), smokeMat,
+                    [top.x + 0.22 * i, y + 0.42 + i * 0.3, top.z - 0.08 * i], [0, 0, 0], false);
+      m.scale.set(1.45, 0.55, 0.8); m.castShadow = false;
+    }
   }
   function buildGunung(o, cfg) {
     const r = cfg.r;
@@ -458,6 +583,11 @@ export function makeAssets(L) {
       }
       const main = mountainMesh(cfg.peaks, cfg.seed,
                                 {tintCol: cfg.tintCol, valleyX: cfg.valleyX ?? null});
+      plantSlopeVegetation(main, r, cfg.ciri);
+      if (cfg.ciri === 'terasering sawah') terraces(r);
+      else if (cfg.ciri === 'air terjun') waterfall(main, r);
+      else if (cfg.ciri === 'kawah gunung berapi') crater(cfg, main, r);
+      mistBands(r);
       // batu berserak di kaki depan: menyambungkan massa ke tanah
       for (let i = 0; i < cfg.batuN; i++) {
         const x = -4.6 + r() * 9.2, z = 1.75 + r() * 0.55, s = 0.14 + r() * 0.22;
@@ -499,7 +629,7 @@ export function makeAssets(L) {
         farPeaks, farValleyX: spec.farArk.valleyX ?? null, pale: spec.pale,
         farX: -1.1 + ((n * 11) % 5 - 2) * 0.45, farScale: [1.08, 0.97],
         tintCol: new THREE.Color(o.color || spec.tint),
-        batuN: spec.batuN, jalurX: jalur ? spec.jalurX : null,
+        batuN: spec.batuN, jalurX: jalur ? spec.jalurX : null, ciri: spec.ciri,
         plantTrees: rr => {
           if (o.pohon === false) return;
           for (const [x, z, s] of spec.pohonSpots) footTree(x, z, s, rr);
@@ -519,7 +649,7 @@ export function makeAssets(L) {
     return buildGunung(o, {
       r, seed, peaks, valleyX: v === 2 ? 0.05 : null,
       farPeaks, farValleyX: v === 1 ? 0.1 : null, pale: 0.42, tintCol,
-      batuN: 8, jalurX: o.jalur ? 2.35 : null,
+      batuN: 8, jalurX: o.jalur ? 2.35 : null, ciri: o.ciri || (v === 2 ? 'air terjun' : 'hutan pinus'),
       plantTrees: rr => {
         if (o.pohon === false) return;
         const spots = [[-4.15, 2.05], [-2.5, 2.25], [0.55, 2.3], [3.1, 2.15], [4.5, 1.95]];
@@ -1055,7 +1185,7 @@ export function makeAssets(L) {
     gunung, bukit, tebing, batuBesar, batuKecil, pohonRindang, pohonKurus, pohonPinus,
     // info 50 variasi gunung: {variasi, arketipe, lapisan, jalur, warna}
     gunungVariasiInfo: n => { const s = gunungVariasiSpec(n);
-      return {variasi: s.variasi, arketipe: s.arketipe, lapisan: s.lapisan, jalur: s.jalur, warna: s.warna}; },
+      return {variasi: s.variasi, arketipe: s.arketipe, lapisan: s.lapisan, jalur: s.jalur, warna: s.warna, ciri: s.ciri}; },
     semak, rumput, awan, sungai, jembatan,
     // desa
     rumah, gubuk, sumur, pagar, jalanTanah, papanNama, tiangLampu, gerobak, kayuBakar,

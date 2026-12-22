@@ -6,7 +6,7 @@
 import {makeLook} from '/cartoon/look.js';
 import {makeAssets} from './assets.js';
 
-const L = makeLook({bg: '#d8e6e2', fog: '#eadbc0', fogDensity: 0.008, exposure: 0.95, focus: 24, blur: 6.0,
+const L = makeLook({bg: '#d8e6e2', fog: '#e3ecd8', fogDensity: 0.008, exposure: 0.95, focus: 24, blur: 6.0,
                     bloom: [0.28, 0.45, 0.95], seed: 41});
 const {THREE, scene, camera, tex, line, brush, paint, add, box} = L;
 const A = makeAssets(L);
@@ -45,8 +45,8 @@ function title(text, x) {
   box(9.2, 1.26, 0.08, paint({map: t}), [x, 17.15, 0.2], 0.03);
 }
 
-const groundMat = paint({color: '#cdb27a'});
-const groundEdge = paint({color: '#a98a58'});
+const groundMat = paint({color: '#7fa653'});
+const groundEdge = paint({color: '#5d7d3e'});
 const ROW_Y = [13.2, 9.9, 6.6, 3.3, 0.0];
 const COL_X = [-3.15, 3.15];
 let person = null;
@@ -54,7 +54,7 @@ let person = null;
 for (let page = 0; page < 5; page++) {
   const px = page * 30;
   const first = page * 10 + 1;
-  title(`GUNUNG VARIASI ${first}-${first + 9}`, px);
+  title(`PEGUNUNGAN INDO ${first}-${first + 9}`, px);
   for (let row = 0; row < 5; row++) {
     const y = ROW_Y[row];
     box(12.4, 0.24, 5.6, groundMat, [px, y - 0.12, 0], 0.04);
