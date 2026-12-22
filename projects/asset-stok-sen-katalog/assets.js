@@ -226,23 +226,51 @@ export function makeAssets(L) {
   }
 
   // ============================================================ ALAM
-  // Profil punggungan 3 varian (lebar ±10,8, tinggi ±3): puncak plateau beda tinggi,
-  // lembah dangkal, bahu bertingkat, lereng asimetris — bukan cone/piramida/segitiga simetris.
+  // Profil kontrol gunung 3 varian (lebar ±10,8, tinggi ±2,6) — REVISI 2026-12-22:
+  // puncak plateau LEBAR membulat, lembah dangkal, lereng landai asimetris.
+  // Titik kontrol jarang + interpolasi kosinus (smoothProfile) = garis singgung
+  // horizontal di tiap puncak/lembah, jadi tidak ada puncak segitiga runcing,
+  // bukan cone/piramida/deretan segitiga.
+  // v1 plateau lebar satu massa tengah · v2 punggungan panjang landai bergelombang
+  // v3 dua massa besar berlembah tengah.
   const PROFILES = [
-    [[-5.4, 0.8], [-4.9, 1.6], [-4.55, 1.95], [-4.1, 1.7], [-3.55, 2.45], [-3.25, 2.55], [-2.8, 2.0],
-     [-2.35, 2.15], [-1.95, 2.85], [-1.65, 2.8], [-1.2, 2.1], [-0.7, 2.3], [-0.25, 1.95], [0.35, 2.55],
-     [0.65, 2.62], [1.15, 2.1], [1.6, 2.3], [2.15, 2.95], [2.5, 2.88], [3.0, 2.25], [3.55, 2.45],
-     [4.05, 1.9], [4.6, 2.3], [5.0, 1.75], [5.4, 1.0]],
-    [[-5.4, 1.1], [-4.75, 2.2], [-4.35, 2.3], [-3.8, 1.75], [-3.15, 2.75], [-2.8, 2.62], [-2.2, 2.0],
-     [-1.55, 2.35], [-1.15, 2.95], [-0.8, 2.85], [-0.25, 2.2], [0.4, 2.45], [0.95, 2.05], [1.55, 2.8],
-     [1.95, 2.7], [2.5, 2.15], [3.1, 2.5], [3.6, 2.0], [4.25, 2.55], [4.7, 2.2], [5.4, 1.35]],
-    [[-5.4, 0.65], [-4.95, 1.35], [-4.4, 1.8], [-3.95, 1.55], [-3.3, 2.2], [-2.95, 2.35], [-2.45, 1.85],
-     [-1.9, 2.6], [-1.55, 2.5], [-1.05, 1.95], [-0.45, 2.25], [0.15, 1.8], [0.8, 2.5], [1.2, 2.6],
-     [1.75, 2.05], [2.35, 2.35], [2.95, 2.85], [3.35, 2.7], [3.9, 2.05], [4.5, 2.4], [5.0, 1.85], [5.4, 0.9]],
+    [[-5.4, 0.7], [-4.3, 1.3], [-3.1, 1.85], [-1.9, 2.35], [-0.7, 2.5], [0.6, 2.45],
+     [1.8, 2.2], [3.0, 1.9], [4.2, 1.35], [5.4, 0.75]],
+    [[-5.4, 0.95], [-4.2, 1.6], [-2.9, 2.05], [-1.6, 1.85], [-0.3, 2.3], [1.0, 2.45],
+     [2.3, 2.1], [3.6, 2.25], [4.7, 1.6], [5.4, 0.95]],
+    [[-5.4, 0.8], [-4.4, 1.5], [-3.2, 2.15], [-2.0, 2.35], [-0.9, 1.85], [0.2, 1.7],
+     [1.3, 2.2], [2.6, 2.5], [3.9, 2.05], [5.4, 0.9]],
   ];
-  function ridgeDecor(pts, r, {facetL, facetD, crestMat, bushes = 14, trees = 6, path = false}) {
+  // Haluskan profil kontrol: interpolasi kosinus antar titik (tangen horizontal di
+  // tiap titik kontrol) + jitter tinggi kecil deterministik per seed.
+  function smoothProfile(ctrl, r, jitter = 0.07) {
+    const c = ctrl.map(([x, y], i) =>
+      [x, y + (i === 0 || i === ctrl.length - 1 ? 0 : (r() - 0.5) * 2 * jitter)]);
+    const pts = [];
+    for (let i = 0; i < c.length - 1; i++) {
+      const [x1, y1] = c[i], [x2, y2] = c[i + 1];
+      const n = Math.max(4, Math.round((x2 - x1) / 0.14));
+      for (let j = 0; j < n; j++) {
+        const t = j / n, k = (1 - Math.cos(Math.PI * t)) / 2;
+        pts.push([x1 + (x2 - x1) * t, y1 + (y2 - y1) * k]);
+      }
+    }
+    pts.push(c[c.length - 1]);
+    return pts;
+  }
+  function ridgeDecor(pts, r, {facetL, facetD, crestMat, bushes = 14, trees = 6, path = false,
+                               facets = true, contours = false}) {
     const FZ = 0.03;
-    for (let i = 1; i < pts.length - 1; i++) {           // facet terang/gelap tiap puncak
+    if (contours) {                                      // garis strata mengikuti lereng
+      for (const [k, mat, rad] of [[0.78, MAT.rockD, 0.02], [0.58, MAT.crest, 0.018], [0.38, MAT.rockD, 0.02]]) {
+        const cp = pts.filter((_, i) => i % 3 === 0 || i === pts.length - 1)
+                      .map(([x, y]) => new THREE.Vector3(x, Math.max(0.22, y * k), FZ + 0.012));
+        const tube = new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cp, false, 'catmullrom', 0.1), 120, rad, 6), mat);
+        tube.castShadow = false; tube.receiveShadow = true; scene.add(tube);
+      }
+    }
+    for (let i = 1; facets && i < pts.length - 1; i++) { // facet terang/gelap tiap puncak
       const [x, y] = pts[i];
       if (y >= pts[i - 1][1] && y >= pts[i + 1][1] && y > 1.6) {
         facet([x, y - 0.05], [pts[i - 1][0], pts[i - 1][1]], [x - 0.35, Math.max(0.55, y * 0.38)], facetL, FZ);
@@ -254,10 +282,10 @@ export function makeAssets(L) {
       new THREE.TubeGeometry(new THREE.CatmullRomCurve3(crestPts, false, 'catmullrom', 0.08), 140, 0.032, 7), crestMat);
     crest.castShadow = false; crest.receiveShadow = true; scene.add(crest);
     if (path) {                                          // jalur tanah zigzag naik satu lereng
-      const px = 2.6 + r() * 1.4;
+      const px = 1.7 + r() * 1.2;
       let [ax, ay] = [px, 0.3];
       for (let i = 0; i < 4; i++) {
-        const bx = px + (i % 2 ? -0.35 : 0.4), by = ay + 0.36;
+        const bx = px + (i % 2 ? -0.35 : 0.4), by = ay + 0.3;
         box(Math.hypot(bx - ax, by - ay), 0.075, 0.03, MAT.path, [(ax + bx) / 2, (ay + by) / 2, FZ + 0.01],
             0.03, [0, 0, Math.atan2(by - ay, bx - ax)]);
         [ax, ay] = [bx, by];
@@ -276,15 +304,20 @@ export function makeAssets(L) {
   // lapisan:2 menambah punggungan jauh lebih pucat di belakang (kena haze).
   function gunung(o = {}) {
     const r = RNG(o.seed ?? 7);
-    const pts = PROFILES[((o.variant || 1) - 1 + 3) % 3];
+    const v = ((o.variant || 1) - 1 + 3) % 3;
+    const pts = smoothProfile(PROFILES[v], r);
     return grp(o, () => {
       if ((o.lapisan || 1) > 1) {
-        const far = PROFILES[((o.variant || 1)) % 3].map(([x, y]) => [x * 1.06, y * 1.14 + 0.25]);
+        const far = smoothProfile(PROFILES[(v + 1) % 3], r, 0.05)
+          .map(([x, y]) => [x * 1.06, y * 1.1 + 0.3]);
         ridge(far, 0.8, MAT.mountainFar, -1.05);
       }
       ridge(pts, 0.95, o.color ? tint(mountainTex, o.color) : MAT.mountain, 0);
+      // tanpa facet segitiga puncak (itu yang bikin siluet runcing di v1):
+      // bidang terang-gelap dari tekstur + garis strata kontur mengikuti lereng.
       ridgeDecor(pts, r, {facetL: MAT.facetL, facetD: MAT.facetD, crestMat: MAT.crest,
-                          bushes: 14, trees: 6, path: o.jalur !== false});
+                          bushes: 18, trees: 8, path: o.jalur !== false,
+                          facets: false, contours: true});
     });
   }
   // bukit({seed, color}) — punggungan hijau rendah lebar ±9, tinggi ±1,6, buat latar tengah.
