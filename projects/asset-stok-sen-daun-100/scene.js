@@ -58,7 +58,7 @@ for (let page = 0; page < 10; page++) {
   const px = page * 30;
   const first = page * 10 + 1;
   title(`DAUN INDO ${first}-${first + 9}`, px);
-  label('skala tampilan dinormalkan', px, 14.88, 4.0);
+  label('skala tampilan dinormalkan', px, -0.25, 4.6);
   for (let row = 0; row < 5; row++) {
     const y = ROW_Y[row];
     box(11, 0.24, 5.6, groundMat, [px, y - 0.12, 0], 0.04);
@@ -68,8 +68,9 @@ for (let page = 0; page < 10; page++) {
       const d = DAUN100[n - 1];
       const effH = (d[2] === 'pohon' || d[2] === 'palem') ? d[5] * 1.14 : d[5];
       const scale = Math.min(2.38 / effH, 2.85 / d[6]);
-      const zz = d[7].mode === 'tanah' ? 1.15 : 0.35;
-      T.tanaman({nomor: n, x: px + COL_X[col], y, z: zz, seed: 7 + n, scale});
+      const tanah = d[7].mode === 'tanah';
+      if (tanah) box(3.1, 0.5, 2.2, paint({color: '#8a6a48'}), [px + COL_X[col], y + 0.25, 1.15], 0.08);
+      T.tanaman({nomor: n, x: px + COL_X[col], y: tanah ? y + 0.5 : y, z: tanah ? 1.15 : 0.35, seed: 7 + n, scale});
       label(`${String(n).padStart(2, '0')} ${d[0]}`, px + COL_X[col], y + 0.3, 2.7);
     }
   }

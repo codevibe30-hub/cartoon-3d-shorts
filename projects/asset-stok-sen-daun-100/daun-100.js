@@ -881,7 +881,7 @@ export function makeDaun100(L) {
         const t = (k + 0.5) / steps;
         const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t, z = z1 + (z2 - z1) * t;
         const side = (i + k) % 2 ? 1 : -1;
-        const ll = leafLen * (0.75 + r() * 0.55) * (d.o.daunKecil ? 0.62 : 1);
+        const ll = leafLen * (0.75 + r() * 0.55) * (d.o.daunKecil ? 0.82 : 1);
         leaf(B, d.daun, x + side * ll * 0.32, y + (r() - 0.5) * 0.08, z + 0.05 + r() * 0.06,
              ll, side * (0.75 + r() * 0.65), 0.35 + r() * 0.45, (r() - 0.5) * 0.9,
              color, 0.38 + Math.min(0.45, y * 0.13) + r() * 0.14);
