@@ -34,7 +34,7 @@ export const DAUN100 = [
   // 1-10 ikonik desa
   ['Singkong','ikonik desa','rumpun','menjari','#3f7a34',1.9,1.5,{batang:5}],
   ['Kelapa','ikonik desa','palem','menyirip','#4a8a3c',7,4.6,{buah:['#7a9a3a','cluster']}],
-  ['Ilalang','ikonik desa','rumpun','pita','#7fae4e',1.6,1.4,{plume:true}],
+  ['Ilalang','ikonik desa','rumpun','pita','#8ab84e',1.6,1.4,{plume:true,batang:11}],
   ['Pisang','ikonik desa','pisang','sobek','#57a047',3.4,3.2,{buah:['#e8c93a','tandan']}],
   ['Bambu','ikonik desa','bambu','kecil','#5d9a44',6,2.6,{}],
   ['Pakis','ikonik desa','pakis','pakis','#3e7d3a',1.1,1.7,{}],
@@ -358,7 +358,8 @@ export function makeDaun100(L) {
     const key = type === 'variegata' ? 'var' : 'leaf';
     const geoType = type === 'variegata' ? 'hati' : type;
     if (type === 'majemuk' || type === 'belah3') return compound(B, type, x, y, z, len, angZ, tiltX, rotY, color, light);
-    put(B[key], leafGeo(geoType), x, y, z, tiltX, rotY, angZ, len, len, len, color, light);
+    const sx = type === 'pita' ? len * 0.5 : type === 'jarum' ? len * 0.7 : len;
+    put(B[key], leafGeo(geoType), x, y, z, tiltX, rotY, angZ, sx, len, len, color, light);
   }
   // daun majemuk / belah tiga: tangkai + anak daun oval berpasangan
   function compound(B, type, x, y, z, len, angZ, tiltX, rotY, color, light) {
@@ -396,7 +397,7 @@ export function makeDaun100(L) {
         const ll = len * (halus ? 0.3 : 0.36) * Math.sin(Math.PI * (0.15 + t * 0.8)) * (kasar ? 0.9 : 1);
         for (const s of [-1, 1]) {
           put(B.leaf, leafGeo('kecil'), nx, ny, nz,
-              0.5 + r() * 0.4, rotY + s * (0.9 + r() * 0.3), a + s * (halus ? 1.05 : 1.25),
+              0.5 + r() * 0.4, rotY * 0.55 + s * (0.4 + r() * 0.25), a + s * (halus ? 1.05 : 1.25),
               ll * (halus ? 0.42 : 0.58), ll, ll, color, light + (s > 0 ? 0.07 : -0.05) + (r() - 0.5) * 0.12);
         }
       }
@@ -586,15 +587,15 @@ export function makeDaun100(L) {
       const fronds = d.daun === 'kipas' ? 11 : 14;
       for (let i = 0; i < fronds; i++) {
         const a = (i / fronds) * Math.PI * 2 + r() * 0.5;
-        const tilt = 0.55 + (i % 3) * 0.42 + r() * 0.25;   // tingkat pelepah
+        const tilt = 0.7 + (i % 3) * 0.4 + r() * 0.25;   // tingkat pelepah
         if (d.daun === 'kipas') {
-          const len = d.w * 0.42;
-          put(B.leaf, leafGeo('kipas'), cx, cy, cz, tilt * 0.55, a, tilt * 0.8, len, len, len,
+          const len = d.w * 0.5;
+          put(B.leaf, leafGeo('kipas'), cx, cy, cz, tilt * 0.4, Math.sin(a) * 0.6, Math.cos(a) * tilt * 0.85, len, len, len,
               color, 0.42 + (i % 3) * 0.13);
           tube(B, cx, cy, cz, cx + Math.sin(a) * len * 0.4, cy + len * 0.42, cz + Math.cos(a) * len * 0.3,
                0.03, null, '#7a8a3e', 0.48, false);
         } else {
-          frond(B, r, cx, cy, cz, d.w * (d.o.kasar ? 0.56 : 0.62), tilt, a, color,
+          frond(B, r, cx, cy, cz, d.w * (d.o.kasar ? 0.68 : 0.76), tilt, a, color,
                 0.4 + (i % 3) * 0.14, false, d.o.kasar);
         }
       }
@@ -615,9 +616,9 @@ export function makeDaun100(L) {
       tube(B, 0, 0, 0, Math.cos(a) * d.w * 0.2, h * 0.55, Math.sin(a) * d.w * 0.14,
            0.03, null, '#6a4c2e', 0.45);
     }
-    const leafLen = d.o.daunBesar ? h * 0.42 : d.daun === 'majemuk' ? h * 0.3 : h * 0.2;
+    const leafLen = d.daun === 'monstera' ? h * 0.3 : d.o.daunBesar ? h * 0.36 : d.daun === 'majemuk' ? h * 0.26 : h * 0.16;
     const spots = canopy(B, r, 0, h * 0.62, 0, d.w / 2, d.o.pangkas ? h * 0.3 : h * 0.42,
-                         d.w * 0.36, d.daun, color, d.o.pangkas ? 150 : 105, leafLen);
+                         d.w * 0.36, d.daun, color, d.o.pangkas ? 160 : d.daun === 'monstera' ? 72 : 135, leafLen);
     fruitSet(B, r, d.o.buah, spots.filter(() => r() < 0.6).slice(0, 10), Math.max(0.7, h / 1.8));
     if (d.o.bunga) {
       const n = d.o.bungaBesar ? 7 : d.o.bungaBanyak ? 20 : 11;
@@ -643,7 +644,7 @@ export function makeDaun100(L) {
                Math.cos(ba) * (0.3 + r() * 0.5), (r() - 0.5) * 0.7, Math.sin(ba) * 0.6, color,
                0.34 + (by / h) * 0.42);
         }
-        if (d.o.plume && i % 2 === 0) {                  // bunga ilalang putih berbulu
+        if (d.o.plume) {                  // bunga ilalang putih berbulu
           ball(B, tx, topY + h * 0.15, z, h * 0.07, '#f4ecd8', 0.88, 3.2);
           ball(B, tx + 0.04, topY + h * 0.1, z, h * 0.04, '#e8dcc0', 0.8, 3);
         }
@@ -690,7 +691,7 @@ export function makeDaun100(L) {
         [[0.2, h * 0.72, 0.12], [-0.16, h * 0.68, 0.14], [0.1, h * 0.62, 0.18], [-0.05, h * 0.76, 0.16]], 1.5);
     } else if (d.bentuk === 'bambu') {
       for (let i = 0; i < 7; i++) {
-        const x = (r() - 0.5) * 1.1, z = (r() - 0.5) * 0.7, hh = h * (0.72 + r() * 0.32);
+        const x = (r() - 0.5) * 1.7, z = (r() - 0.5) * 0.7, hh = h * (0.72 + r() * 0.32);
         const lean = (r() - 0.5) * 0.5;
         const seg = 8;
         for (let k = 0; k < seg; k++) {
@@ -779,7 +780,7 @@ export function makeDaun100(L) {
         const type = d.daun === 'variegata' ? 'variegata' : 'pedang';
         if (type === 'variegata')
           put(B.var, leafGeo('pedang'), Math.cos(a) * 0.1, 0, Math.sin(a) * 0.08,
-              Math.sin(a) * tilt, a, -Math.cos(a) * tilt, ll, ll, ll, '#ffffff', 0.55 + ring * 0.1);
+              Math.sin(a) * tilt, a, -Math.cos(a) * tilt, ll, ll, ll, '#a8bc88', 0.42 + ring * 0.08);
         else
           put(B.leaf, leafGeo('pedang'), Math.cos(a) * 0.12, 0.02, Math.sin(a) * 0.1,
               Math.sin(a) * tilt, a, -Math.cos(a) * tilt, ll, ll, ll, color, 0.4 + ring * 0.14);
@@ -812,10 +813,10 @@ export function makeDaun100(L) {
       for (const [ex, ey, ez] of ends) {
         for (let k = 0; k < 9; k++) {
           const a = (k / 9) * Math.PI * 2 + r() * 0.5;
-          leaf(B, 'lonjong', ex, ey, ez, h * 0.17, Math.cos(a) * 0.95, 0.5, Math.sin(a) * 0.5, color, 0.45 + r() * 0.3);
+          leaf(B, 'lonjong', ex, ey, ez, h * 0.23, Math.cos(a) * 0.95, 0.5, Math.sin(a) * 0.5, color, 0.45 + r() * 0.3);
         }
         for (let k = 0; k < 3; k++)
-          flower(B, r, ex + (r() - 0.5) * 0.3, ey + 0.1, ez + 0.14, 0.11, d.o.bunga || '#fff3d6');
+          flower(B, r, ex + (r() - 0.5) * 0.3, ey + 0.1, ez + 0.14, 0.09, d.o.bunga || '#fff3d6');
       }
     } else if (d.bentuk === 'anggrek') {
       tube(B, -0.34, 0.1, 0, 0.34, 0.16, 0, 0.13, null, '#7a5a3a', 0.48);   // batang kayu tumpangan
@@ -945,7 +946,7 @@ export function makeDaun100(L) {
         const pts = [], turns = 2.1 + r() * 0.7, phase = i * 2.2;
         for (let k = 0; k <= 16; k++) {
           const t = k / 16, a = phase + t * turns * Math.PI * 2;
-          pts.push([Math.cos(a) * 0.24 + 0.03 * t, h * t, Math.sin(a) * 0.22 - 0.02]);
+          pts.push([Math.cos(a) * 0.33 + 0.03 * t, h * t, Math.sin(a) * 0.28 - 0.02]);
         }
         spots = spots.concat(vine(B, r, pts, d, color, leafLen, d.o.batangTebal ? 0.04 : 0.024));
       }
