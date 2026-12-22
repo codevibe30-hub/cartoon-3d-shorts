@@ -9,7 +9,7 @@
 import {makeLook} from '/cartoon/look.js';
 import {makeDaun100, DAUN100} from './daun-100.js';
 
-const L = makeLook({bg: '#d8e6e2', fog: '#e3ecd8', fogDensity: 0.008, exposure: 0.95, focus: 24, blur: 6.0,
+const L = makeLook({bg: '#d8e6e2', fog: '#e3ecd8', fogDensity: 0.008, exposure: 1.04, focus: 24, blur: 6.0,
                     bloom: [0.28, 0.45, 0.95], seed: 41});
 const {THREE, scene, camera, tex, line, brush, paint, add, box} = L;
 const T = makeDaun100(L);
@@ -33,7 +33,7 @@ function label(text, x, y, w = 2.9) {
     line(g, 10, 10, gw - 10, 10, 12); line(g, gw - 10, 10, gw - 10, gh - 10, 13);
     line(g, gw - 10, gh - 10, 10, gh - 10, 13); line(g, 10, gh - 10, 10, 10, 11);
   });
-  box(w, w * 0.185, 0.06, paint({map: t}), [x, y, 2.35], 0.02);
+  box(w, w * 0.185, 0.06, paint({map: t}), [x, y, 2.2], 0.02);
 }
 function title(text, x) {
   const t = tex(1600, 220, (g, gw, gh) => {
@@ -45,30 +45,30 @@ function title(text, x) {
     line(g, 12, 12, gw - 12, 12, 14); line(g, gw - 12, 12, gw - 12, gh - 12, 15);
     line(g, gw - 12, gh - 12, 12, gh - 12, 15); line(g, 12, gh - 12, 12, 12, 13);
   });
-  box(9.2, 1.26, 0.08, paint({map: t}), [x, 17.15, 0.2], 0.03);
+  box(9.2, 1.26, 0.08, paint({map: t}), [x, 15.95, 0.2], 0.03);
 }
 
 const groundMat = paint({color: '#7fa653'});
 const groundEdge = paint({color: '#5d7d3e'});
-const ROW_Y = [13.2, 9.9, 6.6, 3.3, 0.0];
-const COL_X = [-3.15, 3.15];
+const ROW_Y = [12.4, 9.5, 6.6, 3.7, 0.8];
+const COL_X = [-2.65, 2.65];
 let person = null;
 
 for (let page = 0; page < 10; page++) {
   const px = page * 30;
   const first = page * 10 + 1;
   title(`DAUN INDO ${first}-${first + 9}`, px);
-  label('skala tampilan dinormalkan', px, 16.15, 4.6);
+  label('skala tampilan dinormalkan', px, 15.05, 4.6);
   for (let row = 0; row < 5; row++) {
     const y = ROW_Y[row];
-    box(12.4, 0.24, 5.6, groundMat, [px, y - 0.12, 0], 0.04);
-    box(12.4, 0.3, 0.35, groundEdge, [px, y - 0.15, 2.8], 0.04);
+    box(11, 0.24, 5.6, groundMat, [px, y - 0.12, 0], 0.04);
+    box(11, 0.3, 0.35, groundEdge, [px, y - 0.15, 2.8], 0.04);
     for (let col = 0; col < 2; col++) {
       const n = first + row * 2 + col;
       const d = DAUN100[n - 1];
-      const scale = Math.min(2.62 / d[5], 3.1 / d[6]);
-      T.tanaman({nomor: n, x: px + COL_X[col], y, z: -0.25, seed: 7 + n, scale});
-      label(`${String(n).padStart(2, '0')} ${d[0]}`, px + COL_X[col], y + 0.34);
+      const scale = Math.min(2.45 / d[5], 2.85 / d[6]);
+      T.tanaman({nomor: n, x: px + COL_X[col], y, z: 0.35, seed: 7 + n, scale});
+      label(`${String(n).padStart(2, '0')} ${d[0]}`, px + COL_X[col], y + 0.3, 2.7);
     }
   }
   if (page === 0) {
@@ -81,10 +81,10 @@ for (let page = 0; page < 10; page++) {
 
 const shots = Array.from({length: 10}, (_, i) => ({
   from: i, to: i + 1, fade: 0, zoom: {start: 1, creep: 0},
-  focusOn: () => [i * 30, 8.4, 0],
+  focusOn: () => [i * 30, 7.2, 0],
   camera(t) {
-    camera.position.set(i * 30, 8.9, 29.5);
-    camera.lookAt(i * 30, 8.4, 0);
+    camera.position.set(i * 30, 7.5, 21.5);
+    camera.lookAt(i * 30, 7.2, 0);
     sun.position.set(i * 30 + 7, 16, 10);
     sun.target.position.set(i * 30, 0, 0);
     sun.target.updateMatrixWorld();

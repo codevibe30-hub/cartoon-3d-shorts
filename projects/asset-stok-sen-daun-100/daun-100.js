@@ -195,7 +195,7 @@ export function makeDaun100(L) {
     _e.set(rx, ry, rz); _q.setFromEuler(_e);
     _m.compose(_v.set(x, y, z), _q, new THREE.Vector3(sx, sy, sz));
     _nm.getNormalMatrix(_m);
-    _c.set(color); _c.offsetHSL(0, 0, (light - 0.55) * 0.34);
+    _c.set(color); _c.offsetHSL(0, -0.02, (light - 0.36) * 0.42);
     const p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv;
     for (let i = 0; i < p.count; i++) {
       _v.fromBufferAttribute(p, i).applyMatrix4(_m);
@@ -395,9 +395,9 @@ export function makeDaun100(L) {
       if (i > 1) {
         const ll = len * (halus ? 0.3 : 0.36) * Math.sin(Math.PI * (0.15 + t * 0.8)) * (kasar ? 0.9 : 1);
         for (const s of [-1, 1]) {
-          put(B.leaf, leafGeo(halus ? 'kecil' : 'pita'), nx, ny, nz,
+          put(B.leaf, leafGeo('kecil'), nx, ny, nz,
               0.5 + r() * 0.4, rotY + s * (0.9 + r() * 0.3), a + s * (halus ? 1.05 : 1.25),
-              ll * (halus ? 0.55 : 0.32), ll, ll, color, light + (s > 0 ? 0.07 : -0.05) + (r() - 0.5) * 0.12);
+              ll * (halus ? 0.42 : 0.58), ll, ll, color, light + (s > 0 ? 0.07 : -0.05) + (r() - 0.5) * 0.12);
         }
       }
       px = nx; py = ny; pz = nz;
@@ -583,7 +583,7 @@ export function makeDaun100(L) {
     const crowns = d.o.rumpunPalem ? [[-0.7, crownY, 0], [0.65, crownY * 1.25, -0.2], [0, crownY * 1.6, 0.15]]
                                    : [[bend, crownY, 0]];
     for (const [cx, cy, cz] of crowns) {
-      const fronds = d.daun === 'kipas' ? 11 : 12;
+      const fronds = d.daun === 'kipas' ? 11 : 14;
       for (let i = 0; i < fronds; i++) {
         const a = (i / fronds) * Math.PI * 2 + r() * 0.5;
         const tilt = 0.55 + (i % 3) * 0.42 + r() * 0.25;   // tingkat pelepah
@@ -594,7 +594,7 @@ export function makeDaun100(L) {
           tube(B, cx, cy, cz, cx + Math.sin(a) * len * 0.4, cy + len * 0.42, cz + Math.cos(a) * len * 0.3,
                0.03, null, '#7a8a3e', 0.48, false);
         } else {
-          frond(B, r, cx, cy, cz, d.w * (d.o.kasar ? 0.52 : 0.58), tilt, a, color,
+          frond(B, r, cx, cy, cz, d.w * (d.o.kasar ? 0.56 : 0.62), tilt, a, color,
                 0.4 + (i % 3) * 0.14, false, d.o.kasar);
         }
       }
@@ -636,15 +636,15 @@ export function makeDaun100(L) {
            d.daun === 'menjari' ? '#8a7a52' : '#5d7d3e', 0.48, false);
       const tx = x + Math.sin(leanA) * topY * 0.35;
       if (d.daun === 'pita') {
-        const blades = d.o.lebarPita ? 7 : 11;
+        const blades = d.o.lebarPita ? 8 : 14;
         for (let k = 0; k < blades; k++) {
           const ba = r() * Math.PI * 2, by = topY * (0.25 + r() * 0.7);
-          leaf(B, 'pita', x + Math.sin(leanA) * by * 0.35, by, z, h * (0.5 + r() * 0.45),
-               Math.cos(ba) * (0.55 + r() * 0.75), (r() - 0.5) * 0.8, ba, color,
+          leaf(B, 'pita', x + Math.sin(leanA) * by * 0.35, by, z, h * (0.36 + r() * 0.3),
+               Math.cos(ba) * (0.3 + r() * 0.5), (r() - 0.5) * 0.7, Math.sin(ba) * 0.6, color,
                0.34 + (by / h) * 0.42);
         }
         if (d.o.plume && i % 2 === 0) {                  // bunga ilalang putih berbulu
-          ball(B, tx, topY + h * 0.13, z, h * 0.055, '#f4ecd8', 0.85, 3.4);
+          ball(B, tx, topY + h * 0.15, z, h * 0.07, '#f4ecd8', 0.88, 3.2);
           ball(B, tx + 0.04, topY + h * 0.1, z, h * 0.04, '#e8dcc0', 0.8, 3);
         }
         if (d.o.biji && i % 3 === 0) ball(B, tx, topY + h * 0.05, z, h * 0.035, '#c9a85a', 0.7, 2.6);
@@ -657,7 +657,7 @@ export function makeDaun100(L) {
           tube(B, tx, py - h * 0.06, z, px, py, z + Math.sin(ba) * ll * 0.4, 0.012, null,
                d.daun === 'menjari' ? '#b85a4a' : '#5d7d3e', 0.5, false);
           leaf(B, d.daun, px, py, z + Math.sin(ba) * ll * 0.4, ll,
-               Math.cos(ba) * 1.05, 0.55 + r() * 0.4, ba, color, 0.45 + r() * 0.35);
+               Math.cos(ba) * 1.05, 0.55 + r() * 0.4, Math.sin(ba) * 0.55, color, 0.45 + r() * 0.35);
         }
       }
     }
@@ -671,7 +671,7 @@ export function makeDaun100(L) {
       for (let i = 0; i < 9; i++) {
         const a = (i / 9) * Math.PI * 2 + r() * 0.4;
         leaf(B, 'sobek', 0.08, h * 0.62, 0, h * (0.52 + r() * 0.16),
-             Math.cos(a) * (0.75 + (i % 3) * 0.3), 0.35, a, color, 0.42 + (i % 3) * 0.15);
+             Math.cos(a) * (0.75 + (i % 3) * 0.3), 0.35, Math.sin(a) * 0.55, color, 0.42 + (i % 3) * 0.15);
       }
       leaf(B, 'sobek', 0.08, h * 0.64, 0, h * 0.42, 0.12, 0.2, 0.6, color, 0.78);  // daun muda tegak
       fruitSet(B, r, d.o.buah, [[0.34, h * 0.58, 0.3]], 1.5);
@@ -684,7 +684,7 @@ export function makeDaun100(L) {
         const px = 0.05 + Math.cos(a) * ll * 0.75, py = h * 0.8 + (i % 3) * h * 0.05;
         tube(B, 0.05, h * 0.78, 0, px, py, Math.sin(a) * ll * 0.55, 0.018, null, '#7ab84e', 0.52, false);
         leaf(B, 'menjariLebar', px, py, Math.sin(a) * ll * 0.55, ll,
-             Math.cos(a) * 1.1, 0.6, a, color, 0.45 + (i % 3) * 0.14);
+             Math.cos(a) * 1.1, 0.6, Math.sin(a) * 0.55, color, 0.45 + (i % 3) * 0.14);
       }
       fruitSet(B, r, ['#e8912d', 'bola'],
         [[0.2, h * 0.72, 0.12], [-0.16, h * 0.68, 0.14], [0.1, h * 0.62, 0.18], [-0.05, h * 0.76, 0.16]], 1.5);
@@ -696,11 +696,11 @@ export function makeDaun100(L) {
         for (let k = 0; k < seg; k++) {
           const t0 = k / seg, t1 = (k + 1) / seg;
           tube(B, x + lean * t0 * t0, hh * t0, z, x + lean * t1 * t1, hh * t1, z,
-               0.055 * (1 - t0 * 0.4), null, k % 2 ? '#6da34a' : '#7ab84e', 0.5, false);
-          if (k > 2) for (let j = 0; j < 4; j++) {
+               0.07 * (1 - t0 * 0.4), null, k % 2 ? '#6da34a' : '#7ab84e', 0.5, false);
+          if (k > 2) for (let j = 0; j < 6; j++) {
             const a = r() * Math.PI * 2;
-            leaf(B, 'kecil', x + lean * t1 * t1, hh * t1, z, 0.42 + r() * 0.3,
-                 Math.cos(a) * 1.15, 0.5, a, color, 0.4 + t1 * 0.35);
+            leaf(B, 'kecil', x + lean * t1 * t1, hh * t1, z, 0.55 + r() * 0.35,
+                 Math.cos(a) * 1.15, 0.5, Math.sin(a) * 0.6, color, 0.4 + t1 * 0.35);
           }
         }
       }
@@ -722,7 +722,7 @@ export function makeDaun100(L) {
         const px = Math.cos(a) * ll * 0.72, py = h * (0.55 + r() * 0.42);
         tube(B, 0, 0, 0, px, py, Math.sin(a) * ll * 0.5, 0.028, null, '#6da34a', 0.5, false);
         leaf(B, 'hati', px, py, Math.sin(a) * ll * 0.5, ll,
-             Math.cos(a) * 0.85, 0.85, a, color, 0.42 + r() * 0.36);
+             Math.cos(a) * 0.85, 0.85, Math.sin(a) * 0.5, color, 0.42 + r() * 0.36);
       }
     } else if (d.bentuk === 'jagung') {
       for (let i = 0; i < 3; i++) {
@@ -751,8 +751,8 @@ export function makeDaun100(L) {
         for (let k = 0; k < 7; k++) {
           const nx = px + 0.055, ny = py - k * 0.016;
           tube(B, px, py, z, nx, ny, z, 0.008, null, '#c9a85a', 0.62, false);
-          ball(B, nx, ny - 0.035, z + 0.02, 0.028, '#e8c93a', 0.72, 1.7);
-          ball(B, nx, ny - 0.03, z - 0.025, 0.025, '#d9b83a', 0.66, 1.7);
+          ball(B, nx, ny - 0.03, z + 0.02, 0.02, '#e8c93a', 0.72, 1.7);
+          ball(B, nx, ny - 0.026, z - 0.025, 0.018, '#d9b83a', 0.66, 1.7);
           px = nx; py = ny;
         }
       }
@@ -812,7 +812,7 @@ export function makeDaun100(L) {
       for (const [ex, ey, ez] of ends) {
         for (let k = 0; k < 9; k++) {
           const a = (k / 9) * Math.PI * 2 + r() * 0.5;
-          leaf(B, 'lonjong', ex, ey, ez, h * 0.17, Math.cos(a) * 0.95, 0.5, a, color, 0.45 + r() * 0.3);
+          leaf(B, 'lonjong', ex, ey, ez, h * 0.17, Math.cos(a) * 0.95, 0.5, Math.sin(a) * 0.5, color, 0.45 + r() * 0.3);
         }
         for (let k = 0; k < 3; k++)
           flower(B, r, ex + (r() - 0.5) * 0.3, ey + 0.1, ez + 0.14, 0.11, d.o.bunga || '#fff3d6');
@@ -822,7 +822,7 @@ export function makeDaun100(L) {
       for (let i = 0; i < 7; i++) {
         const a = (i / 7) * Math.PI * 2 + r() * 0.5;
         leaf(B, 'lebar', Math.cos(a) * 0.14, 0.24, Math.sin(a) * 0.1, h * 0.42,
-             Math.cos(a) * 0.9, 0.6, a, color, 0.45 + r() * 0.3);
+             Math.cos(a) * 0.9, 0.6, Math.sin(a) * 0.5, color, 0.45 + r() * 0.3);
       }
       for (let s = 0; s < 2; s++) {                      // tangkai bunga melengkung
         let px = s ? -0.12 : 0.14, py = 0.3;
@@ -875,7 +875,7 @@ export function makeDaun100(L) {
       const [x1, y1, z1] = pts[i - 1], [x2, y2, z2] = pts[i];
       tube(B, x1, y1, z1, x2, y2, z2, thick, null,
            d.o.batangTebal ? '#6a4c2e' : '#5d7d3e', 0.46, false);
-      const steps = Math.max(2, Math.round(Math.hypot(x2 - x1, y2 - y1, z2 - z1) / 0.24));
+      const steps = Math.max(2, Math.round(Math.hypot(x2 - x1, y2 - y1, z2 - z1) / 0.19));
       for (let k = 0; k < steps; k++) {
         const t = (k + 0.5) / steps;
         const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t, z = z1 + (z2 - z1) * t;
@@ -897,7 +897,7 @@ export function makeDaun100(L) {
   }
   function buildRambat(B, r, d, color, mode) {
     const h = d.h, w = d.w;
-    const leafLen = d.daun === 'monstera' ? 0.52 : d.o.daunTebal ? 0.4 : 0.36;
+    const leafLen = d.daun === 'monstera' ? 0.58 : d.o.daunTebal ? 0.46 : 0.42;
     let spots = [];
     if (mode === 'dinding') {
       const vines = d.o.padat ? 7 : 5;
@@ -966,7 +966,7 @@ export function makeDaun100(L) {
         }
         spots = spots.concat(vine(B, r, pts, d, color, leafLen * 1.15, 0.026));
       }
-      canopy(B, r, 0, 0.24, 0, w * 0.3, 0.2, w * 0.22, d.daun, color, 42, leafLen * 1.05);
+      canopy(B, r, 0, 0.3, 0, w * 0.3, 0.24, w * 0.22, d.daun, color, 62, leafLen * 1.05);
     }
     fruitSet(B, r, d.o.buah, spots.filter(() => r() < 0.5).slice(0, d.o.buah && d.o.buah[1] === 'besar' ? 3 : 8),
              d.o.buah && d.o.buah[1] === 'besar' ? 2.1 : 1.15);
