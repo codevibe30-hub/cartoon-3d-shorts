@@ -96,13 +96,15 @@ export function makeDaunRimbun(L) {
   const matCache = new Map();
   function palette(base) {
     if (matCache.has(base)) return matCache.get(base);
-    const offs = [-0.17, -0.105, -0.045, 0.015, 0.075, 0.14];
+    const offs = [-0.1, -0.05, 0.0, 0.05, 0.11, 0.175];
     const mats = offs.map((dl, i) => {
       const c = new THREE.Color(base);
       c.offsetHSL((i - 2.5) * 0.006, i < 2 ? 0.03 : -0.02, dl);
       return paint({map: leafTex, color: '#' + c.getHexString(), side: THREE.DoubleSide});
     });
-    const coreC = new THREE.Color(base); coreC.offsetHSL(0, 0.02, -0.13);
+    // tekstur inti sudah berwarna hijau penuh: tint harus PUCAT, kalau gelap
+    // hasil kalinya hampir hitam (cacat ronde 1)
+    const coreC = new THREE.Color(base); coreC.offsetHSL(0, -0.28, 0.36);
     const core = paint({map: coreTex, color: '#' + coreC.getHexString(), flatShading: true});
     const out = {mats, core};
     matCache.set(base, out);
@@ -138,7 +140,7 @@ export function makeDaunRimbun(L) {
 
   // inti tajuk: gumpalan tidak beraturan bertekstur daun (bukan bola halus)
   function coreBlob(r, pal, x, y, z, rad, sx, sy, sz) {
-    const geo = new THREE.IcosahedronGeometry(rad, 2);
+    const geo = new THREE.IcosahedronGeometry(rad * 0.84, 2);
     const pos = geo.attributes.position, v = new THREE.Vector3();
     const ph1 = r() * 9, ph2 = r() * 9;
     for (let i = 0; i < pos.count; i++) {
@@ -156,18 +158,28 @@ export function makeDaunRimbun(L) {
   // rumpun helai daun mengisi volume ellipsoid: kulit luar terang, dalam gelap
   function cluster(r, pal, cx, cy, cz, rx, ry, rz, count, leafLen, floorY = -Infinity) {
     for (let i = 0; i < count; i++) {
+      if (i >= count * 0.52) {
+        // pengisi MUKA DEPAN: daun di permukaan depan ellipsoid menghadap kamera,
+        // supaya inti tidak kelihatan sebagai lubang gelap di tengah tajuk
+        const th = r() * Math.PI * 2, rr = Math.sqrt(r()) * 0.94;
+        const ux = Math.cos(th) * rr, uy = Math.sin(th) * rr;
+        const x = cx + ux * rx, y = Math.max(floorY, cy + uy * ry);
+        const z = cz + rz * Math.sqrt(Math.max(0, 1 - rr * rr)) * (0.82 + r() * 0.25);
+        const light = 0.3 + 0.45 * (uy * 0.5 + 0.5) + 0.18 * (1 - rr);
+        leaf(r, pal, x, y, z, leafLen * (0.8 + r() * 0.65), ux * 0.9, uy - 0.55, light);
+        continue;
+      }
       let dx = 0, dy = 0, dz = 0, tries = 0;
       do {                                   // arah acak, belakang dikurangi (tidak terlihat)
         const th = r() * Math.PI * 2, yy = 1 - 2 * r(), rad = Math.sqrt(Math.max(0, 1 - yy * yy));
         dx = rad * Math.cos(th); dy = yy; dz = rad * Math.sin(th);
       } while (dz < -0.45 && ++tries < 4);
-      const shell = i < count * 0.72;
-      let f = shell ? 0.66 + 0.34 * Math.pow(r(), 0.55) : 0.3 + 0.36 * r();
+      let f = 0.7 + 0.3 * Math.pow(r(), 0.55);
       f *= 1 + 0.13 * Math.sin(Math.atan2(dy, dx) * 3 + cx * 7) + (r() - 0.5) * 0.16;  // tepi tak beraturan
       const x = cx + dx * rx * f, z = cz + dz * rz * f;
       let y = cy + dy * ry * f;
       if (y < floorY) y = floorY + r() * 0.08;
-      const light = 0.16 + 0.5 * (dy * 0.5 + 0.5) + 0.24 * (dz * 0.5 + 0.5) + (shell ? 0.1 : -0.14);
+      const light = 0.2 + 0.5 * (dy * 0.5 + 0.5) + 0.24 * (dz * 0.5 + 0.5);
       leaf(r, pal, x, y, z, leafLen * (0.72 + r() * 0.75), dx, dy - 0.38, light);
     }
   }

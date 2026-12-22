@@ -27,7 +27,7 @@ function label(text, x, y, w = 2.6) {
     line(g, 10, 10, gw - 10, 10, 12); line(g, gw - 10, 10, gw - 10, gh - 10, 13);
     line(g, gw - 10, gh - 10, 10, gh - 10, 13); line(g, 10, gh - 10, 10, 10, 11);
   });
-  box(w, w * 0.195, 0.06, paint({map: t}), [x, y, 1.5], 0.02);
+  box(w, w * 0.195, 0.06, paint({map: t}), [x, y, 1.05], 0.02);
 }
 function title(text) {
   const t = tex(1600, 220, (g, gw, gh) => {
@@ -45,7 +45,7 @@ function title(text) {
 title('DAUN RIMBUN');
 const groundMat = paint({color: '#cdb27a'});
 const grassMat = paint({color: '#8fae5e'});
-for (const y of [6.05, 3.2, 0.3]) {
+for (const y of [6.05, 3.35, 0.3]) {
   box(8.3, 0.22, 2.6, groundMat, [0, y - 0.11, -0.2], 0.04);
   box(8.3, 0.07, 2.6, grassMat, [0, y + 0.015, -0.2], 0.03);
 }
@@ -56,24 +56,24 @@ const person = L.person({seed: 31, hat: false, hair: '#2b211c', top: '#d96f32', 
                          apron: null, buttons: false, zip: false, face: 'smirk', holding: 'none'},
                         [-0.55, 6.08, 0.55], 1.74, 0.26);
 D.daunRimbun({x: 2.0, y: 8.15, z: -0.3, variant: 1, seed: 21, scale: 0.8});
-label('pohon rimbun', -2.35, 6.42, 2.7);
-label('person 1,74m', -0.35, 6.42, 2.5);
-label('v1 · tajuk saja', 2.0, 6.42, 2.7);
+label('pohon rimbun', -2.5, 5.82, 2.15);
+label('person 1,74m', -0.45, 5.82, 2.0);
+label('v1 · tajuk saja', 1.95, 5.82, 2.15);
 
 // baris 2: semak rimbun (v2) dua seed + satu warna musim lain
-D.daunRimbun({x: -2.15, y: 3.23, z: -0.25, variant: 2, seed: 5, scale: 1.3});
-D.daunRimbun({x: 0.45, y: 3.23, z: 0.05, variant: 2, seed: 17, scale: 1.0});
-D.daunRimbun({x: 2.55, y: 3.23, z: -0.1, variant: 2, seed: 29, scale: 0.85, color: '#8a8f3a'});
-label('v2 · semak rimbun', -1.55, 3.57, 3.1);
-label('warna lain', 2.45, 3.57, 2.3);
+D.daunRimbun({x: -2.15, y: 3.38, z: -0.25, variant: 2, seed: 5, scale: 1.3});
+D.daunRimbun({x: 0.45, y: 3.38, z: 0.05, variant: 2, seed: 17, scale: 1.0});
+D.daunRimbun({x: 2.55, y: 3.38, z: -0.1, variant: 2, seed: 29, scale: 0.85, color: '#8a8f3a'});
+label('v2 · semak rimbun', -1.7, 3.12, 2.4);
+label('warna lain', 2.35, 3.12, 1.9);
 
 // baris 3: kanopi menjuntai (v3) di atas jalan, digantung di balok kayu
 const postMat = paint({color: '#7a5330'});
 for (const x of [-2.85, 2.85])
-  add(new THREE.CylinderGeometry(0.07, 0.09, 2.5, 9), postMat, [x, 0.33 + 1.25, -0.55]);
-add(new THREE.CylinderGeometry(0.06, 0.06, 6.0, 9), postMat, [0, 2.86, -0.55], [0, 0, Math.PI / 2]);
-D.daunRimbun({x: 0, y: 2.82, z: -0.35, variant: 3, seed: 9});
-label('v3 · kanopi menjuntai', 0, 0.64, 3.4);
+  add(new THREE.CylinderGeometry(0.07, 0.09, 2.15, 9), postMat, [x, 0.33 + 1.07, -0.55]);
+add(new THREE.CylinderGeometry(0.06, 0.06, 6.0, 9), postMat, [0, 2.52, -0.55], [0, 0, Math.PI / 2]);
+D.daunRimbun({x: 0, y: 2.48, z: -0.3, variant: 3, seed: 9, scale: 0.92});
+label('v3 · kanopi menjuntai', 0, 0.58, 2.7);
 
 const shots = [{
   from: 0, to: 1, fade: 0, zoom: {start: 1, creep: 0},
