@@ -227,17 +227,17 @@ export function makeDaunRimbun(L) {
         for (let i = 0; i < strands; i++) {  // juntai: sulur + daun berselang turun
           const x0 = -1.42 + (i / (strands - 1)) * 2.84 + (r() - 0.5) * 0.12;
           const z0 = (r() - 0.5) * 0.66 + 0.14;
-          const len = 0.65 + Math.pow(r(), 1.4) * 1.1 + 0.35 * Math.cos(x0 * 1.6);
-          const sway = (r() - 0.5) * 0.3, steps = Math.max(3, Math.round(len / 0.17));
+          const len = 0.6 + Math.pow(r(), 1.4) * 0.95 + 0.3 * Math.cos(x0 * 1.6);
+          const sway = (r() - 0.5) * 0.3, steps = Math.max(3, Math.round(len / 0.145));
           add(new THREE.CylinderGeometry(0.008, 0.013, len, 5), twigMat,
               [x0 + sway * 0.4, -len / 2, z0], [0, 0, sway * 0.55], false);
           for (let k = 0; k < steps; k++) {
             const t = (k + 0.6) / steps, side = k % 2 ? 1 : -1;
             const x = x0 + sway * t * t + side * 0.07, y = -len * t, z = z0 + (r() - 0.5) * 0.05;
-            leaf(r, pal, x, y, z, 0.26 * (1 - t * 0.35) * (0.8 + r() * 0.45),
+            leaf(r, pal, x, y, z, 0.32 * (1 - t * 0.35) * (0.8 + r() * 0.45),
                  side * 0.85, -0.75, 0.42 + (1 - t) * 0.3);
             if (r() > 0.45)
-              leaf(r, pal, x - side * 0.05, y - 0.05, z + 0.03, 0.21 * (1 - t * 0.3),
+              leaf(r, pal, x - side * 0.05, y - 0.05, z + 0.03, 0.26 * (1 - t * 0.3),
                    -side * 0.8, -0.85, 0.36 + (1 - t) * 0.28);
           }
         }
