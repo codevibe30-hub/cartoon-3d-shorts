@@ -152,8 +152,8 @@ export function makeAssets(L) {
     trunk: col('#6e4a26'), leaf: col('#4e7d3f'), leafL: col('#6da354'), leafD: col('#3c6530'),
     pine: col('#3f7048'), pineL: col('#57875a'),
     rockD: col('#7d6f5c'), rockL: col('#b3a28a'), path: col('#d8bd8a'),
-    steel: M('steel', {color: '#8a94a2', metalness: 0.35, roughness: 0.45}),
-    steelD: M('steelD', {color: '#6b7482', metalness: 0.35, roughness: 0.5}),
+    steel: M('steel', {color: '#aeb9c6', metalness: 0.05, roughness: 0.55}),
+    steelD: M('steelD', {color: '#87919e', metalness: 0.05, roughness: 0.6}),
     dark: col('#43291c'), rope: col('#b59a68'), sack: col('#c8b088'),
     clay: col('#b06a44'), clayD: col('#8f5133'), zinc: col('#9aa3a8'),
     facetL: M('facetL', {color: '#c0ab8d', side: THREE.DoubleSide}),
@@ -378,7 +378,7 @@ export function makeAssets(L) {
       cyl(0.055, 0.1, 1.15, MAT.trunk, [0, 0.57, 0], [0, 0, 0.03], 9);
       const tiers = [[1.05, 0.62], [1.5, 0.52], [1.92, 0.42], [2.3, 0.32], [2.62, 0.22]];
       tiers.forEach(([y, rad], i) => {
-        sph(rad, i % 2 ? MAT.pineL : MAT.pine, [(r() - 0.5) * 0.07, y, 0], 1.25, 0.42, 1.0);
+        sph(rad, i % 2 ? MAT.pineL : MAT.pine, [(r() - 0.5) * 0.07, y, 0], 1.25, 0.52, 1.0);
         sph(rad * 0.62, MAT.pineL, [rad * 0.55, y - 0.1, 0.08], 1.2, 0.4, 0.9);
         sph(rad * 0.58, MAT.pine, [-rad * 0.58, y - 0.08, -0.05], 1.2, 0.4, 0.9);
       });
@@ -433,14 +433,16 @@ export function makeAssets(L) {
       for (const side of [-0.44, 0.44]) {
         for (let i = 0; i <= 4; i++) {
           const k = i / 4, x = (k - 0.5) * len, y = 0.32 + Math.sin(k * Math.PI) * 0.3;
-          cyl(0.032, 0.04, 0.62, MAT.trunk, [x, y + 0.3, side], [0, 0, (r() - 0.5) * 0.06], 8);
+          cyl(0.032, 0.04, 0.56, MAT.trunk, [x, y + 0.27, side], [0, 0, (r() - 0.5) * 0.06], 8);
         }
         for (let i = 0; i < 4; i++) {
           const k1 = i / 4, k2 = (i + 1) / 4;
           const x1 = (k1 - 0.5) * len, y1 = 0.94 + Math.sin(k1 * Math.PI) * 0.3;
           const x2 = (k2 - 0.5) * len, y2 = 0.94 + Math.sin(k2 * Math.PI) * 0.3;
-          cyl(0.026, 0.026, Math.hypot(x2 - x1, y2 - y1), MAT.wood,
-              [(x1 + x2) / 2, (y1 + y2) / 2, side], [0, 0, Math.PI / 2 - Math.atan2(y2 - y1, x2 - x1)], 8);
+          cyl(0.028, 0.028, Math.hypot(x2 - x1, y2 - y1) + 0.05, MAT.wood,
+              [(x1 + x2) / 2, (y1 + y2) / 2 - 0.04, side], [0, 0, Math.PI / 2 - Math.atan2(y2 - y1, x2 - x1)], 8);
+          cyl(0.02, 0.02, Math.hypot(x2 - x1, y2 - y1) + 0.04, MAT.wood,
+              [(x1 + x2) / 2, (y1 + y2) / 2 - 0.34, side], [0, 0, Math.PI / 2 - Math.atan2(y2 - y1, x2 - x1)], 8);
         }
       }
       for (const sx of [-1, 1]) for (const sz of [-0.38, 0.38])
@@ -684,8 +686,8 @@ export function makeAssets(L) {
     return grp(o, () => {
       cyl(0.019, 0.024, 0.62, MAT.wood, [0, 0.31, 0], [0, 0, 0.03], 10);
       const s = new THREE.Shape();
-      s.moveTo(-0.03, 0.14); s.quadraticCurveTo(0.22, 0.16, 0.26, 0.02);
-      s.quadraticCurveTo(0.27, -0.1, 0.2, -0.17); s.quadraticCurveTo(0.08, -0.12, -0.03, -0.1);
+      s.moveTo(-0.03, 0.11); s.quadraticCurveTo(0.16, 0.13, 0.2, 0.01);
+      s.quadraticCurveTo(0.21, -0.08, 0.15, -0.13); s.quadraticCurveTo(0.06, -0.09, -0.03, -0.08);
       s.closePath();
       const blade = add(new THREE.ExtrudeGeometry(s, {depth: 0.045, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 1}),
                         MAT.steel, [0, 0.56, -0.022]);
@@ -731,9 +733,9 @@ export function makeAssets(L) {
   // karung({color}) — karung goni terisi, leher terikat. Tinggi ±0,72 m, origin dasar.
   function karung(o = {}) {
     return grp(o, () => {
-      sph(0.34, o.color ? col(o.color) : MAT.sack, [0, 0.3, 0], 1.05, 0.92, 0.92);
-      cyl(0.09, 0.15, 0.22, o.color ? col(o.color) : MAT.sack, [0.02, 0.62, 0], [0, 0, 0.18], 10);
-      tor(0.105, 0.022, MAT.rope, [0, 0.56, 0], [Math.PI / 2, 0, 0.1]);
+      sph(0.36, o.color ? col(o.color) : MAT.sack, [0, 0.28, 0], 1.08, 0.84, 0.95);
+      cyl(0.08, 0.14, 0.16, o.color ? col(o.color) : MAT.sack, [0.02, 0.56, 0], [0, 0, 0.22], 10);
+      tor(0.1, 0.022, MAT.rope, [0, 0.5, 0], [Math.PI / 2, 0, 0.1]);
       box(0.3, 0.2, 0.03, tint(weaveTex, '#f0e2c4'), [0, 0.32, 0.3], 0.01, [0.12, 0, 0.04]); // label tambalan
     });
   }
