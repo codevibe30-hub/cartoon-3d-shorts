@@ -22,6 +22,7 @@ for at,freq,amp,dec in [(0.80,520,0.25,18),(0.90,880,0.16,3.0),(0.925,1318,0.12,
     music[s:s+L]+=amp*np.sin(2*np.pi*freq*pt)*np.exp(-pt*dec)
 fade=int(0.8*SR); music[-fade:]*=np.linspace(1,0,fade); music[:int(0.3*SR)]*=np.linspace(0,1,int(0.3*SR))
 def rms(x): return float(np.sqrt(np.mean(x**2)))
+voice *= 0.16/rms(voice)  # TTS mentah pelan (-23 LUFS) -> angkat dulu
 vr, mr = rms(voice), rms(music)
 music *= (0.5*vr)/mr
 mix = voice + music

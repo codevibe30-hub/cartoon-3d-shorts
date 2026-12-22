@@ -326,7 +326,7 @@ const pose = (w: World, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Sc
   w.clouds.forEach((c, i) => { c.position.x = -22 + i * 7.5 + Math.sin(t * 0.05 + i) * 1.2; });
 
   // defaults: baker at bakery, postman crossing, sister at bench
-  baker.root.position.set(6.9, 0.17, 1); baker.root.rotation.y = -Math.PI / 2 + 0.3;
+  baker.root.position.set(6.2, 0.17, 2.6); baker.root.rotation.y = -Math.PI / 2 + 0.3;
   poseWalk(baker, 0, 0, 0.55); baker.armL.rotation.x = -0.5;
   baker.faceMat.map = w.faces.smile;
   const postU = clamp01((u - 0.14) / 0.24);
@@ -356,7 +356,7 @@ const pose = (w: World, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Sc
     hero.root.position.set(5.2, 0.17, 4.5); hero.root.rotation.y = Math.PI * 0.82;
     poseWalk(hero, 0, 0, 0.85); hero.head.rotation.y = Math.sin(t * 0.9) * 0.35;
     balloonR = 1.35;
-    camPos.set(lerp(-4.5, -7.5, p), 3.7, lerp(11, 2, p));
+    camPos.set(lerp(-4.5, -6.5, p), 3.7, lerp(11, 4.5, p));
     camTgt.set(lerp(6.2, 1.5, p), 3.2, lerp(1.5, -6.5, p));
   } else if (u < 0.52) { // S3 personal: balloon grows huge, lifts hero off ground
     const p = (u - 0.34) / 0.18;
@@ -405,8 +405,8 @@ const pose = (w: World, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Sc
     sister.head.rotation.x = -0.35;
     balloonR = 0.55; balloonLift = lerp(9.5, 17, p);
     heroFace = "grin";
-    camPos.set(lerp(-3.2, -8.5, ss(p)), lerp(3.2, 6.5, ss(p)), lerp(-36.5, -29, ss(p)));
-    camTgt.set(3.6, lerp(3.2, 5.5, ss(p)), -44.5);
+    camPos.set(lerp(-3.2, -7.0, ss(p)), lerp(3.2, 5.6, ss(p)), lerp(-36.5, -33.5, ss(p)));
+    camTgt.set(lerp(3.6, 4.5, ss(p)), lerp(3.2, 6.8, ss(p)), lerp(-44.5, -52, ss(p)));
   }
   hero.faceMat.map = w.faces[heroFace]; hero.faceMat.needsUpdate = true;
   hero.head.rotation.z = Math.sin(t * 1.3) * 0.04;
