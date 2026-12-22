@@ -538,9 +538,9 @@ export function makeDaun100(L) {
         tube(B, lean, trunkH * 0.92, 0, lean + Math.cos(a) * rx * 0.62, cy - ry * 0.4,
              Math.sin(a) * rx * 0.42, h * 0.014, null, barkC, 0.45);
       }
-      const leafLen = d.daun === 'majemuk' ? h * 0.13 : h * (d.daun === 'menjariLebar' ? 0.11 : 0.085);
-      spots = canopy(B, r, lean, cy, 0, rx, ry, rx * 0.66, d.daun, color,
-                     d.o.juntai ? 130 : 115, leafLen);
+      const leafLen = d.daun === 'majemuk' ? h * 0.16 : h * (d.daun === 'menjariLebar' ? 0.13 : 0.11);
+      spots = canopy(B, r, lean, cy, 0, rx * 1.05, ry, rx * 0.7, d.daun, color,
+                     d.o.juntai ? 185 : 175, leafLen);
       if (d.o.juntai) for (let i = 0; i < 26; i++) {   // kenanga: daun menjuntai
         const a = r() * Math.PI * 2;
         leaf(B, d.daun, lean + Math.cos(a) * rx * 0.85, cy - ry * 0.5 - r() * h * 0.12,
