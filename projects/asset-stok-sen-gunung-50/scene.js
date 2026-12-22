@@ -1,0 +1,92 @@
+// Katalog 50 variasi gunung stok Sen — basis V1 pilihan Baginda Raja 2026-12-22
+// ("V1, tapi bikin 50 variasi agar kalo ada eps yang pake gunung lagi tidak sama
+// itu itu aja"). 5 halaman × 10 variasi, still di 0,5/1,5/2,5/3,5/4,5 dtk.
+// Semua gunung skala tampilan sama (0,5) biar beda tinggi/bentuk jujur kelihatan.
+// Bukan episode: tanpa caption/audio. look.js + person.js kit apa adanya.
+import {makeLook} from '/cartoon/look.js';
+import {makeAssets} from './assets.js';
+
+const L = makeLook({bg: '#d8e6e2', fog: '#eadbc0', fogDensity: 0.008, exposure: 0.95, focus: 24, blur: 6.0,
+                    bloom: [0.28, 0.45, 0.95], seed: 41});
+const {THREE, scene, camera, tex, line, brush, paint, add, box} = L;
+const A = makeAssets(L);
+
+scene.add(new THREE.HemisphereLight('#fff3df', '#8a7a64', 1.25));
+const sun = new THREE.DirectionalLight('#ffe7c2', 1.6);
+sun.position.set(7, 16, 10); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -9; sun.shadow.camera.right = 9;
+sun.shadow.camera.top = 20; sun.shadow.camera.bottom = -2;
+sun.shadow.bias = -0.0015; sun.shadow.radius = 5;
+scene.add(sun, sun.target);
+
+function badge(text, x, y, w = 1.15) {
+  const t = tex(512, 320, (g, gw, gh) => {
+    g.fillStyle = '#7a5330'; g.fillRect(0, 0, gw, gh);
+    brush(g, gw, gh, '#8f653c', 26, 70, 0.4);
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff3d6';
+    g.font = `900 ${text.length > 4 ? 120 : 190}px "Arial Rounded MT Bold", "Nunito", "Arial Black", "DejaVu Sans", sans-serif`;
+    g.fillText(text, gw / 2, gh / 2 + 6);
+    line(g, 10, 10, gw - 10, 10, 14); line(g, gw - 10, 10, gw - 10, gh - 10, 15);
+    line(g, gw - 10, gh - 10, 10, gh - 10, 15); line(g, 10, gh - 10, 10, 10, 13);
+  });
+  box(w, w * 0.625, 0.06, paint({map: t}), [x, y, 3.1], 0.02);
+}
+function title(text, x) {
+  const t = tex(1600, 220, (g, gw, gh) => {
+    g.fillStyle = '#5d4023'; g.fillRect(0, 0, gw, gh);
+    brush(g, gw, gh, '#7a5330', 40, 80, 0.45);
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff3d6';
+    g.font = '900 96px "Arial Rounded MT Bold", "Nunito", "Arial Black", "DejaVu Sans", sans-serif';
+    g.fillText(text, gw / 2, gh / 2 + 5);
+    line(g, 12, 12, gw - 12, 12, 14); line(g, gw - 12, 12, gw - 12, gh - 12, 15);
+    line(g, gw - 12, gh - 12, 12, gh - 12, 15); line(g, 12, gh - 12, 12, 12, 13);
+  });
+  box(9.2, 1.26, 0.08, paint({map: t}), [x, 17.15, 0.2], 0.03);
+}
+
+const groundMat = paint({color: '#cdb27a'});
+const groundEdge = paint({color: '#a98a58'});
+const ROW_Y = [13.2, 9.9, 6.6, 3.3, 0.0];
+const COL_X = [-3.15, 3.15];
+let person = null;
+
+for (let page = 0; page < 5; page++) {
+  const px = page * 30;
+  const first = page * 10 + 1;
+  title(`GUNUNG VARIASI ${first}-${first + 9}`, px);
+  for (let row = 0; row < 5; row++) {
+    const y = ROW_Y[row];
+    box(12.4, 0.24, 6.4, groundMat, [px, y - 0.12, 0.1], 0.04);
+    box(12.4, 0.3, 0.35, groundEdge, [px, y - 0.15, 3.25], 0.04);
+    for (let col = 0; col < 2; col++) {
+      const n = first + row * 2 + col;
+      A.gunung({x: px + COL_X[col], y, z: -0.55, variasi: n, scale: 0.5});
+      badge(String(n).padStart(2, '0'), px + COL_X[col] - 2.5, y + 0.42);
+    }
+  }
+  if (page === 0) {
+    // pembanding skala jujur: person 1,74 m pada skala tampilan yang sama (0,5)
+    person = L.person({seed: 31, hat: false, hair: '#2b211c', top: '#d96f32', topShade: '#b5501f',
+                       apron: null, buttons: false, zip: false, face: 'smirk', holding: 'none'},
+                      [-0.72, ROW_Y[0], 2.7], 0.87, 0.26);
+    badge('person 1,74m', 0.85, ROW_Y[0] + 0.34, 2.2);
+  }
+}
+
+const shots = [0, 1, 2, 3, 4].map(i => ({
+  from: i, to: i + 1, fade: 0, zoom: {start: 1, creep: 0},
+  focusOn: () => [i * 30, 8.4, 0],
+  camera(t) {
+    camera.position.set(i * 30, 9.1, 25);
+    camera.lookAt(i * 30, 8.4, 0);
+    sun.position.set(i * 30 + 7, 16, 10);
+    sun.target.position.set(i * 30, 0, 0);
+    sun.target.updateMatrixWorld();
+    if (person) {
+      person.rotation.set(0, 0, 0);
+      L.act(person, {face: 'smirk', lean: 3, wave: 26 + 10 * Math.sin(t * 9)});
+    }
+  },
+}));
+L.play({seconds: 5, fade: 0, shots, captions: [], world() {}});
