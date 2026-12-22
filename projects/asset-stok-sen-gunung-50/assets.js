@@ -299,7 +299,7 @@ export function makeAssets(L) {
   // curam (tebing kecil) + jalur. Vegetasi digambar sebagai mottling faset
   // berlapis gelap->terang (teknik daun-rimbun.js), bukan gumpalan blob ijo
   // yang dulu ditolak ("Itu yang ijo ijo apaan" / "Jelek amat").
-  const VEG_RAMP = [[0, '#2e5a30'], [0.24, '#3c6b34'], [0.48, '#4f7f3a'], [0.72, '#6f9a48'], [0.9, '#93b25c'], [1, '#b3bf72']]
+  const VEG_RAMP = [[0, '#2f6132'], [0.24, '#40743a'], [0.48, '#558a40'], [0.72, '#74a44c'], [0.9, '#97ba5e'], [1, '#b7c876']]
     .map(([t, c]) => [t, new THREE.Color(c)]);
   const VEG_DARK = new THREE.Color('#23482a');      // rumpun hutan rapat di bayangan
   const VEG_LIT = new THREE.Color('#c4cf7d');       // tajuk kena matahari tropis
@@ -564,7 +564,7 @@ export function makeAssets(L) {
     const bowl = add(new THREE.CircleGeometry(0.5, 22), col('#3c4a33'),
                      [top.x, y + 0.07, top.z], [-Math.PI / 2, 0, 0], false);
     bowl.scale.set(1.25, 0.85, 1);
-    const smokeMat = new THREE.MeshBasicMaterial({color: '#f6f8f2', transparent: true, opacity: 0.42, depthWrite: false});
+    const smokeMat = new THREE.MeshBasicMaterial({color: '#f6f8f2', transparent: true, opacity: 0.25, depthWrite: false});
     for (let i = 0; i < 3; i++) {
       const m = add(new THREE.SphereGeometry(0.3 + i * 0.14, 14, 10), smokeMat,
                     [top.x + 0.22 * i, y + 0.42 + i * 0.3, top.z - 0.08 * i], [0, 0, 0], false);
@@ -587,7 +587,7 @@ export function makeAssets(L) {
       if (cfg.ciri === 'terasering sawah') terraces(r);
       else if (cfg.ciri === 'air terjun') waterfall(main, r);
       else if (cfg.ciri === 'kawah gunung berapi') crater(cfg, main, r);
-      mistBands(r);
+      // kabut lembah dari lapisan jauh pucat kehijauan (mistBands piringan dihapus: outline-nya terbaca UFO)
       // batu berserak di kaki depan: menyambungkan massa ke tanah
       for (let i = 0; i < cfg.batuN; i++) {
         const x = -4.6 + r() * 9.2, z = 1.75 + r() * 0.55, s = 0.14 + r() * 0.22;
