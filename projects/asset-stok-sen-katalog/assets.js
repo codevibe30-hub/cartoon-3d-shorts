@@ -665,7 +665,7 @@ export function makeAssets(L) {
   // Origin props genggam = titik tangan bola kit memegang gagang; gagang naik +y.
   // Ukuran relatif person kit (tinggi 1,74 m): palu 0,55 · pahat 0,34 · kapak 0,62 ·
   // cangkul 0,95 · sekop 1,0 — tangan bola kit radius ±0,05 m, gagang Ø 0,035–0,045 m.
-  // palu() — palu godam kecil gaya sample Manjhi.
+  // palu() — palu godam kecil buat memukul batu/pahat.
   function palu(o = {}) {
     return grp(o, () => {
       cyl(0.017, 0.021, 0.5, MAT.wood, [0, 0.25, 0], [0, 0, 0], 10);

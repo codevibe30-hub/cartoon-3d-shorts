@@ -152,10 +152,52 @@ page(3, () => {
   lab('palu di tangan', 0.5, 0, 1.05); lab('semak var.', 1.45, 0, 0.9);
 });
 
-const shots = [0, 1, 2, 3].map(i => ({
+
+// ---------- halaman 5: BUKTI PAKAI ULANG — komposisi scene BEDA dari Manjhi ----------
+// Desa tepi sungai "Sukamaju": dirangkai HANYA dari aset stok + 1 person kit,
+// tanpa satu baris pun dari scene Manjhi. Ini cara episode lain memakai stok ini.
+let person5;
+page(4, () => {
+  add(new THREE.PlaneGeometry(18, 16), paint({color: '#cdb27a'}), [0, -0.01, -2], [-Math.PI / 2, 0, 0], false);
+  A.gunung({x: 0, y: 0, z: -6.4, variant: 2, seed: 99, lapisan: 2});
+  A.bukit({x: -2.6, y: 0, z: -4.6, scale: 0.62, seed: 77});
+  A.awan({x: -1.7, y: 3.6, z: -5.2, scale: 1.15, seed: 5});
+  A.awan({x: 1.9, y: 4.05, z: -5.4, scale: 0.9, seed: 8});
+  A.rumah({x: -1.85, y: 0, z: -3.1, variant: 1, seed: 101, rotY: 0.3, jendelaNyala: true});
+  A.rumah({x: 2.05, y: 0, z: -3.45, variant: 3, seed: 103, rotY: -0.35, color: '#f2ddc0'});
+  A.gubuk({x: 1.15, y: 0, z: -2.5, scale: 0.8, seed: 107, rotY: -0.5});
+  A.pohonRindang({x: -2.5, y: 0, z: -1.7, seed: 109});
+  A.pohonPinus({x: 2.75, y: 0, z: -1.9, scale: 0.92, seed: 111});
+  A.sungai({x: 0.35, y: 0.01, z: -0.55, rotY: Math.PI / 2, panjang: 9, lebar: 1.35, seed: 113});
+  A.jalanTanah({x: -1.15, y: 0.02, z: 0.9, panjang: 4.6, lebar: 1.25, rotY: 0.16});
+  A.pagar({x: -2.15, y: 0, z: -0.75, panjang: 2.1, seed: 115, rotY: 0.22});
+  A.papanNama({x: -1.55, y: 0, z: 0.55, teks: 'SUKAMAJU', rotY: 0.18});
+  A.tiangLampu({x: 1.75, y: 0, z: 0.35, rotY: -0.4});
+  A.semak({x: 1.15, y: 0, z: 0.95, seed: 117});
+  A.semak({x: -2.6, y: 0, z: 0.75, scale: 0.85, seed: 119, color: '#5d8f46'});
+  A.rumput({x: 0.9, y: 0, z: 1.35, seed: 121, jumlah: 18, sebar: 1.1});
+  A.batuKecil({x: -0.35, y: 0, z: 1.5, seed: 123, jumlah: 8, sebar: 0.8});
+  A.keranjang({x: -0.28, y: 0, z: 1.05, seed: 125});
+  A.karung({x: 2.35, y: 0, z: 0.85, scale: 0.9});
+  A.gerobak({x: -2.35, y: 0, z: 1.15, scale: 0.85, seed: 127, rotY: 0.5});
+  person5 = L.person({seed: 9, hat: false, hair: '#2b211c', top: '#7a4fa3', topShade: '#5d3a80',
+                      apron: null, buttons: false, zip: false, face: 'happy', holding: 'none'},
+                     [0.28, 0, 0.95], 1.7, 0.26);
+});
+
+const shots = [0, 1, 2, 3, 4].map(i => ({
   from: i, to: i + 1, fade: 0, zoom: {start: 1, creep: 0},
-  focusOn: () => [i * 14, 3.3, 0],
+  focusOn: () => [i * 14, i === 4 ? 1.2 : 3.3, i === 4 ? 0.6 : 0],
   camera(t) {
+    if (i === 4) {   // framing episode biasa, bukan rak katalog
+      camera.position.set(i * 14 - 0.15, 1.62, 5.6);
+      camera.lookAt(i * 14 - 0.1, 1.28, -0.8);
+      person5.rotation.set(0, 0, 0);
+      L.act(person5, {face: 'happy', walk: t * 9.5, bob: -Math.abs(Math.sin(t * 9.5)) * 14,
+                      lean: 3, tilt: 2, wave: 26 + 10 * Math.sin(t * 9)});
+      sun.position.set(i * 14 + 2.5, 8, 5); sun.target.position.set(i * 14, 0, 0);
+      return;
+    }
     camera.position.set(i * 14, 3.45, 8.9);
     camera.lookAt(i * 14, 3.32, 0);
     sun.position.set(i * 14 + 2.5, 8, 5); sun.target.position.set(i * 14, 0, 0);
@@ -167,4 +209,4 @@ const shots = [0, 1, 2, 3].map(i => ({
     }
   },
 }));
-L.play({seconds: 4, fade: 0, shots, captions: [], world() {}});
+L.play({seconds: 5, fade: 0, shots, captions: [], world() {}});
