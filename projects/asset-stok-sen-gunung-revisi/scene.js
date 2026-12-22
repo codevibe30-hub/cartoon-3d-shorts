@@ -22,7 +22,7 @@ function label(text, x, y, w = 3.4) {
     g.fillStyle = '#7a5330'; g.fillRect(0, 0, gw, gh);
     brush(g, gw, gh, '#8f653c', 30, 70, 0.4);
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff3d6';
-    g.font = '900 84px "Arial Rounded MT Bold", "Nunito", "Arial Black", "DejaVu Sans", sans-serif';
+    g.font = `900 ${text.length > 17 ? 62 : 84}px "Arial Rounded MT Bold", "Nunito", "Arial Black", "DejaVu Sans", sans-serif`;
     g.fillText(text, gw / 2, gh / 2 + 4);
     line(g, 10, 10, gw - 10, 10, 12); line(g, gw - 10, 10, gw - 10, gh - 10, 13);
     line(g, gw - 10, gh - 10, 10, gh - 10, 13); line(g, 10, gh - 10, 10, 10, 11);
@@ -59,8 +59,8 @@ for (const row of ROWS) {
 A.tebing({x: 3.55, y: 0.55, z: 0.35, seed: 5});
 const person = L.person({seed: 31, hat: false, hair: '#2b211c', top: '#d96f32', topShade: '#b5501f',
                          apron: null, buttons: false, zip: false, face: 'smirk', holding: 'none'},
-                        [1.95, 0.55, 1.15], 1.74, 0.26);
-label('person 1,74m', 0.75, 0.82, 2.7);
+                        [1.6, 0.55, 1.15], 1.74, 0.26);
+label('person 1,74m', 0.45, 0.82, 2.7);
 
 const shots = [{
   from: 0, to: 1, fade: 0, zoom: {start: 1, creep: 0},
