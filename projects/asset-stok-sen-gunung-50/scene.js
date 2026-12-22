@@ -1,7 +1,7 @@
 // Katalog 50 variasi gunung stok Sen — basis V1 pilihan Baginda Raja 2026-12-22
 // ("V1, tapi bikin 50 variasi agar kalo ada eps yang pake gunung lagi tidak sama
 // itu itu aja"). 5 halaman × 10 variasi, still di 0,5/1,5/2,5/3,5/4,5 dtk.
-// Semua gunung skala tampilan sama (0,5) biar beda tinggi/bentuk jujur kelihatan.
+// Semua gunung skala tampilan sama (0,44) biar beda tinggi/bentuk jujur kelihatan.
 // Bukan episode: tanpa caption/audio. look.js + person.js kit apa adanya.
 import {makeLook} from '/cartoon/look.js';
 import {makeAssets} from './assets.js';
@@ -25,7 +25,7 @@ function badge(text, x, y, w = 1.15) {
     g.fillStyle = '#7a5330'; g.fillRect(0, 0, gw, gh);
     brush(g, gw, gh, '#8f653c', 26, 70, 0.4);
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff3d6';
-    g.font = `900 ${text.length > 4 ? 120 : 190}px "Arial Rounded MT Bold", "Nunito", "Arial Black", "DejaVu Sans", sans-serif`;
+    g.font = `900 ${text.length > 4 ? 92 : 190}px "Arial Rounded MT Bold", "Nunito", "Arial Black", "DejaVu Sans", sans-serif`;
     g.fillText(text, gw / 2, gh / 2 + 6);
     line(g, 10, 10, gw - 10, 10, 14); line(g, gw - 10, 10, gw - 10, gh - 10, 15);
     line(g, gw - 10, gh - 10, 10, gh - 10, 15); line(g, 10, gh - 10, 10, 10, 13);
@@ -57,20 +57,20 @@ for (let page = 0; page < 5; page++) {
   title(`GUNUNG VARIASI ${first}-${first + 9}`, px);
   for (let row = 0; row < 5; row++) {
     const y = ROW_Y[row];
-    box(12.4, 0.24, 6.4, groundMat, [px, y - 0.12, 0.1], 0.04);
-    box(12.4, 0.3, 0.35, groundEdge, [px, y - 0.15, 3.25], 0.04);
+    box(12.4, 0.24, 5.6, groundMat, [px, y - 0.12, 0], 0.04);
+    box(12.4, 0.3, 0.35, groundEdge, [px, y - 0.15, 2.8], 0.04);
     for (let col = 0; col < 2; col++) {
       const n = first + row * 2 + col;
-      A.gunung({x: px + COL_X[col], y, z: -0.55, variasi: n, scale: 0.5});
-      badge(String(n).padStart(2, '0'), px + COL_X[col] - 2.5, y + 0.42);
+      A.gunung({x: px + COL_X[col], y, z: -0.15, variasi: n, scale: 0.44});
+      badge(String(n).padStart(2, '0'), px + COL_X[col] - 2.3, y + 0.42);
     }
   }
   if (page === 0) {
     // pembanding skala jujur: person 1,74 m pada skala tampilan yang sama (0,5)
     person = L.person({seed: 31, hat: false, hair: '#2b211c', top: '#d96f32', topShade: '#b5501f',
                        apron: null, buttons: false, zip: false, face: 'smirk', holding: 'none'},
-                      [-0.72, ROW_Y[0], 2.7], 0.87, 0.26);
-    badge('person 1,74m', 0.85, ROW_Y[0] + 0.34, 2.2);
+                      [-0.85, ROW_Y[0], 2.45], 0.765, 0.26);
+    badge('person 1,74m', 0.75, ROW_Y[0] + 0.34, 2.5);
   }
 }
 
@@ -78,7 +78,7 @@ const shots = [0, 1, 2, 3, 4].map(i => ({
   from: i, to: i + 1, fade: 0, zoom: {start: 1, creep: 0},
   focusOn: () => [i * 30, 8.4, 0],
   camera(t) {
-    camera.position.set(i * 30, 9.1, 25);
+    camera.position.set(i * 30, 8.9, 29.5);
     camera.lookAt(i * 30, 8.4, 0);
     sun.position.set(i * 30 + 7, 16, 10);
     sun.target.position.set(i * 30, 0, 0);

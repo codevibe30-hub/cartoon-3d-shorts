@@ -418,14 +418,15 @@ export function makeAssets(L) {
     const r = RNG(7919 + n * 104729);
     const ark = ARKETIPE[(n - 1) % 10];
     const sub = Math.floor((n - 1) / 10);              // 0..4, putaran arketipe yang sama
-    const hScale = [0.84, 0.97, 1.1, 0.9, 1.18][sub] * (0.96 + r() * 0.08);
+    const hScale = [0.84, 0.97, 1.08, 0.9, 1.12][sub] * (0.96 + r() * 0.08);
     const wScale = [1.04, 0.92, 0.86, 1.1, 0.8][sub] * (0.96 + r() * 0.08);
     const geser = (r() - 0.5) * 0.9;                  // massa utama geser kiri/kanan
     const peaks = ark.peaks.map(p => ({
       x: p.x * wScale + geser + (r() - 0.5) * 0.55,
       z: p.z + (r() - 0.5) * 0.3,
-      h: Math.min(5.35, p.h * hScale * (0.9 + r() * 0.2)),
-      rx: p.rx * wScale * (0.88 + r() * 0.24),
+      h: Math.min(5.05, p.h * hScale * (0.9 + r() * 0.2)),
+      // puncak tinggi dilebarkan: jangan sampai terbaca kerucut/runcing segitiga
+      rx: p.rx * wScale * (0.88 + r() * 0.24) * (p.h > 4 ? 1.22 : p.h > 3.4 ? 1.1 : 1),
       rz: p.rz * (0.9 + r() * 0.2),
     }));
     const tintIdx = (n * 7 + sub * 3) % GUNUNG_TINT.length;
@@ -452,7 +453,8 @@ export function makeAssets(L) {
         const far = mountainMesh(cfg.farPeaks, cfg.seed + 101,
                                  {pale: cfg.pale ?? 0.42, tintCol: cfg.tintCol, valleyX: cfg.farValleyX ?? null});
         far.mesh.position.set(cfg.farX ?? -1.1, 0.55, -2.6);
-        far.mesh.scale.set(1.14, 1.13, 1);
+        const fs = cfg.farScale ?? [1.14, 1.13];
+        far.mesh.scale.set(fs[0], fs[1], 1);
       }
       const main = mountainMesh(cfg.peaks, cfg.seed,
                                 {tintCol: cfg.tintCol, valleyX: cfg.valleyX ?? null});
@@ -495,7 +497,7 @@ export function makeAssets(L) {
       return buildGunung(o, {
         r, seed: spec.seed, peaks: spec.peaks, valleyX: spec.valleyX,
         farPeaks, farValleyX: spec.farArk.valleyX ?? null, pale: spec.pale,
-        farX: -1.1 + ((n * 11) % 5 - 2) * 0.45,
+        farX: -1.1 + ((n * 11) % 5 - 2) * 0.45, farScale: [1.08, 0.97],
         tintCol: new THREE.Color(o.color || spec.tint),
         batuN: spec.batuN, jalurX: jalur ? spec.jalurX : null,
         plantTrees: rr => {
