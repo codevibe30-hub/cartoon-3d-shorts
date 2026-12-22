@@ -70,7 +70,7 @@ for (let page = 0; page < 5; page++) {
     person = L.person({seed: 31, hat: false, hair: '#2b211c', top: '#d96f32', topShade: '#b5501f',
                        apron: null, buttons: false, zip: false, face: 'smirk', holding: 'none'},
                       [-0.85, ROW_Y[0], 2.45], 0.765, 0.26);
-    badge('person 1,74m', 0.75, ROW_Y[0] + 0.34, 2.5);
+    badge('1,74m', 0.3, ROW_Y[0] + 0.34, 1.5);
   }
 }
 
